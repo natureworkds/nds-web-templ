@@ -1,12 +1,12 @@
 <template>
   <n-scrollbar ref="scrollbar" class="h-full" :content-class="routeProps.fullPage ? 'h-full' : ''">
-    <div class="inline-block wh-full bg-[#F6F9F8]">
+    <div class="inline-block wh-full bg-[#f6f9f8]">
       <router-view v-slot="{ Component, route: itemRoute }">
         <transition :name="theme.pageAnimateType" mode="out-in" appear>
           <keep-alive :include="cacheRoutes">
             <component
               :is="Component"
-              v-if="reload"
+              v-if="app.reloadFlag"
               :key="itemRoute.fullPath"
               :class="{ 'min-h-100vh': !routeProps.fullPage }"
             />
@@ -19,13 +19,12 @@
 
 <script lang="ts" setup>
 import { NScrollbar } from 'naive-ui';
-import { useThemeStore } from '@/store';
-import { useReloadInject } from '@/context';
+import { useThemeStore, useAppStore } from '@/store';
 import { cacheRoutes } from '@/router';
 import { useRouteProps } from '@/composables';
 
 const theme = useThemeStore();
-const { reload } = useReloadInject();
+const app = useAppStore();
 
 const routeProps = useRouteProps();
 </script>
