@@ -1,3 +1,1 @@
-export const test = {
-  age: 1
-};
+export * from './common';
