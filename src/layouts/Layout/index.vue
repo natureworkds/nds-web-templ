@@ -1,81 +1,69 @@
 <template>
-  <soybean-layout :mode="mode" :fixed-header-and-tab="fixed" :fixed-footer="fixedFooter" :sider-collapse="collapse">
+  <soybean-layout
+    :mode="mode"
+    :fixed-header-and-tab="theme.fixedHeaderAndTab"
+    :header-height="theme.header.height"
+    :tab-visible="theme.tab.visible"
+    :tab-height="theme.tab.height"
+    :sider-visible="siderVisible"
+    :sider-width="siderWidth"
+    :sider-collapsed-width="siderCollapsedWidth"
+    :sider-collapse="false"
+    :fixed-footer="theme.footer.fixed"
+  >
     <template #header>
-      <div class="flex justify-end h-full bg-red-600">
-        <h3 class="text-white">Header</h3>
-      </div>
+      <global-header />
     </template>
     <template #tab>
-      <div class="h-full bg-green-600"></div>
+      <global-tab />
     </template>
     <template #sider>
-      <div class="w-full h-full bg-gray-200">
-        <n-space :vertical="true" align="center" class="pt-24px">
-          <n-button type="primary" @click="toggle">折叠</n-button>
-          <div>
-            <span class="pr-12px">固定头部和标签</span>
-            <n-switch v-model:value="fixed" />
-          </div>
-          <div>
-            <span class="pr-12px">固定底部</span>
-            <n-switch v-model:value="fixedFooter" />
-          </div>
-          <div>
-            <span class="pr-12px">vertical布局</span>
-            <n-radio-group v-model:value="mode">
-              <n-radio v-for="item in radios" :key="item.value" :value="item.value">
-                {{ item.label }}
-              </n-radio>
-            </n-radio-group>
-          </div>
-        </n-space>
-      </div>
+      <global-sider />
     </template>
     <global-content />
     <template #footer>
-      <div class="h-full bg-blue-400">
-        <h3>footer</h3>
-      </div>
+      <global-footer />
     </template>
   </soybean-layout>
   <setting-drawer />
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue';
-import { NSpace, NButton, NSwitch, NRadioGroup, NRadio } from 'naive-ui';
-import { useElementSize } from '@vueuse/core';
-import { useBoolean } from '@/hooks';
+import { computed } from 'vue';
+import { useAppStore, useThemeStore } from '@/store';
 import { SoybeanLayout } from '@/package';
-import { SettingDrawer, GlobalContent } from '../common';
+import { SettingDrawer, GlobalHeader, GlobalTab, GlobalSider, GlobalContent, GlobalFooter } from '../common';
+
+const app = useAppStore();
+const theme = useThemeStore();
+
+const siderVisible = computed(() => theme.layout.mode !== 'horizontal');
 
 type LayoutMode = 'vertical' | 'horizontal';
+const mode = computed(() => {
+  const vertical: LayoutMode = 'vertical';
+  const horizontal: LayoutMode = 'horizontal';
+  return theme.layout.mode.includes(vertical) ? vertical : horizontal;
+});
 
-interface ModeRadio {
-  value: LayoutMode;
-  label: string;
-}
-
-const { width } = useElementSize(document.documentElement);
-const { bool: collapse, toggle } = useBoolean();
-
-const minWidthOfLayout = 1200;
-
-const fixed = ref(true);
-const fixedFooter = ref(true);
-const mode = ref<LayoutMode>('vertical');
-
-const radios: ModeRadio[] = [
-  { value: 'vertical', label: 'vertical' },
-  { value: 'horizontal', label: 'horizontal' }
-];
-
-watch(width, newValue => {
-  if (newValue < minWidthOfLayout) {
-    document.documentElement.style.overflowX = 'auto';
-  } else {
-    document.documentElement.style.overflowX = 'hidden';
+const siderWidth = computed(() => {
+  const { width, mixWidth, mixChildMenuWidth } = theme.sider;
+  const isVerticalMix = theme.layout.mode === 'vertical-mix';
+  let w = isVerticalMix ? mixWidth : width;
+  if (isVerticalMix && app.mixSiderFixed) {
+    w += mixChildMenuWidth;
   }
+  return w;
+});
+
+const siderCollapsedWidth = computed(() => {
+  const { collapsedWidth, mixCollapsedWidth, mixChildMenuWidth } = theme.sider;
+  const isVerticalMix = theme.layout.mode === 'vertical-mix';
+  let w = isVerticalMix ? mixCollapsedWidth : collapsedWidth;
+  if (isVerticalMix && app.mixSiderFixed) {
+    w += mixChildMenuWidth;
+  }
+  return w;
 });
 </script>
 <style scoped></style>
