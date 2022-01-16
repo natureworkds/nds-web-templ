@@ -63,27 +63,14 @@ type ThemeVars = Exclude<GlobalThemeOverrides['common'], undefined>;
 type ThemeVarsKeys = keyof ThemeVars;
 
 /** 添加css vars至html */
-export function addThemeCssVarsToHtml(themeVars: ThemeVars, action: 'add' | 'update' = 'add') {
+export function addThemeCssVarsToHtml(themeVars: ThemeVars) {
   const keys = Object.keys(themeVars) as ThemeVarsKeys[];
   const style: string[] = [];
   keys.forEach(key => {
     style.push(`--${kebabCase(key)}: ${themeVars[key]}`);
   });
   const styleStr = style.join(';');
-  if (action === 'add') {
-    document.documentElement.style.cssText = styleStr;
-  } else {
-    document.documentElement.style.cssText += styleStr;
-  }
-}
-
-/**
- * 根据主题颜色更新css vars
- * @param primaryColor
- */
-export function updateThemeCssVarsByPrimary(primaryColor: string) {
-  const themeColor = getThemeColors([['primary', primaryColor]]);
-  addThemeCssVarsToHtml(themeColor, 'update');
+  document.documentElement.style.cssText = styleStr;
 }
 
 /** windicss 暗黑模式 */
