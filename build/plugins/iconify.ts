@@ -14,7 +14,7 @@ export default (srcPath: string) => {
       defaultClass: 'inline-block',
     }),
     Components({
-      dts: false,
+      dts: true,
       resolvers: [IconsResolver({ customCollections: ['custom'], componentPrefix: 'icon' })],
     }),
   ];
