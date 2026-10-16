@@ -48,7 +48,7 @@
 - G3：Linux同archive/补丁/独立宿主；本机无可用WSL/Linux/Docker。真实GitHub Actions从未运行，YAML检查不等于双平台通过。
 - G4：Codex/Cursor/OpenCode原生加载及跨会话工具任务尚未全部实测；共同入口/自动治理/场景回归不代验。
 - G5：用户界面/权属、账号/2FA、真实CI、首版人工发布、registry接入和后续OIDC待执行。当前不创建远端、不push、不发布；宿主内部file:必须在公网包验证后改为精确registry并重验。
-- 公开阻塞：旧上游5个package.json blob的github-token值匹配PAT形态，未验证有效性/输出值。旧env/nginx地址及未扫描大blob也需复核。没有重写历史、修改原仓库或尝试凭据；工作树的SVG数字/配置校验示例命中已分类，不能据此宣称全历史无敏感信息。
+- 历史清理：2026-10-16 用户选择 A，已完成目标副本清理、全部提交/标签核对和所有本地对象的模式复扫，见 [清理记录](./history-cleanup.md)。原先未扫的大 SVG 已补验；不把有限模式扫描当成全类型秘密不存在的保证。其他公开门禁仍待完成。
 - app-vite可选devtools的Vite peer警告、playground的Volar rootDir提示、开发态曾观察的ResizeObserver未宣称根治；Chromium下载TLS/Windows资源不足等平台故障保留原始证据。
 
 统一用户事项见工作区docs/nds-web-templ-quasar-plugin-user-preparation.md（USR-04～08）。名称、main/dev和A节奏已定，不重复索要；代码和常规检查由执行者负责。
@@ -59,4 +59,8 @@ palette.ts为同一色阶常量表；1566行颜色名称数据已独立为JSON�
 
 ## 本地 Git 检查点
 
-实现提交：05afd871046ba9d7b1835a23195efea304b36ff6（dev）；main未合入本候选，未建发布tag。校验树与分支见[检查点元数据](./checkpoints.json)。后续提交仅归档文档/许可证说明，具体HEAD以本地Git为准。
+实现提交（A 清理后）：ed8ff968b66340649c3274a6188a3fff419cad9e（dev）；main未合入本候选，未建发布tag。校验树与分支见[检查点元数据](./checkpoints.json)。后续提交仅归档文档/许可证说明，具体HEAD以本地Git为准。
+
+## 2026-10-16：历史 A 清理和文档可读性
+
+原实现提交树保持不变；宿主新标识已同步到 checkpoints.json 和提交检查基线，原来源标识在 upstream.json 单独保留。两仓库及生成器模板已加入 AR-08。复核结果和恢复边界见 [清理记录](./history-cleanup.md)，本次不重新声明浏览器/跨平台或发布通过。

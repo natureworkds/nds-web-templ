@@ -1,9 +1,12 @@
 {
-  "scope": "local dev checkpoints only; no main merge/tag/remote creation/push/publish",
-  "implementationCommit": "05afd871046ba9d7b1835a23195efea304b36ff6",
+  "scope": "local dev implementation checkpoint mapped after approved A history cleanup; no main merge or publication",
+  "implementationCommit": "ed8ff968b66340649c3274a6188a3fff419cad9e",
   "implementationTree": "76a5558bffc5a193012e7f7789fb9a4a2c2cf164",
   "branch": "dev",
   "stagedPaths": 465,
-  "main": "a0ab2dc4246e010f38aaf6e1f4a00a079e7d568d",
-  "cleanAfterCheckpoint": true
+  "main": "e1aaedaacde809fa89d8846307deadb84b70ecb1",
+  "cleanAfterCheckpoint": true,
+  "originalImplementationCommit": "05afd871046ba9d7b1835a23195efea304b36ff6",
+  "originalMain": "a0ab2dc4246e010f38aaf6e1f4a00a079e7d568d",
+  "historyCleanup": "history-cleanup.json"
 }

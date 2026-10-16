@@ -27,7 +27,7 @@
       "id": "MEM-0002",
       "fingerprint": "agent:read-path:guess-before-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 4,
+      "occurrences": 5,
       "status": "mitigated",
       "path": "errors/MEM-0002.md",
       "events": [
@@ -46,6 +46,10 @@
         {
           "date": "2026-10-16",
           "evidence": "继续生成器/CI 任务仍按摘要旧称读取 ADR/推测缓存文件；再次 rg --files/Get-ChildItem 后使用精确路径。本任务同一定位周期合计一次。"
+        },
+        {
+          "date": "2026-10-16",
+          "evidence": "history-cleanup documentation discovery: summary guessed AE docs/verification/progress.md; directory inventory showed status belongs to docs/tasks/current.md; no source edits or history effects"
         }
       ]
     },
@@ -133,6 +137,45 @@
         {
           "date": "2026-10-16",
           "evidence": "cached diff将补丁上下文空行结构空格报为行尾空白；仅为patches/*.patch设置whitespace=-blank-at-eol，补丁原文/摘要未改，随后实现检查点通过"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0009",
+      "fingerprint": "verification:python-windows:implicit-text-encoding",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "history-classify-addresses.py used implicit read_text encoding for UTF-8 metadata; GBK decode failed after masked classification, corrected to explicit UTF-8; backup/rewrite unaffected"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0010",
+      "fingerprint": "verification:history-scan:four-octet-ip-pattern",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "扩展扫描辅助正则将10网段写成三段，误将工具版本识别为IP；改为完整四段并复扫，最终仅保留已分类的SVG数字；初次结果未作为最终敏感项结论"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0011",
+      "fingerprint": "verification:windows-acl:recursive-inheritance-removal",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "备份ACL同时对根和子文件使用inheritance:r及继承标志，子文件变为空ACL而不可读；恢复子项继承，仅根目录收紧为当前用户/System/Administrators，实际读取和全量复核通过。仅影响任务私有备份，不涉及原源或目标历史。"
         }
       ]
     }

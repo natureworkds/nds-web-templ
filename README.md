@@ -36,7 +36,7 @@ pnpm check:governance
 
 目标仓库为 natureworkds/nds-web-templ；当前只配置本地 origin，尚未创建/推送远端。使用 main/dev；先公开请求 AE，宿主 V1 稳定并完成公开内容审查后再公开。
 
-Windows 独立请求 tarball、双库与生成器验收已通过；Linux、真实托管 CI、三工具原生加载、用户验收和公开/发布门禁尚未完成。继承历史存在待处理的凭据形态字段，当前不得公开。
+Windows 独立请求 tarball、双库与生成器验收已通过；Linux、真实托管 CI、三工具原生加载、用户验收和公开/发布门禁尚未完成。继承历史已按 A 方案清理并保留作者和脉络，见 [历史清理记录](docs/verification/history-cleanup.md)；其他公开门禁仍待完成，当前不公开。
 
 ## 来源与许可证
 

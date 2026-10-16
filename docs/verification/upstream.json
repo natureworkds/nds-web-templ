@@ -2,6 +2,9 @@
   "repository": "https://github.com/m-xlsea/ruoyi-plus-soybean.git",
   "commit": "a0ab2dc4246e010f38aaf6e1f4a00a079e7d568d",
   "inheritedBranch": "master",
-  "historyPolicy": "preserve-public-upstream",
-  "recoveryPaths": ["src/views", "src/service", "src/hooks/business", "src/store/modules", "src/router/guard"]
+  "historyPolicy": "sanitize-target-history-preserve-topology-and-authors",
+  "recoveryPaths": ["src/views", "src/service", "src/hooks/business", "src/store/modules", "src/router/guard"],
+  "sanitizedCommit": "e1aaedaacde809fa89d8846307deadb84b70ecb1",
+  "commitMeaning": "commit is the original read-only source identity; sanitizedCommit is the corresponding target history identity",
+  "upstreamIntegration": "Do not fetch/merge unsanitized upstream history into this target; inspect a separate copy, sanitize and verify before integration."
 }
