@@ -53,7 +53,10 @@
 
 统一用户事项见工作区docs/nds-web-templ-quasar-plugin-user-preparation.md（USR-04～08）。名称、main/dev和A节奏已定，不重复索要；代码和常规检查由执行者负责。
 
-
 ## 行数提示的职责评估
 
 palette.ts为同一色阶常量表；1566行颜色名称数据已独立为JSON。中英词条为各自locale资源，按领域扩展时再拆，不为越过300提示机械切文件。tab store当前围绕页签/缓存/刷新这一职责，维持一处状态入口，已用真实tab/cache/refresh测试覆盖；未来引入业务权限前重新评估。这四处均低于500硬线，没有新增历史豁免。
+
+## 本地 Git 检查点
+
+实现提交：05afd871046ba9d7b1835a23195efea304b36ff6（dev）；main未合入本候选，未建发布tag。校验树与分支见[检查点元数据](./checkpoints.json)。后续提交仅归档文档/许可证说明，具体HEAD以本地Git为准。

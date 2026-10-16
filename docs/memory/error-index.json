@@ -109,6 +109,32 @@
           "evidence": "verify-ci-and-plan orchestration: Markdown fence regex ended outer String.raw, Invalid or unexpected token; fixed using chr(96) before any shell execution"
         }
       ]
+    },
+    {
+      "id": "MEM-0007",
+      "fingerprint": "agent:git-porcelain:strip-prefix",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "文档检查点辅助程序对status整体strip后再按固定列切路径，导致第一行误判；改diff/ls-files路径列表，提交前守卫未写入Git提交"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0008",
+      "fingerprint": "verification:diff-check:unified-patch-context",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "cached diff将补丁上下文空行结构空格报为行尾空白；仅为patches/*.patch设置whitespace=-blank-at-eol，补丁原文/摘要未改，随后实现检查点通过"
+        }
+      ]
     }
   ]
 }

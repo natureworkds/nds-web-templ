@@ -13,4 +13,4 @@
 
 证据：tools/create、scripts/verify-generated-dev.mjs、scripts/measure-production.mjs、tests/commit-range.test.mjs、对应本地日志；最终结果见 ../verification/progress.md。官方：[Vite dependency options](https://vite.dev/config/dep-optimization-options)、[Quasar boot](https://quasar.dev/quasar-cli-vite/boot-files/)、[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)。
 
-补丁文件的上下文空行带结构性标记空格。Git按patches/*.patch仅关闭blank-at-eol检查；不strip/重写补丁，从而保留pnpm补丁摘要。依据：[Git whitespace属性](https://git-scm.com/docs/gitattributes#_whitespace)及本地cached diff检查。
+补丁文件的上下文空行带结构性标记空格。Git按patches/\*.patch仅关闭blank-at-eol检查；不strip/重写补丁，从而保留pnpm补丁摘要。依据：[Git whitespace属性](https://git-scm.com/docs/gitattributes#_whitespace)及本地cached diff检查。
