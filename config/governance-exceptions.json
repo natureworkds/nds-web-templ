@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "a0ab2dc4246e010f38aaf6e1f4a00a079e7d568d",
+  "reviewCondition": "仅限继承文件；不得增长；涉及职责扩展时拆分；V1 剥离后移除不存在项",
+  "migrationBaseline": {},
+  "generatedFiles": [
+    "src/router/elegant/routes.ts",
+    "src/router/elegant/imports.ts",
+    "src/router/elegant/transform.ts",
+    "src/typings/elegant-router.d.ts",
+    "src/typings/components.d.ts"
+  ],
+  "generator": "build/plugins/router.ts + unplugin-vue-components"
+}

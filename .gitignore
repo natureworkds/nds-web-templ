@@ -37,4 +37,8 @@ src-tauri/target
 
 # VibeCoding state
 .ai_state/
-AGENTS.md
+
+.quasar/
+.workbuddy/
+playwright-report/
+test-results/

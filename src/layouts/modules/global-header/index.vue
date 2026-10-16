@@ -1,16 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue';
 import { useFullscreen } from '@vueuse/core';
 import { GLOBAL_HEADER_MENU_ID } from '@/constants/app';
-import { useAppStore } from '@/store/modules/app';
-import { useAuthStore } from '@/store/modules/auth';
-import { useThemeStore } from '@/store/modules/theme';
+import { useAppStore } from '@/stores/modules/app';
+import { useThemeStore } from '@/stores/modules/theme';
 import GlobalLogo from '../global-logo/index.vue';
 import GlobalBreadcrumb from '../global-breadcrumb/index.vue';
 import GlobalSearch from '../global-search/index.vue';
 import ThemeButton from './components/theme-button.vue';
-import UserAvatar from './components/user-avatar.vue';
-import MessageButton from './components/message-button.vue';
 
 defineOptions({
   name: 'GlobalHeader'
@@ -28,11 +24,8 @@ interface Props {
 defineProps<Props>();
 
 const appStore = useAppStore();
-const authStore = useAuthStore();
 const themeStore = useThemeStore();
 const { isFullscreen, toggle } = useFullscreen();
-
-const tenantId = ref<CommonType.IdType>(authStore.userInfo?.user?.tenantId || '000000');
 </script>
 
 <template>
@@ -44,9 +37,7 @@ const tenantId = ref<CommonType.IdType>(authStore.userInfo?.user?.tenantId || '0
       <GlobalBreadcrumb v-if="!appStore.isMobile" class="ml-12px" />
     </div>
     <div class="h-full flex-y-center justify-end">
-      <TenantSelect v-if="!appStore.isMobile" v-model:value="tenantId" class="mr-12px w-150px" />
       <GlobalSearch v-if="themeStore.header.globalSearch.visible && !appStore.isMobile" />
-      <MessageButton />
       <FullScreen v-if="!appStore.isMobile" :full="isFullscreen" @click="toggle" />
       <LangSwitch
         v-if="themeStore.header.multilingual.visible"
@@ -60,7 +51,7 @@ const tenantId = ref<CommonType.IdType>(authStore.userInfo?.user?.tenantId || '0
         @switch="themeStore.toggleThemeScheme"
       />
       <ThemeButton v-if="!appStore.isMobile" />
-      <UserAvatar />
+      <span class="px-12px text-12px opacity-60">NDS</span>
     </div>
   </DarkModeContainer>
 </template>

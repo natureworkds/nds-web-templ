@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { createReusableTemplate } from '@vueuse/core';
 import type { RouteKey } from '@elegant-router/types';
-import { useThemeStore } from '@/store/modules/theme';
-import { useRouteStore } from '@/store/modules/route';
+import { useThemeStore } from '@/stores/modules/theme';
+import { useRouteStore } from '@/stores/modules/route';
 import { useRouterPush } from '@/hooks/common/router';
 
 defineOptions({
@@ -25,7 +25,7 @@ function handleClickMenu(key: RouteKey) {
 </script>
 
 <template>
-  <NBreadcrumb v-if="themeStore.header.breadcrumb.visible">
+  <div v-if="themeStore.header.breadcrumb.visible">
     <!-- define component start: BreadcrumbContent -->
     <DefineBreadcrumbContent v-slot="{ breadcrumb }">
       <div class="i-flex-y-center align-middle">
@@ -34,14 +34,15 @@ function handleClickMenu(key: RouteKey) {
       </div>
     </DefineBreadcrumbContent>
     <!-- define component end: BreadcrumbContent -->
-
-    <NBreadcrumbItem v-for="item in routeStore.breadcrumbs" :key="item.key">
-      <NDropdown v-if="item.options?.length" :options="item.options" @select="handleClickMenu">
-        <BreadcrumbContent :breadcrumb="item" />
-      </NDropdown>
-      <BreadcrumbContent v-else :breadcrumb="item" />
-    </NBreadcrumbItem>
-  </NBreadcrumb>
+    <NBreadcrumb>
+      <NBreadcrumbItem v-for="item in routeStore.breadcrumbs" :key="item.key">
+        <NDropdown v-if="item.options?.length" :options="item.options" @select="handleClickMenu">
+          <BreadcrumbContent :breadcrumb="item" />
+        </NDropdown>
+        <BreadcrumbContent v-else :breadcrumb="item" />
+      </NBreadcrumbItem>
+    </NBreadcrumb>
+  </div>
 </template>
 
 <style scoped></style>

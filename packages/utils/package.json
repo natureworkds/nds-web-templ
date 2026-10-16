@@ -1,6 +1,7 @@
 {
-  "name": "@sa/utils",
+  "name": "@nds/utils",
   "version": "2.2.0",
+  "sideEffects": false,
   "typesVersions": {
     "*": {
       "*": [

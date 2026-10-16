@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { NConfigProvider, darkTheme } from 'naive-ui';
-import type { WatermarkProps } from 'naive-ui';
-import { useAppStore } from './store/modules/app';
-import { useThemeStore } from './store/modules/theme';
-import { naiveDateLocales, naiveLocales } from './locales/naive';
+import { UiProvider } from 'virtual:ui-adapter';
+import type { WatermarkProps } from 'virtual:ui-adapter';
+import { useAppStore } from './stores/modules/app';
+import { useThemeStore } from './stores/modules/theme';
 
 defineOptions({
   name: 'App'
@@ -12,16 +11,6 @@ defineOptions({
 
 const appStore = useAppStore();
 const themeStore = useThemeStore();
-
-const naiveDarkTheme = computed(() => (themeStore.darkMode ? darkTheme : undefined));
-
-const naiveLocale = computed(() => {
-  return naiveLocales[appStore.locale];
-});
-
-const naiveDateLocale = computed(() => {
-  return naiveDateLocales[appStore.locale];
-});
 
 const watermarkProps = computed<WatermarkProps>(() => {
   return {
@@ -42,18 +31,19 @@ const watermarkProps = computed<WatermarkProps>(() => {
 </script>
 
 <template>
-  <NConfigProvider
-    :theme="naiveDarkTheme"
-    :theme-overrides="themeStore.naiveTheme"
-    :locale="naiveLocale"
-    :date-locale="naiveDateLocale"
+  <UiProvider
+    :dark="themeStore.darkMode"
+    :locale="appStore.locale"
+    :colors="themeStore.themeColors"
+    :settings="themeStore"
+    :overrides="themeStore.libraryOverrides"
     class="h-full"
   >
     <AppProvider>
       <RouterView class="bg-layout" />
       <NWatermark v-if="themeStore.watermark.visible" v-bind="watermarkProps" />
     </AppProvider>
-  </NConfigProvider>
+  </UiProvider>
 </template>
 
 <style scoped></style>

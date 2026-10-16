@@ -1,0 +1,88 @@
+{
+  "date": "2026-10-16",
+  "platform": "win32",
+  "node": "22.22.2",
+  "pnpm": "10.29.2",
+  "artifact": {
+    "name": "quasar-app-extension-nds-request-api-2.0.0.tgz",
+    "version": "2.0.0",
+    "sha256": "eb2aca03decfe8ddddc006e6afaa566588c70ef340fa357d363deb51ff0b817d"
+  },
+  "runtimeTests": 19,
+  "governanceTestsPerRepository": 6,
+  "generatorGuardTests": 4,
+  "uiPrimitiveTests": 2,
+  "generatedApps": [
+    {
+      "ui": "naive",
+      "base": "/",
+      "browser": "155.0.8059.84",
+      "testsPassed": 8,
+      "testsFailed": 0,
+      "coldSamplesMs": [12968.6204, 9621.609199999999, 10012.526899999997],
+      "coldMedianMs": 10012.526899999997,
+      "landingGzipBytes": 289801,
+      "themeMediansMs": {
+        "auto->light": 53.29999999888241,
+        "light->dark": 57,
+        "dark->auto": 55
+      },
+      "presetMediansMs": {
+        "theme-preset-default": 47.5,
+        "theme-preset-soybean": 58.29999999888241,
+        "theme-preset-azir": 53.90000000037253,
+        "theme-preset-compact": 56.09999999962747,
+        "theme-preset-dark": 54.5
+      },
+      "oppositeLibraryModules": 0,
+      "versionNotifications": true,
+      "errors": []
+    },
+    {
+      "ui": "antd",
+      "base": "/nds-demo/",
+      "browser": "155.0.8059.84",
+      "testsPassed": 8,
+      "testsFailed": 0,
+      "coldSamplesMs": [9753.2222, 13646.040200000003, 13304.257400000002],
+      "coldMedianMs": 13304.257400000002,
+      "landingGzipBytes": 297483,
+      "themeMediansMs": {
+        "auto->light": 55.09999999962747,
+        "light->dark": 58,
+        "dark->auto": 53.90000000037253
+      },
+      "presetMediansMs": {
+        "theme-preset-default": 60.80000000074506,
+        "theme-preset-soybean": 58,
+        "theme-preset-azir": 56,
+        "theme-preset-compact": 56.5,
+        "theme-preset-dark": 57.09999999962747
+      },
+      "oppositeLibraryModules": 0,
+      "versionNotifications": true,
+      "errors": []
+    }
+  ],
+  "distribution": {
+    "install": true,
+    "types": true,
+    "exports": true,
+    "invokeIdempotent": true,
+    "browserProtocols": true,
+    "hmr": true,
+    "uninvokeKeepsPackage": true,
+    "removalKeepsUserFiles": true,
+    "removalKeepsFramework": true,
+    "postRemoveBuild": true
+  },
+  "notExecuted": [
+    "Linux",
+    "GitHub hosted Actions",
+    "native Codex/Cursor/OpenCode loading",
+    "registry install",
+    "npm publish",
+    "OIDC publish"
+  ],
+  "scope": "Local Windows candidate; no remote creation, push or publish; both caches cleared on every cold run"
+}

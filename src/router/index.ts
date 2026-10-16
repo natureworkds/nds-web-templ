@@ -1,4 +1,4 @@
-import type { App } from 'vue';
+import { defineRouter } from '#q-app';
 import {
   type RouterHistory,
   createMemoryHistory,
@@ -22,9 +22,7 @@ export const router = createRouter({
   routes: createBuiltinVueRoutes()
 });
 
-/** Setup Vue Router */
-export async function setupRouter(app: App) {
-  app.use(router);
+export default defineRouter(() => {
   createRouterGuard(router);
-  await router.isReady();
-}
+  return router;
+});

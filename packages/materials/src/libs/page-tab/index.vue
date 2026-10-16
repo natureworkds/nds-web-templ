@@ -68,7 +68,9 @@ function handleClose() {
     <slot></slot>
     <template #suffix>
       <slot name="suffix">
-        <SvgClose v-if="closable" :class="[style['svg-close']]" @pointerdown.stop="handleClose" />
+        <button v-if="closable" type="button" aria-label="关闭标签" @pointerdown.stop="handleClose" @click.stop>
+          <SvgClose :class="[style['svg-close']]" />
+        </button>
       </slot>
     </template>
   </component>

@@ -74,9 +74,13 @@ function handleChangeMode(mode: UnionKey.ThemeLayoutMode) {
 
 <template>
   <div class="grid grid-cols-2 gap-x-16px gap-y-12px md:grid-cols-3">
-    <div
+    <button
       v-for="(item, key) in layoutConfig"
       :key="key"
+      type="button"
+      :disabled="disabled"
+      :aria-label="$t(themeLayoutModeRecord[key])"
+      :aria-pressed="mode === key"
       class="flex-col-center cursor-pointer"
       @click="handleChangeMode(key)"
     >
@@ -94,7 +98,7 @@ function handleChangeMode(mode: UnionKey.ThemeLayoutMode) {
         {{ $t(`theme.layout.layoutMode.${key}_detail`) }}
       </IconTooltip>
       <p class="mt-8px text-12px">{{ $t(themeLayoutModeRecord[key]) }}</p>
-    </div>
+    </button>
   </div>
 </template>
 

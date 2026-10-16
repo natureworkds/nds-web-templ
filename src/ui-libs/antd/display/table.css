@@ -1,0 +1,10 @@
+.nds-data-table .ant-table-container {
+  border: 0;
+}
+.nds-data-table.nds-table-bordered .ant-table-container {
+  border: 1px solid var(--nds-table-border);
+  border-radius: inherit;
+}
+.nds-data-table.nds-table-single-line .ant-table-thead > tr > th::before {
+  display: none;
+}

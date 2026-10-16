@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { createTextVNode, defineComponent } from 'vue';
-import { useDialog, useLoadingBar, useMessage, useNotification } from 'naive-ui';
+import { createTextVNode, defineComponent, onUnmounted } from 'vue';
+import { useDialog, useLoadingBar, useMessage, useNotification } from 'virtual:ui-adapter';
 import useContentLoading from '@/hooks/common/loading';
 
 defineOptions({
@@ -13,11 +13,22 @@ const ContextHolder = defineComponent({
   name: 'ContextHolder',
   setup() {
     function register() {
-      window.$loadingBar = useLoadingBar();
-      window.$dialog = useDialog();
-      window.$message = useMessage();
-      window.$notification = useNotification();
+      const loadingBar = useLoadingBar();
+      const dialog = useDialog();
+      const message = useMessage();
+      const notification = useNotification();
+      window.$loadingBar = loadingBar;
+      window.$dialog = dialog;
+      window.$message = message;
+      window.$notification = notification;
       window.$loading = contentLoading;
+      onUnmounted(() => {
+        if (window.$loadingBar === loadingBar) delete window.$loadingBar;
+        if (window.$dialog === dialog) delete window.$dialog;
+        if (window.$message === message) delete window.$message;
+        if (window.$notification === notification) delete window.$notification;
+        if (window.$loading === contentLoading) delete window.$loading;
+      });
     }
 
     register();

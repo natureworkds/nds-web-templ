@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { themeTableSizeOptions } from '@/constants/app';
-import { useThemeStore } from '@/store/modules/theme';
+import { useThemeStore } from '@/stores/modules/theme';
 import { translateOptions } from '@/utils/common';
 import { $t } from '@/locales';
 import SettingItem from '../../../components/setting-item.vue';

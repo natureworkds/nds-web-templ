@@ -46,6 +46,8 @@ const tooltipContent = computed(() => {
 
 <template>
   <ButtonIcon
+    :aria-label="$t('icon.themeSchema')"
+    :data-theme-scheme="themeSchema"
     :icon="icon"
     :tooltip-content="tooltipContent"
     :tooltip-placement="tooltipPlacement"

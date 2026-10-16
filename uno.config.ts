@@ -1,5 +1,5 @@
 import { defineConfig, transformerDirectives, transformerVariantGroup, presetWind3 } from 'unocss';
-import { presetSoybeanAdmin } from '@sa/uno-preset';
+import { presetSoybeanAdmin } from '@nds/uno-preset';
 import { themeVars } from './src/theme/vars';
 
 export default defineConfig({

@@ -13,7 +13,7 @@ defineProps<Props>();
 </script>
 
 <template>
-  <ButtonIcon :tooltip-content="$t('icon.reload')">
+  <ButtonIcon data-testid="refresh-page" :aria-label="$t('icon.reload')" :tooltip-content="$t('icon.reload')">
     <icon-ant-design-reload-outlined :class="{ 'animate-spin animate-duration-750': loading }" />
   </ButtonIcon>
 </template>

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "errors": [
+    {
+      "id": "MEM-0001",
+      "fingerprint": "environment:mxc-launcher:z-volume-auth",
+      "causeStatus": "unknown",
+      "occurrences": 3,
+      "status": "mitigated",
+      "path": "errors/MEM-0001.md",
+      "events": [
+        {
+          "date": "2026-10-13",
+          "evidence": "会话工具输出 379ef8：MXC launcher 枚举 Z: 认证失败"
+        },
+        {
+          "date": "2026-10-15",
+          "evidence": "会话工具输出 ac2778：独立执行计划任务再次出现"
+        },
+        {
+          "date": "2026-10-15",
+          "evidence": "会话工具输出 fe3a0f：本次实施任务再次出现"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0002",
+      "fingerprint": "agent:read-path:guess-before-discovery",
+      "causeStatus": "confirmed",
+      "occurrences": 4,
+      "status": "mitigated",
+      "path": "errors/MEM-0002.md",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "误读 ADR-0002-ui-boundary.md，实际为 ADR-0002-ui-contract-boundary.md"
+        },
+        {
+          "date": "2026-10-16",
+          "evidence": "按猜测读取依赖样式 index.cssr.js/错误目录，实际 rg --files 找到 src/styles/index.cssr.mjs"
+        },
+        {
+          "date": "2026-10-16",
+          "evidence": "假定 AE 已有 .oxfmtrc.json，读取不存在；随后显式新增固定格式配置"
+        },
+        {
+          "date": "2026-10-16",
+          "evidence": "继续生成器/CI 任务仍按摘要旧称读取 ADR/推测缓存文件；再次 rg --files/Get-ChildItem 后使用精确路径。本任务同一定位周期合计一次。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0003",
+      "fingerprint": "production:minified-html:greedy-buildtime-regex",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "真实生产发现同版本误提示；DOMParser 修正，version-meta-production-check / 最终生成工程生产版本断言通过"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0004",
+      "fingerprint": "bundling:lazy-js-imports-css:chunk-lift",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "表格样式从 lazy JS 导入导致首屏 382720 gzip；移至选中库入口，antd-table-css-boundary-measure 296535 bytes"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0005",
+      "fingerprint": "vite8:antd-barrel:cold-prebundle-budget",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "generator-true-cold-antd 三次冷中位 15497.864ms 超15s；实际26个 ESM 入口后 antd-deep-import-cold 中位9845.6783ms"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0006",
+      "fingerprint": "agent:orchestration:unescaped-template-literal",
+      "causeStatus": "confirmed",
+      "occurrences": 3,
+      "status": "mitigated",
+      "path": "errors/MEM-0006.md",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "complete-delivery helper orchestration: embedded JS template literal ended outer String.raw, functions.exec SyntaxError Unexpected identifier packages; shell never ran"
+        },
+        {
+          "date": "2026-10-16",
+          "evidence": "record-final-windows orchestration: Markdown inline backtick ended outer String.raw, SyntaxError Unexpected string before file writes"
+        },
+        {
+          "date": "2026-10-16",
+          "evidence": "verify-ci-and-plan orchestration: Markdown fence regex ended outer String.raw, Invalid or unexpected token; fixed using chr(96) before any shell execution"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 // @unocss-include
-import { getRgb } from '@sa/color';
+import { getRgb } from '@nds/color';
 import { DARK_CLASS } from '@/constants/app';
 import { localStg } from '@/utils/storage';
 import { toggleHtmlClass } from '@/utils/common';
@@ -7,7 +7,7 @@ import { $t } from '@/locales';
 import '@/styles/scss/loading.scss';
 
 export function setupLoading() {
-  const app = document.getElementById('app');
+  const app = document.getElementById('q-app');
 
   const themeColor = localStg.get('themeColor') || '#2080f0';
   const darkMode = localStg.get('darkMode') || false;

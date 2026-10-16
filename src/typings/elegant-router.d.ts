@@ -17,43 +17,12 @@ declare module "@elegant-router/types" {
   export type RouteMap = {
     "root": "/";
     "not-found": "/:pathMatch(.*)*";
-    "exception": "/exception";
-    "exception_403": "/exception/403";
-    "exception_404": "/exception/404";
-    "exception_500": "/exception/500";
     "403": "/403";
     "404": "/404";
     "500": "/500";
-    "about": "/about";
-    "demo": "/demo";
-    "demo_demo": "/demo/demo";
-    "demo_tree": "/demo/tree";
     "home": "/home";
     "iframe-page": "/iframe-page/:url";
-    "login": "/login/:module(pwd-login|code-login|register|reset-pwd|bind-wechat)?";
-    "monitor": "/monitor";
-    "monitor_cache": "/monitor/cache";
-    "monitor_logininfor": "/monitor/logininfor";
-    "monitor_online": "/monitor/online";
-    "monitor_operlog": "/monitor/operlog";
-    "social-callback": "/social-callback";
-    "system": "/system";
-    "system_client": "/system/client";
-    "system_config": "/system/config";
-    "system_dept": "/system/dept";
-    "system_dict": "/system/dict";
-    "system_menu": "/system/menu";
-    "system_notice": "/system/notice";
-    "system_oss": "/system/oss";
-    "system_oss-config": "/system/oss-config";
-    "system_post": "/system/post";
-    "system_role": "/system/role";
-    "system_tenant": "/system/tenant";
-    "system_tenant-package": "/system/tenant-package";
-    "system_user": "/system/user";
-    "tool": "/tool";
-    "tool_gen": "/tool/gen";
-    "user-center": "/user-center";
+    "ui-contract": "/ui-contract";
   };
 
   /**
@@ -73,10 +42,6 @@ declare module "@elegant-router/types" {
     RouteKey,
     | "root"
     | "not-found"
-    | "exception"
-    | "exception_403"
-    | "exception_404"
-    | "exception_500"
   >;
 
   /**
@@ -92,16 +57,9 @@ declare module "@elegant-router/types" {
     | "403"
     | "404"
     | "500"
-    | "about"
-    | "demo"
     | "home"
     | "iframe-page"
-    | "login"
-    | "monitor"
-    | "social-callback"
-    | "system"
-    | "tool"
-    | "user-center"
+    | "ui-contract"
   >;
 
   /**
@@ -111,7 +69,6 @@ declare module "@elegant-router/types" {
     CustomRouteKey,
     | "root"
     | "not-found"
-    | "exception"
   >;
 
   /**
@@ -123,31 +80,8 @@ declare module "@elegant-router/types" {
     | "404"
     | "500"
     | "iframe-page"
-    | "login"
-    | "social-callback"
-    | "user-center"
-    | "about"
-    | "demo_demo"
-    | "demo_tree"
     | "home"
-    | "monitor_cache"
-    | "monitor_logininfor"
-    | "monitor_online"
-    | "monitor_operlog"
-    | "system_client"
-    | "system_config"
-    | "system_dept"
-    | "system_dict"
-    | "system_menu"
-    | "system_notice"
-    | "system_oss-config"
-    | "system_oss"
-    | "system_post"
-    | "system_role"
-    | "system_tenant-package"
-    | "system_tenant"
-    | "system_user"
-    | "tool_gen"
+    | "ui-contract"
   >;
 
   /**
@@ -157,9 +91,6 @@ declare module "@elegant-router/types" {
     CustomRouteKey,
     | "root"
     | "not-found"
-    | "exception_403"
-    | "exception_404"
-    | "exception_500"
   >;
 
   /**

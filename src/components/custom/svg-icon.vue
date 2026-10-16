@@ -26,14 +26,15 @@ const bindAttrs = computed<{ class: string; style: string }>(() => ({
   style: (attrs.style as string) || ''
 }));
 
-const symbolId = computed(() => {
-  const { VITE_ICON_LOCAL_PREFIX: prefix } = import.meta.env;
-
-  const defaultLocalIcon = 'no-icon';
-
-  const icon = props.localIcon || defaultLocalIcon;
-
-  return `#${prefix}-${icon}`;
+// 只装配 URL 表，不将全部异常/登录插图写入每次首屏的 SVG sprite。
+const localAssets = import.meta.glob<string>('../../assets/svg-icon/*.svg', {
+  eager: true,
+  query: '?url',
+  import: 'default'
+});
+const localSource = computed(() => {
+  const key = '../../assets/svg-icon/' + (props.localIcon || 'no-icon') + '.svg';
+  return localAssets[key] || localAssets['../../assets/svg-icon/no-icon.svg'];
 });
 
 /** If localIcon is passed, render localIcon first */
@@ -42,9 +43,7 @@ const renderLocalIcon = computed(() => props.localIcon || !props.icon);
 
 <template>
   <template v-if="renderLocalIcon">
-    <svg aria-hidden="true" width="1em" height="1em" v-bind="bindAttrs">
-      <use :xlink:href="symbolId" fill="currentColor" />
-    </svg>
+    <img aria-hidden="true" alt="" style="width: 1em; height: 1em" :src="localSource" v-bind="bindAttrs" />
   </template>
   <template v-else>
     <Icon v-if="icon" :icon="icon" v-bind="bindAttrs" />

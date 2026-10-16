@@ -1,5 +1,5 @@
 {
-  "name": "@sa/scripts",
+  "name": "@nds/scripts",
   "version": "2.2.0",
   "bin": {
     "sa": "./bin.ts"

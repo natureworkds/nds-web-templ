@@ -1,0 +1,806 @@
+{
+  "NAvatar": {
+    "calls": [
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 49
+      }
+    ],
+    "props": [],
+    "emits": [],
+    "slots": ["default"]
+  },
+  "NBadge": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/preset/modules/theme-preset.vue",
+        "templateLine": 16
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 48
+      }
+    ],
+    "props": ["class", "size", "type", "value"],
+    "emits": [],
+    "slots": []
+  },
+  "NBreadcrumb": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/global-breadcrumb/index.vue",
+        "templateLine": 11
+      }
+    ],
+    "props": [],
+    "emits": [],
+    "slots": ["default"]
+  },
+  "NBreadcrumbItem": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/global-breadcrumb/index.vue",
+        "templateLine": 12
+      }
+    ],
+    "props": ["key"],
+    "emits": [],
+    "slots": ["default"]
+  },
+  "NButton": {
+    "calls": [
+      {
+        "file": "src/components/common/exception-base.vue",
+        "templateLine": 6
+      },
+      {
+        "file": "src/components/custom/button-icon.vue",
+        "templateLine": 14
+      },
+      {
+        "file": "src/layouts/modules/global-search/components/search-modal.vue",
+        "templateLine": 19
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/appearance/modules/theme-color.vue",
+        "templateLine": 10
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/config-operation.vue",
+        "templateLine": 11
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/config-operation.vue",
+        "templateLine": 13
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/preset/modules/theme-preset.vue",
+        "templateLine": 18
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 32
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 33
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 34
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 35
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 37
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 41
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 54
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 55
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 56
+      }
+    ],
+    "props": [
+      "(spread)",
+      "class",
+      "ghost",
+      "href",
+      "quaternary",
+      "rel",
+      "round",
+      "size",
+      "tag",
+      "target",
+      "text",
+      "type"
+    ],
+    "emits": ["click"],
+    "slots": ["default"]
+  },
+  "NCard": {
+    "calls": [
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 5
+      }
+    ],
+    "props": [],
+    "emits": [],
+    "slots": ["default"]
+  },
+  "NCheckbox": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/appearance/modules/theme-color.vue",
+        "templateLine": 32
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 27
+      }
+    ],
+    "props": ["checked"],
+    "emits": ["update:checked"],
+    "slots": ["default"]
+  },
+  "NColorPicker": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/appearance/modules/theme-color.vue",
+        "templateLine": 37
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 28
+      }
+    ],
+    "props": ["disabled", "show-alpha", "swatches", "value"],
+    "emits": ["update:value"],
+    "slots": []
+  },
+  "NDataTable": {
+    "calls": [
+      {
+        "file": "src/components/common/data-table.vue",
+        "templateLine": 2
+      }
+    ],
+    "props": ["(spread)", "bordered", "bottom-bordered", "row-key", "single-column", "single-line", "size", "striped"],
+    "emits": [],
+    "slots": []
+  },
+  "NDialogProvider": {
+    "calls": [
+      {
+        "file": "src/components/common/app-provider.vue",
+        "templateLine": 10
+      }
+    ],
+    "props": [],
+    "emits": [],
+    "slots": ["default"]
+  },
+  "NDivider": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/appearance/modules/theme-color.vue",
+        "templateLine": 2
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/appearance/modules/theme-radius.vue",
+        "templateLine": 2
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/appearance/modules/theme-schema.vue",
+        "templateLine": 2
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/general/modules/global-settings.vue",
+        "templateLine": 2
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/general/modules/watermark-settings.vue",
+        "templateLine": 2
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/content-settings.vue",
+        "templateLine": 2
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/footer-settings.vue",
+        "templateLine": 2
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/header-settings.vue",
+        "templateLine": 2
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/layout-mode.vue",
+        "templateLine": 2
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/sider-settings.vue",
+        "templateLine": 2
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/tab-settings.vue",
+        "templateLine": 2
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/table-settings.vue",
+        "templateLine": 2
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/preset/modules/theme-preset.vue",
+        "templateLine": 2
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/table-props.vue",
+        "templateLine": 2
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 52
+      }
+    ],
+    "props": [],
+    "emits": [],
+    "slots": ["default"]
+  },
+  "NDrawer": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/theme-drawer/index.vue",
+        "templateLine": 2
+      }
+    ],
+    "props": ["display-directive", "show", "width"],
+    "emits": ["update:show"],
+    "slots": ["default"]
+  },
+  "NDrawerContent": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/theme-drawer/index.vue",
+        "templateLine": 3
+      }
+    ],
+    "props": ["closable", "native-scrollbar", "title"],
+    "emits": [],
+    "slots": ["default", "footer"]
+  },
+  "NDropdown": {
+    "calls": [
+      {
+        "file": "src/components/common/lang-switch.vue",
+        "templateLine": 2
+      },
+      {
+        "file": "src/layouts/modules/global-breadcrumb/index.vue",
+        "templateLine": 13
+      },
+      {
+        "file": "src/layouts/modules/global-tab/context-menu.vue",
+        "templateLine": 2
+      }
+    ],
+    "props": ["options", "placement", "show", "trigger", "value", "x", "y"],
+    "emits": ["clickoutside", "select"],
+    "slots": ["default"]
+  },
+  "NEllipsis": {
+    "calls": [
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 50
+      }
+    ],
+    "props": ["style"],
+    "emits": [],
+    "slots": ["default"]
+  },
+  "NEmpty": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/global-search/components/search-modal.vue",
+        "templateLine": 23
+      }
+    ],
+    "props": ["description"],
+    "emits": [],
+    "slots": []
+  },
+  "NInput": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/global-search/components/search-modal.vue",
+        "templateLine": 14
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/general/modules/watermark-settings.vue",
+        "templateLine": 26
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 7
+      }
+    ],
+    "props": ["autosize", "class", "clearable", "data-testid", "placeholder", "ref", "size", "type", "value"],
+    "emits": ["input", "keydown", "update:value"],
+    "slots": ["default", "prefix"]
+  },
+  "NInputGroup": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/global-search/components/search-modal.vue",
+        "templateLine": 13
+      }
+    ],
+    "props": [],
+    "emits": [],
+    "slots": ["default"]
+  },
+  "NInputNumber": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/appearance/modules/theme-radius.vue",
+        "templateLine": 5
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/footer-settings.vue",
+        "templateLine": 15
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/header-settings.vue",
+        "templateLine": 5
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/sider-settings.vue",
+        "templateLine": 5
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/sider-settings.vue",
+        "templateLine": 8
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/sider-settings.vue",
+        "templateLine": 11
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/sider-settings.vue",
+        "templateLine": 14
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/sider-settings.vue",
+        "templateLine": 17
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/tab-settings.vue",
+        "templateLine": 14
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 17
+      }
+    ],
+    "props": ["class", "max", "min", "size", "step", "value"],
+    "emits": ["update:value"],
+    "slots": []
+  },
+  "NLoadingBarProvider": {
+    "calls": [
+      {
+        "file": "src/components/common/app-provider.vue",
+        "templateLine": 9
+      }
+    ],
+    "props": [],
+    "emits": [],
+    "slots": ["default"]
+  },
+  "NMenu": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/global-menu/modules/horizontal-menu.vue",
+        "templateLine": 3
+      },
+      {
+        "file": "src/layouts/modules/global-menu/modules/top-hybrid-header-first.vue",
+        "templateLine": 3
+      },
+      {
+        "file": "src/layouts/modules/global-menu/modules/top-hybrid-header-first.vue",
+        "templateLine": 14
+      },
+      {
+        "file": "src/layouts/modules/global-menu/modules/top-hybrid-sidebar-first.vue",
+        "templateLine": 3
+      },
+      {
+        "file": "src/layouts/modules/global-menu/modules/vertical-hybrid-header-first.vue",
+        "templateLine": 3
+      },
+      {
+        "file": "src/layouts/modules/global-menu/modules/vertical-hybrid-header-first.vue",
+        "templateLine": 46
+      },
+      {
+        "file": "src/layouts/modules/global-menu/modules/vertical-menu.vue",
+        "templateLine": 4
+      },
+      {
+        "file": "src/layouts/modules/global-menu/modules/vertical-mix-menu.vue",
+        "templateLine": 34
+      }
+    ],
+    "props": [
+      "collapsed",
+      "collapsed-icon-size",
+      "collapsed-width",
+      "expanded-keys",
+      "indent",
+      "inverted",
+      "mode",
+      "options",
+      "responsive",
+      "value"
+    ],
+    "emits": ["update:expanded-keys", "update:value"],
+    "slots": []
+  },
+  "NMessageProvider": {
+    "calls": [
+      {
+        "file": "src/components/common/app-provider.vue",
+        "templateLine": 12
+      }
+    ],
+    "props": [],
+    "emits": [],
+    "slots": ["default"]
+  },
+  "NModal": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/global-search/components/search-modal.vue",
+        "templateLine": 2
+      }
+    ],
+    "props": ["auto-focus", "class", "closable", "footer-style", "preset", "segmented", "show"],
+    "emits": ["after-leave", "update:show"],
+    "slots": ["default", "footer"]
+  },
+  "NNotificationProvider": {
+    "calls": [
+      {
+        "file": "src/components/common/app-provider.vue",
+        "templateLine": 11
+      }
+    ],
+    "props": [],
+    "emits": [],
+    "slots": ["default"]
+  },
+  "NPopconfirm": {
+    "calls": [
+      {
+        "file": "src/components/custom/button-icon.vue",
+        "templateLine": 4
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 36
+      }
+    ],
+    "props": ["disabled", "negative-text", "positive-text", "show-icon"],
+    "emits": ["positive-click"],
+    "slots": ["default", "trigger"]
+  },
+  "NPopover": {
+    "calls": [
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 40
+      }
+    ],
+    "props": [],
+    "emits": [],
+    "slots": ["default", "trigger"]
+  },
+  "NScrollbar": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/global-search/components/search-result.vue",
+        "templateLine": 2
+      }
+    ],
+    "props": [],
+    "emits": [],
+    "slots": ["default"]
+  },
+  "NSelect": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/general/modules/watermark-settings.vue",
+        "templateLine": 18
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/content-settings.vue",
+        "templateLine": 8
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/content-settings.vue",
+        "templateLine": 19
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/tab-settings.vue",
+        "templateLine": 17
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/table-settings.vue",
+        "templateLine": 5
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/table-props.vue",
+        "templateLine": 5
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 18
+      }
+    ],
+    "props": ["class", "data-testid", "options", "size", "value"],
+    "emits": ["update:value"],
+    "slots": []
+  },
+  "NSpin": {
+    "calls": [
+      {
+        "file": "src/components/common/app-provider.vue",
+        "templateLine": 2
+      }
+    ],
+    "props": ["class", "content-class", "description", "show", "size"],
+    "emits": [],
+    "slots": ["default"]
+  },
+  "NSwitch": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/appearance/modules/theme-color.vue",
+        "templateLine": 23
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/appearance/modules/theme-schema.vue",
+        "templateLine": 20
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/appearance/modules/theme-schema.vue",
+        "templateLine": 24
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/appearance/modules/theme-schema.vue",
+        "templateLine": 27
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/general/modules/global-settings.vue",
+        "templateLine": 4
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/general/modules/global-settings.vue",
+        "templateLine": 8
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/general/modules/watermark-settings.vue",
+        "templateLine": 5
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/general/modules/watermark-settings.vue",
+        "templateLine": 8
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/general/modules/watermark-settings.vue",
+        "templateLine": 11
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/content-settings.vue",
+        "templateLine": 16
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/content-settings.vue",
+        "templateLine": 27
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/footer-settings.vue",
+        "templateLine": 5
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/footer-settings.vue",
+        "templateLine": 12
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/footer-settings.vue",
+        "templateLine": 22
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/header-settings.vue",
+        "templateLine": 8
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/header-settings.vue",
+        "templateLine": 15
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/sider-settings.vue",
+        "templateLine": 23
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/tab-settings.vue",
+        "templateLine": 5
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/tab-settings.vue",
+        "templateLine": 11
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/tab-settings.vue",
+        "templateLine": 28
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/table-settings.vue",
+        "templateLine": 13
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/table-settings.vue",
+        "templateLine": 16
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/table-settings.vue",
+        "templateLine": 19
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/table-settings.vue",
+        "templateLine": 22
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/layout/modules/table-settings.vue",
+        "templateLine": 25
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/table-props.vue",
+        "templateLine": 13
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/table-props.vue",
+        "templateLine": 16
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/table-props.vue",
+        "templateLine": 19
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/table-props.vue",
+        "templateLine": 22
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/table-props.vue",
+        "templateLine": 25
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 16
+      }
+    ],
+    "props": ["checked-value", "data-testid", "unchecked-value", "value"],
+    "emits": ["update:value"],
+    "slots": []
+  },
+  "NTab": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/theme-drawer/index.vue",
+        "templateLine": 5
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/index.vue",
+        "templateLine": 6
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/index.vue",
+        "templateLine": 7
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/index.vue",
+        "templateLine": 8
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/appearance/modules/theme-schema.vue",
+        "templateLine": 13
+      }
+    ],
+    "props": ["key", "name", "tab"],
+    "emits": [],
+    "slots": ["default"]
+  },
+  "NTabs": {
+    "calls": [
+      {
+        "file": "src/layouts/modules/theme-drawer/index.vue",
+        "templateLine": 4
+      },
+      {
+        "file": "src/layouts/modules/theme-drawer/modules/appearance/modules/theme-schema.vue",
+        "templateLine": 5
+      }
+    ],
+    "props": ["class", "key", "size", "type", "value"],
+    "emits": ["update:value"],
+    "slots": ["default"]
+  },
+  "NTag": {
+    "calls": [
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 47
+      }
+    ],
+    "props": [],
+    "emits": [],
+    "slots": ["default"]
+  },
+  "NTooltip": {
+    "calls": [
+      {
+        "file": "src/components/common/icon-tooltip.vue",
+        "templateLine": 2
+      },
+      {
+        "file": "src/components/custom/button-icon.vue",
+        "templateLine": 2
+      }
+    ],
+    "props": ["disabled", "placement", "z-index"],
+    "emits": [],
+    "slots": ["default", "trigger"]
+  },
+  "NWatermark": {
+    "calls": [
+      {
+        "file": "src/App.vue",
+        "templateLine": 12
+      },
+      {
+        "file": "src/pages/ui-contract/index.vue",
+        "templateLine": 60
+      }
+    ],
+    "props": ["(spread)", "content", "cross", "fullscreen", "line-height", "x-offset", "y-offset"],
+    "emits": [],
+    "slots": []
+  },
+  "UiProvider": {
+    "calls": [
+      {
+        "file": "src/App.vue",
+        "templateLine": 2
+      }
+    ],
+    "props": ["class", "colors", "dark", "locale", "overrides", "settings"],
+    "emits": [],
+    "slots": ["default"]
+  }
+}

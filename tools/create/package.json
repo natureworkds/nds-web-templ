@@ -1,0 +1,17 @@
+{
+  "name": "@nds/create",
+  "version": "0.1.0",
+  "private": true,
+  "description": "固定 Quasar 官方骨架与 NDS 基座 overlay 的本地生成器",
+  "bin": {
+    "create-nds": "index.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "create-quasar": "5.0.32",
+    "pnpm": "10.29.2"
+  },
+  "engines": {
+    "node": "^22.22.0"
+  }
+}

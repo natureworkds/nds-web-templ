@@ -1,5 +1,5 @@
 import { ref } from 'vue';
-import { useLoading } from '@sa/hooks';
+import { useLoading } from '@nds/hooks';
 
 /** Content Loading */
 export default function useContentLoading() {

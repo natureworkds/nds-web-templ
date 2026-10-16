@@ -1,10 +1,17 @@
 packages:
   - 'packages/*'
-allowBuilds:
-  '@parcel/watcher': false
-  esbuild: false
-  simple-git-hooks: false
-  vue-demi: false
+  - 'tools/*'
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - esbuild
+  - lightningcss
+  - rolldown
+ignoredBuiltDependencies:
+  - simple-git-hooks
+  - vue-demi
 shamefullyHoist: true
 ignoreWorkspaceRootCheck: true
 linkWorkspacePackages: true
+
+patchedDependencies:
+  '@quasar/app-vite@3.10.2': patches/@quasar__app-vite@3.10.2.patch

@@ -1,15 +1,9 @@
 import type { Router } from 'vue-router';
-import { createRouteGuard } from './route';
 import { createProgressGuard } from './progress';
 import { createDocumentTitleGuard } from './title';
 
-/**
- * Router guard
- *
- * @param router - Router instance
- */
+/** V1 只保留进度和标题守卫，不涉及身份认证。 */
 export function createRouterGuard(router: Router) {
   createProgressGuard(router);
-  createRouteGuard(router);
   createDocumentTitleGuard(router);
 }

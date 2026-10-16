@@ -1,17 +1,15 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onMounted } from 'vue';
-import { AdminLayout, LAYOUT_SCROLL_EL_ID } from '@sa/materials';
-import type { LayoutMode } from '@sa/materials';
-import { useAppStore } from '@/store/modules/app';
-import { useThemeStore } from '@/store/modules/theme';
-import { initWebSocket } from '@/utils/websocket';
-import { initSSE } from '@/utils/sse';
+import { computed, defineAsyncComponent, ref, watch } from 'vue';
+import { AdminLayout, LAYOUT_SCROLL_EL_ID } from '@nds/materials';
+import type { LayoutMode } from '@nds/materials';
+import { useAppStore } from '@/stores/modules/app';
+import { useThemeStore } from '@/stores/modules/theme';
 import GlobalHeader from '../modules/global-header/index.vue';
 import GlobalSider from '../modules/global-sider/index.vue';
 import GlobalTab from '../modules/global-tab/index.vue';
 import GlobalContent from '../modules/global-content/index.vue';
 import GlobalFooter from '../modules/global-footer/index.vue';
-import ThemeDrawer from '../modules/theme-drawer/index.vue';
+const ThemeDrawer = defineAsyncComponent(() => import('../modules/theme-drawer/index.vue'));
 import { provideMixMenuContext } from '../modules/global-menu/context';
 
 defineOptions({
@@ -19,6 +17,13 @@ defineOptions({
 });
 
 const appStore = useAppStore();
+const themeDrawerLoaded = ref(appStore.themeDrawerVisible);
+watch(
+  () => appStore.themeDrawerVisible,
+  visible => {
+    if (visible) themeDrawerLoaded.value = true;
+  }
+);
 const themeStore = useThemeStore();
 const { secondLevelMenus, childLevelMenus, isActiveFirstLevelMenuHasChildren } = provideMixMenuContext();
 
@@ -116,12 +121,6 @@ function getSiderAndCollapsedWidth(isCollapsed: boolean) {
 
   return finalWidth;
 }
-
-onMounted(() => {
-  const protocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://';
-  initWebSocket(`${protocol + window.location.host + import.meta.env.VITE_APP_BASE_API}/resource/websocket`);
-  initSSE(`${import.meta.env.VITE_APP_BASE_API}/resource/sse`);
-});
 </script>
 
 <template>
@@ -156,7 +155,7 @@ onMounted(() => {
     </template>
     <GlobalMenu />
     <GlobalContent />
-    <ThemeDrawer />
+    <ThemeDrawer v-if="themeDrawerLoaded" />
     <template #footer>
       <GlobalFooter />
     </template>

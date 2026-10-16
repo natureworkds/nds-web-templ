@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { CreateRowKey } from 'naive-ui/es/data-table/src/interface';
-import { useThemeStore } from '@/store/modules/theme';
+import { useThemeStore } from '@/stores/modules/theme';
 
 defineOptions({
   name: 'DataTable',

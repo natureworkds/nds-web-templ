@@ -1,6 +1,6 @@
 import { h } from 'vue';
 import type { App } from 'vue';
-import { NButton } from 'naive-ui';
+import { NButton } from 'virtual:ui-adapter';
 import { $t } from '@/locales';
 
 export function setupAppErrorHandle(app: App) {
@@ -15,7 +15,7 @@ export function setupAppVersionNotification() {
   const UPDATE_CHECK_INTERVAL = 3 * 60 * 1000;
 
   const canAutoUpdateApp = import.meta.env.VITE_AUTOMATICALLY_DETECT_UPDATE === 'Y' && import.meta.env.PROD;
-  if (!canAutoUpdateApp) return;
+  if (!canAutoUpdateApp) return () => {};
 
   let isShow = false;
   let updateInterval: ReturnType<typeof setInterval> | undefined;
@@ -76,16 +76,21 @@ export function setupAppVersionNotification() {
   // If updates should be checked, set up the visibility change listener and start the update interval
   if (!isShow && document.visibilityState === 'visible') {
     // Check for updates when the document is visible
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        checkForUpdates();
-        startUpdateInterval();
-      }
-    });
+    document.addEventListener('visibilitychange', handleVisibility);
 
     // Start the update interval
     startUpdateInterval();
   }
+  function handleVisibility() {
+    if (document.visibilityState === 'visible') {
+      checkForUpdates();
+      startUpdateInterval();
+    }
+  }
+  return () => {
+    if (updateInterval) clearInterval(updateInterval);
+    document.removeEventListener('visibilitychange', handleVisibility);
+  };
 }
 
 async function getHtmlBuildTime(): Promise<string | null> {
@@ -99,8 +104,8 @@ async function getHtmlBuildTime(): Promise<string | null> {
     }
 
     const html = await res.text();
-    const match = html.match(/<meta name="buildTime" content="(.*)">/);
-    return match?.[1] || null;
+    const htmlDocument = new DOMParser().parseFromString(html, 'text/html');
+    return htmlDocument.querySelector('meta[name="buildTime"]')?.getAttribute('content') ?? null;
   } catch (error) {
     window.console.error('getHtmlBuildTime error:', error);
     return null;

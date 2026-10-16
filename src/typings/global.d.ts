@@ -5,13 +5,13 @@ declare global {
     /** NProgress instance */
     NProgress?: import('nprogress').NProgress;
     /** Loading bar instance */
-    $loadingBar?: import('naive-ui').LoadingBarProviderInst;
+    $loadingBar?: import('../ui-libs/types').UiLoadingBarApi;
     /** Dialog instance */
-    $dialog?: import('naive-ui').DialogProviderInst;
+    $dialog?: import('../ui-libs/types').UiDialogApi;
     /** Message instance */
-    $message?: import('naive-ui').MessageProviderInst;
+    $message?: import('../ui-libs/types').UiMessageApi;
     /** Notification instance */
-    $notification?: import('naive-ui').NotificationProviderInst;
+    $notification?: import('../ui-libs/types').UiNotificationApi;
     /** Content loading */
     $loading?: {
       loading: import('vue').Ref<boolean>;

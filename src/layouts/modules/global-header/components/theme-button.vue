@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useAppStore } from '@/store/modules/app';
+import { useAppStore } from '@/stores/modules/app';
 import { $t } from '@/locales';
 
 defineOptions({
@@ -11,6 +11,7 @@ const appStore = useAppStore();
 
 <template>
   <ButtonIcon
+    :aria-label="$t('icon.themeConfig')"
     icon="majesticons:color-swatch-line"
     :tooltip-content="$t('icon.themeConfig')"
     @click="appStore.openThemeDrawer"

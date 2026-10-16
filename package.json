@@ -1,28 +1,25 @@
 {
-  "name": "ruoyi-vue-plus",
+  "name": "nds-web-templ",
   "version": "2.2.0",
-  "description": "结合了 RuoYi-Vue-Plus 的强大后端功能和 Soybean Admin 的现代化前端特性，为开发者提供了完整的企业管理解决方案。",
+  "private": true,
+  "description": "Quasar 插件化前端基座：布局、主题、静态导航和可替换 UI",
   "keywords": [
-    "RuoYi-Vue-Plus",
-    "Soybean Admin",
-    "TypeScript",
-    "UnoCSS",
-    "Vite8",
-    "Vue3 admin ",
-    "ant-design-vue v4",
+    "ant-design-vue",
     "naive-ui",
-    "naive-ui-admin",
-    "vue-admin-template"
+    "nds",
+    "quasar",
+    "template",
+    "typescript",
+    "vue"
   ],
-  "homepage": "https://docs.ruoyi.xlsea.cn",
+  "homepage": "https://github.com/natureworkds/nds-web-templ",
   "bugs": {
-    "url": "https://gitee.com/xlsea/ruoyi-plus-soybean/issues"
+    "url": "https://github.com/natureworkds/nds-web-templ/issues"
   },
   "license": "MIT",
   "author": {
-    "name": "xlsea",
-    "email": "m@xlsea.cn",
-    "url": "https://gitee.com/xlsea"
+    "name": "natureworkds",
+    "url": "https://github.com/natureworkds"
   },
   "contributors": [
     {
@@ -34,66 +31,79 @@
       "name": "Soybean",
       "email": "soybeanjs@outlook.com",
       "url": "https://github.com/soybeanjs"
+    },
+    {
+      "name": "xlsea",
+      "email": "m@xlsea.cn",
+      "url": "https://gitee.com/xlsea"
     }
   ],
   "repository": {
-    "url": "https://gitee.com/xlsea/ruoyi-plus-soybean.git"
+    "type": "git",
+    "url": "https://github.com/natureworkds/nds-web-templ.git"
   },
   "type": "module",
   "scripts": {
-    "build": "vite build --mode prod",
-    "build:dev": "vite build --mode dev",
-    "build:test": "vite build --mode test",
+    "build": "quasar build",
+    "build:antd": "node scripts/test-ui.mjs antd build",
+    "build:naive": "node scripts/test-ui.mjs naive build",
+    "check:commits": "node scripts/verify-ci-commits.mjs",
+    "check:governance": "node scripts/check-governance.mjs",
     "cleanup": "sa cleanup",
     "commit": "sa git-commit",
     "commit:zh": "sa git-commit -l=zh-cn",
-    "dev": "vite --mode dev",
-    "dev:prod": "vite --mode prod",
-    "dev:test": "vite --mode test",
+    "dev": "quasar dev",
     "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
     "gen-route": "sa gen-route",
-    "lint": "oxlint --fix && eslint --fix .",
-    "prepare": "simple-git-hooks",
-    "preview": "vite preview",
+    "lint": "oxlint && eslint .",
+    "postinstall": "quasar prepare --silent",
+    "prepare": "quasar prepare --silent && node scripts/setup-hooks.mjs",
+    "preview": "vite preview --outDir dist/spa --host 127.0.0.1",
     "release": "sa release",
+    "setup:hooks": "node scripts/setup-hooks.mjs",
+    "test:generator": "node --test tests/generator.test.mjs",
+    "test:generator:ci": "node scripts/run-generator-ci.mjs",
+    "test:generator:integration": "node scripts/verify-generator.mjs",
+    "test:governance": "node --test tests/governance.test.mjs tests/commit-range.test.mjs",
+    "test:ui-primitives": "tsx --test tests/ui-primitives.test.ts",
+    "test:ui:antd": "node scripts/test-ui.mjs antd test",
+    "test:ui:naive": "node scripts/test-ui.mjs naive test",
     "typecheck": "vue-tsc --noEmit --skipLibCheck",
     "update-pkg": "sa update-pkg"
   },
   "dependencies": {
     "@better-scroll/core": "2.5.1",
     "@iconify/vue": "5.0.1",
-    "@sa/axios": "workspace:*",
-    "@sa/color": "workspace:*",
-    "@sa/hooks": "workspace:*",
-    "@sa/materials": "workspace:*",
-    "@sa/utils": "workspace:*",
-    "@types/streamsaver": "^2.0.5",
+    "@nds/color": "workspace:*",
+    "@nds/hooks": "workspace:*",
+    "@nds/materials": "workspace:*",
+    "@nds/utils": "workspace:*",
     "@vueuse/core": "14.3.0",
-    "@wangeditor-next/editor": "^5.7.4",
-    "@wangeditor-next/editor-for-vue": "^5.1.14",
+    "ant-design-vue": "4.2.6",
     "clipboard": "2.0.11",
     "dayjs": "1.11.20",
     "defu": "6.1.7",
     "echarts": "6.0.0",
     "highlight.js": "^11.11.1",
-    "jsencrypt": "^3.5.4",
     "json5": "2.2.3",
     "naive-ui": "2.44.1",
     "nprogress": "0.2.0",
     "pinia": "3.0.4",
-    "streamsaver": "^2.0.6",
+    "quasar": "2.35.0",
+    "quasar-app-extension-nds-request-api": "file:../.workbuddy/nds-execution/artifacts/acceptance-formatted/quasar-app-extension-nds-request-api-2.0.0.tgz",
     "tailwind-merge": "3.6.0",
     "vue": "3.5.34",
-    "vue-advanced-cropper": "^2.8.9",
-    "vue-draggable-plus": "0.6.1",
     "vue-i18n": "11.4.2",
     "vue-router": "5.0.7"
   },
   "devDependencies": {
     "@elegant-router/vue": "0.3.8",
     "@iconify/json": "2.2.472",
-    "@sa/scripts": "workspace:*",
-    "@sa/uno-preset": "workspace:*",
+    "@nds/scripts": "workspace:*",
+    "@nds/uno-preset": "workspace:*",
+    "@playwright/test": "1.64.1",
+    "@quasar/app-vite": "3.10.2",
     "@soybeanjs/eslint-config-vue": "^0.0.2",
     "@types/node": "25.7.0",
     "@types/nprogress": "0.2.3",
@@ -111,20 +121,19 @@
     "unocss": "^66.6.8",
     "unplugin-icons": "23.0.1",
     "unplugin-vue-components": "32.0.0",
-    "vite": "8.0.12",
+    "vite": "8.3.4",
     "vite-plugin-progress": "0.0.7",
     "vite-plugin-svg-icons": "2.0.1",
-    "vite-plugin-vue-devtools": "8.1.2",
     "vite-plugin-vue-transition-root-validator": "^0.1.0",
     "vue-tsc": "3.2.8"
   },
   "simple-git-hooks": {
-    "commit-msg": "pnpm sa git-commit-verify",
-    "pre-commit": "pnpm typecheck && pnpm lint && pnpm fmt && git diff --exit-code"
+    "commit-msg": "node scripts/verify-commit-msg.mjs \"$1\"",
+    "pre-commit": "pnpm check:governance"
   },
   "engines": {
-    "node": ">=20.19.0",
-    "pnpm": ">=10.5.0"
+    "node": "^22.22.0",
+    "pnpm": "10.29.2"
   },
-  "website": "https://ruoyi.xlsea.cn"
+  "packageManager": "pnpm@10.29.2"
 }

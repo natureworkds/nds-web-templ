@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/m-xlsea/ruoyi-plus-soybean.git",
+  "commit": "a0ab2dc4246e010f38aaf6e1f4a00a079e7d568d",
+  "inheritedBranch": "master",
+  "historyPolicy": "preserve-public-upstream",
+  "recoveryPaths": ["src/views", "src/service", "src/hooks/business", "src/store/modules", "src/router/guard"]
+}
