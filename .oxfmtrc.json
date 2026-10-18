@@ -1,5 +1,8 @@
 {
   "ignorePatterns": [
+    "docs/architecture/*.html",
+    "docs/architecture/sources/*.json",
+    "docs/architecture/evidence/*.json",
     "src/typings/components.d.ts",
     "src/typings/elegant-router.d.ts",
     "src/router/elegant",

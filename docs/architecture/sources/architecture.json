@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "01 · V1 架构：宿主负责装配，能力独立实现",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-nds-onboarding-20261018-144712/01-architecture/architecture.html",
+    "repository": {
+      "url": "https://github.com/natureworkds/nds-web-templ.git",
+      "revision": "a74b0d8d7a09480763030aa03dce547e25c86ea2",
+      "link_mode": "local-only"
+    },
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "界面与宿主接入"
+        },
+        "backend": {
+          "label": "浏览器内装配与状态"
+        },
+        "external": {
+          "label": "独立依赖包"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "shell",
+      "type": "frontend",
+      "label": "页面外壳",
+      "sublabel": "App.vue · RouterView",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ],
+      "sources": [
+        {
+          "path": "src/App.vue",
+          "line": 1,
+          "end_line": 46
+        }
+      ]
+    },
+    {
+      "id": "contract",
+      "type": "frontend",
+      "label": "统一 UI 契约",
+      "sublabel": "virtual:ui-adapter",
+      "pos": [
+        390,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ],
+      "sources": [
+        {
+          "path": "src/ui-libs/resolver.ts",
+          "line": 1,
+          "end_line": 21
+        },
+        {
+          "path": "build/plugins/unplugin.ts",
+          "line": 29,
+          "end_line": 35
+        }
+      ]
+    },
+    {
+      "id": "selected",
+      "type": "external",
+      "label": "选中的 UI 库",
+      "sublabel": "Naive 或 Ant",
+      "pos": [
+        740,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ],
+      "sources": [
+        {
+          "path": "src/ui-libs/naive/index.ts",
+          "line": 1,
+          "end_line": 47
+        },
+        {
+          "path": "src/ui-libs/antd/index.ts",
+          "line": 1,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "navigation",
+      "type": "backend",
+      "label": "静态导航与状态",
+      "sublabel": "路由 · 菜单 · 页签",
+      "pos": [
+        40,
+        250
+      ],
+      "size": [
+        190,
+        72
+      ],
+      "sources": [
+        {
+          "path": "src/stores/modules/route/index.ts",
+          "line": 20,
+          "end_line": 40
+        },
+        {
+          "path": "src/boot/app.ts",
+          "line": 17,
+          "end_line": 34
+        },
+        {
+          "path": "src/stores/index.ts",
+          "line": 1,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "assembly",
+      "type": "backend",
+      "label": "Quasar 启动装配",
+      "sublabel": "路由 / Pinia / boot",
+      "pos": [
+        390,
+        250
+      ],
+      "size": [
+        190,
+        72
+      ],
+      "sources": [
+        {
+          "path": "quasar.config.ts",
+          "line": 8,
+          "end_line": 25
+        },
+        {
+          "path": "src/boot/app.ts",
+          "line": 17,
+          "end_line": 34
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "type": "backend",
+      "label": "宿主请求接入",
+      "sublabel": "request-init.ts",
+      "pos": [
+        740,
+        250
+      ],
+      "size": [
+        190,
+        72
+      ],
+      "sources": [
+        {
+          "path": "src/boot/request-init.ts",
+          "line": 1,
+          "end_line": 20
+        }
+      ]
+    },
+    {
+      "id": "sdk",
+      "type": "external",
+      "label": "独立请求扩展",
+      "sublabel": "初始化与销毁接口",
+      "pos": [
+        390,
+        460
+      ],
+      "size": [
+        190,
+        72
+      ],
+      "sources": [
+        {
+          "path": "src/boot/request-init.ts",
+          "line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "package.json",
+          "line": 78,
+          "end_line": 98
+        }
+      ]
+    },
+    {
+      "id": "config",
+      "type": "backend",
+      "label": "配置加载与校验",
+      "sublabel": "部署目录 config.js",
+      "pos": [
+        740,
+        460
+      ],
+      "size": [
+        190,
+        72
+      ],
+      "sources": [
+        {
+          "path": "src/config/runtime.ts",
+          "line": 9,
+          "end_line": 38
+        },
+        {
+          "path": "src/boot/runtime-config.ts",
+          "line": 1,
+          "end_line": 10
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "shell-contract",
+      "from": "shell",
+      "to": "contract",
+      "label": "使用统一接口"
+    },
+    {
+      "id": "contract-selected",
+      "from": "contract",
+      "to": "selected",
+      "label": "构建时选择"
+    },
+    {
+      "id": "shell-navigation",
+      "from": "shell",
+      "to": "navigation",
+      "label": "显示页面与状态"
+    },
+    {
+      "id": "assembly-shell",
+      "from": "assembly",
+      "to": "shell",
+      "label": "装配后挂载"
+    },
+    {
+      "id": "assembly-navigation",
+      "from": "assembly",
+      "to": "navigation",
+      "label": "初始化静态导航"
+    },
+    {
+      "id": "assembly-request",
+      "from": "assembly",
+      "to": "request",
+      "label": "执行请求 boot"
+    },
+    {
+      "id": "request-config",
+      "from": "request",
+      "to": "config",
+      "label": "读取已校验配置"
+    },
+    {
+      "id": "request-sdk",
+      "from": "request",
+      "to": "sdk",
+      "label": "显式初始化"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "先理解职责",
+      "items": [
+        "宿主管页面、路由、主题和部署配置；请求扩展提供独立通信能力。",
+        "本图是宿主装配视角，扩展内部调用见第 04 图；不把目录名画成服务。"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "两种 UI 的边界",
+      "items": [
+        "UI_LIB 在构建时选择适配器；亮暗主题与语言是运行时状态。",
+        "模板中 N 开头的组件名是兼容契约，不代表当前一定运行 Naive。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "V1 范围",
+      "items": [
+        "静态路由与菜单，无登录、权限或业务后端依赖。",
+        "初始化请求实例不会发业务请求，也不会自动连接 SSE 或 WebSocket。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "02 · 浏览器启动：先验证配置，再挂载页面",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-nds-onboarding-20261018-144712/02-startup/startup.html",
+    "repository": {
+      "url": "https://github.com/natureworkds/nds-web-templ.git",
+      "revision": "a74b0d8d7a09480763030aa03dce547e25c86ea2",
+      "link_mode": "local-only"
+    },
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "界面与宿主接入"
+        },
+        "backend": {
+          "label": "执行逻辑"
+        },
+        "external": {
+          "label": "调用方或外部服务"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "normal",
+      "label": "正常启动 · 按 boot 顺序"
+    },
+    {
+      "id": "errors",
+      "label": "失败时中止后续启动",
+      "variant": "exception"
+    },
+    {
+      "id": "cleanup",
+      "label": "应用退出或开发热替换"
+    }
+  ],
+  "mainPath": [
+    "entry",
+    "load",
+    "check",
+    "app",
+    "request",
+    "mount"
+  ],
+  "nodes": [
+    {
+      "id": "entry",
+      "lane": "normal",
+      "col": 0,
+      "type": "backend",
+      "label": "Quasar 入口",
+      "sublabel": "创建 Router / Pinia",
+      "sources": [
+        {
+          "path": "quasar.config.ts",
+          "line": 13,
+          "end_line": 16
+        },
+        {
+          "path": "src/router/index.ts",
+          "line": 20,
+          "end_line": 28
+        },
+        {
+          "path": "src/stores/index.ts",
+          "line": 1,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "lane": "normal",
+      "col": 1,
+      "type": "backend",
+      "label": "加载 config.js",
+      "sublabel": "runtime-config 等待加载",
+      "sources": [
+        {
+          "path": "src/boot/runtime-config.ts",
+          "line": 1,
+          "end_line": 10
+        },
+        {
+          "path": "src/config/runtime.ts",
+          "line": 13,
+          "end_line": 37
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "lane": "normal",
+      "col": 2,
+      "type": "backend",
+      "icon": "decision",
+      "label": "配置校验通过？",
+      "sublabel": "parseRuntimeConfig",
+      "sources": [
+        {
+          "path": "src/config/runtime.ts",
+          "line": 1,
+          "end_line": 11
+        },
+        {
+          "path": "src/config/runtime.ts",
+          "line": 35,
+          "end_line": 38
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "lane": "normal",
+      "col": 3,
+      "type": "frontend",
+      "label": "装配应用能力",
+      "sublabel": "主题 / 语言 / 静态导航",
+      "sources": [
+        {
+          "path": "src/boot/app.ts",
+          "line": 17,
+          "end_line": 34
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "lane": "normal",
+      "col": 4,
+      "type": "backend",
+      "label": "初始化请求实例",
+      "sublabel": "注入实例与延迟反馈",
+      "sources": [
+        {
+          "path": "src/boot/request-init.ts",
+          "line": 1,
+          "end_line": 20
+        }
+      ]
+    },
+    {
+      "id": "mount",
+      "lane": "normal",
+      "col": 5,
+      "type": "frontend",
+      "label": "完成 boot 并挂载",
+      "sublabel": "Uno 样式 · App.vue",
+      "sources": [
+        {
+          "path": "quasar.config.ts",
+          "line": 13,
+          "end_line": 16
+        },
+        {
+          "path": "src/App.vue",
+          "line": 33,
+          "end_line": 46
+        },
+        {
+          "path": "src/boot/uno.ts",
+          "line": 1,
+          "end_line": 1
+        }
+      ]
+    },
+    {
+      "id": "config-error",
+      "lane": "errors",
+      "col": 2,
+      "type": "frontend",
+      "icon": "failure",
+      "label": "显示配置错误页",
+      "sublabel": "不继续初始化和挂载",
+      "sources": [
+        {
+          "path": "src/config/runtime.ts",
+          "line": 39,
+          "end_line": 52
+        },
+        {
+          "path": "src/boot/runtime-config.ts",
+          "line": 5,
+          "end_line": 10
+        }
+      ]
+    },
+    {
+      "id": "init-error",
+      "lane": "errors",
+      "col": 4,
+      "type": "frontend",
+      "icon": "failure",
+      "label": "显示初始化错误",
+      "sublabel": "抛错，中止启动",
+      "sources": [
+        {
+          "path": "src/boot/request-init.ts",
+          "line": 16,
+          "end_line": 19
+        }
+      ]
+    },
+    {
+      "id": "dispose",
+      "lane": "cleanup",
+      "col": 5,
+      "type": "backend",
+      "icon": "stop",
+      "label": "销毁请求资源",
+      "sublabel": "卸载 / HMR 调用 destroy",
+      "sources": [
+        {
+          "path": "src/boot/request-init.ts",
+          "line": 13,
+          "end_line": 15
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "start-load",
+      "from": "entry",
+      "to": "load",
+      "role": "main"
+    },
+    {
+      "id": "load-check",
+      "from": "load",
+      "to": "check",
+      "role": "main"
+    },
+    {
+      "id": "check-app",
+      "from": "check",
+      "to": "app",
+      "label": "有效",
+      "role": "main"
+    },
+    {
+      "id": "app-request",
+      "from": "app",
+      "to": "request",
+      "role": "main"
+    },
+    {
+      "id": "request-mount",
+      "from": "request",
+      "to": "mount",
+      "label": "就绪",
+      "role": "main"
+    },
+    {
+      "id": "bad-config",
+      "from": "check",
+      "to": "config-error",
+      "label": "无效 / 加载失败",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "bad-init",
+      "from": "request",
+      "to": "init-error",
+      "label": "失败",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "cleanup",
+      "from": "mount",
+      "to": "dispose",
+      "label": "卸载或热替换",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "入口不是手写 main.ts",
+      "items": [
+        "Quasar CLI 负责框架入口；仓库用 sourceFiles 和 boot 声明装配点。",
+        "boot 顺序来自 quasar.config.ts：runtime-config → app → request-init → uno。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "两个容易误解的地方",
+      "items": [
+        "public/config.js 属于部署时 API 配置；UI_LIB 和资源 base 属于构建配置。",
+        "这里的 ready 只表示请求实例可用；首页没有自动业务请求。"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "错误为什么阻止白屏之外的误操作",
+      "items": [
+        "配置加载或解析失败直接显示独立错误页并抛错，不能继续创建请求消费者。",
+        "组件反馈提供者稍后才挂载，因此 onError 内按需读取 window.$message。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "03 · 插件接入：安装、构建、运行是三个阶段",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-nds-onboarding-20261018-144712/03-plugin/plugin.html",
+    "repository": {
+      "url": "https://github.com/natureworkds/nds-request-api-ae.git",
+      "revision": "0dfd442bc4a7672e2dffe4c5661f1ec1606b4f03",
+      "link_mode": "local-only"
+    }
+  },
+  "participants": [
+    {
+      "id": "developer",
+      "type": "external",
+      "label": "接入者",
+      "sublabel": "维护宿主项目",
+      "sources": [
+        {
+          "path": "scripts/verify-distribution.mjs",
+          "line": 25,
+          "end_line": 36
+        },
+        {
+          "path": "scripts/verify-distribution.mjs",
+          "line": 52,
+          "end_line": 66
+        }
+      ]
+    },
+    {
+      "id": "cli",
+      "type": "backend",
+      "label": "Quasar CLI",
+      "sublabel": "Node 进程",
+      "sources": [
+        {
+          "path": "scripts/verify-distribution.mjs",
+          "line": 25,
+          "end_line": 36
+        },
+        {
+          "path": "ae/package.json",
+          "line": 31,
+          "end_line": 43
+        }
+      ]
+    },
+    {
+      "id": "extension",
+      "type": "backend",
+      "label": "扩展钩子",
+      "sublabel": "ae/src/index.js",
+      "sources": [
+        {
+          "path": "ae/src/index.js",
+          "line": 1,
+          "end_line": 12
+        },
+        {
+          "path": "ae/src/install.js",
+          "line": 1,
+          "end_line": 1
+        },
+        {
+          "path": "ae/src/uninstall.js",
+          "line": 1,
+          "end_line": 1
+        }
+      ]
+    },
+    {
+      "id": "host",
+      "type": "frontend",
+      "label": "宿主接入代码",
+      "sublabel": "浏览器 boot",
+      "sources": [
+        {
+          "path": "ae/README.md",
+          "line": 5,
+          "end_line": 21
+        },
+        {
+          "path": "ae/README.md",
+          "line": 56,
+          "end_line": 60
+        },
+        {
+          "path": "ae/src/runtime/boot.register.ts",
+          "line": 1,
+          "end_line": 5
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "type": "backend",
+      "label": "请求运行时",
+      "sublabel": "浏览器 ESM",
+      "sources": [
+        {
+          "path": "ae/src/client/runtime.ts",
+          "line": 12,
+          "end_line": 48
+        },
+        {
+          "path": "ae/package.json",
+          "line": 37,
+          "end_line": 55
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 310,
+      "label": "安装 / invoke · 本地候选包"
+    },
+    {
+      "from": 330,
+      "to": 545,
+      "label": "dev / build · 注册与编译"
+    },
+    {
+      "from": 565,
+      "to": 830,
+      "label": "浏览器 · 显式初始化与回收"
+    },
+    {
+      "from": 850,
+      "to": 990,
+      "label": "仅需要移除时"
+    }
+  ],
+  "messages": [
+    {
+      "id": "install",
+      "from": "developer",
+      "to": "cli",
+      "y": 170,
+      "label": "安装候选包，登记扩展",
+      "note": "本工程已有依赖和扩展登记；不是每次启动都重新安装。"
+    },
+    {
+      "id": "invoke",
+      "from": "cli",
+      "to": "extension",
+      "y": 250,
+      "label": "invoke 调用安装钩子",
+      "note": "install 是空函数；不生成业务文件。"
+    },
+    {
+      "id": "dev",
+      "from": "developer",
+      "to": "cli",
+      "y": 350,
+      "label": "执行 dev 或 build"
+    },
+    {
+      "id": "main",
+      "from": "cli",
+      "to": "extension",
+      "y": 395,
+      "label": "读取 package.main"
+    },
+    {
+      "id": "conf",
+      "from": "extension",
+      "to": "cli",
+      "y": 440,
+      "label": "检查兼容版本，追加 boot",
+      "variant": "return",
+      "note": "相同 boot 不重复追加；不覆盖宿主配置。"
+    },
+    {
+      "id": "compile",
+      "from": "cli",
+      "to": "host",
+      "y": 515,
+      "label": "编译扩展与宿主入口"
+    },
+    {
+      "id": "init",
+      "from": "host",
+      "to": "runtime",
+      "y": 590,
+      "label": "显式 initNdsRequest(config)",
+      "note": "扩展 boot 仅 provide 版本；宿主负责加载配置和初始化。"
+    },
+    {
+      "id": "ready",
+      "from": "runtime",
+      "to": "host",
+      "y": 680,
+      "label": "返回 ready 实例",
+      "variant": "return",
+      "note": "只创建实例；没有业务请求或自动长连接。"
+    },
+    {
+      "id": "destroy",
+      "from": "host",
+      "to": "runtime",
+      "y": 785,
+      "label": "卸载 / HMR 调用 destroy",
+      "note": "回收在途请求与登记资源；由宿主挂接生命周期。"
+    },
+    {
+      "id": "remove",
+      "from": "developer",
+      "to": "cli",
+      "y": 885,
+      "label": "需要移除时 uninvoke / remove",
+      "note": "先迁移自己的 import；uninvoke 留包，remove 卸包。"
+    },
+    {
+      "id": "uninstall",
+      "from": "cli",
+      "to": "extension",
+      "y": 970,
+      "label": "调用空卸载钩子"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "同一包，两个入口",
+      "items": [
+        "package.main 是 Node 中的 Quasar 扩展钩子；package.exports 是浏览器 ESM 和类型。",
+        "CLI 注册阶段不负责创建浏览器请求实例。"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "接入责任属于宿主",
+      "items": [
+        "宿主显式初始化、提供配置与错误反馈，并在卸载或 HMR 时销毁。",
+        "同一配置对象共享初始化 Promise；换配置或失败后重试需先 destroy。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "当前供给状态",
+      "items": [
+        "2.0.0 是本地候选，尚未公开发布；图中安装阶段指真实 tarball 接入。",
+        "uninstall 不替用户删除配置或业务文件；卸载操作不是启动必经步骤。"
+      ]
+    }
+  ]
+}

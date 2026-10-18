@@ -1,0 +1,355 @@
+{
+  "created": "2026-10-18 14:47:12 Asia/Shanghai",
+  "archify": "tt-a1i/archify; source ZIP fetched 2026-10-18; package 3.1.0",
+  "repositories": {
+    "host": {
+      "url": "https://github.com/natureworkds/nds-web-templ.git",
+      "identitySource": "origin",
+      "revision": "a74b0d8d7a09480763030aa03dce547e25c86ea2",
+      "dirtyPaths": [
+        "M README.md",
+        " M docs/knowledge/generator-and-validation.md",
+        " M docs/memory/error-index.json",
+        " M docs/memory/index.md",
+        " M docs/tasks/current.md",
+        " M docs/verification/progress.md",
+        " M docs/verification/tool-loading.json",
+        " M tests/generator.test.mjs",
+        "?? docs/verification/acceptance-linux.json",
+        "?? docs/verification/environment-20261018.md",
+        "?? docs/verification/native-tools-20261018.md"
+      ]
+    },
+    "ae": {
+      "url": "https://github.com/natureworkds/nds-request-api-ae.git",
+      "identitySource": "package.repository identity only; origin is not configured",
+      "revision": "0dfd442bc4a7672e2dffe4c5661f1ec1606b4f03",
+      "dirtyPaths": [
+        "M README.md",
+        " M docs/knowledge/distribution-verification.md",
+        " M docs/tasks/current.md",
+        " M docs/verification/tool-loading.json",
+        "?? docs/verification/acceptance-linux.json",
+        "?? docs/verification/environment-20261018.md",
+        "?? docs/verification/native-tools-20261018.md"
+      ]
+    }
+  },
+  "sources": {
+    "host:src/App.vue:1-46": {
+      "repo": "host",
+      "file": "src/App.vue",
+      "line": 1,
+      "end_line": 46,
+      "excerpt": "<script setup lang=\"ts\">\nimport { computed } from 'vue';\nimport { UiProvider } from 'virtual:ui-adapter';\nimport type { WatermarkProps } from 'virtual:ui-adapter';\nimport { useAppStore } from './stores/modules/app';\nimport { useThemeStore } from './stores/modules/theme';\n\ndefineOptions({\n  name: 'App'\n});\n\nconst appStore = useAppStore();\nconst themeStore = useThemeStore();\n\nconst watermarkProps = computed<WatermarkProps>(() => {\n  return {\n    content: themeStore.watermarkContent,\n    cross: true,\n    fullscreen: true,\n    fontSize: 14,\n    lineHeight: 14,\n    width: 384,\n    height: 384,\n    xOffset: 12,\n    yOffset: 60,\n    rotate: -13,\n    zIndex: 9999,\n    fontColor: themeStore.darkMode ? 'rgba(200, 200, 200, 0.03)' : 'rgba(200, 200, 200, 0.2)'\n  };\n});\n</script>\n\n<template>\n  <UiProvider\n    :dark=\"themeStore.darkMode\"\n    :locale=\"appStore.locale\"\n    :colors=\"themeStore.themeColors\"\n    :settings=\"themeStore\"\n    :overrides=\"themeStore.libraryOverrides\"\n    class=\"h-full\"\n  >\n    <AppProvider>\n      <RouterView class=\"bg-layout\" />\n      <NWatermark v-if=\"themeStore.watermark.visible\" v-bind=\"watermarkProps\" />\n    </AppProvider>\n  </UiProvider>"
+    },
+    "host:src/ui-libs/resolver.ts:1-21": {
+      "repo": "host",
+      "file": "src/ui-libs/resolver.ts",
+      "line": 1,
+      "end_line": 21,
+      "excerpt": "import path from 'node:path';\nimport type { ComponentResolver } from 'unplugin-vue-components';\nimport { uiComponents } from './whitelist';\nimport { defaultUiLibrary } from './default';\nexport function resolveUiLibrary(value = process.env.UI_LIB ?? defaultUiLibrary) {\n  if (value !== 'naive' && value !== 'antd') throw new Error('Unsupported UI_LIB: ' + value);\n  return value;\n}\nexport function uiAdapterPath(root: string) {\n  return path.resolve(root, 'src/ui-libs', resolveUiLibrary(), 'index.ts');\n}\nexport function uiResolver(): ComponentResolver {\n  const allowed = new Set<string>(uiComponents);\n  return {\n    type: 'component',\n    resolve(name) {\n      if (allowed.has(name)) return { name, from: 'virtual:ui-adapter' };\n      if (/^N[A-Z]/u.test(name)) throw new Error('UI component is outside the V1 contract: ' + name);\n    }\n  };\n}"
+    },
+    "host:build/plugins/unplugin.ts:29-35": {
+      "repo": "host",
+      "file": "build/plugins/unplugin.ts",
+      "line": 29,
+      "end_line": 35,
+      "excerpt": "    Components({\n      dts: 'src/typings/components.d.ts',\n      types: [{ from: 'vue-router', names: ['RouterLink', 'RouterView'] }],\n      resolvers: [\n        uiResolver(),\n        IconsResolver({ customCollections: [collectionName], componentPrefix: VITE_ICON_PREFIX })\n      ]"
+    },
+    "host:src/ui-libs/naive/index.ts:1-47": {
+      "repo": "host",
+      "file": "src/ui-libs/naive/index.ts",
+      "line": 1,
+      "end_line": 47,
+      "excerpt": "export {\n  NConfigProvider,\n  NMessageProvider,\n  NDialogProvider,\n  NNotificationProvider,\n  NLoadingBarProvider,\n  NMenu,\n  NBreadcrumb,\n  NBreadcrumbItem,\n  NDropdown,\n  NTabs,\n  NTab,\n  NSwitch,\n  NInput,\n  NInputNumber,\n  NInputGroup,\n  NSelect,\n  NCheckbox,\n  NColorPicker,\n  NButton,\n  NDataTable,\n  NCard,\n  NTag,\n  NBadge,\n  NAvatar,\n  NEmpty,\n  NEllipsis,\n  NScrollbar,\n  NSpin,\n  NTooltip,\n  NPopover,\n  NPopconfirm,\n  NModal,\n  NDrawer,\n  NDrawerContent,\n  NDivider,\n  darkTheme,\n  useLoadingBar,\n  useMessage,\n  useNotification\n} from 'naive-ui';\nexport { default as NWatermark } from '../shared/NWatermark.vue';\nexport { UiProvider } from './provider';\nexport type { UiWatermarkProps as WatermarkProps } from '../types';\nexport { naiveLocales, naiveDateLocales } from '@/locales/naive';\nexport { useDialog } from './feedback';\nexport const uiLibrary = 'naive';"
+    },
+    "host:src/ui-libs/antd/index.ts:1-9": {
+      "repo": "host",
+      "file": "src/ui-libs/antd/index.ts",
+      "line": 1,
+      "end_line": 9,
+      "excerpt": "import './display/table.css';\nexport * from './provider';\nexport * from './feedback';\nexport * from './forms';\nexport * from './navigation';\nexport * from './overlays';\nexport * from './display';\nexport type { UiWatermarkProps as WatermarkProps } from '../types';\nexport const uiLibrary = 'antd';"
+    },
+    "host:src/stores/modules/route/index.ts:20-40": {
+      "repo": "host",
+      "file": "src/stores/modules/route/index.ts",
+      "line": 20,
+      "end_line": 40,
+      "excerpt": "/** V1 仅消费静态路由，不包含用户、角色、远端菜单或登录判断。 */\nexport const useRouteStore = defineStore(SetupStoreId.Route, () => {\n  const routeHome = ref<LastLevelRouteKey>('home');\n  const isInitialized = ref(false);\n  const menus = ref<App.Global.Menu[]>([]);\n  const cacheRoutes = ref<RouteKey[]>([]);\n  const excludeCacheRoutes = ref<RouteKey[]>([]);\n  const routes = shallowRef<ReturnType<typeof createStaticRoutes>>([]);\n  const removers: (() => void)[] = [];\n  const searchMenus = computed(() => transformMenuToSearchMenus(menus.value));\n  const breadcrumbs = computed(() => getBreadcrumbsByRoute(router.currentRoute.value, menus.value));\n\n  async function initConstantRoute() {\n    if (isInitialized.value) return;\n    routes.value = sortRoutesByOrder(createStaticRoutes());\n    const vueRoutes = getVueRoutes(routes.value);\n    vueRoutes.forEach(route => removers.push(router.addRoute(route)));\n    menus.value = getGlobalMenusByRoutes(routes.value);\n    cacheRoutes.value = getCacheRouteNames(vueRoutes);\n    isInitialized.value = true;\n    useTabStore().initHomeTab();"
+    },
+    "host:src/boot/app.ts:17-34": {
+      "repo": "host",
+      "file": "src/boot/app.ts",
+      "line": 17,
+      "end_line": 34,
+      "excerpt": "export default defineBoot(async ({ app, router }) => {\n  setupLoading();\n  setupNProgress();\n  setupIconifyOffline();\n  setupDayjs();\n  setupI18n(app);\n  setupAppErrorHandle(app);\n  useThemeStore();\n  const stopVersionCheck = setupAppVersionNotification();\n  app.onUnmount(stopVersionCheck);\n  if (import.meta.hot) import.meta.hot.dispose(stopVersionCheck);\n  await useRouteStore().initConstantRoute();\n  router.afterEach(to => {\n    if (to.name && to.name !== 'not-found' && to.name !== 'root') {\n      useTabStore().initTabStore(to as App.Global.TabRoute);\n    }\n  });\n});"
+    },
+    "host:src/stores/index.ts:1-9": {
+      "repo": "host",
+      "file": "src/stores/index.ts",
+      "line": 1,
+      "end_line": 9,
+      "excerpt": "import { createPinia } from 'pinia';\nimport { defineStore } from '#q-app';\nimport { resetSetupStore } from './plugins';\n\nexport default defineStore(() => {\n  const store = createPinia();\n  store.use(resetSetupStore);\n  return store;\n});"
+    },
+    "host:quasar.config.ts:8-25": {
+      "repo": "host",
+      "file": "quasar.config.ts",
+      "line": 8,
+      "end_line": 25,
+      "excerpt": "export default defineConfig(ctx => {\n  const env = loadEnv(ctx.dev ? 'dev' : 'prod', ctx.appPaths.appDir, 'VITE_');\n  const viteEnv = env as unknown as Env.ImportMeta;\n  const buildTime = new Date().toISOString();\n  return {\n    boot: ['runtime-config', 'app', 'request-init', 'uno'],\n    css: [],\n    extras: [],\n    sourceFiles: { router: 'src/router/index', store: 'src/stores/index' },\n    build: {\n      publicPath: env.VITE_BASE_URL || '/',\n      vueRouterMode: env.VITE_ROUTER_HISTORY_MODE === 'hash' ? 'hash' : 'history',\n      vueJsx: 'preserve',\n      vueOptionsAPI: true,\n      env: { clientPrefix: 'VITE_' },\n      defineEnv: env,\n      define: { BUILD_TIME: JSON.stringify(buildTime) },\n      alias: { '~': ctx.appPaths.appDir, 'virtual:ui-adapter': uiAdapterPath(ctx.appPaths.appDir) },"
+    },
+    "host:src/boot/request-init.ts:1-20": {
+      "repo": "host",
+      "file": "src/boot/request-init.ts",
+      "line": 1,
+      "end_line": 20,
+      "excerpt": "import { defineBoot } from '#q-app';\nimport { destroyNdsRequest, initNdsRequest } from 'quasar-app-extension-nds-request-api';\nimport { getRuntimeConfig, showConfigurationError } from '../config/runtime';\nexport default defineBoot(async ({ app }) => {\n  try {\n    const instance = await initNdsRequest({\n      ...getRuntimeConfig(),\n      // Component providers mount later. Resolve feedback lazily when a real request fails.\n      onError: error => {\n        window.$message?.error(error instanceof Error ? error.message : '请求失败');\n      }\n    });\n    app.provide('nds-request', instance);\n    app.onUnmount(destroyNdsRequest);\n    if (import.meta.hot) import.meta.hot.dispose(destroyNdsRequest);\n  } catch (error) {\n    showConfigurationError(error);\n    throw error;\n  }\n});"
+    },
+    "host:src/boot/request-init.ts:1-15": {
+      "repo": "host",
+      "file": "src/boot/request-init.ts",
+      "line": 1,
+      "end_line": 15,
+      "excerpt": "import { defineBoot } from '#q-app';\nimport { destroyNdsRequest, initNdsRequest } from 'quasar-app-extension-nds-request-api';\nimport { getRuntimeConfig, showConfigurationError } from '../config/runtime';\nexport default defineBoot(async ({ app }) => {\n  try {\n    const instance = await initNdsRequest({\n      ...getRuntimeConfig(),\n      // Component providers mount later. Resolve feedback lazily when a real request fails.\n      onError: error => {\n        window.$message?.error(error instanceof Error ? error.message : '请求失败');\n      }\n    });\n    app.provide('nds-request', instance);\n    app.onUnmount(destroyNdsRequest);\n    if (import.meta.hot) import.meta.hot.dispose(destroyNdsRequest);"
+    },
+    "host:package.json:78-98": {
+      "repo": "host",
+      "file": "package.json",
+      "line": 78,
+      "end_line": 98,
+      "excerpt": "    \"@nds/color\": \"workspace:*\",\n    \"@nds/hooks\": \"workspace:*\",\n    \"@nds/materials\": \"workspace:*\",\n    \"@nds/utils\": \"workspace:*\",\n    \"@vueuse/core\": \"14.3.0\",\n    \"ant-design-vue\": \"4.2.6\",\n    \"clipboard\": \"2.0.11\",\n    \"dayjs\": \"1.11.20\",\n    \"defu\": \"6.1.7\",\n    \"echarts\": \"6.0.0\",\n    \"highlight.js\": \"^11.11.1\",\n    \"json5\": \"2.2.3\",\n    \"naive-ui\": \"2.44.1\",\n    \"nprogress\": \"0.2.0\",\n    \"pinia\": \"3.0.4\",\n    \"quasar\": \"2.35.0\",\n    \"quasar-app-extension-nds-request-api\": \"file:../.workbuddy/nds-execution/artifacts/acceptance-formatted/quasar-app-extension-nds-request-api-2.0.0.tgz\",\n    \"tailwind-merge\": \"3.6.0\",\n    \"vue\": \"3.5.34\",\n    \"vue-i18n\": \"11.4.2\",\n    \"vue-router\": \"5.0.7\""
+    },
+    "host:src/config/runtime.ts:9-38": {
+      "repo": "host",
+      "file": "src/config/runtime.ts",
+      "line": 9,
+      "end_line": 38,
+      "excerpt": "export function getRuntimeConfig(): NdsRequestConfig {\n  if (!config) throw new Error('Runtime configuration has not been validated');\n  return config;\n}\nexport async function loadRuntimeConfig(): Promise<void> {\n  // publicPath is build-time; config.js follows it even under a deployment subpath.\n  const url = new URL('config.js', new URL(import.meta.env.BASE_URL, window.location.origin));\n  await new Promise<void>((resolve, reject) => {\n    const script = document.createElement('script');\n    script.src = url.href;\n    script.addEventListener(\n      'load',\n      () => {\n        script.remove();\n        resolve();\n      },\n      { once: true }\n    );\n    script.addEventListener(\n      'error',\n      () => {\n        script.remove();\n        reject(new Error('Unable to load config.js'));\n      },\n      { once: true }\n    );\n    document.head.append(script);\n  });\n  config = parseRuntimeConfig(window['__NDS_CFG__']);\n}"
+    },
+    "host:src/boot/runtime-config.ts:1-10": {
+      "repo": "host",
+      "file": "src/boot/runtime-config.ts",
+      "line": 1,
+      "end_line": 10,
+      "excerpt": "import { defineBoot } from '#q-app';\nimport { loadRuntimeConfig, showConfigurationError } from '../config/runtime';\nexport default defineBoot(async () => {\n  try {\n    await loadRuntimeConfig();\n  } catch (error) {\n    showConfigurationError(error);\n    throw error;\n  }\n});"
+    },
+    "host:quasar.config.ts:13-16": {
+      "repo": "host",
+      "file": "quasar.config.ts",
+      "line": 13,
+      "end_line": 16,
+      "excerpt": "    boot: ['runtime-config', 'app', 'request-init', 'uno'],\n    css: [],\n    extras: [],\n    sourceFiles: { router: 'src/router/index', store: 'src/stores/index' },"
+    },
+    "host:src/router/index.ts:20-28": {
+      "repo": "host",
+      "file": "src/router/index.ts",
+      "line": 20,
+      "end_line": 28,
+      "excerpt": "export const router = createRouter({\n  history: historyCreatorMap[VITE_ROUTER_HISTORY_MODE](VITE_BASE_URL),\n  routes: createBuiltinVueRoutes()\n});\n\nexport default defineRouter(() => {\n  createRouterGuard(router);\n  return router;\n});"
+    },
+    "host:src/config/runtime.ts:13-37": {
+      "repo": "host",
+      "file": "src/config/runtime.ts",
+      "line": 13,
+      "end_line": 37,
+      "excerpt": "export async function loadRuntimeConfig(): Promise<void> {\n  // publicPath is build-time; config.js follows it even under a deployment subpath.\n  const url = new URL('config.js', new URL(import.meta.env.BASE_URL, window.location.origin));\n  await new Promise<void>((resolve, reject) => {\n    const script = document.createElement('script');\n    script.src = url.href;\n    script.addEventListener(\n      'load',\n      () => {\n        script.remove();\n        resolve();\n      },\n      { once: true }\n    );\n    script.addEventListener(\n      'error',\n      () => {\n        script.remove();\n        reject(new Error('Unable to load config.js'));\n      },\n      { once: true }\n    );\n    document.head.append(script);\n  });\n  config = parseRuntimeConfig(window['__NDS_CFG__']);"
+    },
+    "host:src/config/runtime.ts:1-11": {
+      "repo": "host",
+      "file": "src/config/runtime.ts",
+      "line": 1,
+      "end_line": 11,
+      "excerpt": "import { parseRuntimeConfig } from 'quasar-app-extension-nds-request-api';\nimport type { NdsRequestConfig } from 'quasar-app-extension-nds-request-api';\ndeclare global {\n  interface Window {\n    __NDS_CFG__?: unknown;\n  }\n}\nlet config: NdsRequestConfig | undefined;\nexport function getRuntimeConfig(): NdsRequestConfig {\n  if (!config) throw new Error('Runtime configuration has not been validated');\n  return config;"
+    },
+    "host:src/config/runtime.ts:35-38": {
+      "repo": "host",
+      "file": "src/config/runtime.ts",
+      "line": 35,
+      "end_line": 38,
+      "excerpt": "    document.head.append(script);\n  });\n  config = parseRuntimeConfig(window['__NDS_CFG__']);\n}"
+    },
+    "host:src/App.vue:33-46": {
+      "repo": "host",
+      "file": "src/App.vue",
+      "line": 33,
+      "end_line": 46,
+      "excerpt": "<template>\n  <UiProvider\n    :dark=\"themeStore.darkMode\"\n    :locale=\"appStore.locale\"\n    :colors=\"themeStore.themeColors\"\n    :settings=\"themeStore\"\n    :overrides=\"themeStore.libraryOverrides\"\n    class=\"h-full\"\n  >\n    <AppProvider>\n      <RouterView class=\"bg-layout\" />\n      <NWatermark v-if=\"themeStore.watermark.visible\" v-bind=\"watermarkProps\" />\n    </AppProvider>\n  </UiProvider>"
+    },
+    "host:src/boot/uno.ts:1-1": {
+      "repo": "host",
+      "file": "src/boot/uno.ts",
+      "line": 1,
+      "end_line": 1,
+      "excerpt": "import 'virtual:uno.css';"
+    },
+    "host:src/config/runtime.ts:39-52": {
+      "repo": "host",
+      "file": "src/config/runtime.ts",
+      "line": 39,
+      "end_line": 52,
+      "excerpt": "export function showConfigurationError(error: unknown): void {\n  const panel = document.createElement('main');\n  panel.setAttribute('role', 'alert');\n  panel.dataset.testid = 'configuration-error';\n  panel.style.cssText = 'max-width:48rem;margin:10vh auto;padding:2rem;font:16px/1.6 sans-serif';\n  const title = document.createElement('h1');\n  title.textContent = '应用配置错误';\n  const message = document.createElement('p');\n  message.textContent = error instanceof Error ? error.message : 'Invalid runtime configuration';\n  const hint = document.createElement('p');\n  hint.textContent = '请检查部署目录的 config.js 后刷新页面。';\n  panel.append(title, message, hint);\n  document.body.replaceChildren(panel);\n}"
+    },
+    "host:src/boot/runtime-config.ts:5-10": {
+      "repo": "host",
+      "file": "src/boot/runtime-config.ts",
+      "line": 5,
+      "end_line": 10,
+      "excerpt": "    await loadRuntimeConfig();\n  } catch (error) {\n    showConfigurationError(error);\n    throw error;\n  }\n});"
+    },
+    "host:src/boot/request-init.ts:16-19": {
+      "repo": "host",
+      "file": "src/boot/request-init.ts",
+      "line": 16,
+      "end_line": 19,
+      "excerpt": "  } catch (error) {\n    showConfigurationError(error);\n    throw error;\n  }"
+    },
+    "host:src/boot/request-init.ts:13-15": {
+      "repo": "host",
+      "file": "src/boot/request-init.ts",
+      "line": 13,
+      "end_line": 15,
+      "excerpt": "    app.provide('nds-request', instance);\n    app.onUnmount(destroyNdsRequest);\n    if (import.meta.hot) import.meta.hot.dispose(destroyNdsRequest);"
+    },
+    "ae:scripts/verify-distribution.mjs:25-36": {
+      "repo": "ae",
+      "file": "scripts/verify-distribution.mjs",
+      "line": 25,
+      "end_line": 36,
+      "excerpt": "const host = path.join(owned, 'isolated host with spaces');\nawait createFixture(host, artifact.file, artifact.version);\npm(['install', '--no-frozen-lockfile'], host);\npm(['install', '--frozen-lockfile'], host);\nrun(path.join(host, 'scripts/verify-runtime.mjs'), [], host);\npm(['typecheck'], host);\npm(['build'], host);\ncli(host, ['ext', 'invoke', 'nds-request-api']);\nconst once = JSON.parse(await readFile(path.join(host, 'quasar.extensions.json'), 'utf8'));\ncli(host, ['ext', 'invoke', 'nds-request-api']);\nassert.deepEqual(JSON.parse(await readFile(path.join(host, 'quasar.extensions.json'), 'utf8')), once);\npm(['build'], host);"
+    },
+    "ae:scripts/verify-distribution.mjs:52-66": {
+      "repo": "ae",
+      "file": "scripts/verify-distribution.mjs",
+      "line": 52,
+      "end_line": 66,
+      "excerpt": "cli(host, ['ext', 'uninvoke', 'nds-request-api']);\nawait access(path.join(host, 'node_modules/quasar-app-extension-nds-request-api/package.json'));\npm(['build'], host);\nawait writeFile(\n  path.join(host, 'src/pages/index/(index).vue'),\n  '<template><main>Host after explicit consumer migration</main></template>\\n'\n);\nawait writeFile(path.join(host, 'public/user-kept.txt'), 'User-owned content must survive remove.\\n');\nconst before = await hashes(host);\ncli(host, ['ext', 'remove', 'nds-request-api']);\nawait assert.rejects(access(path.join(host, 'node_modules/quasar-app-extension-nds-request-api/package.json')));\nassert.deepEqual(await hashes(host), before);\nfor (const name of ['quasar', 'vue', '@quasar/app-vite'])\n  await access(path.join(host, 'node_modules', name, 'package.json'));\npm(['build'], host);"
+    },
+    "ae:ae/package.json:31-43": {
+      "repo": "ae",
+      "file": "ae/package.json",
+      "line": 31,
+      "end_line": 43,
+      "excerpt": "  \"type\": \"module\",\n  \"main\": \"src/index.js\",\n  \"types\": \"./dist/client/index.d.ts\",\n  \"imports\": {\n    \"#q-app\": \"@quasar/app-vite\"\n  },\n  \"exports\": {\n    \".\": {\n      \"types\": \"./dist/client/index.d.ts\",\n      \"import\": \"./dist/client/index.js\"\n    },\n    \"./package.json\": \"./package.json\",\n    \"./src/runtime/boot.register.ts\": \"./src/runtime/boot.register.ts\","
+    },
+    "ae:ae/src/index.js:1-12": {
+      "repo": "ae",
+      "file": "ae/src/index.js",
+      "line": 1,
+      "end_line": 12,
+      "excerpt": "/** @type {Parameters<typeof import('@quasar/app-vite').defineIndexScript>[0]} */\nconst extension = api => {\n  api.compatibleWith('@quasar/app-vite', '3.10.2');\n  api.compatibleWith('quasar', '2.35.0');\n  api.compatibleWith('vue', '3.5.34');\n  api.extendQuasarConf(conf => {\n    const entry = '~quasar-app-extension-nds-request-api/src/runtime/boot.register.ts';\n    conf.boot ??= [];\n    if (!conf.boot.includes(entry)) conf.boot.push(entry);\n  });\n};\nexport default extension;"
+    },
+    "ae:ae/src/install.js:1-1": {
+      "repo": "ae",
+      "file": "ae/src/install.js",
+      "line": 1,
+      "end_line": 1,
+      "excerpt": "export default function () {}"
+    },
+    "ae:ae/src/uninstall.js:1-1": {
+      "repo": "ae",
+      "file": "ae/src/uninstall.js",
+      "line": 1,
+      "end_line": 1,
+      "excerpt": "export default function () {}"
+    },
+    "ae:ae/README.md:5-21": {
+      "repo": "ae",
+      "file": "ae/README.md",
+      "line": 5,
+      "end_line": 21,
+      "excerpt": "## 初始化与 HTTP\n\n```ts\nimport { initNdsRequest, destroyNdsRequest, http, useApi } from 'quasar-app-extension-nds-request-api';\n\nconst config = { origins: [{ tag: 'api', name: 'default', baseURL: 'https://api.example.com/' }] };\nawait initNdsRequest(config);\nconst item = await http.get<{ id: number }>('/items/1');\nconst form = new FormData();\nform.append('file', new Blob(['example']), 'example.txt');\nawait http.upload('/files', form);\nconst result = await useApi(() => http.get('/items'));\ndestroyNdsRequest();\n```\n\n相同配置对象共享同一初始化 Promise；不同配置或失败后重试须先 destroy。未 ready、销毁后调用 http 会报明确错误。无默认业务/认证请求或长连接。多个独立实例使用 new NdsAPI(config) 与 createHttp(instance)，不得共享宿主状态。\n"
+    },
+    "ae:ae/README.md:56-60": {
+      "repo": "ae",
+      "file": "ae/README.md",
+      "line": 56,
+      "end_line": 60,
+      "excerpt": "## Quasar 接入与生命周期\n\nCLI main → src/index.js；应用 exports → dist/client；boot 子路径显式导出。CLI 注册 boot 幂等，不覆盖用户配置。卸载前由宿主迁移自己的 import；uninvoke 仅注销，remove 卸包，均不替用户删除配置文件。\n\n宿主加载/验证 config.js，准备主题与延迟 UI 反馈接口，再调用初始化，最后挂载请求消费者。parseRuntimeConfig(unknown) 只解析 API 数据字段并冻结，不接受函数；customSchemes 和 onError 由宿主另行注入。应用卸载/HMR 调用 destroyNdsRequest。资源 publicPath/router base/UI_LIB 是构建配置，不能通过运行时 API 配置更改。"
+    },
+    "ae:ae/src/runtime/boot.register.ts:1-5": {
+      "repo": "ae",
+      "file": "ae/src/runtime/boot.register.ts",
+      "line": 1,
+      "end_line": 5,
+      "excerpt": "import { defineBoot } from '#q-app';\nimport { runtimeVersion } from 'quasar-app-extension-nds-request-api';\nexport default defineBoot(({ app }) => {\n  app.provide('nds-request-runtime-version', runtimeVersion);\n});"
+    },
+    "ae:ae/src/client/runtime.ts:12-48": {
+      "repo": "ae",
+      "file": "ae/src/client/runtime.ts",
+      "line": 12,
+      "end_line": 48,
+      "excerpt": "export function getNdsRequest(): NdsAPI {\n  if (state !== 'ready' || !instance) throw new RequestInitializationError(`NDS request is not ready (${state})`);\n  return instance;\n}\n/** Not async: concurrent callers receive the same Promise identity. */\nexport function initNdsRequest(next: NdsRequestConfig): Promise<NdsAPI> {\n  if (state === 'initializing' || state === 'ready') {\n    if (config === next) return promise!;\n    return Promise.reject(\n      new RequestInitializationError('Destroy the existing instance before changing configuration')\n    );\n  }\n  if (state === 'failed')\n    return Promise.reject(new RequestInitializationError('Destroy failed initialization before retrying'));\n  config = next;\n  state = 'initializing';\n  const current = ++generation;\n  promise = Promise.resolve()\n    .then(() => {\n      if (current !== generation) throw new RequestInitializationError('Initialization was destroyed');\n      instance = new NdsAPI(next);\n      state = 'ready';\n      return instance;\n    })\n    .catch((error: unknown) => {\n      if (current === generation) state = 'failed';\n      throw error;\n    });\n  return promise;\n}\nexport function destroyNdsRequest(): void {\n  generation++;\n  instance?.destroy();\n  instance = undefined;\n  config = undefined;\n  promise = undefined;\n  state = 'destroyed';"
+    },
+    "ae:ae/package.json:37-55": {
+      "repo": "ae",
+      "file": "ae/package.json",
+      "line": 37,
+      "end_line": 55,
+      "excerpt": "  \"exports\": {\n    \".\": {\n      \"types\": \"./dist/client/index.d.ts\",\n      \"import\": \"./dist/client/index.js\"\n    },\n    \"./package.json\": \"./package.json\",\n    \"./src/runtime/boot.register.ts\": \"./src/runtime/boot.register.ts\",\n    \"./core\": {\n      \"types\": \"./dist/client/core.d.ts\",\n      \"import\": \"./dist/client/core.js\"\n    },\n    \"./sse\": {\n      \"types\": \"./dist/client/sse.d.ts\",\n      \"import\": \"./dist/client/sse.js\"\n    },\n    \"./ws\": {\n      \"types\": \"./dist/client/ws.d.ts\",\n      \"import\": \"./dist/client/ws.js\"\n    }"
+    },
+    "ae:ae/README.md:7-18": {
+      "repo": "ae",
+      "file": "ae/README.md",
+      "line": 7,
+      "end_line": 18,
+      "excerpt": "```ts\nimport { initNdsRequest, destroyNdsRequest, http, useApi } from 'quasar-app-extension-nds-request-api';\n\nconst config = { origins: [{ tag: 'api', name: 'default', baseURL: 'https://api.example.com/' }] };\nawait initNdsRequest(config);\nconst item = await http.get<{ id: number }>('/items/1');\nconst form = new FormData();\nform.append('file', new Blob(['example']), 'example.txt');\nawait http.upload('/files', form);\nconst result = await useApi(() => http.get('/items'));\ndestroyNdsRequest();\n```"
+    },
+    "ae:ae/src/client/runtime.ts:50-64": {
+      "repo": "ae",
+      "file": "ae/src/client/runtime.ts",
+      "line": 50,
+      "end_line": 64,
+      "excerpt": "const send =\n  (method: 'get' | 'head' | 'post' | 'put' | 'delete' | 'patch') =>\n  <T = unknown>(url: string, options?: RequestOptions): Promise<T> =>\n    createHttp(getNdsRequest())[method]<T>(url, options);\nexport const http = {\n  get: send('get'),\n  head: send('head'),\n  post: send('post'),\n  put: send('put'),\n  delete: send('delete'),\n  patch: send('patch'),\n  upload: <T = unknown>(url: string, form: FormData, options?: Omit<RequestOptions, 'data'>): Promise<T> =>\n    createHttp(getNdsRequest()).upload<T>(url, form, options),\n  cancelAllRequest: () => getNdsRequest().abort(),\n  get raw(): NdsAPI {"
+    },
+    "ae:ae/src/client/http.ts:4-25": {
+      "repo": "ae",
+      "file": "ae/src/client/http.ts",
+      "line": 4,
+      "end_line": 25,
+      "excerpt": "export function createHttp(api: NdsAPI) {\n  const send =\n    (method: string) =>\n    <T = unknown>(url: string, options: RequestOptions = {}): Promise<T> => {\n      const { params, serializeParams, data, origin, inter, ...rest } = options;\n      const form = typeof FormData !== 'undefined' && data instanceof FormData;\n      const body: Pick<TransportOptions, 'body' | 'json'> =\n        method === 'GET' || method === 'HEAD' || data === undefined ? {} : form ? { body: data } : { json: data };\n      return api.request<T>(withQuery(url, params, serializeParams), { ...rest, ...body, method }, origin, inter);\n    };\n  return {\n    get: send('GET'),\n    head: send('HEAD'),\n    post: send('POST'),\n    put: send('PUT'),\n    delete: send('DELETE'),\n    patch: send('PATCH'),\n    upload: <T = unknown>(url: string, form: FormData, options: Omit<RequestOptions, 'data'> = {}) =>\n      send('POST')<T>(url, { ...options, data: form }),\n    cancelAllRequest: () => api.abort(),\n    raw: api\n  };"
+    },
+    "ae:ae/src/client/core/api.ts:132-190": {
+      "repo": "ae",
+      "file": "ae/src/client/core/api.ts",
+      "line": 132,
+      "end_line": 190,
+      "excerpt": "  async request<T = unknown>(\n    url: string,\n    options: TransportOptions = {},\n    originName?: string,\n    inter?: string\n  ): Promise<T> {\n    this.assertAlive();\n    const tag = this.aliases.get(originName ?? this.defaultOrigin);\n    const origin = tag ? this.origins.get(tag) : undefined;\n    if (!origin) throw new RequestInitializationError('Unknown request origin');\n    const queue = this.queues.get(origin.tag)!;\n    const controller = new AbortController();\n    const signal = options.signal ? AbortSignal.any([controller.signal, options.signal]) : controller.signal;\n    const context: RequestContext = {\n      id: Symbol('http'),\n      origin: origin.tag,\n      inter: inter ?? origin.defaultInterface ?? 'default',\n      url,\n      method: (options.method ?? 'GET').toUpperCase()\n    };\n    this.active.set(context.id, controller);\n    let release: (() => void) | undefined;\n    this.emit('start', context);\n    try {\n      release = await queue.acquire(signal);\n      signal.throwIfAborted();\n      const scheme = await abortable(this.getScheme(origin), signal);\n      const requestOptions = { ...options, headers: new Headers(options.headers) };\n      if (scheme.beforeRequest) await abortable(Promise.resolve(scheme.beforeRequest(requestOptions, context)), signal);\n      signal.throwIfAborted();\n      const target = new URL(url.replace(/^\\//, ''), origin.baseURL.replace(/\\/?$/, '/')).href;\n      const payload = await transport(target, requestOptions, origin, signal);\n      const json = (requestOptions.responseType ?? 'json') === 'json';\n      const transformed = json\n        ? scheme.transform\n          ? await abortable(Promise.resolve(scheme.transform(payload, context)), signal)\n          : unwrapBusiness(payload, origin.successCode)\n        : payload;\n      signal.throwIfAborted();\n      return transformed as T;\n    } catch (error) {\n      if (signal.aborted || isAbortError(error)) {\n        this.emit('abort', context);\n        throw signal.aborted ? signal.reason : error;\n      }\n      this.emit('error', { context, error });\n      // Feedback failure must not replace the original request error.\n      try {\n        if (this.onError) await abortable(Promise.resolve(this.onError(error, context)), signal);\n      } catch {\n        signal.throwIfAborted();\n        /* Host hook failure is isolated. */\n      }\n      throw error;\n    } finally {\n      release?.();\n      this.active.delete(context.id);\n      this.emit('finish', context);\n    }"
+    },
+    "ae:ae/src/client/core/lifecycle.ts:14-43": {
+      "repo": "ae",
+      "file": "ae/src/client/core/lifecycle.ts",
+      "line": 14,
+      "end_line": 43,
+      "excerpt": "export class RequestQueue {\n  private running = 0;\n  private waiters = new Set<() => void>();\n  constructor(private readonly limit = Infinity) {}\n  async acquire(signal: AbortSignal): Promise<() => void> {\n    signal.throwIfAborted();\n    while (this.running >= this.limit) {\n      let wake!: () => void;\n      const available = new Promise<void>(resolve => {\n        wake = resolve;\n        this.waiters.add(wake);\n      });\n      try {\n        await abortable(available, signal);\n      } finally {\n        this.waiters.delete(wake);\n      }\n      signal.throwIfAborted();\n    }\n    this.running++;\n    let released = false;\n    return () => {\n      if (released) return;\n      released = true;\n      this.running--;\n      // Woken tasks recheck capacity, including synchronous newcomers.\n      for (const wake of this.waiters) wake();\n      this.waiters.clear();\n    };\n  }"
+    },
+    "ae:ae/src/client/core/transport.ts:6-60": {
+      "repo": "ae",
+      "file": "ae/src/client/core/transport.ts",
+      "line": 6,
+      "end_line": 60,
+      "excerpt": "export async function transport(\n  url: string,\n  options: TransportOptions,\n  origin: Readonly<OriginConfig>,\n  signal: AbortSignal\n): Promise<unknown> {\n  const { default: ky, NetworkError, TimeoutError } = await abortable(import('ky'), signal);\n  const method = (options.method ?? 'GET').toUpperCase();\n  const retry = { limit: 2, delay: 200, ...origin.retry, ...options.retry };\n  if (!Number.isInteger(retry.limit) || retry.limit < 0 || !Number.isFinite(retry.delay) || retry.delay < 0)\n    throw new TypeError('Invalid retry configuration');\n  const allowed = (retry.methods ?? ['GET', 'HEAD']).map(value => value.toUpperCase()).includes(method);\n  const headers = new Headers(origin.headers);\n  new Headers(options.headers).forEach((value, key) => headers.set(key, value));\n  const form = typeof FormData !== 'undefined' && options.body instanceof FormData;\n  if (form) headers.delete('content-type');\n  const timeout = options.timeout ?? origin.timeout ?? 30000;\n  if (!Number.isFinite(timeout) || timeout <= 0) throw new TypeError('Invalid request timeout');\n  for (let attempt = 0; ; attempt++) {\n    signal.throwIfAborted();\n    try {\n      const response = await ky(url, {\n        method,\n        headers,\n        signal,\n        timeout,\n        retry: 0,\n        throwHttpErrors: false,\n        ...(options.body !== undefined ? { body: options.body } : {}),\n        ...(options.json !== undefined ? { json: options.json } : {})\n      });\n      return await readResponse(response, method, options.responseType ?? 'json');\n    } catch (error) {\n      signal.throwIfAborted();\n      const transient =\n        error instanceof ApiHttpError\n          ? retryStatus.has(error.status)\n          : error instanceof NetworkError || error instanceof TimeoutError || error instanceof TypeError;\n      if (!allowed || !transient || attempt >= retry.limit) throw error;\n      const delay = retry.delay * 2 ** attempt * (0.8 + Math.random() * 0.4);\n      await new Promise<void>((resolve, reject) => {\n        const cancel = () => {\n          clearTimeout(timer);\n          reject(signal.reason);\n        };\n        const timer = setTimeout(() => {\n          signal.removeEventListener('abort', cancel);\n          resolve();\n        }, delay);\n        signal.addEventListener('abort', cancel, { once: true });\n        if (signal.aborted) cancel();\n      });\n    }\n  }\n}"
+    },
+    "ae:ae/src/client/core/response.ts:3-30": {
+      "repo": "ae",
+      "file": "ae/src/client/core/response.ts",
+      "line": 3,
+      "end_line": 30,
+      "excerpt": "export async function readResponse(response: Response, method: string, type: ResponseType): Promise<unknown> {\n  if (!response.ok) {\n    const body = await response.clone().text();\n    let payload: unknown = body;\n    if (body) {\n      try {\n        payload = JSON.parse(body);\n      } catch {\n        /* Preserve non-JSON error text. */\n      }\n    }\n    throw new ApiHttpError(response, payload);\n  }\n  if (method === 'HEAD' || response.status === 204) return undefined;\n  if (type === 'blob') return response.blob();\n  if (type === 'arraybuffer') return response.arrayBuffer();\n  const text = await response.text();\n  if (type === 'text') return text;\n  return text === '' ? undefined : JSON.parse(text);\n}\nexport function unwrapBusiness(payload: unknown, successCode: string | number = 200): unknown {\n  if (!payload || typeof payload !== 'object') return payload;\n  const value = payload as Record<string, unknown>;\n  if (Object.hasOwn(value, 'code') && value.code !== successCode) {\n    throw new ApiBusinessError(value.code, payload, String(value.msg ?? value.message ?? 'API business error'));\n  }\n  if (Object.hasOwn(value, 'rows')) return payload;\n  return Object.hasOwn(value, 'data') ? value.data : payload;"
+    },
+    "ae:ae/src/client/core/api.ts:158-168": {
+      "repo": "ae",
+      "file": "ae/src/client/core/api.ts",
+      "line": 158,
+      "end_line": 168,
+      "excerpt": "      const scheme = await abortable(this.getScheme(origin), signal);\n      const requestOptions = { ...options, headers: new Headers(options.headers) };\n      if (scheme.beforeRequest) await abortable(Promise.resolve(scheme.beforeRequest(requestOptions, context)), signal);\n      signal.throwIfAborted();\n      const target = new URL(url.replace(/^\\//, ''), origin.baseURL.replace(/\\/?$/, '/')).href;\n      const payload = await transport(target, requestOptions, origin, signal);\n      const json = (requestOptions.responseType ?? 'json') === 'json';\n      const transformed = json\n        ? scheme.transform\n          ? await abortable(Promise.resolve(scheme.transform(payload, context)), signal)\n          : unwrapBusiness(payload, origin.successCode)"
+    },
+    "ae:ae/src/client/core/transport.ts:27-37": {
+      "repo": "ae",
+      "file": "ae/src/client/core/transport.ts",
+      "line": 27,
+      "end_line": 37,
+      "excerpt": "      const response = await ky(url, {\n        method,\n        headers,\n        signal,\n        timeout,\n        retry: 0,\n        throwHttpErrors: false,\n        ...(options.body !== undefined ? { body: options.body } : {}),\n        ...(options.json !== undefined ? { json: options.json } : {})\n      });\n      return await readResponse(response, method, options.responseType ?? 'json');"
+    }
+  }
+}

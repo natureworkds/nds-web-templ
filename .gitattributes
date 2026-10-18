@@ -2,3 +2,9 @@
 
 # Unified-diff context lines require their marker space; preserve patch checksums.
 patches/*.patch whitespace=-blank-at-eol
+
+# Preserve byte-identical Archify output and its verification hashes.
+docs/architecture/architecture.html whitespace=-blank-at-eol
+docs/architecture/startup.html whitespace=-blank-at-eol
+docs/architecture/plugin.html whitespace=-blank-at-eol
+docs/architecture/http.html whitespace=-blank-at-eol

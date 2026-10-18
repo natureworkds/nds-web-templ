@@ -4,6 +4,8 @@
 
 实际结果与未完成事项见 [执行记录](docs/verification/progress.md)，智能体先读 [AGENTS.md](AGENTS.md)。
 
+第一次接触工程，先看 [新手架构图解](docs/architecture/README.md)：四张交互图串起整体职责、启动顺序、插件接入与 HTTP 内部调用，并提供按需求找源码的导航。
+
 ## 本地开发
 
 固定 Node 22.22.2、pnpm 10.29.2、Quasar 2.35.0、app-vite 3.10.2；补丁随仓库维护，不能绕过锁文件或手改 node_modules。

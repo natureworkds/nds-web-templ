@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "checks": {
+    "distributionHashes": 4,
+    "localLinks": 24,
+    "portalViewports": [
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "cards": 4
+      },
+      {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "cards": 4
+      }
+    ],
+    "navigation": 4,
+    "pageErrors": []
+  },
+  "screenshots": "F:/frameupdate/.archify/architecture-nds-onboarding-20261018-144712/portal-review"
+}

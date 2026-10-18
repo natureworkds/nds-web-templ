@@ -178,6 +178,19 @@
           "evidence": "备份ACL同时对根和子文件使用inheritance:r及继承标志，子文件变为空ACL而不可读；恢复子项继承，仅根目录收紧为当前用户/System/Administrators，实际读取和全量复核通过。仅影响任务私有备份，不涉及原源或目标历史。"
         }
       ]
+    },
+    {
+      "id": "MEM-0015",
+      "fingerprint": "archify:sequence:legend-kind-mismatch",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-18",
+          "evidence": "Archify sequence 不接受 architecture 的节点图例键；本次尝试在 schema 阶段被拒，移除后四图 review-2 finalize 通过。以后先读取所选类型 schema；见 docs/architecture/evidence/review.md。"
+        }
+      ]
     }
   ]
 }

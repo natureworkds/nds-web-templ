@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "04 · 显式 HTTP 调用：从业务函数到结果与回收",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-nds-onboarding-20261018-144712/04-http/http.html",
+    "repository": {
+      "url": "https://github.com/natureworkds/nds-request-api-ae.git",
+      "revision": "0dfd442bc4a7672e2dffe4c5661f1ec1606b4f03",
+      "link_mode": "local-only"
+    }
+  },
+  "participants": [
+    {
+      "id": "consumer",
+      "type": "external",
+      "label": "业务调用方",
+      "sublabel": "按需发起请求",
+      "sources": [
+        {
+          "path": "ae/README.md",
+          "line": 7,
+          "end_line": 18
+        }
+      ]
+    },
+    {
+      "id": "facade",
+      "type": "backend",
+      "label": "HTTP 门面",
+      "sublabel": "http.get / createHttp",
+      "sources": [
+        {
+          "path": "ae/src/client/runtime.ts",
+          "line": 50,
+          "end_line": 64
+        },
+        {
+          "path": "ae/src/client/http.ts",
+          "line": 4,
+          "end_line": 25
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "NdsAPI",
+      "sublabel": "队列与可选策略",
+      "sources": [
+        {
+          "path": "ae/src/client/core/api.ts",
+          "line": 132,
+          "end_line": 190
+        },
+        {
+          "path": "ae/src/client/core/lifecycle.ts",
+          "line": 14,
+          "end_line": 43
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "type": "backend",
+      "label": "传输与解析",
+      "sublabel": "ky / Response",
+      "sources": [
+        {
+          "path": "ae/src/client/core/transport.ts",
+          "line": 6,
+          "end_line": 60
+        },
+        {
+          "path": "ae/src/client/core/response.ts",
+          "line": 3,
+          "end_line": 30
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "type": "external",
+      "label": "配置的服务端",
+      "sublabel": "URL 来自 origin",
+      "sources": [
+        {
+          "path": "ae/src/client/core/api.ts",
+          "line": 158,
+          "end_line": 168
+        },
+        {
+          "path": "ae/src/client/core/transport.ts",
+          "line": 27,
+          "end_line": 37
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 440,
+      "label": "显式请求 · 不是首页自动行为"
+    },
+    {
+      "from": 455,
+      "to": 640,
+      "label": "网络传输与解析"
+    },
+    {
+      "from": 660,
+      "to": 905,
+      "label": "转换 / 抛错 / finally 回收"
+    }
+  ],
+  "messages": [
+    {
+      "id": "get",
+      "from": "consumer",
+      "to": "facade",
+      "y": 170,
+      "label": "显式调用 http.get(url, options)"
+    },
+    {
+      "id": "dispatch",
+      "from": "facade",
+      "to": "api",
+      "y": 225,
+      "label": "处理 params / data / origin",
+      "note": "未 ready 的单例调用会直接报错；不会偷偷创建默认实例。"
+    },
+    {
+      "id": "queue",
+      "from": "api",
+      "to": "transport",
+      "y": 350,
+      "label": "获取队列槽位后发起传输",
+      "note": "等待并发槽 → 可选 beforeRequest → 拼接 baseURL；可取消。"
+    },
+    {
+      "id": "fetch",
+      "from": "transport",
+      "to": "remote",
+      "y": 485,
+      "label": "ky 执行网络请求",
+      "note": "只有允许的方法、瞬时错误与剩余预算同时满足，才退避重试。"
+    },
+    {
+      "id": "response",
+      "from": "remote",
+      "to": "transport",
+      "y": 590,
+      "label": "响应或网络异常",
+      "variant": "return"
+    },
+    {
+      "id": "decoded",
+      "from": "transport",
+      "to": "api",
+      "y": 685,
+      "label": "解析结果，或抛出传输错误",
+      "variant": "return",
+      "note": "非成功 HTTP 响应抛错；HEAD / 204 / 空体可返回 undefined。"
+    },
+    {
+      "id": "transform",
+      "from": "api",
+      "to": "facade",
+      "y": 785,
+      "label": "策略转换或默认业务解包",
+      "variant": "return",
+      "note": "非取消错误可交给宿主 onError；finally 释放槽位与活动登记。"
+    },
+    {
+      "id": "result",
+      "from": "facade",
+      "to": "consumer",
+      "y": 885,
+      "label": "Promise 返回结果或错误",
+      "variant": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "默认业务包规则",
+      "items": [
+        "有 rows 字段时保留整个分页包；否则按 data 解包。",
+        "code 不符合 successCode 时抛业务错误；自定义 transform 可替换默认转换。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "重试和取消不是一回事",
+      "items": [
+        "默认只对 GET / HEAD 最多重试两次；POST / 上传不默认重试。",
+        "调用方 signal 只取消对应请求；abort / cancelAllRequest 明确取消全部。"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "SSE / WebSocket 是另一条按需能力",
+      "items": [
+        "分别从 /sse、/ws 子路径创建资源池并显式 connect，不经过本图 HTTP 门面。",
+        "owner.destroy 回收登记资源；这里展示一次 HTTP 的控制顺序，不代表测得耗时。"
+      ]
+    }
+  ]
+}
