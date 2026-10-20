@@ -1,5 +1,10 @@
 # 当前实施状态
 
+## GitHub 连接恢复：2026-10-20
+
+- 用户确认网络恢复后，Git/HTTPS 直连仍重置或超时；只读检查发现 Windows 系统已启用 127.0.0.1:7890 代理。对 Git 单次指定 http.proxy 后，两个已授权远端的 ls-remote 均退出 0 且无 refs，确认当时为空仓库；前述网络阻塞解除。未改个人或 Git 全局代理设置。
+- 本轮按既有授权向明确目标上传 main/dev，不自动发布 npm、改变仓库可见性或推送继承的其他 refs。最新成果在 dev；Mac 克隆后切换 dev，并按 mac-handoff 清单另带原候选包。上传结果以实际 push 及远端完整 SHA 核对为准，登录成功不代替写入确认。
+
 ## GitHub 推送授权与网络阻塞：2026-10-20
 
 - 用户已明确提供 https://github.com/natureworkds/nds-web-templ.git 与 https://github.com/natureworkds/nds-request-api-ae，并完成 Git Credential Manager 设备授权。已授权向这两个目标推送本地 main/dev；同范围无需重复索取授权，不包含 npm 发布或改变仓库可见性。
