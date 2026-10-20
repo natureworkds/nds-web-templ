@@ -27,7 +27,7 @@
       "id": "MEM-0002",
       "fingerprint": "agent:read-path:guess-before-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 5,
+      "occurrences": 6,
       "status": "mitigated",
       "path": "errors/MEM-0002.md",
       "events": [
@@ -50,6 +50,10 @@
         {
           "date": "2026-10-16",
           "evidence": "history-cleanup documentation discovery: summary guessed AE docs/verification/progress.md; directory inventory showed status belongs to docs/tasks/current.md; no source edits or history effects"
+        },
+        {
+          "date": "2026-10-18",
+          "evidence": "补丁说明任务先猜测依赖 lib/templates/entry/client-entry.js 与分发 fixture 路径，实际 rg --files 确认 templates/entry/client-entry.js 及 scripts/distribution/fixture.mjs 后读取。本定位周期计一次，无依赖或补丁修改；继续执行前已恢复文件清单检索。"
         }
       ]
     },
@@ -180,6 +184,51 @@
       ]
     },
     {
+      "id": "MEM-0012",
+      "fingerprint": "verification:windows-temp:short-long-path-assertion",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-18",
+          "evidence": "默认 TEMP 的 ADMINI~1 与 realpath 返回的 Administrator 路径不同，生成器目标路径单测 3/4；仅将进程 TEMP/TMP 设为工作区路径后 4/4。默认路径断言仍未修复，产品源码未改。日志 environment-20261018/unrestricted/host-generator-tests.log 和 windows-generator-canonical-temp.log。"
+        }
+      ],
+      "resolution": {
+        "date": "2026-10-18",
+        "change": "生成器测试的预期目标基于 realpath(owned) 计算，接受 Windows 8.3 路径别名；生产目录校验不变",
+        "verification": "Windows 默认 TEMP 4/4；Linux node:22.22.2-bookworm-slim 只读挂载回归 4/4；目标文件格式、ESLint、治理通过",
+        "evidence": "verification/environment-20261018.md 的后续补验；本地 windows-generator-default-temp-fixed.log"
+      }
+    },
+    {
+      "id": "MEM-0013",
+      "fingerprint": "verification:powershell:script-cwd-relative-followup",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-18",
+          "evidence": "AE 测试脚本 Set-Location 后在同一 PowerShell 中相对调用宿主脚本失败；AE 已通过，宿主未被执行。改用绝对脚本路径后宿主实际运行，未把编排退出码冒充产品失败。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0014",
+      "fingerprint": "verification:codex-readonly-powershell:unicode-constrained-language",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-10-18",
+          "evidence": "独立 Codex 只读工具验证中 Windows 中文输出乱码，UTF8Encoding 构造器及 Console.OutputEncoding 设置受限语言/只读策略限制；同次验证经 UTF-8/转义输出恢复可读并完成，未改个人配置。原始非终止错误保留于 codex-root/module.jsonl，退出码0不等于每条命令无错误。"
+        }
+      ]
+    },
+    {
       "id": "MEM-0015",
       "fingerprint": "archify:sequence:legend-kind-mismatch",
       "causeStatus": "confirmed",
@@ -189,6 +238,19 @@
         {
           "date": "2026-10-18",
           "evidence": "Archify sequence 不接受 architecture 的节点图例键；本次尝试在 schema 阶段被拒，移除后四图 review-2 finalize 通过。以后先读取所选类型 schema；见 docs/architecture/evidence/review.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0016",
+      "fingerprint": "verification:sandbox-temp:git-config-write-denied",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-18",
+          "evidence": "目录约束任务中，完整治理测试的 Git init 在沙箱临时目录写 .git/config 被拒；同轮宿主 junction 测试也受限。批准沙箱外复验后治理9/9、宿主生成器5/5通过，未改测试预期。见 verification/directory-policy-20261018.md。同轮日志不重复计数。"
         }
       ]
     }

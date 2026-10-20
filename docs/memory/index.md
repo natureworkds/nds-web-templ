@@ -13,4 +13,10 @@ MEM-0009：Windows Python 读取 UTF-8 文档必须显式指定编码；单次�
 
 MEM-0010/0011：扫描正则必须匹配完整四段地址；Windows 私有备份只在根目录收紧权限，子项保留继承并实际验证可读。单次辅助错误均已纠正，见 error-index.json。
 
+MEM-0012：Windows TEMP 长短路径别名导致生成器测试断言失败；预期路径改用 realpath 后，Windows 默认 TEMP 与 Linux 均 4/4，已解决。MEM-0013：同一 PowerShell 进程调用的脚本改变当前目录，后续相对路径调用失败；已改用绝对脚本路径。见 error-index.json 和 verification/environment-20261018.md。
+
+MEM-0014：Codex Windows 只读会话的 UTF-8 输出与受限语言模式冲突；保留原编码错误，转义传输后完成读取，不把退出码 0 当作没有非终止错误。见 error-index.json 和 verification/native-tools-20261018.md。
+
 - MEM-0015：Archify sequence 不接受 architecture 的节点图例键；本次尝试在 schema 阶段被拒，移除后四图 review-2 finalize 通过。以后先读取所选类型 schema；见 docs/architecture/evidence/review.md。 同一轮修正不重复计数。
+
+- MEM-0016：目录治理回归的临时 Git 写入受沙箱限制；先区分权限失败，批准后完整重跑通过，不将它归为产品缺陷。见 verification/directory-policy-20261018.md。
