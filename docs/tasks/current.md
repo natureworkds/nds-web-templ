@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## GitHub 推送授权与网络阻塞：2026-10-20
+
+- 用户已明确提供 https://github.com/natureworkds/nds-web-templ.git 与 https://github.com/natureworkds/nds-request-api-ae，并完成 Git Credential Manager 设备授权。已授权向这两个目标推送本地 main/dev；同范围无需重复索取授权，不包含 npm 发布或改变仓库可见性。
+- 授权后远端只读查询出现 Connection was reset、Failed to connect to github.com:443；HTTP/1.1 有时限重试仍失败。设备登录进程退出码 0，但不能据此宣称远端有写权限、为空或已推送成功。本轮未执行 push，远端内容/默认分支/CI 状态未确认；网络根因未知，见 MEM-0017。
+- 接续：网络恢复后用本机 Credential Manager 单次命令助手重验 ls-remote，比较远端历史，再非强制推送 main/dev 并核对两端完整 SHA。当前默认助手为 helper-selector，可能阻塞于选择界面；可按已验证的单次参数使用 credential.helper 空值再设 manager，不修改全局配置。Mac 仍需另带迁移 zip。
+
 ## 分批本地提交：2026-10-20
 
 - 用户明确要求两个仓库分批本地提交，提供明确远端地址后再推送。本轮按目录治理/补丁接入、上游核验、跨平台与工具验证、范围及 Mac 交接四批整理；提交标识以 git log 为准，保留 dev 分支，不改 main 或远端配置。

@@ -257,6 +257,19 @@
           "evidence": "目录约束任务中，完整治理测试的 Git init 在沙箱临时目录写 .git/config 被拒；同轮宿主 junction 测试也受限。批准沙箱外复验后治理9/9、宿主生成器5/5通过，未改测试预期。见 verification/directory-policy-20261018.md。同轮日志不重复计数。"
         }
       ]
+    },
+    {
+      "id": "MEM-0017",
+      "fingerprint": "environment:github-https:reset-and-connect-timeout",
+      "causeStatus": "unknown",
+      "occurrences": 1,
+      "status": "investigating",
+      "events": [
+        {
+          "date": "2026-10-20",
+          "evidence": "用户已指定两仓远端并完成 GCM 设备登录（会话 34841 退出 0）。后续 ls-remote 查询返回 Connection was reset 或 github.com:443 连接超时，HTTP/1.1 重试亦失败（最终会话 84605/37633）。未执行 push；不将网络错误认定为权限拒绝，也不据登录成功宣称远端可写。本轮重试计同一事件，恢复后先只读核对远端再推送。"
+        }
+      ]
     }
   ]
 }
