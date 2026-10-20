@@ -1,5 +1,10 @@
 # 当前实施状态
 
+## GitHub 首次上传完成：2026-10-20
+
+- 两个明确目标的 main/dev 已非强制推送成功；重新 ls-remote 比对完整 SHA，一致。宿主首次核对点：main=e1aaedaacde809fa89d8846307deadb84b70ecb1，dev=c57b0a8c6d43df64e9b6f9588411f310b057c321；本记录随后形成新提交，最新 dev 以 Git 远端为准。两分支已跟踪 origin 对应分支，工作仍在 dev。
+- 这是 Git 迁移完成记录，不表示托管 CI、Mac 验收、用户验收、npm 首发或 OIDC 通过。Mac 使用 git clone --branch dev https://github.com/natureworkds/nds-web-templ.git，并取得另一仓库及私下迁移 zip 后按 mac-handoff 执行。下方未建仓/未推送文字属于历史快照。
+
 ## GitHub 连接恢复：2026-10-20
 
 - 用户确认网络恢复后，Git/HTTPS 直连仍重置或超时；只读检查发现 Windows 系统已启用 127.0.0.1:7890 代理。对 Git 单次指定 http.proxy 后，两个已授权远端的 ls-remote 均退出 0 且无 refs，确认当时为空仓库；前述网络阻塞解除。未改个人或 Git 全局代理设置。

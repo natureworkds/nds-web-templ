@@ -46,7 +46,7 @@ pnpm check:governance
 
 .env 仅承载资源 base、路由模式、标题和可选开发代理。public/config.js 承载部署 API 配置；校验失败显示独立错误界面并阻断请求初始化。已接入独立请求 AE，默认只完成初始化，不发业务/认证请求或自动连接 SSE/WS。当前 AE 使用内部测试 tarball，正式公开默认须替换为验证过的 registry 版本。生产 history 路由托管须配置 index.html fallback；hashed 资源与配置文件缓存策略分别验收。
 
-目标仓库为 natureworkds/nds-web-templ；当前只配置本地 origin，尚未创建/推送远端。使用 main/dev；先公开请求 AE，宿主 V1 稳定并完成公开内容审查后再公开。
+目标仓库为 natureworkds/nds-web-templ；2026-10-20 已上传 main/dev 并核对远端 SHA。最新成果在 dev，Mac 克隆时使用 --branch dev。公开节奏仍为先请求 AE、后稳定宿主；Git 上传不代表公开内容/用户/发行门禁完成。
 
 Windows 和本机 Linux 容器的独立请求 tarball、双库与生成器验收已通过；真实托管 CI、三工具完整场景、用户验收和公开/发布门禁尚未完成。继承历史已按 A 方案清理并保留作者和脉络，见 [历史清理记录](docs/verification/history-cleanup.md)；其他公开门禁仍待完成，当前不公开。
 
