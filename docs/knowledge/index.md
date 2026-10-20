@@ -1,5 +1,15 @@
 # 项目知识
 
+- [Mac 接续实施与验收](../tasks/mac-handoff.md)：换机前成果提交、仓库外 tarball 校验/恢复、Mac 待验项和 V1/V2 接续台账；候选供给/依赖/工作流变化时更新。
+
+- [V1 / V2 范围与实施状态](../development/v1-v2-scope-and-status.md)：2026-10-20 汇总已确定范围、主要本地验收、未闭合交付项和 V2 路线；范围/依赖/证据或发布状态变化时更新，不把 Pont 候选和未来工具链升级算作已批准任务。
+
+- [app-vite 上游修复核验](../verification/app-vite-upstream-20261018.md)：截至本次官方最新 3.10.3 尚未修复扩展 Windows 路径，发布源码与受控复现已核对；新版本发布后重验，不能据此撤补丁。
+
+- [Quasar 路径补丁与安装链](../../patches/README.md)：修复对象、Windows 原因、自动应用、生成器继承与升级撤除；固定版本或 pnpm 改变后重验。
+
+- [工程目录与业务扩展约定](../development/directory-guide.md)：完整目录职责、业务域扩展点和机器检查边界；目录、依赖方向或生成器变化时复查。
+
 - [新手架构与调用图解](../architecture/README.md)：宿主与请求扩展的职责、启动与初始化边界；含源码基线、交互图和维护方法，入口/协议变化时重验。
 
 - [Quasar CLI 迁移实测](quasar-migration.md)：固定版本的入口、类型、路由与 Options API 前提；升级后重验。

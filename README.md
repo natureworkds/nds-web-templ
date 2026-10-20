@@ -4,11 +4,21 @@
 
 实际结果与未完成事项见 [执行记录](docs/verification/progress.md)，智能体先读 [AGENTS.md](AGENTS.md)。
 
+阶段范围、已完成内容与剩余交付门禁见 [V1 / V2 范围与实施状态](docs/development/v1-v2-scope-and-status.md)；V1 核心实现及主要本地验收已完成，完整交付/公开发行与 V2 实施仍待推进。
+
+换机继续工作先看 [Mac 接续实施与验收清单](docs/tasks/mac-handoff.md)：包含成果提交/迁移、仓库外候选包恢复、Mac 命令、待办和真实 CI/发行前提。仅克隆仓库不能恢复当前外部 tarball。
+
 第一次接触工程，先看 [新手架构图解](docs/architecture/README.md)：四张交互图串起整体职责、启动顺序、插件接入与 HTTP 内部调用，并提供按需求找源码的导航。
+
+开始写业务前阅读 [本仓库目录与业务编码要求](docs/development/directory-guide.md)：独立说明目录作用、pages/features 分工、类型、组件、状态与请求编码要求；新增一级目录须登记职责并通过治理检查。
+
+2026-10-18 补验：现有 Docker Desktop/WSL2 已完成 Linux 双工程、双 UI、生成器及同包分发验收；Windows 默认临时目录断言已修复，OpenCode 只读根/模块会话已测试。三工具完整情景、真实托管 CI 和公开发布仍未完成，工具最新结果见 [本轮记录](docs/verification/environment-20261018.md)。
 
 ## 本地开发
 
 固定 Node 22.22.2、pnpm 10.29.2、Quasar 2.35.0、app-vite 3.10.2；补丁随仓库维护，不能绕过锁文件或手改 node_modules。
+
+补丁的用途、安装注入方式、确认生效与升级处理见 [patches 说明](patches/README.md)。正常 frozen 安装会使用仓库登记的补丁，不需手工打补丁。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -38,7 +48,7 @@ pnpm check:governance
 
 目标仓库为 natureworkds/nds-web-templ；当前只配置本地 origin，尚未创建/推送远端。使用 main/dev；先公开请求 AE，宿主 V1 稳定并完成公开内容审查后再公开。
 
-Windows 独立请求 tarball、双库与生成器验收已通过；Linux、真实托管 CI、三工具原生加载、用户验收和公开/发布门禁尚未完成。继承历史已按 A 方案清理并保留作者和脉络，见 [历史清理记录](docs/verification/history-cleanup.md)；其他公开门禁仍待完成，当前不公开。
+Windows 和本机 Linux 容器的独立请求 tarball、双库与生成器验收已通过；真实托管 CI、三工具完整场景、用户验收和公开/发布门禁尚未完成。继承历史已按 A 方案清理并保留作者和脉络，见 [历史清理记录](docs/verification/history-cleanup.md)；其他公开门禁仍待完成，当前不公开。
 
 ## 来源与许可证
 
