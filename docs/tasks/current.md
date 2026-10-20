@@ -1,5 +1,10 @@
 # 当前实施状态
 
+## 提交署名更正：2026-10-20
+
+- 用户要求本次实施以 natureworkds 名义提交，并明确邮箱 natureworkds@gmail.com。两仓各 12 个旧实施提交已更正作者/提交者，本仓保留全部上游提交及作者；说明、时间、源码树不变。当前两仓本地 Git 身份已设置，Mac 克隆后需再设置，要求已写入 AGENTS.md。
+- 本次变更涉及已推送历史，按备份和旧远端 SHA 校验后用 --force-with-lease 同步；旧验证记录 SHA 通过 [署名映射](../verification/author-attribution-20261020.md) 查找。后文首次上传检查点均属更正前历史，本轮不重跑产品验收。
+
 ## GitHub 首次上传完成：2026-10-20
 
 - 两个明确目标的 main/dev 已非强制推送成功；重新 ls-remote 比对完整 SHA，一致。宿主首次核对点：main=e1aaedaacde809fa89d8846307deadb84b70ecb1，dev=c57b0a8c6d43df64e9b6f9588411f310b057c321；本记录随后形成新提交，最新 dev 以 Git 远端为准。两分支已跟踪 origin 对应分支，工作仍在 dev。

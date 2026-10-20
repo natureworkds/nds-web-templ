@@ -47,6 +47,16 @@ Mac 重新安装 node_modules，不复制 Windows 的 node_modules、.quasar、d
 
 ## 3. Mac 上的操作顺序
 
+进入本仓克隆目录后，提交前先执行以下本地配置；GitHub 克隆不会携带 Windows 的 .git/config。用户已指定本仓署名，生成的新业务工程可采用其自己的身份，不修改全局配置：
+
+```sh
+git config --local user.name natureworkds
+git config --local user.email natureworkds@gmail.com
+git var GIT_AUTHOR_IDENT
+```
+
+预期显示 natureworkds <natureworkds@gmail.com>。2026-10-20 历史署名更正已改变实施提交 SHA，旧记录按 [映射](../verification/author-attribution-20261020.md) 查找，不要把改写前 dev 合回新分支。
+
 前提：本机可用 Node 22.22.2、pnpm 10.29.2、Git 和本机 Chrome，联网可访问依赖源。先核对 node --version、pnpm --version、uname -m，记录 macOS 版本和 arm64/x86_64；本页不假设工具已安装，不使用 latest 升级代替恢复。浏览器任务串行运行，9527、9530、9531 不被其他服务占用。
 
 在 nds-web-templ 根目录依次执行；任何一步失败先保存完整日志及退出码，定位后再继续依赖它的步骤：

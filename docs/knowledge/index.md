@@ -1,5 +1,7 @@
 # 项目知识
 
+- [提交署名与旧、新 SHA 映射](../verification/author-attribution-20261020.md)：用户指定 natureworkds 身份、原内容不变及 Mac 本地配置要求；历史改写后按映射引用旧验收记录。
+
 - [Mac 接续实施与验收](../tasks/mac-handoff.md)：换机前成果提交、仓库外 tarball 校验/恢复、Mac 待验项和 V1/V2 接续台账；候选供给/依赖/工作流变化时更新。
 
 - [V1 / V2 范围与实施状态](../development/v1-v2-scope-and-status.md)：2026-10-20 汇总已确定范围、主要本地验收、未闭合交付项和 V2 路线；范围/依赖/证据或发布状态变化时更新，不把 Pont 候选和未来工具链升级算作已批准任务。
