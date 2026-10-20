@@ -43,11 +43,25 @@ function envValue(source, key, value) {
     ? source.replace(new RegExp('^' + key + '=.*$', 'm'), () => line)
     : source.trimEnd() + '\n' + line + '\n';
 }
+function generatedPatchGuide(text) {
+  const start = text.indexOf('### 新业务工程怎样继承');
+  const installation = text.indexOf('## 4. 日常安装与只读确认');
+  const verification = text.indexOf('## 7. 本次核验与证据边界');
+  if (start < 0 || installation <= start || verification <= installation)
+    throw new Error('Patch guide sections changed; review generated-project documentation');
+  return (
+    text.slice(0, start) +
+    '### 本工程怎样取得补丁\n\n本工程由模板复制了 patches、pnpm-workspace.yaml 与锁文件；补丁由本工程自己的 pnpm 安装应用，不读取模板仓库路径。未执行实际安装时，不能声称补丁已验证。\n\n' +
+    text.slice(installation, verification) +
+    '## 7. 本工程验证状态\n\n本说明介绍随模板提供的修复机制，不继承模板仓库的安装、构建或平台验收结论。请在本工程执行第 4 节的安装、只读核对与 prepare/build，再记录自己的验证环境与结果。\n'
+  );
+}
 export async function applyOverlay(source, options) {
   const target = options.target;
   for (const stale of ['postcss.config.js', 'env.d.ts']) await rm(path.join(target, stale), { force: true });
   const filter = file =>
     file !== path.join(source, 'tests/generator.test.mjs') &&
+    file !== path.join(source, 'tests/directory-overlay.test.mjs') &&
     file !== path.join(source, 'scripts/verify-generator.mjs') &&
     !['run-generator-ci.mjs', 'prepare-ci-candidate.mjs', 'build-ci-candidate.mjs'].some(
       name => file === path.join(source, 'scripts', name)
@@ -65,6 +79,11 @@ export async function applyOverlay(source, options) {
   for (const file of files) {
     if (await exists(path.join(source, file))) await cp(path.join(source, file), path.join(target, file));
   }
+  await write(
+    target,
+    'patches/README.md',
+    generatedPatchGuide(await readFile(path.join(source, 'patches/README.md'), 'utf8'))
+  );
   const packageFile = path.join(target, 'package.json');
   const pkg = JSON.parse(await readFile(packageFile, 'utf8'));
   const originalAuthor = pkg.author;
@@ -114,6 +133,7 @@ export async function applyOverlay(source, options) {
   await write(target, '.node-version', '22.22.2\n');
   for (const file of [
     'docs/development/v1-handbook.md',
+    'docs/development/directory-guide.md',
     'docs/verification/ui-usage.json',
     'docs/verification/upstream.json'
   ]) {
@@ -182,5 +202,10 @@ export async function applyOverlay(source, options) {
     target,
     'README.md',
     `# ${options.product}\n\n${options.description}\n\n由固定 create-quasar 5.0.32 和 NDS overlay 生成。Node 22.22.2、pnpm 10.29.2，app-vite 3.10.2 + 补丁。\n\n${options.aeTarball ? '**内部 tarball 测试模式**：vendor 包不会自动提交。公开前须切换为已验证 registry 版本并重新生成锁文件、完整验收。\n\n' : ''}\`\`\`sh\npnpm install${options.install ? ' --frozen-lockfile' : ''}\npnpm dev\npnpm typecheck\npnpm build\npnpm test:governance\npnpm check:governance\n\`\`\`\n\n默认 UI：${options.ui}；部署 base：${options.base}。浏览器验收先准备 Chrome，再运行 pnpm test:ui:naive / pnpm test:ui:antd。\n\npublic/config.js 为 API 运行时配置；加载/校验失败阻断请求初始化，无业务/认证默认请求。资源 base、路由模式和 UI 库为构建配置。history 模式配置服务器 fallback；config.js 使用重新校验/禁缓存，hash 静态资源可长期缓存。\n\n项目规则见 AGENTS.md；memory/knowledge/task 索引为新工程空白记录。\n\n继承 RuoYi-Plus-Soybean/Soybean Admin 的 MIT 代码，保留 LICENSE 和 package contributors；NDS 为框架改造来源。参考仓库 https://github.com/m-xlsea/ruoyi-plus-soybean 和 https://github.com/natureworkds/nds-web-templ 。\n`
+  );
+  await writeFile(
+    path.join(target, 'README.md'),
+    (await readFile(path.join(target, 'README.md'), 'utf8')) +
+      '\n开发前先读 [工程目录与业务扩展约定](docs/development/directory-guide.md)，按 pages/features 组织新业务；新增一级目录须登记职责。\n'
   );
 }

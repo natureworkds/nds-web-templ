@@ -1,5 +1,7 @@
 # V1 基座开发手册
 
+首次开发先读 [工程目录与业务扩展约定](directory-guide.md)，按 pages 路由入口与 features 业务域组织新功能；不平行创建职责重叠的源码入口。
+
 ## 启动与边界
 
 Node 22.22.2、pnpm 10.29.2。根目录执行 pnpm install --frozen-lockfile、pnpm dev、pnpm typecheck、pnpm lint、pnpm build。双库分别 pnpm test:ui:naive / pnpm test:ui:antd；Chrome 本地验证，CI 配置使用安装的 Chromium，尚未执行托管 CI。
@@ -32,6 +34,8 @@ public/config.js 的 **NDS_CFG** 只承载可序列化 API origin、超时、并
 单请求传 AbortSignal；abort 是实例全量取消，destroy 幂等释放 HTTP/SSE/WS。宿主 request-init 接 app.onUnmount 与 HMR dispose；页面自己创建的实例也必须登记释放。config.js/index.html 重新校验/禁缓存，hash 资源可长期缓存；生产测量脚本实际验证版本通知和异步路由。
 
 ## 工具链、升级和回退
+
+补丁文件、pnpm 登记、锁文件、实际生效检查和撤除条件详见 [补丁目录说明](../../patches/README.md)。
 
 app-vite 固定 3.10.2，patches 与 patchedDependencies 配套；新装必须实际应用 Windows boot 路径补丁。补丁失配就停止安装，不修改 node_modules 绕过，不直接放宽到最新版本。Linux/三方干净宿主和同 tarball 也需复验；撤除补丁须有上游修复证据及 Windows/Linux 双库验证。
 

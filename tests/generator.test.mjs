@@ -36,7 +36,7 @@ test('生成器区分构建 UI/base、元数据和显式内部 tarball', () => {
 });
 
 import { verifyTarget } from '../tools/create/target.mjs';
-import { mkdtemp, mkdir, writeFile, symlink, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, symlink, rm, realpath } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 test('输出目录拒绝源树、非空目录、文件及通往源树的目录链接', async () => {
@@ -56,7 +56,9 @@ test('输出目录拒绝源树、非空目录、文件及通往源树的目录�
     await symlink(source, link, process.platform === 'win32' ? 'junction' : 'dir');
     await assert.rejects(verifyTarget(link, source));
     await assert.rejects(verifyTarget(path.join(link, 'nested'), source));
-    assert.equal(await verifyTarget(path.join(owned, 'new', 'app'), source), path.join(owned, 'new', 'app'));
+    // Windows TEMP may use an 8.3 alias while verifyTarget returns the canonical path.
+    const canonicalOwned = await realpath(owned);
+    assert.equal(await verifyTarget(path.join(owned, 'new', 'app'), source), path.join(canonicalOwned, 'new', 'app'));
   } finally {
     await rm(owned, { recursive: true, force: true });
   }
