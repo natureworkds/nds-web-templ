@@ -33,6 +33,10 @@ export default defineBoot(async ({ app }) => {
       }
     });
     app.provide('nds-request', instance);
+    if (import.meta.env.DEV) {
+      const { createRuoyiLocalApi } = await import('../pages/home/api');
+      app.provide('ruoyi-local-api', createRuoyiLocalApi(instance, { origin: 'ruoyi-local' }));
+    }
     app.onUnmount(destroyNdsRequest);
     if (import.meta.hot) import.meta.hot.dispose(destroyNdsRequest);
   } catch (error) {

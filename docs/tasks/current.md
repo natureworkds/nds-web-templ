@@ -1,5 +1,12 @@
 # 当前实施状态
 
+## Node 22.22.2 / pnpm 10.29.2 复验：2026-10-21
+
+- 使用 NVS 并列安装 Node 22.22.2，Corepack 提供仓库固定 pnpm 10.29.2；默认 Node 25 未修改。
+- 类型检查、lint（0 错误、7 条 warning）、治理测试 9/9、治理硬门禁、原语测试 2/2、生成器测试 5/5、Naive/Ant 浏览器测试各 8/8、Naive/Ant 构建和 `test:generator:ci` 均通过。生成工程验证包含安装、类型、治理、构建、双 UI 浏览器与生产测量。
+- 首轮 Naive 浏览器测试发现首页重新挂载时重复创建同一 generated client，AE 正确拒绝重复 operationId。已将客户端创建移至 request-init boot 并由首页注入复用；修复后两个 UI 浏览器套件均通过。UI 测试使用 9532/9533，保留原有 9527 开发服务。
+- 全仓 `pnpm fmt:check` 通过；为达到格式检查要求，对生成的 `src/pages/home/api.ts` 运行格式化。
+
 ## request-api-ae / RuoYi OpenAPI 联调：2026-10-20
 
 - 已在 `dev` 工作树接入 AE 生成 client 验证面板，仅开发模式显示；业务调用使用生成的 `getCode()` 与 `getInfo_6()`，不手写 URL 或 method。

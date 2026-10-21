@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { inject, ref } from 'vue';
 import { $t } from '@/locales';
-import type { NdsAPI } from 'quasar-app-extension-nds-request-api';
-import { createRuoyiLocalApi } from './api';
+import type { createRuoyiLocalApi } from './api';
 defineOptions({ name: 'Home' });
 const isDev = import.meta.env.DEV;
-const request = inject<NdsAPI>('nds-request');
-const ruoyi = request ? createRuoyiLocalApi(request, { origin: 'ruoyi-local' }) : undefined;
+const ruoyi = inject<ReturnType<typeof createRuoyiLocalApi>>('ruoyi-local-api');
 const token = ref(localStorage.getItem('ruoyi-token') ?? '');
 const output = ref('尚未发起请求');
 function saveToken(): void {
