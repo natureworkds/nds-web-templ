@@ -1,5 +1,7 @@
 # 项目知识
 
+- [macOS 接续初验（2026-10-20）](../verification/macos-20261020.md)：记录宿主双 UI 浏览器/构建结果、新 AE 候选 SHA 与未完成的固定工具链/原包验收。
+
 - [提交署名与旧、新 SHA 映射](../verification/author-attribution-20261020.md)：用户指定 natureworkds 身份、原内容不变及 Mac 本地配置要求；历史改写后按映射引用旧验收记录。
 
 - [Mac 接续实施与验收](../tasks/mac-handoff.md)：换机前成果提交、仓库外 tarball 校验/恢复、Mac 待验项和 V1/V2 接续台账；候选供给/依赖/工作流变化时更新。

@@ -1,5 +1,17 @@
 # 当前实施状态
 
+## request-api-ae / RuoYi OpenAPI 联调：2026-10-20
+
+- 已在 `dev` 工作树接入 AE 生成 client 验证面板，仅开发模式显示；业务调用使用生成的 `getCode()` 与 `getInfo_6()`，不手写 URL 或 method。
+- `nds-api.config.json` 指向本机 RuoYi `/v3/api-docs`，AE CLI 拉取/校验/快照/diff/generate 后产出 `src/pages/home/api.ts`；`.nds-api/` 快照目录已忽略。真实规格只作本机快照，不入 Git。
+- 开发模式下增加 `ruoyi-local` origin；宿主 provider 每次请求从 localStorage 读取 `ruoyi-token` 并注入 `Authorization`。验证码显式匿名调用成功；用户信息无 token 和临时无效 token 均返回业务 401，AE 将错误传给 UI。没有有效 token，不宣称认证成功。
+- 本轮浏览器验证了 CORS、生成调用和 401 错误展示；templ production build/typecheck 与目录/治理检查通过。AE runtime 22/22、OpenAPI CLI 2/2；部署时需使用真实数据源、origin 和宿主认证实现。
+
+## macOS 接续初验：2026-10-20
+
+- `dev` 分支已在 Mac 完成本地格式/类型/lint/治理检查、Naive 与 Ant 浏览器验收、原语/生成器单测及双 UI 构建；分支提交 `fcd3f7fae52d4b7e1531b2cf1e3fac0ef6471af7`。宿主运行于 `http://127.0.0.1:9527/`，详细证据见 [macOS 初验](../verification/macos-20261020.md)。
+- 原 tarball 未找到，为继续启动而更新本地依赖与锁文件使用新生成的 AE 候选。新旧 SHA 不同；生成器集成因本机 Node 版本不符合严格守卫未通过，T-01 仍待补齐。
+
 ## 提交署名更正：2026-10-20
 
 - 用户要求本次实施以 natureworkds 名义提交，并明确邮箱 natureworkds@gmail.com。两仓各 12 个旧实施提交已更正作者/提交者，本仓保留全部上游提交及作者；说明、时间、源码树不变。当前两仓本地 Git 身份已设置，Mac 克隆后需再设置，要求已写入 AGENTS.md。

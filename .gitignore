@@ -40,5 +40,6 @@ src-tauri/target
 
 .quasar/
 .workbuddy/
+.nds-api/
 playwright-report/
 test-results/

@@ -11,6 +11,7 @@
       ".claude": "继承的工具配置，不放产品源码",
       ".vscode": "共享编辑器配置",
       ".workbuddy": "本地临时执行资料，不放产品源码",
+      ".nds-api": "本地 OpenAPI 快照与差异基线，不提交源规范或凭据",
       ".quasar": "Quasar 自动生成目录",
       "node_modules": "安装的依赖",
       "dist": "构建产物",

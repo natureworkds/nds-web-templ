@@ -1,0 +1,9 @@
+{
+  "source": {
+    "id": "ruoyi-local",
+    "kind": "url",
+    "location": "http://127.0.0.1:8080/v3/api-docs"
+  },
+  "includeOperationIds": ["getCode", "getInfo_6", "list_4", "download_1"],
+  "output": "src/pages/home"
+}
