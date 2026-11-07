@@ -26,6 +26,11 @@ const sanitize = value =>
     .split('\n')
     .map(line => line.trimEnd())
     .join('\n');
+assert.deepEqual(
+  (await json(path.join(root, 'nds-api.config.json'))).sources.map(source => source.id),
+  ['demo'],
+  'Historical fixture-only evidence is frozen at templ@3bef4948; use the live RuoYi collector for this tree.'
+);
 const artifact = 'vendor/nds-request-api-3.0.0-alpha.6.tgz';
 const sha256 = await hash(path.join(root, artifact));
 assert.equal(sha256, '26d7861cb78def5676684376d1c08836cfad3fd95b91fe462ca404badd384d97');

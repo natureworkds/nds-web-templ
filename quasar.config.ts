@@ -15,6 +15,12 @@ export default defineConfig(ctx => {
     if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password)
       throw new Error('NDS_DEMO_PROXY_TARGET must be an HTTP(S) URL without credentials');
   }
+  const ruoyiTarget = process.env.NDS_RUOYI_PROXY_TARGET;
+  if (ruoyiTarget) {
+    const url = new URL(ruoyiTarget);
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password)
+      throw new Error('NDS_RUOYI_PROXY_TARGET must be HTTP(S) without credentials');
+  }
   return {
     boot: [
       'runtime-config',
@@ -61,7 +67,13 @@ export default defineConfig(ctx => {
       port: Number(process.env.NDS_DEV_PORT || 9527),
       open: false,
       host: '127.0.0.1',
-      proxy: demoTarget ? { '/api/': { target: demoTarget, changeOrigin: true } } : createViteProxy(viteEnv, ctx.dev)
+      proxy: {
+        ...createViteProxy(viteEnv, ctx.dev),
+        ...(demoTarget ? { '/api/': { target: demoTarget, changeOrigin: true } } : {}),
+        ...(ruoyiTarget
+          ? { '/ruoyi/': { target: ruoyiTarget, changeOrigin: true, rewrite: path => path.replace(/^\/ruoyi/u, '') } }
+          : {})
+      }
     },
     framework: { plugins: [] },
     animations: []

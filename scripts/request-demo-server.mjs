@@ -14,6 +14,12 @@ const ui = option('ui', 'protocol');
 const staticRoot = option('static') ? path.resolve(option('static')) : undefined;
 const log = path.resolve(option('log', '.workbuddy/dev15/protocol-' + ui + '.json'));
 const records = [];
+const ruoyi = option('ruoyi-target');
+if (ruoyi) {
+  const url = new URL(ruoyi);
+  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash)
+    throw new Error('Invalid explicit RuoYi proxy target');
+}
 const mime = {
   '.html': 'text/html',
   '.js': 'text/javascript',
@@ -31,6 +37,49 @@ const persist = async () => {
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://127.0.0.1');
+    if (url.pathname.startsWith('/ruoyi/')) {
+      if (!ruoyi) {
+        res.writeHead(503);
+        res.end('Explicit RuoYi target required');
+        return;
+      }
+      if (req.method !== 'GET') {
+        res.writeHead(405);
+        res.end();
+        return;
+      }
+      const upstream = new URL(url.pathname.slice('/ruoyi'.length) + url.search, ruoyi);
+      const response = await fetch(upstream, {
+        redirect: 'manual',
+        signal: AbortSignal.timeout(15000),
+        headers: {
+          accept: 'application/json',
+          ...(req.headers.authorization ? { authorization: req.headers.authorization } : {})
+        }
+      });
+      const body = Buffer.from(await response.arrayBuffer());
+      let code;
+      try {
+        code = JSON.parse(body.toString()).code;
+      } catch {
+        /* Non-JSON is forwarded unchanged. */
+      }
+      records.push({
+        method: req.method,
+        path: url.pathname,
+        upstreamPath: upstream.pathname,
+        authorizationPresent: Boolean(req.headers.authorization),
+        status: response.status,
+        businessCode: code
+      });
+      res.writeHead(response.status, {
+        'content-type': response.headers.get('content-type') ?? 'application/octet-stream',
+        'x-ruoyi-live-proxy': 'forwarded'
+      });
+      res.end(body);
+      await persist();
+      return;
+    }
     if (url.pathname.startsWith('/api/')) {
       const record = {
         method: req.method,

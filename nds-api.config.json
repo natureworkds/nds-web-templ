@@ -9,6 +9,31 @@
         "path": "config/request-demo.openapi.json"
       },
       "output": "src/api/demo"
+    },
+    {
+      "id": "ruoyi",
+      "origin": "ruoyi",
+      "output": "src/api/ruoyi",
+      "spec": {
+        "type": "url",
+        "url": "http://127.0.0.1:8080/v3/api-docs"
+      },
+      "include": {
+        "operationIds": ["getCode", "getInfo_6"]
+      },
+      "grouping": {
+        "by": "single"
+      },
+      "operationAliases": {
+        "GET /auth/code": "getCaptcha",
+        "GET /system/user/getInfo": "getCurrentUser"
+      },
+      "operationPolicy": {
+        "GET /auth/code": {
+          "auth": "none",
+          "reason": "2026-11-07 real service verified public captcha; upstream spec has no security declaration."
+        }
+      }
     }
   ]
 }

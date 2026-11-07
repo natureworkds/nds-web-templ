@@ -14,7 +14,10 @@
     "src/api/index.ts",
     "src/api/demo/demo.ts",
     "src/api/demo/index.ts",
-    "src/api/demo/mutator.ts"
+    "src/api/demo/mutator.ts",
+    "src/api/ruoyi/index.ts",
+    "src/api/ruoyi/mutator.ts",
+    "src/api/ruoyi/ruoyi.ts"
   ],
   "generator": "build/plugins/router.ts + unplugin-vue-components + pnpm exec nds-api apply/generate"
 }

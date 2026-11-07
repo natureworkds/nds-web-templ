@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "phase": "verified-local",
+  "date": "2026-11-07",
+  "templBase": "3bef4948afa35a732a42f24571908e8612fa39e7",
+  "aeImplementation": "759c79c",
+  "node": "v22.22.2",
+  "pnpm": "10.29.2",
+  "platform": "darwin",
+  "arch": "arm64",
+  "artifact": {
+    "file": "vendor/nds-request-api-3.0.0-alpha.6.tgz",
+    "version": "3.0.0-alpha.6",
+    "sha256": "26d7861cb78def5676684376d1c08836cfad3fd95b91fe462ca404badd384d97"
+  },
+  "spec": {
+    "url": "http://127.0.0.1:8080/v3/api-docs",
+    "openapi": "3.1.0",
+    "rawSha256": "d19871a0752b1d97d9b1444d813c7fd89d64375252b0e7201ca576c2a6a158de",
+    "paths": 288,
+    "generatedOperations": [
+      "getCode",
+      "getInfo_6"
+    ]
+  },
+  "observations": {
+    "naive": {
+      "cases": {
+        "missing": {
+          "ui": "naive",
+          "result": {
+            "mode": "missing",
+            "name": "ApiAuthError",
+            "kind": "auth",
+            "errorCode": "AUTH_CREDENTIAL_MISSING",
+            "message": "ApiAuthError: AUTH_CREDENTIAL_MISSING",
+            "requestId": "req-9240d8d2-f297-4a49-89b1-03dfb2cc6c9f",
+            "operation": "getCurrentUser",
+            "method": "GET",
+            "path": "/system/user/getInfo"
+          },
+          "url": "http://127.0.0.1:65306/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "captcha": {
+          "ui": "naive",
+          "result": {
+            "mode": "captcha",
+            "status": 200,
+            "code": 200,
+            "captchaEnabled": true,
+            "hasUuid": true,
+            "imageLength": 4976
+          },
+          "url": "http://127.0.0.1:65306/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "raw": {
+          "ui": "naive",
+          "result": {
+            "mode": "raw",
+            "status": 200,
+            "code": 401,
+            "message": "登录状态异常，请重新登录"
+          },
+          "url": "http://127.0.0.1:65306/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "policy": {
+          "ui": "naive",
+          "result": {
+            "mode": "policy",
+            "name": "ApiAuthError",
+            "kind": "auth",
+            "errorCode": "AUTH_REJECTED",
+            "message": "ApiAuthError: AUTH_REJECTED",
+            "status": 200,
+            "requestId": "req-5663225c-f924-4c59-bc2a-0b53dead1d10",
+            "operation": "getCurrentUser",
+            "method": "GET",
+            "path": "/system/user/getInfo",
+            "code": 401
+          },
+          "url": "http://127.0.0.1:65306/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        }
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/ruoyi/auth/code",
+          "upstreamPath": "/auth/code",
+          "authorizationPresent": false,
+          "status": 200,
+          "businessCode": 200
+        },
+        {
+          "method": "GET",
+          "path": "/ruoyi/system/user/getInfo",
+          "upstreamPath": "/system/user/getInfo",
+          "authorizationPresent": false,
+          "status": 200,
+          "businessCode": 401
+        },
+        {
+          "method": "GET",
+          "path": "/ruoyi/system/user/getInfo",
+          "upstreamPath": "/system/user/getInfo",
+          "authorizationPresent": false,
+          "status": 200,
+          "businessCode": 401
+        }
+      ],
+      "console": "### Result\nTotal messages: 0 (Errors: 0, Warnings: 0)\n\n"
+    },
+    "antd": {
+      "cases": {
+        "missing": {
+          "ui": "antd",
+          "result": {
+            "mode": "missing",
+            "name": "ApiAuthError",
+            "kind": "auth",
+            "errorCode": "AUTH_CREDENTIAL_MISSING",
+            "message": "ApiAuthError: AUTH_CREDENTIAL_MISSING",
+            "requestId": "req-7dd18561-0210-48cb-935f-4af1ca2e25a7",
+            "operation": "getCurrentUser",
+            "method": "GET",
+            "path": "/system/user/getInfo"
+          },
+          "url": "http://127.0.0.1:65304/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "captcha": {
+          "ui": "antd",
+          "result": {
+            "mode": "captcha",
+            "status": 200,
+            "code": 200,
+            "captchaEnabled": true,
+            "hasUuid": true,
+            "imageLength": 5496
+          },
+          "url": "http://127.0.0.1:65304/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "raw": {
+          "ui": "antd",
+          "result": {
+            "mode": "raw",
+            "status": 200,
+            "code": 401,
+            "message": "登录状态异常，请重新登录"
+          },
+          "url": "http://127.0.0.1:65304/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "policy": {
+          "ui": "antd",
+          "result": {
+            "mode": "policy",
+            "name": "ApiAuthError",
+            "kind": "auth",
+            "errorCode": "AUTH_REJECTED",
+            "message": "ApiAuthError: AUTH_REJECTED",
+            "status": 200,
+            "requestId": "req-e916cf1a-834a-43a8-91f9-298bae51724a",
+            "operation": "getCurrentUser",
+            "method": "GET",
+            "path": "/system/user/getInfo",
+            "code": 401
+          },
+          "url": "http://127.0.0.1:65304/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        }
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/ruoyi/auth/code",
+          "upstreamPath": "/auth/code",
+          "authorizationPresent": false,
+          "status": 200,
+          "businessCode": 200
+        },
+        {
+          "method": "GET",
+          "path": "/ruoyi/system/user/getInfo",
+          "upstreamPath": "/system/user/getInfo",
+          "authorizationPresent": false,
+          "status": 200,
+          "businessCode": 401
+        },
+        {
+          "method": "GET",
+          "path": "/ruoyi/system/user/getInfo",
+          "upstreamPath": "/system/user/getInfo",
+          "authorizationPresent": false,
+          "status": 200,
+          "businessCode": 401
+        }
+      ],
+      "console": "### Result\nTotal messages: 0 (Errors: 0, Warnings: 0)\n\n"
+    },
+    "dev": {
+      "cases": {
+        "missing": {
+          "ui": "naive",
+          "result": {
+            "mode": "missing",
+            "name": "ApiAuthError",
+            "kind": "auth",
+            "errorCode": "AUTH_CREDENTIAL_MISSING",
+            "message": "ApiAuthError: AUTH_CREDENTIAL_MISSING",
+            "requestId": "req-8e7a142f-0d3c-40b6-938b-84d6d9c41ce2",
+            "operation": "getCurrentUser",
+            "method": "GET",
+            "path": "/system/user/getInfo"
+          },
+          "url": "http://127.0.0.1:9532/home",
+          "requests": 0
+        },
+        "captcha": {
+          "ui": "naive",
+          "result": {
+            "mode": "captcha",
+            "status": 200,
+            "code": 200,
+            "captchaEnabled": true,
+            "hasUuid": true,
+            "imageLength": 4084
+          },
+          "url": "http://127.0.0.1:9532/home",
+          "requests": 1
+        },
+        "raw": {
+          "ui": "naive",
+          "result": {
+            "mode": "raw",
+            "status": 200,
+            "code": 401,
+            "message": "登录状态异常，请重新登录"
+          },
+          "url": "http://127.0.0.1:9532/home",
+          "requests": 2
+        },
+        "policy": {
+          "ui": "naive",
+          "result": {
+            "mode": "policy",
+            "name": "ApiAuthError",
+            "kind": "auth",
+            "errorCode": "AUTH_REJECTED",
+            "message": "ApiAuthError: AUTH_REJECTED",
+            "status": 200,
+            "requestId": "req-26969cd9-930e-4d79-9c57-ada336c741d5",
+            "operation": "getCurrentUser",
+            "method": "GET",
+            "path": "/system/user/getInfo",
+            "code": 401
+          },
+          "url": "http://127.0.0.1:9532/home",
+          "requests": 3
+        }
+      },
+      "requests": [
+        "316. [GET] http://127.0.0.1:9532/ruoyi/auth/code => [200] OK",
+        "317. [GET] http://127.0.0.1:9532/ruoyi/system/user/getInfo => [200] OK",
+        "318. [GET] http://127.0.0.1:9532/ruoyi/system/user/getInfo => [200] OK",
+        "319. [GET] http://127.0.0.1:9532/ruoyi/auth/code => [200] OK",
+        "320. [GET] http://127.0.0.1:9532/ruoyi/system/user/getInfo => [200] OK",
+        "321. [GET] http://127.0.0.1:9532/ruoyi/system/user/getInfo => [200] OK"
+      ],
+      "console": "### Result\nTotal messages: 9 (Errors: 0, Warnings: 0)\nReturning 1 messages for level \"info\"\n\n[INFO] [Quasar] Running SPA. @ http://127.0.0.1:9532/.quasar/dev-spa/client-entry.js:29\n"
+    }
+  },
+  "commands": [
+    {
+      "ui": "naive",
+      "stage": "prepare",
+      "command": [
+        "pnpm",
+        "exec",
+        "quasar",
+        "prepare"
+      ],
+      "exitCode": 0,
+      "log": ".workbuddy/ruoyi-live-20261107/prepare-naive.txt"
+    },
+    {
+      "ui": "naive",
+      "stage": "type",
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": ".workbuddy/ruoyi-live-20261107/type-naive.txt"
+    },
+    {
+      "ui": "naive",
+      "stage": "type-api",
+      "command": [
+        "pnpm",
+        "typecheck:api"
+      ],
+      "exitCode": 0,
+      "log": ".workbuddy/ruoyi-live-20261107/type-api-naive.txt"
+    },
+    {
+      "ui": "naive",
+      "stage": "build",
+      "command": [
+        "pnpm",
+        "build:naive"
+      ],
+      "exitCode": 0,
+      "log": ".workbuddy/ruoyi-live-20261107/build-naive.txt"
+    },
+    {
+      "ui": "antd",
+      "stage": "prepare",
+      "command": [
+        "pnpm",
+        "exec",
+        "quasar",
+        "prepare"
+      ],
+      "exitCode": 0,
+      "log": ".workbuddy/ruoyi-live-20261107/prepare-antd.txt"
+    },
+    {
+      "ui": "antd",
+      "stage": "type",
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": ".workbuddy/ruoyi-live-20261107/type-antd.txt"
+    },
+    {
+      "ui": "antd",
+      "stage": "type-api",
+      "command": [
+        "pnpm",
+        "typecheck:api"
+      ],
+      "exitCode": 0,
+      "log": ".workbuddy/ruoyi-live-20261107/type-api-antd.txt"
+    },
+    {
+      "ui": "antd",
+      "stage": "build",
+      "command": [
+        "pnpm",
+        "build:antd"
+      ],
+      "exitCode": 0,
+      "log": ".workbuddy/ruoyi-live-20261107/build-antd.txt"
+    },
+    {
+      "ui": "naive",
+      "stage": "existing-ui",
+      "exitCode": 0,
+      "url": "http://127.0.0.1:65306",
+      "log": ".workbuddy/ruoyi-live-20261107/ui-naive.txt"
+    },
+    {
+      "ui": "antd",
+      "stage": "existing-ui",
+      "exitCode": 0,
+      "url": "http://127.0.0.1:65304",
+      "log": ".workbuddy/ruoyi-live-20261107/ui-antd.txt"
+    }
+  ],
+  "ui": {
+    "naive": {
+      "startTime": "2026-11-07T13:42:09.789Z",
+      "duration": 13508.214,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "antd": {
+      "startTime": "2026-11-07T13:42:23.770Z",
+      "duration": 16886.411,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "builds": {
+    "naive": {
+      "assets/403-HwqgEUrk.js": "1cececb152b9f848e28d3ec8e2d50bc032268a15d6adcdc55bf32d44a6cb81af",
+      "assets/404-DyX7xGgj.js": "1480670d493a07d0e02d73d5b3fb3b84eab1d24c43c679ca522017d4c1cec8f6",
+      "assets/500-CcwErrWC.js": "d217053db857b34f203a9b855d5eaa59276b0bed8c25cd6558ccdb1a35aac1dc",
+      "assets/Close-bEwtQV0C.js": "8a7b58bf3806baff7cb18aba831eb5ea5fd93a56d0a22131eab61fb570f08bc8",
+      "assets/Input-DOgOGU0i.js": "79d76ead9982f2e86ea36551034981b718b4942708881d9dbc1e4863d28754cd",
+      "assets/InputGroup-BW14FpH0.js": "1e4dab6b5e3f182a2061d3c1c1f84b58adc6fca370b85a1e3368ef9b8e6a63da",
+      "assets/Switch-BSABu1DZ.js": "cc975c844b931c02bfaade0e8b9f77860fed39b995d4c1f116d2503c790f0fe7",
+      "assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+      "assets/app-BmF7UTvt.js": "6060fcf086a4dee720cce68287475d430740684615f13f4f4dfb944ca6f2363e",
+      "assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+      "assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+      "assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+      "assets/client-BawgD8Ow.js": "0a77059eb0a12c9924047a18709307bc3dc449acfa4ac0bea570f22b62114685",
+      "assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+      "assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+      "assets/exception-base-B_LGdcmQ.js": "45a1a3a5d17b5812b1446e5be6ac5175c84c3247f5965007b84c3a77e5344233",
+      "assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+      "assets/global-menu-C6V5B-R1.js": "ed99000fae2176d7d31eb0ca23221928733c166e0c07ad87ecd79823c17f6d11",
+      "assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+      "assets/home-B8q0TI-t.js": "c2502d83448747bf51e1a762dcc0abad006d4d5bd213f12ba8ebdeae0bbd527b",
+      "assets/index-BY-wpD-X.js": "13ca83a49c35cf3df96b7177dd35fd1a5b3310ed2ec44a048a80d6b504b4eea6",
+      "assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+      "assets/locales-DtGTHLCq.js": "ba5040f78f4ce0d83f9b9e321c5da4e8603b34516eb262aa28f8adf5d629aa4b",
+      "assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+      "assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+      "assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+      "assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+      "assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+      "assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+      "assets/quasar-boot-B0R6oAik.js": "b9adf4b4b5fba6e0c9a59e36b0e278cf4d7270cab60f1c94267bf7326d0775fe",
+      "assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+      "assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+      "assets/runtime-config-Bn857T24.js": "d444c489b3c51aad04aa44525e286276e5cfdb353bb911e1c5b9d559bd4f7191",
+      "assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+      "assets/search-modal-BCY_Pp_x.js": "492d62c7506af5a13dbadbf86c386a31211efd1e0eccb23aed56f8fd5a450c1e",
+      "assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+      "assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+      "assets/src-BFPmwuI1.js": "3cfe2b2e51dc655ccb5480a338d3a51ffc26559925094c41f8f6fe2b2d63ab48",
+      "assets/theme-DZk0QKPy.js": "9714e600503596edcd4c0413199d88f397a0e79d700855a8ab46677091a90bcb",
+      "assets/theme-drawer-CHtKgNy6.js": "d081d96cfb040051e820dc535186954f04177d6f7712a967624e21b274f9119c",
+      "assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+      "assets/ui-contract-CBvtA23A.js": "d1e81965f4eece32801388c3993c11934b3f807fa538be206fa91d4566cfc74f",
+      "assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+      "config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+      "favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+      "index.html": "5342a7430d8ab76c2c96798362c964841eb143979c542eb6420f45b70e6c63a5"
+    },
+    "antd": {
+      "assets/403-BZKs3fL1.js": "ee6aab1559a72e32bb4628076a8aaee17c55e3e41c3ae13fae5187fed7d4225a",
+      "assets/404-7FyHmTnZ.js": "82455e29056d3ef5c0e406794dc23e467418a73d38ccdf5e6adb29b7584ba4c1",
+      "assets/500-cGCHfJTX.js": "a6b641734619eea53b698dded79274db0780bec4e64b2a11bf6d447660de5555",
+      "assets/NBadge-Dt5Es-gR.js": "97931bec8eab1103cf154f3b87ec70c912623c8c1bb280956823662915196046",
+      "assets/NCard-DWfsn6hR.js": "926b57bd2d0b0392eeffccdf592ded3be2992b41b340ab5766e2f281a7cb3185",
+      "assets/NInput-BRzXTN7w.js": "c91bf44c7b796618604a9d51866539c7bcc89bce0eec720055361c87d9b9450f",
+      "assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+      "assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+      "assets/app-D3780-ME.js": "860f01a59eece60810c232e5caa7d65776b1effae136450e71cde5a0cf4f1e05",
+      "assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+      "assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+      "assets/client-D08IxHkY.js": "677cde887a3a241279683967f3f1cddb71c619acebebc99bd8fecf280a2e4459",
+      "assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+      "assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+      "assets/exception-base-Dy_-wQe3.js": "4e60fcd78c1f8515549b943b11e1c9e76d18c973ecef4073b06e039f985df12e",
+      "assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+      "assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+      "assets/global-menu-DdRKDkS2.js": "aa1dd93d3038e22bd2bc3d75274eee8d982b3e3a62245bd14a8bd664355c5c09",
+      "assets/home-CYXDuST0.js": "b96c4486d93a50ffbeaab8ac1f62231cbc883f171da94349bad61da882959c6a",
+      "assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+      "assets/index-DNJA9erP.js": "b260f1929ca2e7eb573543e3fa72b777563f40caafb63e8572dcffecdf668d29",
+      "assets/locales-C2fTIFp5.css": "70b15589422e9f405bbd14cd2319b17cd0e8c20aaaa91a085c8240cfd76bbf73",
+      "assets/locales-D87xQPnq.js": "9fe352f7e26e5c595697144e310d045d3720b70ba68379e3818ce9d745a5b565",
+      "assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+      "assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+      "assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+      "assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+      "assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+      "assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+      "assets/quasar-boot-juq4HEcL.js": "33b0536f665e9160bf6104df77c56c35ab9ad0af3cd7923ad3cbe77fc88ef9f5",
+      "assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+      "assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+      "assets/runtime-config-CdWAe7RB.js": "707ff35ee1d41713ca127712978f5f11bd9f2c72dacbdc8cba60e34267c1683d",
+      "assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+      "assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+      "assets/search-modal-DrB8_2P6.js": "5525f4f4b98a39a4ec61d405610b109ccd89048b824a5fd124bbfebc226d7d2e",
+      "assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+      "assets/tabs-CZ_kIuM-.js": "252e419e4c739a92c78a22349dbffed9a4575927405dba968066aa00b813846f",
+      "assets/theme-BunBIMV8.js": "7b9eff4608cc06d1dd6dfe8b32110a9431d3a1225e751006b30751aec0edf7ca",
+      "assets/theme-drawer-CIHfN9me.js": "a30fa083649e455a68e092f7d9a274d72ac6bb30c66061cfdacd085b6ce640ba",
+      "assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+      "assets/ui-contract-P0gwsC2O.js": "3f88ecf1d4a08e92856d8c90338166914728fa515023aadb9a139d35282d32a2",
+      "assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+      "config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+      "favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+      "index.html": "ba01089b933dcd738dae1220fc05a7e4df8b379057a7ef88719e32b015125b63"
+    }
+  },
+  "sourceSha256": {
+    "nds-api.config.json": "0ca21ff14df29ea5c6f67647f54c38e0d77f2307860647d2b78cc073c17330c1",
+    "src/nds-request.config.ts": "944fd27f8301a01691158785ed39360c6b090f6a7761c911c2b84676d4ae4751",
+    "quasar.config.ts": "34488bbf21ab1ff8fe20eec5b6b15cb15f442a72b23c765c360264e1d043184e",
+    "src/components/common/ruoyi-request-demo.vue": "81edaffd944da7ee9b894b061d1dbefc253328030567f8915feaeca23bb14fc4",
+    "src/pages/home/index.vue": "5fffc92973103c6e811a6479a9b3f0ee0892e0f70bd95f0ce36173a211d10fd5",
+    "src/typings/components.d.ts": "53c78be54aaada3e8ef09438af7924b02c528e9d752368fc33275edb5d9b890b",
+    "tests/request-generated-types.ts": "df43c8042ce625429a8c3abda9cce9d1a9984732a48a64e060f7fca76be454f4",
+    "config/governance-exceptions.json": "2dc5be6625ba061350b6b35ddb43adb61660e72efc664ca711dbf44aac800b51",
+    "pnpm-lock.yaml": "650c076dac026ab1afdeb38819650a3562169180398b9d8a4098671c0695615c",
+    "scripts/request-demo-server.mjs": "84b4ed7a5d2d23560f17ab21d9f83d43bd2785a8acca6a28ab13ab030129f00f",
+    "scripts/verify-request-evidence.mjs": "fd489da2fa19751622844ccb2582890c46e6c9e371c4a9e7ecf23e711d358e0b",
+    "scripts/verify-ruoyi-evidence.mjs": "1be0fcb6d1a2f6135d6d089cf4cbbc8b6f53b954aeba99f0fbc5c1f61fc2e6a1",
+    ".nds-api/baseline/ruoyi/meta.json": "d79d49f9c70ef228bf3e48a36c2b4efb1d3e11a3b036bc5399e8fc75de77cded",
+    ".nds-api/baseline/ruoyi/names.json": "af900fbea84a5f955f4b04cfc27e457ab15fb9f656d8337aee1c913f1ed05df7",
+    ".nds-api/baseline/ruoyi/openapi.json": "8baf45b357f6eeaff10dadcb520a8d03813720d4045be93c879f1b6737e68946",
+    "src/api/bind.ts": "ffe39807e2095111e746581cac282e4e79ee0db9f65286a579e8f0c5d815b7c2",
+    "src/api/demo/demo.ts": "c26a9c7850449ab23c55d0240bd9c85faf3db511e4521a37ea268cf7f721f999",
+    "src/api/demo/index.ts": "04211ef1dc826f0e153f5fb7cae49a9ca7912d432de915e3fa7f28cf291d077f",
+    "src/api/demo/mutator.ts": "f2efc219f73538571657286ca8ec363d94873b189e33cda3dc052b0786d838d4",
+    "src/api/factory.ts": "66f15f579393d13affc3f890b564e3258c3c47d08c72a0fe6156509eef5dde80",
+    "src/api/index.ts": "95d8b9a70c68df56b31ba774195217ddcc9ee2a2d7bbf9585c0cffba2a2c740f",
+    "src/api/ruoyi/index.ts": "3ba8aead8efe1777af7a5e48672b6c793ac3352cf3717baf127b530509bf36a6",
+    "src/api/ruoyi/mutator.ts": "46a94e46e7aa9b94bbc4f5f51fff8e3d051bc35bcb9d593c15da6eaa20423e6e",
+    "src/api/ruoyi/ruoyi.ts": "23f19a2f954d8b77352beee5f61d5c4bc602e6e34c3ac35a9271162615b1d895"
+  },
+  "upstream": {
+    "status": 200,
+    "businessCode": 401,
+    "dataIsNull": true,
+    "keys": [
+      "code",
+      "data",
+      "msg"
+    ],
+    "declaredSuccessData": {
+      "$ref": "#/components/schemas/UserInfoVo",
+      "description": "响应业务数据"
+    },
+    "declaredUnauthorized": {
+      "description": "Unauthorized",
+      "content": {
+        "*/*": {
+          "schema": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {}
+  },
+  "authConvention": {
+    "header": "Authorization",
+    "prefix": "Bearer",
+    "source": "BOOT-INF/lib/ruoyi-common-satoken-6.0.0.jar!/common-satoken.yml"
+  },
+  "measurementCorrection": {
+    "before": {
+      "entries": 250,
+      "tail": [
+        "https://api.iconify.design/mdi.json?icons=home-outline",
+        "https://api.iconify.design/heroicons.json?icons=language",
+        "https://api.iconify.design/material-symbols.json?icons=hdr-auto",
+        "https://api.iconify.design/majesticons.json?icons=color-swatch-line"
+      ],
+      "fetch": [
+        "https://api.iconify.design/line-md.json?icons=menu-fold-left",
+        "https://api.iconify.design/mdi.json?icons=home-outline",
+        "https://api.iconify.design/heroicons.json?icons=language",
+        "https://api.iconify.design/material-symbols.json?icons=hdr-auto",
+        "https://api.iconify.design/majesticons.json?icons=color-swatch-line"
+      ]
+    },
+    "firstResults": [
+      {
+        "ui": "naive",
+        "result": {
+          "mode": "missing",
+          "name": "ApiAuthError",
+          "kind": "auth",
+          "errorCode": "AUTH_CREDENTIAL_MISSING",
+          "message": "ApiAuthError: AUTH_CREDENTIAL_MISSING",
+          "requestId": "req-86fb4df7-ded9-441e-98cc-1cd1db910cad",
+          "operation": "getCurrentUser",
+          "method": "GET",
+          "path": "/system/user/getInfo"
+        },
+        "url": "http://127.0.0.1:9532/home",
+        "requests": 0
+      },
+      {
+        "ui": "naive",
+        "result": {
+          "mode": "captcha",
+          "status": 200,
+          "code": 200,
+          "captchaEnabled": true,
+          "hasUuid": true,
+          "imageLength": 4244
+        },
+        "url": "http://127.0.0.1:9532/home",
+        "requests": 0
+      },
+      {
+        "ui": "naive",
+        "result": {
+          "mode": "raw",
+          "status": 200,
+          "code": 401,
+          "message": "登录状态异常，请重新登录"
+        },
+        "url": "http://127.0.0.1:9532/home",
+        "requests": 0
+      },
+      {
+        "ui": "naive",
+        "result": {
+          "mode": "policy",
+          "name": "ApiAuthError",
+          "kind": "auth",
+          "errorCode": "AUTH_REJECTED",
+          "message": "ApiAuthError: AUTH_REJECTED",
+          "status": 200,
+          "requestId": "req-7afb49a0-9f60-467d-96ae-17bb3bd9de93",
+          "operation": "getCurrentUser",
+          "method": "GET",
+          "path": "/system/user/getInfo",
+          "code": 401
+        },
+        "url": "http://127.0.0.1:9532/home",
+        "requests": 0
+      }
+    ],
+    "correctedCounts": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "reason": "Dev Resource Timing list was full at 250 entries; real network had requests; clear and enlarge measurement buffer before repeating."
+  },
+  "counts": {
+    "productionCalls": 6,
+    "developmentCallsIncludingExplicitRepeat": 6,
+    "automaticProtectedReplays": 0
+  },
+  "limits": [
+    "No valid token/login/refresh or successful protected access.",
+    "No Windows/Linux/minimum or stable browser matrix/SSR acceptance.",
+    "Actual unauthenticated HTTP200/code401/data:null differs from declared 401 string error and nonnullable success data schema; generated types reflect the spec.",
+    "Only two selected operations generated/called; 288-path acquisition does not prove all operations supported.",
+    "Host skipLibCheck unchanged; no whole dependency-declaration validation."
+  ]
+}

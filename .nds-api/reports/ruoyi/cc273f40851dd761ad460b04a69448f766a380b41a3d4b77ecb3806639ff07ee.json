@@ -1,0 +1,1753 @@
+{
+  "analysis": {
+    "api": "not-applicable",
+    "client": "partial",
+    "issues": [
+      {
+        "code": "HOST_TYPECHECK_UNAVAILABLE",
+        "level": "warning",
+        "message": "HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。",
+        "scope": "client"
+      }
+    ],
+    "servers": "complete",
+    "status": "partial"
+  },
+  "clientComparison": {
+    "basis": "actual-formal-to-proposed/current-dependencies",
+    "dependencySha256": "d730918ae90c067a303249a21a8ca1a981a5eebef30e009993eece1c0193a48e",
+    "findings": 0,
+    "history": "actual-formal-bytes",
+    "inputSha256": "3c67370ea0256ff5c9d805a47e26e6893333374878f7d8703eda14c3b7103353",
+    "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+    "preparedProjectCounts": {
+      "models": 0,
+      "operations": 0
+    },
+    "scope": "source",
+    "sourceId": "ruoyi",
+    "status": "not-compared",
+    "typescriptVersion": "6.0.3",
+    "version": 1
+  },
+  "codePreview": {
+    "afterProfileSha256": "1226fef6885ee482cc17333ace6d857ec3e1cd37f202aae894d70689c3bbf72f",
+    "beforeProfileSha256": "7ba400d7ec8d222c710a4b1ebab805539a3c927cf922a0e2403e0325ffa76b24",
+    "classification": "CODE_REVIEW",
+    "files": [
+      {
+        "afterSha256": "66f15f579393d13affc3f890b564e3258c3c47d08c72a0fe6156509eef5dde80",
+        "beforeSha256": "fee930c5f16be2e382b81292a6e97c65cf9191883259a7e942adf3a2a5f09387",
+        "kind": "modified",
+        "path": "src/api/factory.ts"
+      },
+      {
+        "afterSha256": "95d8b9a70c68df56b31ba774195217ddcc9ee2a2d7bbf9585c0cffba2a2c740f",
+        "beforeSha256": "172593eda6a96b3736b3ed696e3225aea55adb02a2753edca5075c8834051afe",
+        "kind": "modified",
+        "path": "src/api/index.ts"
+      },
+      {
+        "afterSha256": "3b769162d485e56eb2d5adba98e1e119fed65f92f0b78b5388cfea77b523708a",
+        "beforeSha256": "10c85b99b56fe44c9215cbe4dc18e446197188552c7a0e4842922dedf19e3463",
+        "kind": "modified",
+        "path": "src/api/nds-api.manifest.json"
+      },
+      {
+        "afterSha256": "3ba8aead8efe1777af7a5e48672b6c793ac3352cf3717baf127b530509bf36a6",
+        "beforeSha256": null,
+        "kind": "added",
+        "path": "src/api/ruoyi/index.ts"
+      },
+      {
+        "afterSha256": "46a94e46e7aa9b94bbc4f5f51fff8e3d051bc35bcb9d593c15da6eaa20423e6e",
+        "beforeSha256": null,
+        "kind": "added",
+        "path": "src/api/ruoyi/mutator.ts"
+      },
+      {
+        "afterSha256": "23f19a2f954d8b77352beee5f61d5c4bc602e6e34c3ac35a9271162615b1d895",
+        "beforeSha256": null,
+        "kind": "added",
+        "path": "src/api/ruoyi/ruoyi.ts"
+      }
+    ]
+  },
+  "engineEvidence": null,
+  "findings": [
+    {
+      "actions": [
+        {
+          "code": "REVIEW_HOST_CALLS",
+          "message": "核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。"
+        }
+      ],
+      "compatibility": "compatible",
+      "direction": "none",
+      "generatedSymbols": [
+        "api.ruoyi.default.getCaptcha"
+      ],
+      "id": "1e4179863fc98bc4a6618123b3a4f93295c34ebb7e120cbdbcf60e37428e4eef",
+      "impact": "新增导出可按需使用。",
+      "locations": {
+        "after": null,
+        "before": null
+      },
+      "message": "生成客户端新增导出。",
+      "operationKeys": [
+        "GET /auth/code"
+      ],
+      "reasonCode": "FORMAL_EXPORT_ADDED",
+      "ruleId": "CLIENT_EXPORT_ADDED",
+      "scope": "client",
+      "severity": "INFO"
+    },
+    {
+      "actions": [
+        {
+          "code": "REVIEW_HOST_CALLS",
+          "message": "核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。"
+        }
+      ],
+      "compatibility": "compatible",
+      "direction": "none",
+      "generatedSymbols": [
+        "api.ruoyi.default.getCurrentUser"
+      ],
+      "id": "e8f2b0dd03fe1bbaa12db038cbb5894a9878d55fe70bd43529e1f91375d2ee86",
+      "impact": "新增导出可按需使用。",
+      "locations": {
+        "after": null,
+        "before": null
+      },
+      "message": "生成客户端新增导出。",
+      "operationKeys": [
+        "GET /system/user/getInfo"
+      ],
+      "reasonCode": "FORMAL_EXPORT_ADDED",
+      "ruleId": "CLIENT_EXPORT_ADDED",
+      "scope": "client",
+      "severity": "INFO"
+    }
+  ],
+  "hostImpact": {
+    "counts": {
+      "existing": 0,
+      "incompatible": 0,
+      "unattributed": 0
+    },
+    "engine": "typescript",
+    "issues": [
+      {
+        "code": "HOST_TYPECHECK_UNAVAILABLE",
+        "level": "warning",
+        "message": "HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。",
+        "scope": "client"
+      }
+    ],
+    "scope": "project",
+    "shown": 1,
+    "status": "unavailable"
+  },
+  "inputs": {
+    "baseline": null,
+    "subject": {
+      "generationInputsSha256": "57a6b03122a7ae83e859ffddbc34d7590c2b0e7ea4e31a478b6c4ad2e9c9f6eb",
+      "namesSha256": "af900fbea84a5f955f4b04cfc27e457ab15fb9f656d8337aee1c913f1ed05df7",
+      "specSha256": "8baf45b357f6eeaff10dadcb520a8d03813720d4045be93c879f1b6737e68946"
+    }
+  },
+  "kind": "adoption",
+  "naming": {
+    "acceptMoves": false,
+    "acceptRenames": false,
+    "adoptedAfter": {
+      "GET /auth/code": {
+        "group": "default",
+        "operation": "getCaptcha"
+      },
+      "GET /system/user/getInfo": {
+        "group": "default",
+        "operation": "getCurrentUser"
+      }
+    },
+    "adoptedBefore": {},
+    "formalAfter": {
+      "GET /auth/code": {
+        "group": "default",
+        "operation": "getCaptcha"
+      },
+      "GET /system/user/getInfo": {
+        "group": "default",
+        "operation": "getCurrentUser"
+      }
+    },
+    "formalBefore": {},
+    "suggestions": {
+      "DELETE /api/snail/chat/agent/subscribe": {
+        "group": "default",
+        "operation": "unsubscribeAgent"
+      },
+      "DELETE /api/snail/chat/conversations": {
+        "group": "default",
+        "operation": "deleteConversation"
+      },
+      "DELETE /auth/unlock/{socialId}": {
+        "group": "default",
+        "operation": "unlockSocial"
+      },
+      "DELETE /demo/batch": {
+        "group": "default",
+        "operation": "remove_24"
+      },
+      "DELETE /demo/demo/{ids}": {
+        "group": "default",
+        "operation": "remove_23"
+      },
+      "DELETE /demo/tree/{ids}": {
+        "group": "default",
+        "operation": "remove_22"
+      },
+      "DELETE /monitor/loginInfo/clean": {
+        "group": "default",
+        "operation": "clean_1"
+      },
+      "DELETE /monitor/loginInfo/{infoIds}": {
+        "group": "default",
+        "operation": "remove_21"
+      },
+      "DELETE /monitor/online/myself/{tokenId}": {
+        "group": "default",
+        "operation": "remove_20"
+      },
+      "DELETE /monitor/online/{tokenId}": {
+        "group": "default",
+        "operation": "forceLogout"
+      },
+      "DELETE /monitor/operlog/clean": {
+        "group": "default",
+        "operation": "clean"
+      },
+      "DELETE /monitor/operlog/{operIds}": {
+        "group": "default",
+        "operation": "remove_19"
+      },
+      "DELETE /resource/oss/config/{ossConfigIds}": {
+        "group": "default",
+        "operation": "remove_18"
+      },
+      "DELETE /resource/oss/{ossIds}": {
+        "group": "default",
+        "operation": "remove_17"
+      },
+      "DELETE /system/client/{ids}": {
+        "group": "default",
+        "operation": "remove_16"
+      },
+      "DELETE /system/config/refreshCache": {
+        "group": "default",
+        "operation": "refreshCache_1"
+      },
+      "DELETE /system/config/{configIds}": {
+        "group": "default",
+        "operation": "remove_15"
+      },
+      "DELETE /system/dept/{deptId}": {
+        "group": "default",
+        "operation": "remove_2"
+      },
+      "DELETE /system/dict/data/{dictCodes}": {
+        "group": "default",
+        "operation": "remove_14"
+      },
+      "DELETE /system/dict/type/refreshCache": {
+        "group": "default",
+        "operation": "refreshCache"
+      },
+      "DELETE /system/dict/type/{dictIds}": {
+        "group": "default",
+        "operation": "remove_13"
+      },
+      "DELETE /system/menu/cascade/{menuIds}": {
+        "group": "default",
+        "operation": "remove_12"
+      },
+      "DELETE /system/menu/{menuId}": {
+        "group": "default",
+        "operation": "remove_1"
+      },
+      "DELETE /system/notice/{noticeIds}": {
+        "group": "default",
+        "operation": "remove_11"
+      },
+      "DELETE /system/post/{postIds}": {
+        "group": "default",
+        "operation": "remove_10"
+      },
+      "DELETE /system/role/{roleIds}": {
+        "group": "default",
+        "operation": "remove_9"
+      },
+      "DELETE /system/user/{userIds}": {
+        "group": "default",
+        "operation": "remove_8"
+      },
+      "DELETE /tool/gen/{tableIds}": {
+        "group": "default",
+        "operation": "remove_7"
+      },
+      "DELETE /workflow/category/{categoryId}": {
+        "group": "default",
+        "operation": "remove"
+      },
+      "DELETE /workflow/definition/{ids}": {
+        "group": "default",
+        "operation": "remove_6"
+      },
+      "DELETE /workflow/instance/deleteByBusinessIds/{businessIds}": {
+        "group": "default",
+        "operation": "deleteByBusinessIds"
+      },
+      "DELETE /workflow/instance/deleteByInstanceIds/{instanceIds}": {
+        "group": "default",
+        "operation": "deleteByInstanceIds"
+      },
+      "DELETE /workflow/instance/deleteHisByInstanceIds/{instanceIds}": {
+        "group": "default",
+        "operation": "deleteHisByInstanceIds"
+      },
+      "DELETE /workflow/leave/{ids}": {
+        "group": "default",
+        "operation": "remove_5"
+      },
+      "DELETE /workflow/spel/{ids}": {
+        "group": "default",
+        "operation": "remove_4"
+      },
+      "GET /": {
+        "group": "default",
+        "operation": "index"
+      },
+      "GET /api/snail/chat/agent": {
+        "group": "default",
+        "operation": "getAgent"
+      },
+      "GET /api/snail/chat/agents": {
+        "group": "default",
+        "operation": "listAgents"
+      },
+      "GET /api/snail/chat/config": {
+        "group": "default",
+        "operation": "config_1"
+      },
+      "GET /api/snail/chat/conversations": {
+        "group": "default",
+        "operation": "listConversations"
+      },
+      "GET /api/snail/chat/conversations/messages": {
+        "group": "default",
+        "operation": "getMessages"
+      },
+      "GET /api/snail/chat/messages": {
+        "group": "default",
+        "operation": "getMessages_1"
+      },
+      "GET /api/snail/chat/my-agents": {
+        "group": "default",
+        "operation": "myAgents"
+      },
+      "GET /auth/binding/{source}": {
+        "group": "default",
+        "operation": "authBinding"
+      },
+      "GET /auth/code": {
+        "group": "default",
+        "operation": "getCode"
+      },
+      "GET /demo/cache/test1": {
+        "group": "default",
+        "operation": "test1_1"
+      },
+      "GET /demo/cache/test2": {
+        "group": "default",
+        "operation": "test2_1"
+      },
+      "GET /demo/cache/test3": {
+        "group": "default",
+        "operation": "test3"
+      },
+      "GET /demo/cache/test6": {
+        "group": "default",
+        "operation": "test6"
+      },
+      "GET /demo/demo/list": {
+        "group": "default",
+        "operation": "list_21"
+      },
+      "GET /demo/demo/page": {
+        "group": "default",
+        "operation": "page"
+      },
+      "GET /demo/demo/{id}": {
+        "group": "default",
+        "operation": "getInfo_22"
+      },
+      "GET /demo/encrypt": {
+        "group": "default",
+        "operation": "test_2"
+      },
+      "GET /demo/excel/customExport": {
+        "group": "default",
+        "operation": "customExport"
+      },
+      "GET /demo/excel/exportTemplateMuliti": {
+        "group": "default",
+        "operation": "exportTemplateMuliti"
+      },
+      "GET /demo/excel/exportTemplateMultiSheet": {
+        "group": "default",
+        "operation": "exportTemplateMultiSheet"
+      },
+      "GET /demo/excel/exportTemplateOne": {
+        "group": "default",
+        "operation": "exportTemplateOne"
+      },
+      "GET /demo/excel/exportWithOptions": {
+        "group": "default",
+        "operation": "exportWithOptions"
+      },
+      "GET /demo/i18n": {
+        "group": "default",
+        "operation": "get_1"
+      },
+      "GET /demo/i18n/test1": {
+        "group": "default",
+        "operation": "test1"
+      },
+      "GET /demo/i18n/test2": {
+        "group": "default",
+        "operation": "test2"
+      },
+      "GET /demo/mail/sendMessageWithAttachment": {
+        "group": "default",
+        "operation": "sendMessageWithAttachment"
+      },
+      "GET /demo/mail/sendMessageWithAttachments": {
+        "group": "default",
+        "operation": "sendMessageWithAttachments"
+      },
+      "GET /demo/mail/sendSimpleMessage": {
+        "group": "default",
+        "operation": "sendSimpleMessage"
+      },
+      "GET /demo/mcp/receive": {
+        "group": "default",
+        "operation": "receive"
+      },
+      "GET /demo/mcp/resource": {
+        "group": "default",
+        "operation": "resource"
+      },
+      "GET /demo/mcp/tools": {
+        "group": "default",
+        "operation": "tools"
+      },
+      "GET /demo/mqtt/send": {
+        "group": "default",
+        "operation": "send_1"
+      },
+      "GET /demo/queue/priority/add": {
+        "group": "default",
+        "operation": "add_18"
+      },
+      "GET /demo/queue/priority/get": {
+        "group": "default",
+        "operation": "get"
+      },
+      "GET /demo/queue/priority/remove": {
+        "group": "default",
+        "operation": "remove_3"
+      },
+      "GET /demo/rateLimiter/test": {
+        "group": "default",
+        "operation": "test_1"
+      },
+      "GET /demo/rateLimiter/testObj": {
+        "group": "default",
+        "operation": "testObj"
+      },
+      "GET /demo/rateLimiter/testcluster": {
+        "group": "default",
+        "operation": "testcluster"
+      },
+      "GET /demo/rateLimiter/testip": {
+        "group": "default",
+        "operation": "testip"
+      },
+      "GET /demo/redis/pubsub/pub": {
+        "group": "default",
+        "operation": "pub"
+      },
+      "GET /demo/redis/pubsub/sub": {
+        "group": "default",
+        "operation": "sub"
+      },
+      "GET /demo/redisLock/testLock4j": {
+        "group": "default",
+        "operation": "testLock4j"
+      },
+      "GET /demo/redisLock/testLock4jLockTemplate": {
+        "group": "default",
+        "operation": "testLock4jLockTemplate"
+      },
+      "GET /demo/saTokenDoc/advance/multiPermAnd": {
+        "group": "default",
+        "operation": "multiPermAnd"
+      },
+      "GET /demo/saTokenDoc/advance/multiPermOr": {
+        "group": "default",
+        "operation": "multiPermOr"
+      },
+      "GET /demo/saTokenDoc/advance/multiRoleAnd": {
+        "group": "default",
+        "operation": "multiRoleAnd"
+      },
+      "GET /demo/saTokenDoc/advance/multiRoleOr": {
+        "group": "default",
+        "operation": "multiRoleOr"
+      },
+      "GET /demo/saTokenDoc/advanced/mixRolePermAnd": {
+        "group": "default",
+        "operation": "mixRolePermAnd"
+      },
+      "GET /demo/saTokenDoc/advanced/mixRolePermOr": {
+        "group": "default",
+        "operation": "mixRolePermOr"
+      },
+      "GET /demo/saTokenDoc/advanced/permWildcardPrefix": {
+        "group": "default",
+        "operation": "permWildcardPrefix"
+      },
+      "GET /demo/saTokenDoc/advanced/permWithOrRole": {
+        "group": "default",
+        "operation": "permWithOrRole"
+      },
+      "GET /demo/saTokenDoc/advanced/roleWildcardPrefix": {
+        "group": "default",
+        "operation": "roleWildcardPrefix"
+      },
+      "GET /demo/saTokenDoc/basic/ignoreAll": {
+        "group": "default",
+        "operation": "ignoreAll"
+      },
+      "GET /demo/saTokenDoc/basic/loginOnly": {
+        "group": "default",
+        "operation": "loginOnly"
+      },
+      "GET /demo/saTokenDoc/basic/singlePermission": {
+        "group": "default",
+        "operation": "singlePermission"
+      },
+      "GET /demo/saTokenDoc/basic/singleRole": {
+        "group": "default",
+        "operation": "singleRole"
+      },
+      "GET /demo/saTokenDoc/special/ignoreOverride": {
+        "group": "default",
+        "operation": "ignoreOverride"
+      },
+      "GET /demo/saTokenDoc/special/loginTypeSpecify": {
+        "group": "default",
+        "operation": "loginTypeSpecify"
+      },
+      "GET /demo/saTokenDoc/special/tempPermission": {
+        "group": "default",
+        "operation": "tempPermission"
+      },
+      "GET /demo/sensitive/test": {
+        "group": "default",
+        "operation": "test"
+      },
+      "GET /demo/sms/addBlacklist": {
+        "group": "default",
+        "operation": "addBlacklist"
+      },
+      "GET /demo/sms/removeBlacklist": {
+        "group": "default",
+        "operation": "removeBlacklist"
+      },
+      "GET /demo/sms/sendAliyun": {
+        "group": "default",
+        "operation": "sendAliyun"
+      },
+      "GET /demo/sms/sendTencent": {
+        "group": "default",
+        "operation": "sendTencent"
+      },
+      "GET /demo/tree/export": {
+        "group": "default",
+        "operation": "export_12"
+      },
+      "GET /demo/tree/list": {
+        "group": "default",
+        "operation": "list_20"
+      },
+      "GET /demo/tree/{id}": {
+        "group": "default",
+        "operation": "getInfo_21"
+      },
+      "GET /demo/websocket/send": {
+        "group": "default",
+        "operation": "send"
+      },
+      "GET /monitor/cache": {
+        "group": "default",
+        "operation": "getInfo_20"
+      },
+      "GET /monitor/loginInfo/list": {
+        "group": "default",
+        "operation": "list_19"
+      },
+      "GET /monitor/loginInfo/unlock/{userName}": {
+        "group": "default",
+        "operation": "unlock_1"
+      },
+      "GET /monitor/online": {
+        "group": "default",
+        "operation": "getInfo_19"
+      },
+      "GET /monitor/online/list": {
+        "group": "default",
+        "operation": "list_18"
+      },
+      "GET /monitor/operlog/list": {
+        "group": "default",
+        "operation": "list_17"
+      },
+      "GET /resource/email/code": {
+        "group": "default",
+        "operation": "emailCode"
+      },
+      "GET /resource/message": {
+        "group": "default",
+        "operation": "connect"
+      },
+      "GET /resource/message/box": {
+        "group": "default",
+        "operation": "getBox"
+      },
+      "GET /resource/message/close": {
+        "group": "default",
+        "operation": "close"
+      },
+      "GET /resource/oss/config/list": {
+        "group": "default",
+        "operation": "list_16"
+      },
+      "GET /resource/oss/config/{ossConfigId}": {
+        "group": "default",
+        "operation": "getInfo_18"
+      },
+      "GET /resource/oss/download/{ossId}": {
+        "group": "default",
+        "operation": "download_1"
+      },
+      "GET /resource/oss/list": {
+        "group": "default",
+        "operation": "list_15"
+      },
+      "GET /resource/oss/listByIds/{ossIds}": {
+        "group": "default",
+        "operation": "listByIds"
+      },
+      "GET /resource/sms/code": {
+        "group": "default",
+        "operation": "smsCode"
+      },
+      "GET /system/client/list": {
+        "group": "default",
+        "operation": "list_14"
+      },
+      "GET /system/client/{id}": {
+        "group": "default",
+        "operation": "getInfo_17"
+      },
+      "GET /system/config/configKey/{configKey}": {
+        "group": "default",
+        "operation": "getConfigKey"
+      },
+      "GET /system/config/list": {
+        "group": "default",
+        "operation": "list_13"
+      },
+      "GET /system/config/{configId}": {
+        "group": "default",
+        "operation": "getInfo_16"
+      },
+      "GET /system/dept/list": {
+        "group": "default",
+        "operation": "list_12"
+      },
+      "GET /system/dept/list/exclude/{deptId}": {
+        "group": "default",
+        "operation": "excludeChild"
+      },
+      "GET /system/dept/optionselect": {
+        "group": "default",
+        "operation": "optionselect_4"
+      },
+      "GET /system/dept/{deptId}": {
+        "group": "default",
+        "operation": "getInfo_15"
+      },
+      "GET /system/dict/data/list": {
+        "group": "default",
+        "operation": "list_11"
+      },
+      "GET /system/dict/data/type/{dictType}": {
+        "group": "default",
+        "operation": "dictType"
+      },
+      "GET /system/dict/data/{dictCode}": {
+        "group": "default",
+        "operation": "getInfo_14"
+      },
+      "GET /system/dict/type/list": {
+        "group": "default",
+        "operation": "list_10"
+      },
+      "GET /system/dict/type/optionselect": {
+        "group": "default",
+        "operation": "optionselect_3"
+      },
+      "GET /system/dict/type/{dictId}": {
+        "group": "default",
+        "operation": "getInfo_13"
+      },
+      "GET /system/menu/getRouters": {
+        "group": "default",
+        "operation": "getRouters"
+      },
+      "GET /system/menu/list": {
+        "group": "default",
+        "operation": "list_9"
+      },
+      "GET /system/menu/roleMenuTreeselect/{roleId}": {
+        "group": "default",
+        "operation": "roleMenuTreeselect"
+      },
+      "GET /system/menu/treeselect": {
+        "group": "default",
+        "operation": "treeselect"
+      },
+      "GET /system/menu/{menuId}": {
+        "group": "default",
+        "operation": "getInfo_12"
+      },
+      "GET /system/notice/list": {
+        "group": "default",
+        "operation": "list_8"
+      },
+      "GET /system/notice/{noticeId}": {
+        "group": "default",
+        "operation": "getInfo_11"
+      },
+      "GET /system/post/deptTree": {
+        "group": "default",
+        "operation": "deptTree_1"
+      },
+      "GET /system/post/list": {
+        "group": "default",
+        "operation": "list_7"
+      },
+      "GET /system/post/optionselect": {
+        "group": "default",
+        "operation": "optionselect_2"
+      },
+      "GET /system/post/{postId}": {
+        "group": "default",
+        "operation": "getInfo_10"
+      },
+      "GET /system/role/authUser/allocatedList": {
+        "group": "default",
+        "operation": "allocatedList"
+      },
+      "GET /system/role/authUser/unallocatedList": {
+        "group": "default",
+        "operation": "unallocatedList"
+      },
+      "GET /system/role/deptTree/{roleId}": {
+        "group": "default",
+        "operation": "roleDeptTreeselect"
+      },
+      "GET /system/role/list": {
+        "group": "default",
+        "operation": "list_6"
+      },
+      "GET /system/role/optionselect": {
+        "group": "default",
+        "operation": "optionselect_1"
+      },
+      "GET /system/role/{roleId}": {
+        "group": "default",
+        "operation": "getInfo_9"
+      },
+      "GET /system/social/list": {
+        "group": "default",
+        "operation": "list_5"
+      },
+      "GET /system/user/": {
+        "group": "default",
+        "operation": "getInfo_8"
+      },
+      "GET /system/user/authRole/{userId}": {
+        "group": "default",
+        "operation": "authRole"
+      },
+      "GET /system/user/deptTree": {
+        "group": "default",
+        "operation": "deptTree"
+      },
+      "GET /system/user/getInfo": {
+        "group": "default",
+        "operation": "getInfo_6"
+      },
+      "GET /system/user/list": {
+        "group": "default",
+        "operation": "list_4"
+      },
+      "GET /system/user/list/dept/{deptId}": {
+        "group": "default",
+        "operation": "listByDept"
+      },
+      "GET /system/user/optionselect": {
+        "group": "default",
+        "operation": "optionselect"
+      },
+      "GET /system/user/profile": {
+        "group": "default",
+        "operation": "profile"
+      },
+      "GET /system/user/unlock/{userId}": {
+        "group": "default",
+        "operation": "unlock"
+      },
+      "GET /system/user/{userId}": {
+        "group": "default",
+        "operation": "getInfo_7"
+      },
+      "GET /tool/gen/batchGenCode": {
+        "group": "default",
+        "operation": "batchGenCode"
+      },
+      "GET /tool/gen/column/{tableId}": {
+        "group": "default",
+        "operation": "columnList"
+      },
+      "GET /tool/gen/db/list": {
+        "group": "default",
+        "operation": "dataList"
+      },
+      "GET /tool/gen/download/{tableId}": {
+        "group": "default",
+        "operation": "download"
+      },
+      "GET /tool/gen/getDataNames": {
+        "group": "default",
+        "operation": "getCurrentDataSourceNameList"
+      },
+      "GET /tool/gen/list": {
+        "group": "default",
+        "operation": "genList"
+      },
+      "GET /tool/gen/preview/{tableId}": {
+        "group": "default",
+        "operation": "preview"
+      },
+      "GET /tool/gen/synchDb/{tableId}": {
+        "group": "default",
+        "operation": "synchDb"
+      },
+      "GET /tool/gen/{tableId}": {
+        "group": "default",
+        "operation": "getInfo_5"
+      },
+      "GET /warm-flow-ui/config": {
+        "group": "default",
+        "operation": "config"
+      },
+      "GET /warm-flow/execute/hisLoad/{taskId}": {
+        "group": "default",
+        "operation": "hisLoad"
+      },
+      "GET /warm-flow/execute/load/{taskId}": {
+        "group": "default",
+        "operation": "load"
+      },
+      "GET /warm-flow/form-content/{id}": {
+        "group": "default",
+        "operation": "getFormContent"
+      },
+      "GET /warm-flow/handler-dict": {
+        "group": "default",
+        "operation": "handlerDict"
+      },
+      "GET /warm-flow/handler-feedback": {
+        "group": "default",
+        "operation": "handlerFeedback"
+      },
+      "GET /warm-flow/handler-result": {
+        "group": "default",
+        "operation": "handlerResult"
+      },
+      "GET /warm-flow/handler-type": {
+        "group": "default",
+        "operation": "handlerType"
+      },
+      "GET /warm-flow/listener-list": {
+        "group": "default",
+        "operation": "listenerList"
+      },
+      "GET /warm-flow/node-ext": {
+        "group": "default",
+        "operation": "nodeExt"
+      },
+      "GET /warm-flow/published-form": {
+        "group": "default",
+        "operation": "publishedForm"
+      },
+      "GET /warm-flow/query-def": {
+        "group": "default",
+        "operation": "queryDef_1"
+      },
+      "GET /warm-flow/query-def/{id}": {
+        "group": "default",
+        "operation": "queryDef"
+      },
+      "GET /warm-flow/query-flow-chart/{id}": {
+        "group": "default",
+        "operation": "queryFlowChart"
+      },
+      "GET /workflow/category/categoryTree": {
+        "group": "default",
+        "operation": "categoryTree"
+      },
+      "GET /workflow/category/list": {
+        "group": "default",
+        "operation": "list_3"
+      },
+      "GET /workflow/category/{categoryId}": {
+        "group": "default",
+        "operation": "getInfo_4"
+      },
+      "GET /workflow/definition/list": {
+        "group": "default",
+        "operation": "list_2"
+      },
+      "GET /workflow/definition/unPublishList": {
+        "group": "default",
+        "operation": "unPublishList"
+      },
+      "GET /workflow/definition/xmlString/{id}": {
+        "group": "default",
+        "operation": "xmlString"
+      },
+      "GET /workflow/definition/{id}": {
+        "group": "default",
+        "operation": "getInfo_3"
+      },
+      "GET /workflow/instance/flowHisTaskList/{businessId}": {
+        "group": "default",
+        "operation": "flowHisTaskList"
+      },
+      "GET /workflow/instance/getInfo/{businessId}": {
+        "group": "default",
+        "operation": "getInfo_2"
+      },
+      "GET /workflow/instance/instanceVariable/{instanceId}": {
+        "group": "default",
+        "operation": "instanceVariable"
+      },
+      "GET /workflow/instance/pageByCurrent": {
+        "group": "default",
+        "operation": "selectCurrentInstanceList"
+      },
+      "GET /workflow/instance/pageByFinish": {
+        "group": "default",
+        "operation": "selectFinishInstanceList"
+      },
+      "GET /workflow/instance/pageByRunning": {
+        "group": "default",
+        "operation": "selectRunningInstanceList"
+      },
+      "GET /workflow/leave/list": {
+        "group": "default",
+        "operation": "list_1"
+      },
+      "GET /workflow/leave/{id}": {
+        "group": "default",
+        "operation": "getInfo_1"
+      },
+      "GET /workflow/spel/list": {
+        "group": "default",
+        "operation": "list"
+      },
+      "GET /workflow/spel/{id}": {
+        "group": "default",
+        "operation": "getInfo"
+      },
+      "GET /workflow/task/currentTaskAllUser/{taskId}": {
+        "group": "default",
+        "operation": "currentTaskAllUser"
+      },
+      "GET /workflow/task/getBackTaskNode/{taskId}/{nowNodeCode}": {
+        "group": "default",
+        "operation": "getBackTaskNode"
+      },
+      "GET /workflow/task/getTask/{taskId}": {
+        "group": "default",
+        "operation": "getTask"
+      },
+      "GET /workflow/task/pageByAllTaskFinish": {
+        "group": "default",
+        "operation": "pageByAllTaskFinish"
+      },
+      "GET /workflow/task/pageByAllTaskWait": {
+        "group": "default",
+        "operation": "pageByAllTaskWait"
+      },
+      "GET /workflow/task/pageByTaskCopy": {
+        "group": "default",
+        "operation": "pageByTaskCopy"
+      },
+      "GET /workflow/task/pageByTaskFinish": {
+        "group": "default",
+        "operation": "pageByTaskFinish"
+      },
+      "GET /workflow/task/pageByTaskWait": {
+        "group": "default",
+        "operation": "pageByTaskWait"
+      },
+      "POST /api/snail/chat/agent/subscribe": {
+        "group": "default",
+        "operation": "subscribeAgent"
+      },
+      "POST /api/snail/chat/completions": {
+        "group": "default",
+        "operation": "completions"
+      },
+      "POST /api/snail/chat/conversations": {
+        "group": "default",
+        "operation": "createConversation"
+      },
+      "POST /api/snail/chat/resource/upload": {
+        "group": "default",
+        "operation": "uploadResource"
+      },
+      "POST /api/snail/chat/session": {
+        "group": "default",
+        "operation": "session"
+      },
+      "POST /auth/login": {
+        "group": "default",
+        "operation": "login"
+      },
+      "POST /auth/logout": {
+        "group": "default",
+        "operation": "logout"
+      },
+      "POST /auth/register": {
+        "group": "default",
+        "operation": "register"
+      },
+      "POST /auth/social/callback": {
+        "group": "default",
+        "operation": "socialCallback"
+      },
+      "POST /demo/batch/add": {
+        "group": "default",
+        "operation": "add_17"
+      },
+      "POST /demo/batch/addOrUpdate": {
+        "group": "default",
+        "operation": "addOrUpdate"
+      },
+      "POST /demo/demo": {
+        "group": "default",
+        "operation": "add_16"
+      },
+      "POST /demo/demo/export": {
+        "group": "default",
+        "operation": "export_11"
+      },
+      "POST /demo/demo/importData": {
+        "group": "default",
+        "operation": "importData_1"
+      },
+      "POST /demo/excel/importWithOptions": {
+        "group": "default",
+        "operation": "importWithOptions"
+      },
+      "POST /demo/tree": {
+        "group": "default",
+        "operation": "add_15"
+      },
+      "POST /monitor/loginInfo/export": {
+        "group": "default",
+        "operation": "export_10"
+      },
+      "POST /monitor/operlog/export": {
+        "group": "default",
+        "operation": "export_9"
+      },
+      "POST /resource/oss/config": {
+        "group": "default",
+        "operation": "add_14"
+      },
+      "POST /resource/oss/upload": {
+        "group": "default",
+        "operation": "upload_1"
+      },
+      "POST /snail-ai/user/register": {
+        "group": "default",
+        "operation": "registerCurrentUser"
+      },
+      "POST /swagger/demo/upload": {
+        "group": "default",
+        "operation": "upload"
+      },
+      "POST /system/client": {
+        "group": "default",
+        "operation": "add_13"
+      },
+      "POST /system/client/export": {
+        "group": "default",
+        "operation": "export_8"
+      },
+      "POST /system/config": {
+        "group": "default",
+        "operation": "add_12"
+      },
+      "POST /system/config/export": {
+        "group": "default",
+        "operation": "export_7"
+      },
+      "POST /system/dept": {
+        "group": "default",
+        "operation": "add_11"
+      },
+      "POST /system/dict/data": {
+        "group": "default",
+        "operation": "add_10"
+      },
+      "POST /system/dict/data/export": {
+        "group": "default",
+        "operation": "export_6"
+      },
+      "POST /system/dict/type": {
+        "group": "default",
+        "operation": "add_9"
+      },
+      "POST /system/dict/type/export": {
+        "group": "default",
+        "operation": "export_5"
+      },
+      "POST /system/menu": {
+        "group": "default",
+        "operation": "add_8"
+      },
+      "POST /system/notice": {
+        "group": "default",
+        "operation": "add_7"
+      },
+      "POST /system/post": {
+        "group": "default",
+        "operation": "add_6"
+      },
+      "POST /system/post/export": {
+        "group": "default",
+        "operation": "export_4"
+      },
+      "POST /system/role": {
+        "group": "default",
+        "operation": "add_5"
+      },
+      "POST /system/role/export": {
+        "group": "default",
+        "operation": "export_3"
+      },
+      "POST /system/user": {
+        "group": "default",
+        "operation": "add_4"
+      },
+      "POST /system/user/export": {
+        "group": "default",
+        "operation": "export_2"
+      },
+      "POST /system/user/importData": {
+        "group": "default",
+        "operation": "importData"
+      },
+      "POST /system/user/importTemplate": {
+        "group": "default",
+        "operation": "importTemplate"
+      },
+      "POST /tool/gen/importTable": {
+        "group": "default",
+        "operation": "importTableSave"
+      },
+      "POST /warm-flow/execute/handle": {
+        "group": "default",
+        "operation": "handle"
+      },
+      "POST /warm-flow/form-content": {
+        "group": "default",
+        "operation": "saveFormContent"
+      },
+      "POST /warm-flow/save-json": {
+        "group": "default",
+        "operation": "saveJson"
+      },
+      "POST /workflow/category": {
+        "group": "default",
+        "operation": "add_3"
+      },
+      "POST /workflow/category/export": {
+        "group": "default",
+        "operation": "export_1"
+      },
+      "POST /workflow/definition": {
+        "group": "default",
+        "operation": "add_2"
+      },
+      "POST /workflow/definition/copy/{id}": {
+        "group": "default",
+        "operation": "copy"
+      },
+      "POST /workflow/definition/exportDef/{id}": {
+        "group": "default",
+        "operation": "exportDef"
+      },
+      "POST /workflow/definition/importDef": {
+        "group": "default",
+        "operation": "importDef"
+      },
+      "POST /workflow/instance/invalid": {
+        "group": "default",
+        "operation": "invalid"
+      },
+      "POST /workflow/leave": {
+        "group": "default",
+        "operation": "add_1"
+      },
+      "POST /workflow/leave/export": {
+        "group": "default",
+        "operation": "export"
+      },
+      "POST /workflow/leave/submitAndFlowStart": {
+        "group": "default",
+        "operation": "submitAndFlowStart"
+      },
+      "POST /workflow/spel": {
+        "group": "default",
+        "operation": "add"
+      },
+      "POST /workflow/task/backProcess": {
+        "group": "default",
+        "operation": "backProcess"
+      },
+      "POST /workflow/task/completeTask": {
+        "group": "default",
+        "operation": "completeTask"
+      },
+      "POST /workflow/task/getNextNodeList": {
+        "group": "default",
+        "operation": "getNextNodeList"
+      },
+      "POST /workflow/task/startWorkFlow": {
+        "group": "default",
+        "operation": "startWorkFlow"
+      },
+      "POST /workflow/task/taskOperation/{taskOperation}": {
+        "group": "default",
+        "operation": "taskOperation"
+      },
+      "POST /workflow/task/terminationTask": {
+        "group": "default",
+        "operation": "terminationTask"
+      },
+      "POST /workflow/task/urgeTask": {
+        "group": "default",
+        "operation": "urgeTask"
+      },
+      "PUT /api/snail/chat/conversations": {
+        "group": "default",
+        "operation": "updateConversationTitle"
+      },
+      "PUT /demo/demo": {
+        "group": "default",
+        "operation": "edit_16"
+      },
+      "PUT /demo/tree": {
+        "group": "default",
+        "operation": "edit_15"
+      },
+      "PUT /resource/oss/config": {
+        "group": "default",
+        "operation": "edit_14"
+      },
+      "PUT /resource/oss/config/changeStatus": {
+        "group": "default",
+        "operation": "changeStatus_3"
+      },
+      "PUT /system/client": {
+        "group": "default",
+        "operation": "edit_13"
+      },
+      "PUT /system/client/changeStatus": {
+        "group": "default",
+        "operation": "changeStatus_2"
+      },
+      "PUT /system/config": {
+        "group": "default",
+        "operation": "edit_12"
+      },
+      "PUT /system/config/updateByKey": {
+        "group": "default",
+        "operation": "updateByKey"
+      },
+      "PUT /system/dept": {
+        "group": "default",
+        "operation": "edit_11"
+      },
+      "PUT /system/dict/data": {
+        "group": "default",
+        "operation": "edit_10"
+      },
+      "PUT /system/dict/type": {
+        "group": "default",
+        "operation": "edit_9"
+      },
+      "PUT /system/menu": {
+        "group": "default",
+        "operation": "edit_8"
+      },
+      "PUT /system/notice": {
+        "group": "default",
+        "operation": "edit_7"
+      },
+      "PUT /system/post": {
+        "group": "default",
+        "operation": "edit_6"
+      },
+      "PUT /system/role": {
+        "group": "default",
+        "operation": "edit_5"
+      },
+      "PUT /system/role/authUser/cancel": {
+        "group": "default",
+        "operation": "cancelAuthUser"
+      },
+      "PUT /system/role/authUser/cancelAll": {
+        "group": "default",
+        "operation": "cancelAuthUserAll"
+      },
+      "PUT /system/role/authUser/selectAll": {
+        "group": "default",
+        "operation": "selectAuthUserAll"
+      },
+      "PUT /system/role/changeStatus": {
+        "group": "default",
+        "operation": "changeStatus_1"
+      },
+      "PUT /system/role/permission": {
+        "group": "default",
+        "operation": "editPermission"
+      },
+      "PUT /system/user": {
+        "group": "default",
+        "operation": "edit_4"
+      },
+      "PUT /system/user/authRole": {
+        "group": "default",
+        "operation": "insertAuthRole"
+      },
+      "PUT /system/user/changeStatus": {
+        "group": "default",
+        "operation": "changeStatus"
+      },
+      "PUT /system/user/profile": {
+        "group": "default",
+        "operation": "updateProfile"
+      },
+      "PUT /system/user/profile/updatePwd": {
+        "group": "default",
+        "operation": "updatePwd"
+      },
+      "PUT /system/user/resetPwd": {
+        "group": "default",
+        "operation": "resetPwd"
+      },
+      "PUT /tool/gen": {
+        "group": "default",
+        "operation": "editSave"
+      },
+      "PUT /workflow/category": {
+        "group": "default",
+        "operation": "edit_3"
+      },
+      "PUT /workflow/definition": {
+        "group": "default",
+        "operation": "edit_2"
+      },
+      "PUT /workflow/definition/active/{id}": {
+        "group": "default",
+        "operation": "active_1"
+      },
+      "PUT /workflow/definition/publish/{id}": {
+        "group": "default",
+        "operation": "publish"
+      },
+      "PUT /workflow/definition/unPublish/{id}": {
+        "group": "default",
+        "operation": "unPublish"
+      },
+      "PUT /workflow/instance/active/{id}": {
+        "group": "default",
+        "operation": "active"
+      },
+      "PUT /workflow/instance/cancelProcessApply": {
+        "group": "default",
+        "operation": "cancelProcessApply"
+      },
+      "PUT /workflow/instance/updateVariable": {
+        "group": "default",
+        "operation": "updateVariable"
+      },
+      "PUT /workflow/leave": {
+        "group": "default",
+        "operation": "edit_1"
+      },
+      "PUT /workflow/spel": {
+        "group": "default",
+        "operation": "edit"
+      },
+      "PUT /workflow/task/updateAssignee/{userId}": {
+        "group": "default",
+        "operation": "updateAssignee"
+      }
+    }
+  },
+  "operationSummaries": {
+    "DELETE /auth/unlock/{socialId}": "取消当前用户的社交账号授权。",
+    "DELETE /demo/batch": "删除批量方法",
+    "DELETE /demo/demo/{ids}": "删除测试单表",
+    "DELETE /demo/tree/{ids}": "删除测试树表",
+    "DELETE /monitor/loginInfo/clean": "清空系统访问记录。",
+    "DELETE /monitor/loginInfo/{infoIds}": "批量删除登录日志",
+    "DELETE /monitor/online/myself/{tokenId}": "强退当前账号下指定在线设备，避免误踢其他账号的会话。",
+    "DELETE /monitor/online/{tokenId}": "按 token 强制用户下线，适用于管理员踢除异常会话。",
+    "DELETE /monitor/operlog/clean": "清空操作日志记录。",
+    "DELETE /monitor/operlog/{operIds}": "批量删除操作日志记录",
+    "DELETE /resource/oss/config/{ossConfigIds}": "批量删除对象存储配置。",
+    "DELETE /resource/oss/{ossIds}": "删除OSS对象存储",
+    "DELETE /system/client/{ids}": "批量删除客户端配置。",
+    "DELETE /system/config/refreshCache": "刷新参数缓存。",
+    "DELETE /system/config/{configIds}": "删除参数配置",
+    "DELETE /system/dept/{deptId}": "删除部门",
+    "DELETE /system/dict/data/{dictCodes}": "删除字典数据",
+    "DELETE /system/dict/type/refreshCache": "刷新字典缓存。",
+    "DELETE /system/dict/type/{dictIds}": "删除字典类型",
+    "DELETE /system/menu/cascade/{menuIds}": "批量级联删除菜单",
+    "DELETE /system/menu/{menuId}": "删除菜单",
+    "DELETE /system/notice/{noticeIds}": "删除通知公告",
+    "DELETE /system/post/{postIds}": "删除岗位",
+    "DELETE /system/role/{roleIds}": "删除角色",
+    "DELETE /system/user/{userIds}": "删除用户",
+    "DELETE /tool/gen/{tableIds}": "删除代码生成",
+    "DELETE /workflow/category/{categoryId}": "删除流程分类，删除前校验默认分类、子节点和绑定流程定义。",
+    "DELETE /workflow/definition/{ids}": "批量删除流程定义。",
+    "DELETE /workflow/instance/deleteByBusinessIds/{businessIds}": "按业务 id 批量删除流程实例。",
+    "DELETE /workflow/instance/deleteByInstanceIds/{instanceIds}": "按实例 id 批量删除流程实例。",
+    "DELETE /workflow/instance/deleteHisByInstanceIds/{instanceIds}": "按实例 id 批量删除已完成的流程实例。",
+    "DELETE /workflow/leave/{ids}": "批量删除请假单。",
+    "DELETE /workflow/spel/{ids}": "批量删除流程 SpEL 表达式定义。",
+    "GET /": "访问首页时返回引导提示。",
+    "GET /auth/binding/{source}": "获取第三方绑定跳转地址。",
+    "GET /auth/code": "获取图片验证码。",
+    "GET /demo/cache/test1": "测试 @Cacheable\n ",
+    "GET /demo/cache/test2": "测试 @CachePut\n ",
+    "GET /demo/cache/test3": "测试 @CacheEvict\n ",
+    "GET /demo/cache/test6": "测试设置过期时间\n 手动设置过期时间10秒\n 11秒后获取 判断是否相等",
+    "GET /demo/demo/list": "查询测试单表列表",
+    "GET /demo/demo/page": "自定义分页查询",
+    "GET /demo/demo/{id}": "获取测试单表详细信息",
+    "GET /demo/encrypt": "测试数据库加解密",
+    "GET /demo/excel/customExport": "自定义导出",
+    "GET /demo/excel/exportTemplateMuliti": "多列表多数据",
+    "GET /demo/excel/exportTemplateMultiSheet": "多个sheet导出",
+    "GET /demo/excel/exportTemplateOne": "单列表多数据",
+    "GET /demo/excel/exportWithOptions": "导出下拉框",
+    "GET /demo/i18n": "通过code获取国际化内容\n code为 messages",
+    "GET /demo/i18n/test1": "Validator 校验国际化\n 不传值 分别查看异常返回\n ",
+    "GET /demo/i18n/test2": "Bean 校验国际化\n 不传值 分别查看异常返回\n ",
+    "GET /demo/mail/sendMessageWithAttachment": "发送邮件（带附件）",
+    "GET /demo/mail/sendMessageWithAttachments": "发送邮件（多附件）",
+    "GET /demo/mail/sendSimpleMessage": "发送邮件",
+    "GET /demo/mcp/receive": "调用外部 MCP 工具并模拟业务处理。",
+    "GET /demo/mcp/resource": "读取外部 MCP 资源。",
+    "GET /demo/mcp/tools": "查询外部 MCP Server 工具列表。",
+    "GET /demo/mqtt/send": "发布一条 MQTT 测试消息。",
+    "GET /demo/queue/priority/add": "添加队列数据",
+    "GET /demo/queue/priority/get": "获取队列数据",
+    "GET /demo/queue/priority/remove": "删除队列数据",
+    "GET /demo/rateLimiter/test": "测试全局限流\n 全局影响",
+    "GET /demo/rateLimiter/testObj": "测试请求IP限流(key基于参数获取)\n 同一IP请求受影响\n ",
+    "GET /demo/rateLimiter/testcluster": "测试集群实例限流\n 启动两个后端服务互不影响",
+    "GET /demo/rateLimiter/testip": "测试请求IP限流\n 同一IP请求受影响",
+    "GET /demo/redis/pubsub/pub": "发布消息",
+    "GET /demo/redis/pubsub/sub": "订阅消息",
+    "GET /demo/redisLock/testLock4j": "测试lock4j 注解",
+    "GET /demo/redisLock/testLock4jLockTemplate": "测试lock4j 工具",
+    "GET /demo/saTokenDoc/advance/multiPermAnd": "场景7：多权限AND模式（必须同时拥有所有权限）",
+    "GET /demo/saTokenDoc/advance/multiPermOr": "场景8：多权限OR模式（拥有任一权限即可）",
+    "GET /demo/saTokenDoc/advance/multiRoleAnd": "场景5：多角色AND模式（必须同时拥有所有角色）",
+    "GET /demo/saTokenDoc/advance/multiRoleOr": "场景6：多角色OR模式（拥有任一角色即可）",
+    "GET /demo/saTokenDoc/advanced/mixRolePermAnd": "场景11：权限+角色混合AND模式（所有条件必须满足）\n 需同时满足：拥有admin角色 + 拥有system:user:all权限",
+    "GET /demo/saTokenDoc/advanced/mixRolePermOr": "场景12：权限+角色混合OR模式（任一条件满足即可）\n 满足任一：拥有super_admin角色 | 拥有system:manage权限",
+    "GET /demo/saTokenDoc/advanced/permWildcardPrefix": "场景9：权限通配符匹配（前缀匹配）\n 拥有system:user:* 即可匹配所有用户模块权限",
+    "GET /demo/saTokenDoc/advanced/permWithOrRole": "场景13：orRole参数（权限校验失败时，兜底角色校验）\n 核心逻辑：无system:user:export权限时，检查是否有admin/operator角色",
+    "GET /demo/saTokenDoc/advanced/roleWildcardPrefix": "场景10：角色通配符匹配（前缀匹配）\n 拥有admin_* 即可匹配所有admin开头的角色",
+    "GET /demo/saTokenDoc/basic/ignoreAll": "场景4：忽略所有权限校验（SaIgnore优先级最高）",
+    "GET /demo/saTokenDoc/basic/loginOnly": "场景1：仅登录校验（无角色/权限限制，只需登录态）",
+    "GET /demo/saTokenDoc/basic/singlePermission": "场景3：单一权限校验（AND模式，默认）",
+    "GET /demo/saTokenDoc/basic/singleRole": "场景2：单一角色校验（AND模式，默认）",
+    "GET /demo/saTokenDoc/special/ignoreOverride": "场景14：SaIgnore局部覆盖（方法注解覆盖类注解，若有）\n 假设类上有@SaCheckLogin，方法上@SaIgnore会覆盖",
+    "GET /demo/saTokenDoc/special/loginTypeSpecify": "场景16：登录类型指定（多端登录场景，如PC/APP/小程序）\n 注：需配合SaToken多账号体系配置",
+    "GET /demo/saTokenDoc/special/tempPermission": "场景15：临时权限校验（SaCheckPermission逻辑：临时权限>永久权限）\n 注：临时权限需通过SaToken API手动设置，如 SaHolder.getStpLogic().setTempPermission(\"system:temp:test\")",
+    "GET /demo/sensitive/test": "测试数据脱敏",
+    "GET /demo/sms/addBlacklist": "添加黑名单",
+    "GET /demo/sms/removeBlacklist": "移除黑名单",
+    "GET /demo/sms/sendAliyun": "发送短信Aliyun",
+    "GET /demo/sms/sendTencent": "发送短信Tencent",
+    "GET /demo/tree/export": "导出测试树表列表",
+    "GET /demo/tree/list": "查询测试树表列表",
+    "GET /demo/tree/{id}": "获取测试树表详细信息",
+    "GET /demo/websocket/send": "发布消息",
+    "GET /monitor/cache": "获取 Redis 缓存监控信息。",
+    "GET /monitor/loginInfo/list": "分页查询系统访问记录。",
+    "GET /monitor/loginInfo/unlock/{userName}": "清除指定用户的登录失败锁定状态。",
+    "GET /monitor/online": "获取当前登录用户的在线设备列表，仅返回当前账号仍有效的 token 会话。",
+    "GET /monitor/online/list": "获取在线用户监控列表，并按 IP 或用户名条件过滤当前有效会话。",
+    "GET /monitor/operlog/list": "分页查询操作日志记录。",
+    "GET /resource/email/code": "发送邮箱验证码",
+    "GET /resource/message": "建立当前登录用户的 SSE 连接。",
+    "GET /resource/message/box": "查询当前用户消息盒子数据",
+    "GET /resource/message/close": "关闭当前登录用户的 SSE 连接。",
+    "GET /resource/oss/config/list": "分页查询对象存储配置列表。",
+    "GET /resource/oss/config/{ossConfigId}": "获取单个对象存储配置详情。",
+    "GET /resource/oss/download/{ossId}": "下载OSS对象",
+    "GET /resource/oss/list": "分页查询 OSS 对象存储列表。",
+    "GET /resource/oss/listByIds/{ossIds}": "查询OSS对象基于id串",
+    "GET /resource/sms/code": "发送短信验证码。",
+    "GET /system/client/list": "分页查询客户端管理列表。",
+    "GET /system/client/{id}": "获取单个客户端的详细配置信息。",
+    "GET /system/config/configKey/{configKey}": "根据参数键名查询参数值",
+    "GET /system/config/list": "分页查询参数配置列表。",
+    "GET /system/config/{configId}": "根据参数编号获取详细信息",
+    "GET /system/dept/list": "查询部门列表。",
+    "GET /system/dept/list/exclude/{deptId}": "查询部门列表（排除节点）",
+    "GET /system/dept/optionselect": "获取部门选择框列表",
+    "GET /system/dept/{deptId}": "根据部门编号获取详细信息",
+    "GET /system/dict/data/list": "分页查询字典数据列表。",
+    "GET /system/dict/data/type/{dictType}": "根据字典类型查询字典数据信息",
+    "GET /system/dict/data/{dictCode}": "查询字典数据详细",
+    "GET /system/dict/type/list": "分页查询字典类型列表。",
+    "GET /system/dict/type/optionselect": "获取字典类型下拉选择列表。",
+    "GET /system/dict/type/{dictId}": "查询字典类型详细",
+    "GET /system/menu/getRouters": "获取路由信息",
+    "GET /system/menu/list": "查询菜单列表。",
+    "GET /system/menu/roleMenuTreeselect/{roleId}": "加载对应角色菜单列表树",
+    "GET /system/menu/treeselect": "获取菜单下拉树列表。",
+    "GET /system/menu/{menuId}": "根据菜单编号获取详细信息",
+    "GET /system/notice/list": "分页查询通知公告列表。",
+    "GET /system/notice/{noticeId}": "根据通知公告编号获取详细信息",
+    "GET /system/post/deptTree": "获取岗位筛选用的部门树。",
+    "GET /system/post/list": "分页查询岗位列表。",
+    "GET /system/post/optionselect": "获取岗位选择框列表",
+    "GET /system/post/{postId}": "根据岗位编号获取详细信息",
+    "GET /system/role/authUser/allocatedList": "查询已分配用户角色列表。",
+    "GET /system/role/authUser/unallocatedList": "查询未分配用户角色列表。",
+    "GET /system/role/deptTree/{roleId}": "获取对应角色部门树列表",
+    "GET /system/role/list": "分页查询角色列表。",
+    "GET /system/role/optionselect": "获取角色选择框列表",
+    "GET /system/role/{roleId}": "根据角色编号获取详细信息",
+    "GET /system/social/list": "查询当前登录用户的社会化账号绑定列表。",
+    "GET /system/user/": "根据用户编号获取详细信息",
+    "GET /system/user/authRole/{userId}": "根据用户编号获取授权角色",
+    "GET /system/user/deptTree": "获取用户筛选用的部门树。",
+    "GET /system/user/getInfo": "获取用户信息",
+    "GET /system/user/list": "分页查询用户列表。",
+    "GET /system/user/list/dept/{deptId}": "获取指定部门下的全部用户信息。",
+    "GET /system/user/optionselect": "根据用户ID串批量获取用户基础信息",
+    "GET /system/user/profile": "获取当前登录用户的个人中心信息。",
+    "GET /system/user/unlock/{userId}": "解锁用户",
+    "GET /system/user/{userId}": "根据用户编号获取详细信息",
+    "GET /tool/gen/batchGenCode": "批量生成代码",
+    "GET /tool/gen/column/{tableId}": "查询数据表字段列表",
+    "GET /tool/gen/db/list": "分页查询数据库表列表。",
+    "GET /tool/gen/download/{tableId}": "生成代码（下载方式）",
+    "GET /tool/gen/getDataNames": "查询当前可用数据源名称列表。",
+    "GET /tool/gen/list": "分页查询代码生成业务列表。",
+    "GET /tool/gen/preview/{tableId}": "预览代码",
+    "GET /tool/gen/synchDb/{tableId}": "同步数据库",
+    "GET /tool/gen/{tableId}": "修改代码生成业务",
+    "GET /workflow/category/categoryTree": "获取流程分类树列表，用于流程定义选择分类节点。",
+    "GET /workflow/category/list": "查询流程分类列表。",
+    "GET /workflow/category/{categoryId}": "获取单个流程分类详情。",
+    "GET /workflow/definition/list": "分页查询流程定义列表。",
+    "GET /workflow/definition/unPublishList": "分页查询未发布的流程定义列表。",
+    "GET /workflow/definition/xmlString/{id}": "获取流程定义 JSON 字符串。",
+    "GET /workflow/definition/{id}": "获取流程定义详细信息。",
+    "GET /workflow/instance/flowHisTaskList/{businessId}": "获取流程图和流程记录，用于展示实例流转轨迹。",
+    "GET /workflow/instance/getInfo/{businessId}": "根据业务 id 查询流程实例详细信息。",
+    "GET /workflow/instance/instanceVariable/{instanceId}": "获取流程变量。",
+    "GET /workflow/instance/pageByCurrent": "获取当前登录人发起的流程实例列表。",
+    "GET /workflow/instance/pageByFinish": "分页查询已结束的流程实例。",
+    "GET /workflow/instance/pageByRunning": "分页查询正在运行的流程实例。",
+    "GET /workflow/leave/list": "分页查询请假列表。",
+    "GET /workflow/leave/{id}": "获取请假单详情。",
+    "GET /workflow/spel/list": "分页查询流程 SpEL 表达式定义列表。",
+    "GET /workflow/spel/{id}": "获取流程 SpEL 表达式定义详情。",
+    "GET /workflow/task/currentTaskAllUser/{taskId}": "获取当前任务的所有办理人。",
+    "GET /workflow/task/getBackTaskNode/{taskId}/{nowNodeCode}": "获取当前任务可驳回的前置节点。",
+    "GET /workflow/task/getTask/{taskId}": "根据任务 id 查询任务详情。",
+    "GET /workflow/task/pageByAllTaskFinish": "查询全部已办任务。",
+    "GET /workflow/task/pageByAllTaskWait": "查询全部待办任务。",
+    "GET /workflow/task/pageByTaskCopy": "查询当前用户收到的抄送任务。",
+    "GET /workflow/task/pageByTaskFinish": "查询当前用户的已办任务。",
+    "GET /workflow/task/pageByTaskWait": "查询当前用户的待办任务。",
+    "POST /auth/login": "登录方法",
+    "POST /auth/logout": "退出登录",
+    "POST /auth/register": "用户注册。",
+    "POST /auth/social/callback": "处理前端回调后的社交账号绑定。",
+    "POST /demo/batch/add": "新增批量方法 可完美替代 saveBatch 秒级插入上万数据 (对mysql负荷较大)\n ",
+    "POST /demo/batch/addOrUpdate": "新增或更新 可完美替代 saveOrUpdateBatch 高性能\n ",
+    "POST /demo/demo": "新增测试单表",
+    "POST /demo/demo/export": "导出测试单表列表",
+    "POST /demo/demo/importData": "导入数据",
+    "POST /demo/excel/importWithOptions": "导入表格",
+    "POST /demo/tree": "新增测试树表",
+    "POST /monitor/loginInfo/export": "导出系统访问记录列表。",
+    "POST /monitor/operlog/export": "导出操作日志记录列表。",
+    "POST /resource/oss/config": "新增对象存储配置。",
+    "POST /resource/oss/upload": "上传OSS对象存储",
+    "POST /snail-ai/user/register": "注册当前登录用户并返回 OpenAPI 用户信息。",
+    "POST /swagger/demo/upload": "上传请求\n 必须使用 @RequestPart 注解标注为文件",
+    "POST /system/client": "新增客户端配置，入库前先校验客户端 key 是否唯一。",
+    "POST /system/client/export": "导出客户端管理列表，便于离线审计与配置核查。",
+    "POST /system/config": "新增参数配置。",
+    "POST /system/config/export": "导出参数配置列表。",
+    "POST /system/dept": "新增部门。",
+    "POST /system/dict/data": "新增字典数据。",
+    "POST /system/dict/data/export": "导出字典数据列表。",
+    "POST /system/dict/type": "新增字典类型。",
+    "POST /system/dict/type/export": "导出字典类型列表。",
+    "POST /system/menu": "新增菜单。",
+    "POST /system/notice": "新增通知公告，并向在线用户广播公告摘要。",
+    "POST /system/post": "新增岗位。",
+    "POST /system/post/export": "导出岗位列表。",
+    "POST /system/role": "新增角色。",
+    "POST /system/role/export": "导出角色信息列表。",
+    "POST /system/user": "新增用户。",
+    "POST /system/user/export": "导出符合条件的用户列表。",
+    "POST /system/user/importData": "导入数据",
+    "POST /system/user/importTemplate": "导出用户导入模板。",
+    "POST /tool/gen/importTable": "导入表结构（保存）",
+    "POST /workflow/category": "新增流程分类，并校验分类名称唯一性。",
+    "POST /workflow/category/export": "导出流程分类列表。",
+    "POST /workflow/definition": "新增流程定义并执行格式校验。",
+    "POST /workflow/definition/copy/{id}": "复制一份流程定义，便于快速创建相似流程。",
+    "POST /workflow/definition/exportDef/{id}": "导出流程定义文件。",
+    "POST /workflow/definition/importDef": "通过文件导入流程定义。",
+    "POST /workflow/instance/invalid": "作废流程实例。",
+    "POST /workflow/leave": "新增请假单。",
+    "POST /workflow/leave/export": "导出请假列表。",
+    "POST /workflow/leave/submitAndFlowStart": "提交请假单并同步发起流程。",
+    "POST /workflow/spel": "新增流程 SpEL 表达式定义。",
+    "POST /workflow/task/backProcess": "驳回审批到前置节点。",
+    "POST /workflow/task/completeTask": "办理当前任务节点。",
+    "POST /workflow/task/getNextNodeList": "获取流程下一节点信息。",
+    "POST /workflow/task/startWorkFlow": "启动流程任务。",
+    "POST /workflow/task/taskOperation/{taskOperation}": "执行任务操作，例如委派、转办、加签或减签。",
+    "POST /workflow/task/terminationTask": "终止流程任务。",
+    "POST /workflow/task/urgeTask": "催办任务。",
+    "PUT /demo/demo": "修改测试单表",
+    "PUT /demo/tree": "修改测试树表",
+    "PUT /resource/oss/config": "修改对象存储配置。",
+    "PUT /resource/oss/config/changeStatus": "切换对象存储配置启用状态，并同步更新当前生效配置。",
+    "PUT /system/client": "修改客户端配置，避免重复占用同一个客户端 key。",
+    "PUT /system/client/changeStatus": "修改客户端启停状态。",
+    "PUT /system/config": "修改参数配置。",
+    "PUT /system/config/updateByKey": "根据参数键名修改参数配置。",
+    "PUT /system/dept": "修改部门。",
+    "PUT /system/dict/data": "修改字典数据。",
+    "PUT /system/dict/type": "修改字典类型。",
+    "PUT /system/menu": "修改菜单。",
+    "PUT /system/notice": "修改通知公告。",
+    "PUT /system/post": "修改岗位。",
+    "PUT /system/role": "修改角色基础信息（不包含菜单权限、数据权限）。",
+    "PUT /system/role/authUser/cancel": "取消授权用户。",
+    "PUT /system/role/authUser/cancelAll": "批量取消授权用户",
+    "PUT /system/role/authUser/selectAll": "批量选择用户授权",
+    "PUT /system/role/changeStatus": "修改角色状态。",
+    "PUT /system/role/permission": "修改角色权限信息（菜单权限 + 数据权限）。",
+    "PUT /system/user": "修改用户。",
+    "PUT /system/user/authRole": "用户授权角色",
+    "PUT /system/user/changeStatus": "修改用户状态。",
+    "PUT /system/user/profile": "修改当前登录用户的个人资料。",
+    "PUT /system/user/profile/updatePwd": "重置密码",
+    "PUT /system/user/resetPwd": "重置指定用户密码。",
+    "PUT /tool/gen": "保存代码生成业务配置。",
+    "PUT /workflow/category": "修改流程分类，并校验名称唯一及父子关系合法性。",
+    "PUT /workflow/definition": "修改流程定义。",
+    "PUT /workflow/definition/active/{id}": "激活或挂起流程定义。",
+    "PUT /workflow/definition/publish/{id}": "发布流程定义，使其进入可用状态。",
+    "PUT /workflow/definition/unPublish/{id}": "取消发布流程定义。",
+    "PUT /workflow/instance/active/{id}": "激活或挂起流程实例。",
+    "PUT /workflow/instance/cancelProcessApply": "撤销当前申请人发起的流程。",
+    "PUT /workflow/instance/updateVariable": "修改流程变量。",
+    "PUT /workflow/leave": "修改请假单。",
+    "PUT /workflow/spel": "修改流程 SpEL 表达式定义。",
+    "PUT /workflow/task/updateAssignee/{userId}": "批量修改任务办理人。"
+  },
+  "profile": {
+    "analysisProfileSha256": "86b97fda30c8242c832ab19ad2f0e4a31fcf8f93be092c566b32e0d6b197375c",
+    "clientTypes": {
+      "dependencySha256": "d730918ae90c067a303249a21a8ca1a981a5eebef30e009993eece1c0193a48e",
+      "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+      "typescriptVersion": "6.0.3",
+      "version": 1
+    },
+    "engine": null,
+    "generator": {
+      "aeTemplateVersion": "ae-template/1.0.0+4d7dc8aaada9874b",
+      "orvalVersion": "8.46.0"
+    },
+    "normalizerVersion": "ae-normalize/1.0.0+897e5967ca71e8ab",
+    "ruleSetVersion": "ae-compat/1.3.0+15eda992fdddf0c6"
+  },
+  "reportVersion": 1,
+  "serverDiagnostics": [],
+  "sourceId": "ruoyi",
+  "summary": {
+    "affectedOperationCount": 2,
+    "conclusion": "not-compared",
+    "counts": {
+      "BREAKING": 0,
+      "INFO": 2,
+      "REVIEW": 0
+    },
+    "highestSeverity": "INFO"
+  }
+}

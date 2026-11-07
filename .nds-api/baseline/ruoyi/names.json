@@ -1,0 +1,17 @@
+{
+  "namesVersion": 1,
+  "operations": {
+    "3728b9884de1e924f642530b30beedb8f541932396ee1bd14a60814ec717f242": {
+      "group": "default",
+      "method": "GET",
+      "name": "getCurrentUser",
+      "path": "/system/user/getInfo"
+    },
+    "603c509fd6c0a03c57f2b807c3f7b5b23a8ae487e8b30a8ee216f87e530e53e4": {
+      "group": "default",
+      "method": "GET",
+      "name": "getCaptcha",
+      "path": "/auth/code"
+    }
+  }
+}

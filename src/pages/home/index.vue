@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { $t } from '@/locales';
 import RequestDemo from '@/components/common/request-demo.vue';
+import RuoyiRequestDemo from '@/components/common/ruoyi-request-demo.vue';
 import { getRuntimeConfig } from '@/config/runtime';
 defineOptions({ name: 'Home' });
 const showDemo = import.meta.env.DEV || getRuntimeConfig().requestDemo;
@@ -15,5 +16,6 @@ const showDemo = import.meta.env.DEV || getRuntimeConfig().requestDemo;
       <p class="mt-12px">V1 基座：静态导航、布局、主题、国际化和独立请求扩展。</p>
     </div>
     <RequestDemo v-if="showDemo" />
+    <RuoyiRequestDemo v-if="showDemo" />
   </section>
 </template>

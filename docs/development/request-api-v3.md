@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.1 | 2026-11-07 | 增加真实RuoYi来源、origin fallback/可选业务码策略与诊断覆盖；说明已恢复8080、实际文档差异及局部source命令。 |
 | v1.0 | 2026-11-07 | DEV-15接入alpha.6同包、双配置/自动boot/静态API、可选协议样例与双UI本地验收方法，明确RuoYi和平台未验边界。 |
 
 ## 1. 先理解两份配置
@@ -22,11 +23,11 @@ flowchart LR
   P --> H
 ```
 
-`nds-api.config.json`只负责生成来源和逻辑origin。当前demo源读取`config/request-demo.openapi.json`，生成至`src/api/demo`，绑定origin标签`api`。规范文件明确声明匿名；它是独立协议样例，不是RuoYi规范或其返回类型。
+`nds-api.config.json`只负责生成来源和逻辑origin。当前有demo和ruoyi两个source：ruoyi从本机8080拉取真实规范，只选择getCode/getInfo_6并生成稳定alias。demo源读取`config/request-demo.openapi.json`，生成至`src/api/demo`，绑定origin标签`api`。规范文件明确声明匿名；它是独立协议样例，不是RuoYi规范或其返回类型。
 
 `public/config.js`保存部署地址，修改后刷新页面即可；地址可为宿主代理路径。它仅接受`origins`和可选`requestDemo`，origin字段为`tag/baseURL/timeoutMs`。旧配置中的`name/timeout`需移除/改为`timeoutMs`。这里没有token、回调函数或生成器配置；文件会公开给浏览器。
 
-`src/nds-request.config.ts`将已校验的部署origin交给AE，并在运行时读取凭据。本例provider每次请求从sessionStorage的`nds-access-token`读Bearer材料，仅授权`api`继承；没有token时返回null。只有规范/显式fallback要求认证才注入，demo的`security: []`不会附带token。真实业务应由自己的登录store供给，不把密码/token写入配置或Git，也不把本例当作已经实现登录。
+`src/nds-request.config.ts`将已校验的部署origin交给AE，并在运行时读取凭据。本例provider每次请求从sessionStorage的`nds-access-token`读Bearer材料，仅授权已登记的`api`/`ruoyi`继承；没有token时返回null。只有规范/显式fallback要求认证才注入，demo的`security: []`不会附带token。真实业务应由自己的登录store供给，不把密码/token写入配置或Git，也不把本例当作已经实现登录。
 
 Quasar boot顺序为runtime-config → app → AE客户端boot → uno。AE等待configure后初始化默认实例，并管理HMR/销毁；宿主已删除旧request-init，不再手写initNdsRequest或创建逐接口client。public配置加载错误时独立错误页阻断挂载；现有四个配置回归已覆盖缺失、非法、网络失败和延迟加载。
 
@@ -42,10 +43,10 @@ Quasar boot顺序为runtime-config → app → AE客户端boot → uno。AE等�
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm exec nds-api check
-pnpm exec nds-api pull
-pnpm exec nds-api diff
-pnpm exec nds-api apply
+pnpm exec nds-api check --source demo
+pnpm exec nds-api pull --source demo
+pnpm exec nds-api diff --source demo
+pnpm exec nds-api apply --source demo
 ```
 
 仓库已经保存demo的采用基线与生成物，不需每次启动拉取。pull只准备候选，apply由开发者明确采用；未改规范时不必执行apply。只按已采用版本重生成用`pnpm exec nds-api generate`，预演加`--preview`；它不改基线。Vue宿主调用影响分析目前报告`HOST_VUE_CHECKER_PENDING`，不能用它声称Vue代码兼容；务必另跑下方实际vue-tsc。
@@ -114,6 +115,16 @@ pnpm build:antd
 
 部署普通业务时requestDemo保持false，代理/网关由宿主运维配置；生产不会继承本地开发代理。改用真实服务时先将自己的规范配置为source，再生成并核对调用，不要把demo模型用于真实后端。
 
+## 4.1 真实RuoYi接入
+
+本机8080现已启动。运行`pnpm exec nds-api pull --source ruoyi`，审阅后`apply --source ruoyi`；裸pull会读取全部来源，离线只处理demo时保持显式选择。运行期模块在开发/样例模式添加ruoyi origin，baseURL为`/ruoyi/`，开发用`NDS_RUOYI_PROXY_TARGET=http://127.0.0.1:8080 pnpm dev`提供代理。生产必须由宿主网关配置，规范servers不替代部署路由。
+
+真实规范没有security声明，宿主明确给ruoyi origin配置Bearer fallback，公开验证码通过一次operationPolicy声明匿名。source业务策略显式使用`/code`和`/msg`，200通过、401映射认证拒绝；这是宿主选择，SDK默认没有此业务规则。全局provider仍从运行时store读取，未提供有效token不宣称鉴权成功。
+
+页面调用`api.ruoyi.default.getCaptcha()`和`getCurrentUser()`；普通受保护调用缺凭据会在发网前失败。诊断按钮显式`auth:none`只读探测，并用`responsePolicy:false`保留原始HTTP200/code401；另一个按钮使用已配置策略得到AUTH_REJECTED。原始RuoYi错误体的data:null与规范成功体未声明允许null存在差异，类型跟随规范，不能据此消费为成功用户数据。
+
+[真实补验记录](../verification/ruoyi-live-20261107.md)区分已验证与上游文档/有效token等待验项。QA静态服务新增显式`--ruoyi-target http://127.0.0.1:8080`转发，不模拟响应。
+
 ## 5. 验证范围
 
-[DEV-15记录](../verification/request-api-v3-20261107.md)及机器证据固定同包SHA、源码/锁摘要、浏览器版本和各命令结果。本轮RuoYi8080不可达，不声称其接口或鉴权成功；Windows、最低浏览器与稳定版矩阵、SSR客户端实际宿主仍未验证。SSE/WS/ticket、批量/幂等helper、高级投影及后续完整候选不在alpha.6的本轮验收里。
+[DEV-15记录](../verification/request-api-v3-20261107.md)及机器证据固定同包SHA、源码/锁摘要、浏览器版本和各命令结果。初轮夹具验证时8080不可达；恢复后的公开/未登录接口证据见上方真实补验，仍不声称鉴权成功；Windows、最低浏览器与稳定版矩阵、SSR客户端实际宿主仍未验证。SSE/WS/ticket、批量/幂等helper、高级投影及后续完整候选不在alpha.6的本轮验收里。

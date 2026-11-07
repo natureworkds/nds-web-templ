@@ -3,8 +3,13 @@ import { createHttp } from 'quasar-app-extension-nds-request-api';
 import type { NdsAPI } from 'quasar-app-extension-nds-request-api';
 import { frozenRecord } from './bind';
 import { createSourceApi as createSource0 } from './demo/index';
+import { createSourceApi as createSource1 } from './ruoyi/index';
 export function createGeneratedApi(instance: NdsAPI) {
   createHttp(instance);
-  return frozenRecord({ demo: createSource0(instance), $sources: Object.freeze(['demo'] as const) });
+  return frozenRecord({
+    demo: createSource0(instance),
+    ruoyi: createSource1(instance),
+    $sources: Object.freeze(['demo', 'ruoyi'] as const)
+  });
 }
 export type GeneratedApi = ReturnType<typeof createGeneratedApi>;

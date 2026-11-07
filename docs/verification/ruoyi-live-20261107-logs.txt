@@ -1,0 +1,475 @@
+
+=== pull.txt ===
+requested: ruoyi; actionable: ruoyi
+ruoyi: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source ruoyi。
+committed: pull; sources: ruoyi
+ruoyi: BREAKING 0 · REVIEW 0 · INFO 0
+analysis complete; api not-applicable; client not-requested
+
+=== apply.txt ===
+requested: ruoyi; actionable: ruoyi
+preview: .nds-api/preview/0a0dbf04-93c7-4907-97fb-ab10d130a177
+committed: apply; sources: ruoyi
+ruoyi: BREAKING 0 · REVIEW 0 · INFO 2
+analysis partial; api not-applicable; client partial
+INFO CLIENT_EXPORT_ADDED GET /auth/code — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.ruoyi.default.getCaptcha
+INFO CLIENT_EXPORT_ADDED GET /system/user/getInfo — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.ruoyi.default.getCurrentUser
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 6 paths
+
+unique changed paths: 6
+
+=== prepare-naive.txt ===
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; dotenv files: .env)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: VITE_; dotenv files: .env
+ App • Generated tsconfig.json and types files in .quasar directory
+ App • The app is now prepared for linting, type-checking, IDE integration, etc.
+
+=== type-naive.txt ===
+
+> nds-web-templ@2.2.0 typecheck {WORKSPACE}
+> vue-tsc --noEmit --skipLibCheck
+
+
+=== type-api-naive.txt ===
+
+> nds-web-templ@2.2.0 typecheck:api {WORKSPACE}
+> vue-tsc -p tests/tsconfig.request.json --noEmit --skipLibCheck
+
+
+=== build-naive.txt ===
+
+> nds-web-templ@2.2.0 build:naive {WORKSPACE}
+> node scripts/test-ui.mjs naive build
+
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.4
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; dotenv files: .env)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: VITE_; dotenv files: .env
+ App • Removing build artifacts: {WORKSPACE}/dist/spa
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 1194ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════════════════╦══════════════╦══════════════╗
+ ║                                       Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                      assets/403-HwqgEUrk.js ║      0.24 KB ║      0.20 KB ║
+ ║                      assets/404-DyX7xGgj.js ║      0.24 KB ║      0.20 KB ║
+ ║                      assets/500-CcwErrWC.js ║      0.24 KB ║      0.20 KB ║
+ ║                    assets/Close-bEwtQV0C.js ║      3.15 KB ║      1.27 KB ║
+ ║                    assets/Input-DOgOGU0i.js ║     31.27 KB ║      9.36 KB ║
+ ║               assets/InputGroup-BW14FpH0.js ║      5.87 KB ║      1.99 KB ║
+ ║                   assets/Switch-BSABu1DZ.js ║    122.65 KB ║     32.80 KB ║
+ ║                    assets/_url_-BQUFFHff.js ║      0.61 KB ║      0.45 KB ║
+ ║                      assets/app-BmF7UTvt.js ║      8.34 KB ║      3.41 KB ║
+ ║                   assets/client-BawgD8Ow.js ║     51.76 KB ║     15.77 KB ║
+ ║             assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║           assets/exception-base-B_LGdcmQ.js ║      0.75 KB ║      0.52 KB ║
+ ║              assets/global-menu-C6V5B-R1.js ║     37.84 KB ║      9.63 KB ║
+ ║                     assets/home-B8q0TI-t.js ║     17.37 KB ║      6.30 KB ║
+ ║                    assets/index-BY-wpD-X.js ║    293.44 KB ║     92.99 KB ║
+ ║                  assets/locales-DtGTHLCq.js ║    330.87 KB ║    105.50 KB ║
+ ║              assets/quasar-boot-B0R6oAik.js ║      4.64 KB ║      2.06 KB ║
+ ║         assets/rolldown-runtime-XKyaHtl9.js ║      0.71 KB ║      0.42 KB ║
+ ║                  assets/runtime-Cf3ZyzTS.js ║      2.38 KB ║      1.14 KB ║
+ ║           assets/runtime-config-Bn857T24.js ║      0.16 KB ║      0.15 KB ║
+ ║ assets/runtime-core.esm-bundler-BiJA_nJQ.js ║     81.63 KB ║     31.53 KB ║
+ ║             assets/search-modal-BCY_Pp_x.js ║      6.05 KB ║      2.62 KB ║
+ ║                      assets/src-BFPmwuI1.js ║      1.71 KB ║      0.89 KB ║
+ ║                    assets/theme-DZk0QKPy.js ║    101.08 KB ║     32.79 KB ║
+ ║             assets/theme-drawer-CHtKgNy6.js ║     81.83 KB ║     20.67 KB ║
+ ║              assets/ui-contract-CBvtA23A.js ║    110.99 KB ║     32.06 KB ║
+ ║                                   config.js ║      0.30 KB ║      0.24 KB ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                     assets/app-CxdnNV18.css ║      5.69 KB ║      1.84 KB ║
+ ║             assets/global-menu-DXicyWBj.css ║      0.07 KB ║      0.09 KB ║
+ ║                   assets/index-C6agD2Tz.css ║    216.57 KB ║     37.01 KB ║
+ ║            assets/search-modal-C5d6czBX.css ║      0.26 KB ║      0.18 KB ║
+ ║            assets/theme-drawer-DLs_XGLA.css ║      6.35 KB ║      0.75 KB ║
+ ║                     assets/uno-LZy6DsBI.css ║     14.77 KB ║      3.17 KB ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                                  index.html ║      1.01 KB ║      0.50 KB ║
+ ╠═════════════════════════════════════════════╬══════════════╬══════════════╣
+ ║                         Total JS (27 files) ║   1315.45 KB ║            - ║
+ ║                         Total CSS (6 files) ║    243.71 KB ║            - ║
+ ║                         Total HTML (1 file) ║      1.01 KB ║            - ║
+ ╚═════════════════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.4
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... {WORKSPACE}/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+=== prepare-antd.txt ===
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; dotenv files: .env)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: VITE_; dotenv files: .env
+ App • Generated tsconfig.json and types files in .quasar directory
+ App • The app is now prepared for linting, type-checking, IDE integration, etc.
+
+=== type-antd.txt ===
+
+> nds-web-templ@2.2.0 typecheck {WORKSPACE}
+> vue-tsc --noEmit --skipLibCheck
+
+
+=== type-api-antd.txt ===
+
+> nds-web-templ@2.2.0 typecheck:api {WORKSPACE}
+> vue-tsc -p tests/tsconfig.request.json --noEmit --skipLibCheck
+
+
+=== build-antd.txt ===
+
+> nds-web-templ@2.2.0 build:antd {WORKSPACE}
+> node scripts/test-ui.mjs antd build
+
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.4
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; dotenv files: .env)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: VITE_; dotenv files: .env
+ App • Removing build artifacts: {WORKSPACE}/dist/spa
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 972ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════════════════╦══════════════╦══════════════╗
+ ║                                       Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                      assets/403-BZKs3fL1.js ║      0.24 KB ║      0.20 KB ║
+ ║                      assets/404-7FyHmTnZ.js ║      0.24 KB ║      0.20 KB ║
+ ║                      assets/500-cGCHfJTX.js ║      0.24 KB ║      0.20 KB ║
+ ║                   assets/NBadge-Dt5Es-gR.js ║    118.52 KB ║     35.24 KB ║
+ ║                    assets/NCard-DWfsn6hR.js ║     17.66 KB ║      5.56 KB ║
+ ║                   assets/NInput-BRzXTN7w.js ║     44.46 KB ║     13.21 KB ║
+ ║                    assets/_url_-BQUFFHff.js ║      0.61 KB ║      0.45 KB ║
+ ║                      assets/app-D3780-ME.js ║      8.34 KB ║      3.41 KB ║
+ ║                   assets/client-D08IxHkY.js ║     51.76 KB ║     15.77 KB ║
+ ║             assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║           assets/exception-base-Dy_-wQe3.js ║      0.75 KB ║      0.52 KB ║
+ ║              assets/global-menu-DdRKDkS2.js ║     11.32 KB ║      3.46 KB ║
+ ║                     assets/home-CYXDuST0.js ║     17.37 KB ║      6.30 KB ║
+ ║                    assets/index-DNJA9erP.js ║    232.28 KB ║     77.97 KB ║
+ ║                  assets/locales-D87xQPnq.js ║    409.09 KB ║    131.49 KB ║
+ ║              assets/quasar-boot-juq4HEcL.js ║      4.64 KB ║      2.06 KB ║
+ ║         assets/rolldown-runtime-XKyaHtl9.js ║      0.71 KB ║      0.42 KB ║
+ ║                  assets/runtime-Cf3ZyzTS.js ║      2.38 KB ║      1.14 KB ║
+ ║           assets/runtime-config-CdWAe7RB.js ║      0.16 KB ║      0.16 KB ║
+ ║ assets/runtime-core.esm-bundler-BiJA_nJQ.js ║     81.63 KB ║     31.53 KB ║
+ ║             assets/search-modal-DrB8_2P6.js ║      6.56 KB ║      2.81 KB ║
+ ║                     assets/tabs-CZ_kIuM-.js ║     36.78 KB ║     12.80 KB ║
+ ║                    assets/theme-BunBIMV8.js ║     96.15 KB ║     37.88 KB ║
+ ║             assets/theme-drawer-CIHfN9me.js ║     55.39 KB ║     15.23 KB ║
+ ║              assets/ui-contract-P0gwsC2O.js ║    189.16 KB ║     56.42 KB ║
+ ║                                   config.js ║      0.30 KB ║      0.24 KB ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                     assets/app-CxdnNV18.css ║      5.69 KB ║      1.84 KB ║
+ ║             assets/global-menu-DXicyWBj.css ║      0.07 KB ║      0.09 KB ║
+ ║                   assets/index-C6agD2Tz.css ║    216.57 KB ║     37.01 KB ║
+ ║                 assets/locales-C2fTIFp5.css ║      0.24 KB ║      0.14 KB ║
+ ║            assets/search-modal-C5d6czBX.css ║      0.26 KB ║      0.18 KB ║
+ ║            assets/theme-drawer-DLs_XGLA.css ║      6.35 KB ║      0.75 KB ║
+ ║                     assets/uno-LZy6DsBI.css ║     14.77 KB ║      3.17 KB ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                                  index.html ║      1.01 KB ║      0.50 KB ║
+ ╠═════════════════════════════════════════════╬══════════════╬══════════════╣
+ ║                         Total JS (26 files) ║   1406.08 KB ║            - ║
+ ║                         Total CSS (7 files) ║    243.95 KB ║            - ║
+ ║                         Total HTML (1 file) ║      1.01 KB ║            - ║
+ ╚═════════════════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.4
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... {WORKSPACE}/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+=== ui-naive.txt ===
+
+Running 8 tests using 1 worker
+
+(node:58511) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/iframe.spec.ts:3:1 › iframe 同源/外源 HTTP 与无效地址 (393ms)
+  ✓  2 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：missing (198ms)
+  ✓  3 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：invalid (180ms)
+  ✓  4 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：network (166ms)
+  ✓  5 tests/e2e/runtime-config.spec.ts:26:1 › 配置延迟加载完成前不挂载页面，完成后仍不自动发送业务/认证请求 (262ms)
+  ✓  6 tests/e2e/shell.spec.ts:4:1 › 无认证首屏、静态路由、输入、真实确认和主题抽屉 (10.6s)
+  ✓  7 tests/e2e/shell.spec.ts:120:1 › 异常页使用空布局并能返回首页 (681ms)
+  ✓  8 tests/e2e/table-contract.spec.ts:3:1 › 表格的横线、竖线和底边属性在双库都有实际效果 (354ms)
+
+  8 passed (13.5s)
+
+=== ui-antd.txt ===
+
+Running 8 tests using 1 worker
+
+(node:58565) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/iframe.spec.ts:3:1 › iframe 同源/外源 HTTP 与无效地址 (429ms)
+  ✓  2 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：missing (188ms)
+  ✓  3 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：invalid (204ms)
+  ✓  4 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：network (185ms)
+  ✓  5 tests/e2e/runtime-config.spec.ts:26:1 › 配置延迟加载完成前不挂载页面，完成后仍不自动发送业务/认证请求 (312ms)
+  ✓  6 tests/e2e/shell.spec.ts:4:1 › 无认证首屏、静态路由、输入、真实确认和主题抽屉 (13.9s)
+  ✓  7 tests/e2e/shell.spec.ts:120:1 › 异常页使用空布局并能返回首页 (756ms)
+  ✓  8 tests/e2e/table-contract.spec.ts:3:1 › 表格的横线、竖线和底边属性在双库都有实际效果 (402ms)
+
+  8 passed (16.9s)
+
+=== dev-proxy.txt ===
+
+> nds-web-templ@2.2.0 dev {WORKSPACE}
+> quasar dev
+
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; dotenv files: .env)...
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App •  TIP  • 🚀  You (or an AE) specified an explicit quasar.config file > devServer > port. It is recommended to use a different devServer > port for each Quasar mode to avoid browser cache issues. Example: ctx.mode.ssr ? 9100 : ...
+ App • Env • Client code prefix: VITE_; dotenv files: .env
+ App • AE (nds-request-api) • Running beforeDev hook...
+ App • AE (nds-request-api) • Extending Vite config
+◐ [elegant-router] watcher ready
+
+ » Reported at............ 11/7/2026 9:40:13 PM
+ » App dir................ {WORKSPACE}
+ » App URL................ http://127.0.0.1:9532/
+ » Dev mode............... SPA
+ » Pkg quasar............. v2.35.0
+ » Pkg @quasar/app-vite... v3.10.2
+ » Browser target......... baseline-widely-available
+
+ ELIFECYCLE  Command failed.
+
+=== governance-tests.txt ===
+
+> nds-web-templ@2.2.0 test:governance {WORKSPACE}
+> node --test tests/governance.test.mjs tests/commit-range.test.mjs tests/directory-policy.test.mjs tests/hook-ownership.test.mjs
+
+TAP version 13
+# Subtest: 提交范围排除上游历史，但拒绝新增英文描述与不合规 PR 标题
+ok 1 - 提交范围排除上游历史，但拒绝新增英文描述与不合规 PR 标题
+  ---
+  duration_ms: 178.217625
+  type: 'test'
+  ...
+# Subtest: 目录政策允许正常扩展业务域与尚未创建的登记目录
+ok 2 - 目录政策允许正常扩展业务域与尚未创建的登记目录
+  ---
+  duration_ms: 4.957833
+  type: 'test'
+  ...
+# Subtest: 未登记的根目录、src 一级目录和公共包均被阻断
+ok 3 - 未登记的根目录、src 一级目录和公共包均被阻断
+  ---
+  duration_ms: 2.408958
+  type: 'test'
+  ...
+# Subtest: 无效配置、逃逸路径、空职责和缺失说明不能静默通过
+ok 4 - 无效配置、逃逸路径、空职责和缺失说明不能静默通过
+  ---
+  duration_ms: 1.312791
+  type: 'test'
+  ...
+# Subtest: 行数边界：300/301 提示，500/501 阻断
+ok 5 - 行数边界：300/301 提示，500/501 阻断
+  ---
+  duration_ms: 1.0925
+  type: 'test'
+  ...
+# Subtest: 空行不计、注释计入，CRLF 和末尾换行不改变统计
+ok 6 - 空行不计、注释计入，CRLF 和末尾换行不改变统计
+  ---
+  duration_ms: 0.108833
+  type: 'test'
+  ...
+# Subtest: Vue 整文件计数；历史超限基线不得增长
+ok 7 - Vue 整文件计数；历史超限基线不得增长
+  ---
+  duration_ms: 0.264584
+  type: 'test'
+  ...
+# Subtest: 提交格式：中文描述、中英混排和真实 breaking 标识
+ok 8 - 提交格式：中文描述、中英混排和真实 breaking 标识
+  ---
+  duration_ms: 0.609333
+  type: 'test'
+  ...
+# Subtest: 错误事件按独立证据去重，第三次要求详细记录和防复发状态
+ok 9 - 错误事件按独立证据去重，第三次要求详细记录和防复发状态
+  ---
+  duration_ms: 0.260292
+  type: 'test'
+  ...
+# Subtest: recognize exact installed simple-git-hooks output without overriding custom hooks
+ok 10 - recognize exact installed simple-git-hooks output without overriding custom hooks
+  ---
+  duration_ms: 1.884125
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 208.56425
+
+=== generator-tests.txt ===
+
+> nds-web-templ@2.2.0 test:generator {WORKSPACE}
+> node --test tests/generator.test.mjs tests/directory-overlay.test.mjs
+
+TAP version 13
+# Subtest: 真实 overlay 输出包含目录说明、规则入口和可执行的目录检查器
+ok 1 - 真实 overlay 输出包含目录说明、规则入口和可执行的目录检查器
+  ---
+  duration_ms: 276.38925
+  type: 'test'
+  ...
+# Subtest: 生成器拒绝未知参数、无值、非精确版本和不合法部署路径
+ok 2 - 生成器拒绝未知参数、无值、非精确版本和不合法部署路径
+  ---
+  duration_ms: 0.464333
+  type: 'test'
+  ...
+# Subtest: 生成器区分构建 UI/base、元数据和显式内部 tarball
+ok 3 - 生成器区分构建 UI/base、元数据和显式内部 tarball
+  ---
+  duration_ms: 0.098458
+  type: 'test'
+  ...
+# Subtest: 输出目录拒绝源树、非空目录、文件及通往源树的目录链接
+ok 4 - 输出目录拒绝源树、非空目录、文件及通往源树的目录链接
+  ---
+  duration_ms: 4.061125
+  type: 'test'
+  ...
+# Subtest: tarball 名称、版本和运行入口必须在写出工程前核对
+ok 5 - tarball 名称、版本和运行入口必须在写出工程前核对
+  ---
+  duration_ms: 1.592583
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 306.817

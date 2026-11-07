@@ -309,6 +309,19 @@
           "evidence": "采集器要求治理通过，治理又检查采集器尚未输出的JSON/日志/截图，产生先后依赖循环；增加显式--prepare归档阶段，标prepared-awaiting-governance，不冒充完成，文件就绪后治理/默认严格采集验证。见scripts/verify-request-evidence.mjs及verification/request-api-v3-20261107.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0021",
+      "fingerprint": "evidence:resource-timing:full-dev-buffer",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "开发页面已实际请求3次，性能列表恰为250条且仍停留启动资源，计数误为0；独立网络日志确认路径/状态。增大并清空本轮测量缓冲后显式重复，计数0/1/2/3通过。原响应和测量失败保留，不归为SDK漏发/重放。见verification/ruoyi-live-20261107.md。"
+        }
+      ]
     }
   ]
 }
