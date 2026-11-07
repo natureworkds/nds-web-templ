@@ -1,12 +1,20 @@
 # NDS Web Template
 
+## 修订记录
+
+| 版本 | 日期 | 修订内容 |
+| --- | --- | --- |
+| v1.0 | 2026-11-07 | 从本次实质修改起补记；DEV-15在重构分支接入alpha.6同包、自动boot与生成API，双UI验证入口和边界同步。 |
+
 基于 RuoYi-Plus-Soybean 公开上游改造的 Quasar CLI Vite 基座，当前处于 V1 本地实施阶段。保留布局、主题、静态导航、标签页、国际化和基础组件；V1 无登录、权限与业务后端依赖。
+
+当前`feat/nds-api-rebuild`使用仓库vendor中的AE 3.0.0-alpha.6，源码起点为dev@56442df；新手接入见[请求AE使用说明](docs/development/request-api-v3.md)，实际结果见[DEV-15验证](docs/verification/request-api-v3-20261107.md)。下面较早的Windows/Linux/旧候选结论不代替新包验收。
 
 实际结果与未完成事项见 [执行记录](docs/verification/progress.md)，智能体先读 [AGENTS.md](AGENTS.md)。
 
 阶段范围、已完成内容与剩余交付门禁见 [V1 / V2 范围与实施状态](docs/development/v1-v2-scope-and-status.md)；V1 核心实现及主要本地验收已完成，完整交付/公开发行与 V2 实施仍待推进。
 
-换机继续工作先看 [Mac 接续实施与验收清单](docs/tasks/mac-handoff.md)：包含成果提交/迁移、仓库外候选包恢复、Mac 命令、待办和真实 CI/发行前提。仅克隆仓库不能恢复当前外部 tarball。
+换机继续工作先看 [Mac 接续实施与验收清单](docs/tasks/mac-handoff.md)：包含成果提交/迁移、仓库外候选包恢复、Mac 命令、待办和真实 CI/发行前提。该清单为旧2.0候选的换机记录；本重构分支已保存alpha.6归档和SHA。
 
 第一次接触工程，先看 [新手架构图解](docs/architecture/README.md)：四张交互图串起整体职责、启动顺序、插件接入与 HTTP 内部调用，并提供按需求找源码的导航。
 
@@ -44,7 +52,7 @@ pnpm check:governance
 
 ## 配置与发布状态
 
-.env 仅承载资源 base、路由模式、标题和可选开发代理。public/config.js 承载部署 API 配置；校验失败显示独立错误界面并阻断请求初始化。已接入独立请求 AE，默认只完成初始化，不发业务/认证请求或自动连接 SSE/WS。当前 AE 使用内部测试 tarball，正式公开默认须替换为验证过的 registry 版本。生产 history 路由托管须配置 index.html fallback；hashed 资源与配置文件缓存策略分别验收。
+.env 仅承载资源 base、路由模式、标题和可选开发代理。public/config.js 承载部署 API 配置；校验失败显示独立错误界面并阻断请求初始化。已接入独立请求 AE，由src/nds-request.config.ts配合AE客户端boot自动初始化，业务静态调用src/api，不发默认业务/认证请求。当前使用alpha.6内部tarball，SSE/WS尚未实现；正式公开须另行验证供给和完整范围。生产 history 路由托管须配置 index.html fallback；hashed 资源与配置文件缓存策略分别验收。
 
 目标仓库为 natureworkds/nds-web-templ；2026-10-20 已上传 main/dev 并核对远端 SHA。最新成果在 dev，Mac 克隆时使用 --branch dev。公开节奏仍为先请求 AE、后稳定宿主；Git 上传不代表公开内容/用户/发行门禁完成。
 

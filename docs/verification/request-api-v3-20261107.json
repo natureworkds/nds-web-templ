@@ -1,0 +1,696 @@
+{
+  "schemaVersion": 1,
+  "phase": "verified",
+  "date": "2026-11-07",
+  "node": "v22.22.2",
+  "pnpm": "10.29.2",
+  "platform": "darwin",
+  "arch": "arm64",
+  "templBase": "56442df0678e713e9ddd77ad85c36f0c483f945d",
+  "aeCommit": "759c79c952da382da59d1121a88d094035dc9a2c",
+  "artifact": {
+    "file": "vendor/nds-request-api-3.0.0-alpha.6.tgz",
+    "version": "3.0.0-alpha.6",
+    "sha256": "26d7861cb78def5676684376d1c08836cfad3fd95b91fe462ca404badd384d97",
+    "installed": "node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+nds-request-api-3.0.0-alpha.6.tgz_@qua_bb34d8fe87895b6e9b71e9467541079e/node_modules/quasar-app-extension-nds-request-api",
+    "noSourceLink": true
+  },
+  "stages": {
+    "naive-dev": {
+      "results": {
+        "data": {
+          "ui": "naive",
+          "result": {
+            "mode": "data",
+            "body": {
+              "code": 200,
+              "data": {
+                "label": "naive 中文 & + /",
+                "source": "protocol-fixture"
+              }
+            }
+          },
+          "url": "http://127.0.0.1:9532/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "full": {
+          "ui": "naive",
+          "result": {
+            "mode": "full",
+            "body": {
+              "code": 200,
+              "data": {
+                "label": "naive 中文 & + /",
+                "source": "protocol-fixture"
+              }
+            },
+            "data": {
+              "code": 200,
+              "data": {
+                "label": "naive 中文 & + /",
+                "source": "protocol-fixture"
+              }
+            },
+            "status": 200,
+            "header": "templ-v3"
+          },
+          "url": "http://127.0.0.1:9532/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "error": {
+          "ui": "naive",
+          "result": {
+            "mode": "error",
+            "kind": "http",
+            "code": "API_HTTP_FAILED",
+            "status": 422,
+            "reason": "Declared protocol validation failure",
+            "fields": [
+              "label"
+            ]
+          },
+          "url": "http://127.0.0.1:9532/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "file": {
+          "ui": "naive",
+          "result": {
+            "mode": "file",
+            "status": 200,
+            "size": 29,
+            "type": "application/octet-stream",
+            "text": "NDS alpha.6 protocol fixture\n",
+            "disposition": "attachment; filename=\"example.txt\""
+          },
+          "url": "http://127.0.0.1:9532/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        }
+      },
+      "protocol": {
+        "ui": "naive-dev",
+        "records": [
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "query": [
+              [
+                "label",
+                "naive 中文 & + /"
+              ]
+            ],
+            "authorizationPresent": false,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "query": [
+              [
+                "label",
+                "naive 中文 & + /"
+              ]
+            ],
+            "authorizationPresent": false,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/failure",
+            "query": [],
+            "authorizationPresent": false,
+            "status": 422
+          },
+          {
+            "method": "GET",
+            "path": "/api/file",
+            "query": [],
+            "authorizationPresent": false,
+            "status": 200,
+            "bodySha256": "a74aa9f7ba0b7c23eddc1e2d27e2629ae2424b359ec61984c25d11467606eba0"
+          }
+        ]
+      },
+      "console": "### Result\nTotal messages: 10 (Errors: 1, Warnings: 0)\nReturning 2 messages for level \"info\"\n\n[INFO] [Quasar] Running SPA. @ http://127.0.0.1:9532/.quasar/dev-spa/client-entry.js:29\n[ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:9532/api/failure:0\n",
+      "expectedConsoleError": "Intentional HTTP 422 resource failure only"
+    },
+    "naive-prod": {
+      "results": {
+        "data": {
+          "ui": "naive",
+          "result": {
+            "mode": "data",
+            "body": {
+              "code": 200,
+              "data": {
+                "label": "naive prod 中文 & + /",
+                "source": "protocol-fixture"
+              }
+            }
+          },
+          "url": "http://127.0.0.1:61689/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "full": {
+          "ui": "naive",
+          "result": {
+            "mode": "full",
+            "body": {
+              "code": 200,
+              "data": {
+                "label": "naive prod 中文 & + /",
+                "source": "protocol-fixture"
+              }
+            },
+            "data": {
+              "code": 200,
+              "data": {
+                "label": "naive prod 中文 & + /",
+                "source": "protocol-fixture"
+              }
+            },
+            "status": 200,
+            "header": "templ-v3"
+          },
+          "url": "http://127.0.0.1:61689/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "error": {
+          "ui": "naive",
+          "result": {
+            "mode": "error",
+            "kind": "http",
+            "code": "API_HTTP_FAILED",
+            "status": 422,
+            "reason": "Declared protocol validation failure",
+            "fields": [
+              "label"
+            ]
+          },
+          "url": "http://127.0.0.1:61689/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "file": {
+          "ui": "naive",
+          "result": {
+            "mode": "file",
+            "status": 200,
+            "size": 29,
+            "type": "application/octet-stream",
+            "text": "NDS alpha.6 protocol fixture\n",
+            "disposition": "attachment; filename=\"example.txt\""
+          },
+          "url": "http://127.0.0.1:61689/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        }
+      },
+      "protocol": {
+        "ui": "naive-prod",
+        "records": [
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "query": [
+              [
+                "label",
+                "naive prod 中文 & + /"
+              ]
+            ],
+            "authorizationPresent": false,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "query": [
+              [
+                "label",
+                "naive prod 中文 & + /"
+              ]
+            ],
+            "authorizationPresent": false,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/failure",
+            "query": [],
+            "authorizationPresent": false,
+            "status": 422
+          },
+          {
+            "method": "GET",
+            "path": "/api/file",
+            "query": [],
+            "authorizationPresent": false,
+            "status": 200,
+            "bodySha256": "a74aa9f7ba0b7c23eddc1e2d27e2629ae2424b359ec61984c25d11467606eba0"
+          }
+        ]
+      },
+      "console": "### Result\nTotal messages: 1 (Errors: 1, Warnings: 0)\n\n[ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:61689/api/failure:0\n",
+      "expectedConsoleError": "Intentional HTTP 422 resource failure only"
+    },
+    "antd-dev": {
+      "results": {
+        "data": {
+          "ui": "antd",
+          "result": {
+            "mode": "data",
+            "body": {
+              "code": 200,
+              "data": {
+                "label": "antd 中文 & + /",
+                "source": "protocol-fixture"
+              }
+            }
+          },
+          "url": "http://127.0.0.1:9533/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "full": {
+          "ui": "antd",
+          "result": {
+            "mode": "full",
+            "body": {
+              "code": 200,
+              "data": {
+                "label": "antd 中文 & + /",
+                "source": "protocol-fixture"
+              }
+            },
+            "data": {
+              "code": 200,
+              "data": {
+                "label": "antd 中文 & + /",
+                "source": "protocol-fixture"
+              }
+            },
+            "status": 200,
+            "header": "templ-v3"
+          },
+          "url": "http://127.0.0.1:9533/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "error": {
+          "ui": "antd",
+          "result": {
+            "mode": "error",
+            "kind": "http",
+            "code": "API_HTTP_FAILED",
+            "status": 422,
+            "reason": "Declared protocol validation failure",
+            "fields": [
+              "label"
+            ]
+          },
+          "url": "http://127.0.0.1:9533/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "file": {
+          "ui": "antd",
+          "result": {
+            "mode": "file",
+            "status": 200,
+            "size": 29,
+            "type": "application/octet-stream",
+            "text": "NDS alpha.6 protocol fixture\n",
+            "disposition": "attachment; filename=\"example.txt\""
+          },
+          "url": "http://127.0.0.1:9533/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        }
+      },
+      "protocol": {
+        "ui": "antd-dev",
+        "records": [
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "query": [
+              [
+                "label",
+                "antd 中文 & + /"
+              ]
+            ],
+            "authorizationPresent": false,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "query": [
+              [
+                "label",
+                "antd 中文 & + /"
+              ]
+            ],
+            "authorizationPresent": false,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/failure",
+            "query": [],
+            "authorizationPresent": false,
+            "status": 422
+          },
+          {
+            "method": "GET",
+            "path": "/api/file",
+            "query": [],
+            "authorizationPresent": false,
+            "status": 200,
+            "bodySha256": "a74aa9f7ba0b7c23eddc1e2d27e2629ae2424b359ec61984c25d11467606eba0"
+          }
+        ]
+      },
+      "console": "### Result\nTotal messages: 7 (Errors: 1, Warnings: 0)\nReturning 2 messages for level \"info\"\n\n[INFO] [Quasar] Running SPA. @ http://127.0.0.1:9533/.quasar/dev-spa/client-entry.js:29\n[ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:9533/api/failure:0\n",
+      "expectedConsoleError": "Intentional HTTP 422 resource failure only"
+    },
+    "antd-prod": {
+      "results": {
+        "data": {
+          "ui": "antd",
+          "result": {
+            "mode": "data",
+            "body": {
+              "code": 200,
+              "data": {
+                "label": "antd prod 中文 & + /",
+                "source": "protocol-fixture"
+              }
+            }
+          },
+          "url": "http://127.0.0.1:62780/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "full": {
+          "ui": "antd",
+          "result": {
+            "mode": "full",
+            "body": {
+              "code": 200,
+              "data": {
+                "label": "antd prod 中文 & + /",
+                "source": "protocol-fixture"
+              }
+            },
+            "data": {
+              "code": 200,
+              "data": {
+                "label": "antd prod 中文 & + /",
+                "source": "protocol-fixture"
+              }
+            },
+            "status": 200,
+            "header": "templ-v3"
+          },
+          "url": "http://127.0.0.1:62780/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "error": {
+          "ui": "antd",
+          "result": {
+            "mode": "error",
+            "kind": "http",
+            "code": "API_HTTP_FAILED",
+            "status": 422,
+            "reason": "Declared protocol validation failure",
+            "fields": [
+              "label"
+            ]
+          },
+          "url": "http://127.0.0.1:62780/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        },
+        "file": {
+          "ui": "antd",
+          "result": {
+            "mode": "file",
+            "status": 200,
+            "size": 29,
+            "type": "application/octet-stream",
+            "text": "NDS alpha.6 protocol fixture\n",
+            "disposition": "attachment; filename=\"example.txt\""
+          },
+          "url": "http://127.0.0.1:62780/home",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+        }
+      },
+      "protocol": {
+        "ui": "antd-prod",
+        "records": [
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "query": [
+              [
+                "label",
+                "antd prod 中文 & + /"
+              ]
+            ],
+            "authorizationPresent": false,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "query": [
+              [
+                "label",
+                "antd prod 中文 & + /"
+              ]
+            ],
+            "authorizationPresent": false,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/failure",
+            "query": [],
+            "authorizationPresent": false,
+            "status": 422
+          },
+          {
+            "method": "GET",
+            "path": "/api/file",
+            "query": [],
+            "authorizationPresent": false,
+            "status": 200,
+            "bodySha256": "a74aa9f7ba0b7c23eddc1e2d27e2629ae2424b359ec61984c25d11467606eba0"
+          }
+        ]
+      },
+      "console": "### Result\nTotal messages: 1 (Errors: 1, Warnings: 0)\n\n[ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:62780/api/failure:0\n",
+      "expectedConsoleError": "Intentional HTTP 422 resource failure only"
+    }
+  },
+  "suites": {
+    "naive": {
+      "stats": {
+        "startTime": "2026-11-07T12:53:36.264Z",
+        "duration": 25817.084,
+        "expected": 8,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "evidence": "docs/verification/request-api-v3-20261107-ui-naive.json",
+      "sha256": "87af7a6bf635dda15f128ea1cc63be5247be53c8b266f6435f1af45ff697544e"
+    },
+    "antd": {
+      "stats": {
+        "startTime": "2026-11-07T12:55:57.273Z",
+        "duration": 35445.345,
+        "expected": 8,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "evidence": "docs/verification/request-api-v3-20261107-ui-antd.json",
+      "sha256": "bb4f417e4df9db0601d80de5d2f61dd8b3904da953dcea8e641889bfc3c98611"
+    }
+  },
+  "builds": {
+    "naive": {
+      "files": {
+        "assets/403-B5o2ll0_.js": "eece713ec201835327a49b12ec44938470c425eb193f45b1f2255a7c41e61f43",
+        "assets/404-lmBRC-BU.js": "044d3abb7c195cc647cb40a0467e537872cc8da54c74220291aaeea89d95254f",
+        "assets/500-BlUFQ98x.js": "0969a421768bc0ddc20f713f1b2277caf57e0c6e9734556a777ee58c8cd393d3",
+        "assets/Close-bEwtQV0C.js": "8a7b58bf3806baff7cb18aba831eb5ea5fd93a56d0a22131eab61fb570f08bc8",
+        "assets/Input-DOgOGU0i.js": "79d76ead9982f2e86ea36551034981b718b4942708881d9dbc1e4863d28754cd",
+        "assets/InputGroup-BW14FpH0.js": "1e4dab6b5e3f182a2061d3c1c1f84b58adc6fca370b85a1e3368ef9b8e6a63da",
+        "assets/Switch-Dn_B1m83.js": "35d6b5c8d6d0571f077241c33e5a790ed49738178c7f89f0100e16b9f99005e3",
+        "assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+        "assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+        "assets/app-FumSQkA0.js": "8faf20e10f90e69c510a4cb63bdf968b0895142e82aab53394cb90755db37ef9",
+        "assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+        "assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+        "assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+        "assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+        "assets/exception-base-BsQDWDqW.js": "0a0d116683040e7a361877ba7199e92ebf20828ddb1b29acc176dcc85c0ba9c1",
+        "assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+        "assets/global-menu-CMtIDkLY.js": "625cbeef83188ac8559238167bb48266769e27953e58135b0ca6c103a2cef38a",
+        "assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+        "assets/home-BJ7rgE1W.js": "a01f279afc518da3193dc808166fb05deff5c81c571483ba3c5f9c514ac04c73",
+        "assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+        "assets/index-D9ytkkO7.js": "58fee6b2290e77244076cd0b5b6052352a732163e3a3e1ec3dd796e2fc9ee104",
+        "assets/locales-DtGTHLCq.js": "ba5040f78f4ce0d83f9b9e321c5da4e8603b34516eb262aa28f8adf5d629aa4b",
+        "assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+        "assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+        "assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+        "assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+        "assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+        "assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+        "assets/quasar-boot-DF1aDIXv.js": "596662993db46fb3605749572d50271816f9b0f00635d2833ce5780d2c1e836a",
+        "assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+        "assets/runtime-2YQxptIj.js": "84affda2b9bb82b0a5d7c8ca3045a35d60b1e00bdaef24045e997169d8f9847c",
+        "assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+        "assets/runtime-config-BD5DpHcx.js": "1bb48786c46c92f24e147fc7923c08936fcadf46d11e668351d2f44a0f3138b5",
+        "assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+        "assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+        "assets/search-modal-DOPm4X4A.js": "6d01eb6b564b4ea7057ec6ae98392e7477413a36a89c8fb60ea87244f428ea29",
+        "assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+        "assets/src-B73S2Z_t.js": "051df80772b8ddfbe768c7bf5570e133423558eb22d554e4d38d671614440189",
+        "assets/theme-drawer-CQNCKjWD.js": "e241b03a19eec286dd8211a4f9008c1d5f8455184131fbb869aee5c93d506a9e",
+        "assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+        "assets/theme-nAxXCT7c.js": "5c0ad9b8bbe78fdd2ed3dd6cda43a87f7e8f8316baca33d2fbdac8eccae80c41",
+        "assets/ui-contract-Brv9-8GQ.js": "152b3627e224129a98241d851c02c4851da96bb98c51070ee63c00e01fbd04ef",
+        "assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+        "config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+        "favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+        "index.html": "00775f8fae2d6f467b7983782546a0eec2b5ceb2570a461ecef414f2c31d9c04"
+      },
+      "staticConfigOverride": "QA service opts requestDemo=true; shipped public/config.js remains false",
+      "screenshot": {
+        "path": "docs/verification/request-api-v3-20261107-naive.png",
+        "sha256": "32dfaef25c4a2d26de2e90904f6a8004f3464c4a05dddb08a96ceb33dd605fba"
+      }
+    },
+    "antd": {
+      "files": {
+        "assets/403-Dg4kEku7.js": "a1525b21319567d1e58c6404f3a50f7bc6223836575f42f15c5bff135a4df35a",
+        "assets/404-BP2YNQqS.js": "3dcb1d528380f516deeda65c711434be0e84b3d7b3c9ed6a299fb8586d4a4972",
+        "assets/500-CIF-kK_g.js": "e659241945345057031b27b8a1ba6ea82267938329e74d004eba3b2df051ae19",
+        "assets/NBadge-Dt5Es-gR.js": "97931bec8eab1103cf154f3b87ec70c912623c8c1bb280956823662915196046",
+        "assets/NCard-DWfsn6hR.js": "926b57bd2d0b0392eeffccdf592ded3be2992b41b340ab5766e2f281a7cb3185",
+        "assets/NInput-BRzXTN7w.js": "c91bf44c7b796618604a9d51866539c7bcc89bce0eec720055361c87d9b9450f",
+        "assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+        "assets/app-C9bQ0303.js": "533a98bdb4ef112f914b1385dde49cfa771eaa63a1dcd80cd80d75d91aaf7e6e",
+        "assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+        "assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+        "assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+        "assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+        "assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+        "assets/exception-base-CKRSW7Z8.js": "c14f7664f016403fb1d8022c2016a28eab5621a3ec621b660c7f90d607f8a37b",
+        "assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+        "assets/global-menu-3O3dfBaf.js": "7ab3d029206cbb2fad0cc8e1826f0d6aa346120d2c5c01733739b0accf5a8932",
+        "assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+        "assets/home-s7GCGXSw.js": "64bcea8d0d394c8db4a206815cac714d4cb08ebb37b109d558d95ba58e38c961",
+        "assets/index-BFDqj-BP.js": "6e390aa694b37f88ae7748e092592b1f529fdab020e1d4df8b806e3e52c1fea0",
+        "assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+        "assets/locales-C2fTIFp5.css": "70b15589422e9f405bbd14cd2319b17cd0e8c20aaaa91a085c8240cfd76bbf73",
+        "assets/locales-D87xQPnq.js": "9fe352f7e26e5c595697144e310d045d3720b70ba68379e3818ce9d745a5b565",
+        "assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+        "assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+        "assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+        "assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+        "assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+        "assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+        "assets/quasar-boot-D5KeUp3R.js": "04323aa80e114d1b9f763722967022f042dc2b709bcdc83f25f1c9a10748871b",
+        "assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+        "assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+        "assets/runtime-Df5NLA9G.js": "5723c6ac01b28b640d805de00df2180fa696d873973751e00d7f9d581e2f5384",
+        "assets/runtime-config-D0LCipcd.js": "7be637bcdeceb966977214787aa167c9b4531df1b4290cb679b458a5a5200f93",
+        "assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+        "assets/search-modal-BtO1v20y.js": "ce0fe8cbc8a49aaaece45e2399f0552217ea6f3adbea390ae3c49814f57c4549",
+        "assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+        "assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+        "assets/tabs-CZ_kIuM-.js": "252e419e4c739a92c78a22349dbffed9a4575927405dba968066aa00b813846f",
+        "assets/theme-CaI7r5mZ.js": "7d65fd8d676b4557b4d5a0d2d3529c401aee3a569a0de79e443ff27b864d087d",
+        "assets/theme-drawer-C8qxINeP.js": "a987a0db1c8fc6b36f6b078715beb88917e212c089164cc89afacab2da9cf0c7",
+        "assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+        "assets/ui-contract-BSfz5uKL.js": "fec8b023d4484a2b076a6319a287c54a0e0e2eba9b4541bea3cae5bb81f23c13",
+        "assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+        "config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+        "favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+        "index.html": "d88c890f1f98d423ff445ae94127586d2f5587d87d050726d7ad49fa6e78518e"
+      },
+      "staticConfigOverride": "QA service opts requestDemo=true; shipped public/config.js remains false",
+      "screenshot": {
+        "path": "docs/verification/request-api-v3-20261107-antd.png",
+        "sha256": "309de0f3f1c96d1bb18ae6b19f6ea8c5276849304e732afc469c683f5f2b2e0e"
+      }
+    }
+  },
+  "regression": {
+    "governance-tests": 10,
+    "generator-tests": 5
+  },
+  "sourceSha256": {
+    "package.json": "4a81c4398deb35174040e6b18c2eded333d432c2df005a06a1df9b3c7c09faf8",
+    "pnpm-lock.yaml": "650c076dac026ab1afdeb38819650a3562169180398b9d8a4098671c0695615c",
+    ".gitattributes": "5fba3e072f4268d7d02890194810c68677f8fdc2bf7e81a907d432a2966c270e",
+    ".gitignore": "e212066b3e1537d301836118704a5c5cf48857419249ed5b0fa4b594ea3909a7",
+    "quasar.config.ts": "ecab0b19c9c5e4740b63e8ddc5c31efc6af11faed2f8c886c5f25c1e2fd12a89",
+    "nds-api.config.json": "d92c862bec2a7f70153754df19999506bfed4b91494ca9e7ac5a9c2f455a0864",
+    "config/request-demo.openapi.json": "fae0d2e1b46029437709f272c0ee570b40e22f17b51faf0de7754f6cb22ee86b",
+    "config/governance-exceptions.json": "89acebce4e6fa64839b5dbc5bfdde83a1087e0019e8f19a96d092161132b8452",
+    "config/directory-policy.json": "cdaf50fad3badae00ad70059b3f0291e777b9ce6f755556e45dbea60a9f2c4a6",
+    "public/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    "src/config/runtime.ts": "1b74ef703f797caeec8215ec6c9ee1d57646b3a4dafead84dc250842393d779f",
+    "src/config/deployment.ts": "edff03ef28c97c331b721513d59fcd6b560b0c9db3376795749d2c85fe68aa8d",
+    "src/nds-request.config.ts": "6b00150a07fbc5c7b94b36895df29269f578c927ff8b0dfadbb49f6ff45f642c",
+    "src/pages/home/index.vue": "e0fff08ad2efb24a9b996340302a1d20c369b3253cfa61a5a1b898d8ffcbde34",
+    "src/components/common/request-demo.vue": "42857014a8b2e0934cf2e4b89e3356edc9de72dec47be1d9700a5b4b8bcf57b6",
+    "tests/request-generated-types.ts": "994ef3c64ad24dd6aa22e96cb9ba40928a49f8ae551627c293190abeab5bcca3",
+    "tests/tsconfig.request.json": "f30723655177c7c41fd81ae200ad316158613d280e6708ad09f2064440783ac4",
+    "scripts/request-demo-server.mjs": "a11db46589caa29e659d9216f2361cfc6dddcc60452e3e4de6d225bdab1ad3a2",
+    "scripts/verify-request-evidence.mjs": "696cb63f53bff1056737dbb8d9b53ea24e080b0fab3b4845905d5e7496cd7b30",
+    "scripts/setup-hooks.mjs": "dae32f6ccb7751a8c8afe778f1021faceac5d554f2b5564d28665898d49d1e91",
+    "scripts/governance/hook-ownership.mjs": "ee032c7ff718ec5b895ececd22d702995629970ded7bb5638ce1b3a74ee077d5",
+    "scripts/check-governance.mjs": "7cd4e59f85d9062d324a8d3d7f61cb5b1cb741175fab861c1ccb30eb4de53c45",
+    "tools/create/artifact.mjs": "30e047a7cb67ed50b2022803c84c2364aadfc14f1bbd0371fccc40342e8a7255",
+    "tools/create/options.mjs": "e06f342b2b4aa1bfcbbde46b13335bc50f5714d75baadb509af2b84cc19d7212",
+    "tools/create/overlay.mjs": "74406bc28519714c8f635746953af4a337d5afb30ed7272a5d14e974a9105b89",
+    "src/api/bind.ts": "ffe39807e2095111e746581cac282e4e79ee0db9f65286a579e8f0c5d815b7c2",
+    "src/api/demo/demo.ts": "c26a9c7850449ab23c55d0240bd9c85faf3db511e4521a37ea268cf7f721f999",
+    "src/api/demo/index.ts": "04211ef1dc826f0e153f5fb7cae49a9ca7912d432de915e3fa7f28cf291d077f",
+    "src/api/demo/mutator.ts": "f2efc219f73538571657286ca8ec363d94873b189e33cda3dc052b0786d838d4",
+    "src/api/factory.ts": "fee930c5f16be2e382b81292a6e97c65cf9191883259a7e942adf3a2a5f09387",
+    "src/api/index.ts": "172593eda6a96b3736b3ed696e3225aea55adb02a2753edca5075c8834051afe"
+  },
+  "ruoyi": {
+    "command": [
+      "curl",
+      "--max-time",
+      "5",
+      "http://127.0.0.1:8080/v3/api-docs"
+    ],
+    "exitCode": 7,
+    "httpCode": "000",
+    "stderr": "curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"
+  },
+  "priorFixtureFailure": {
+    "naiveStats": {
+      "startTime": "2026-11-07T12:50:51.934Z",
+      "duration": 25630.635,
+      "expected": 7,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "reason": "Static QA server mistook encoded IP route dots for resource extensions; HTML Accept fallback fixed; final suites pass."
+  },
+  "logs": {
+    "path": "docs/verification/request-api-v3-20261107-logs.txt",
+    "sha256": "8ccf7bc9065f1d7257bab425c3eb82b9943eacd3affc9d00fa2ed67870c463bf"
+  },
+  "limits": [
+    "Only macOS arm64 / actual Chrome156; no Windows/Linux/minimum or stable browser matrix.",
+    "No real RuoYi backend/authentication, SSR client host, full generated-project installation or SSE/WS acceptance.",
+    "Host skipLibCheck remains enabled; source/generated positive-negative type checks are strict.",
+    "No OS download dialog acceptance; file Blob/body/header decoding verified.",
+    "Vue host impact CLI reports unavailable; actual vue-tsc checked separately."
+  ]
+}

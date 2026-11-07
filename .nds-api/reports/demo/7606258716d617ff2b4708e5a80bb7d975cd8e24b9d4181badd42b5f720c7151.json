@@ -1,0 +1,272 @@
+{
+  "analysis": {
+    "api": "not-applicable",
+    "client": "partial",
+    "issues": [
+      {
+        "code": "HOST_TYPECHECK_UNAVAILABLE",
+        "level": "warning",
+        "message": "HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。",
+        "scope": "client"
+      }
+    ],
+    "servers": "complete",
+    "status": "partial"
+  },
+  "clientComparison": {
+    "basis": "actual-formal-to-proposed/current-dependencies",
+    "dependencySha256": "d730918ae90c067a303249a21a8ca1a981a5eebef30e009993eece1c0193a48e",
+    "findings": 0,
+    "history": "actual-formal-bytes",
+    "inputSha256": "84bbf8b19018d8b581cd71905e28bb028bbb8d39982a1ce56bec38ea36459302",
+    "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+    "preparedProjectCounts": {
+      "models": 0,
+      "operations": 0
+    },
+    "scope": "source",
+    "sourceId": "demo",
+    "status": "not-compared",
+    "typescriptVersion": "6.0.3",
+    "version": 1
+  },
+  "codePreview": {
+    "afterProfileSha256": "7ba400d7ec8d222c710a4b1ebab805539a3c927cf922a0e2403e0325ffa76b24",
+    "beforeProfileSha256": null,
+    "classification": "CODE_REVIEW",
+    "files": [
+      {
+        "afterSha256": "ffe39807e2095111e746581cac282e4e79ee0db9f65286a579e8f0c5d815b7c2",
+        "beforeSha256": null,
+        "kind": "added",
+        "path": "src/api/bind.ts"
+      },
+      {
+        "afterSha256": "c26a9c7850449ab23c55d0240bd9c85faf3db511e4521a37ea268cf7f721f999",
+        "beforeSha256": null,
+        "kind": "added",
+        "path": "src/api/demo/demo.ts"
+      },
+      {
+        "afterSha256": "04211ef1dc826f0e153f5fb7cae49a9ca7912d432de915e3fa7f28cf291d077f",
+        "beforeSha256": null,
+        "kind": "added",
+        "path": "src/api/demo/index.ts"
+      },
+      {
+        "afterSha256": "f2efc219f73538571657286ca8ec363d94873b189e33cda3dc052b0786d838d4",
+        "beforeSha256": null,
+        "kind": "added",
+        "path": "src/api/demo/mutator.ts"
+      },
+      {
+        "afterSha256": "fee930c5f16be2e382b81292a6e97c65cf9191883259a7e942adf3a2a5f09387",
+        "beforeSha256": null,
+        "kind": "added",
+        "path": "src/api/factory.ts"
+      },
+      {
+        "afterSha256": "172593eda6a96b3736b3ed696e3225aea55adb02a2753edca5075c8834051afe",
+        "beforeSha256": null,
+        "kind": "added",
+        "path": "src/api/index.ts"
+      },
+      {
+        "afterSha256": "10c85b99b56fe44c9215cbe4dc18e446197188552c7a0e4842922dedf19e3463",
+        "beforeSha256": null,
+        "kind": "added",
+        "path": "src/api/nds-api.manifest.json"
+      }
+    ]
+  },
+  "engineEvidence": null,
+  "findings": [
+    {
+      "actions": [
+        {
+          "code": "REVIEW_HOST_CALLS",
+          "message": "核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。"
+        }
+      ],
+      "compatibility": "compatible",
+      "direction": "none",
+      "generatedSymbols": [
+        "api.demo.example.getEcho"
+      ],
+      "id": "d58a124f34b16dfddf2d5e6b445b4f6e6d856f352c767c2654c21206459415f6",
+      "impact": "新增导出可按需使用。",
+      "locations": {
+        "after": null,
+        "before": null
+      },
+      "message": "生成客户端新增导出。",
+      "operationKeys": [
+        "GET /echo"
+      ],
+      "reasonCode": "FORMAL_EXPORT_ADDED",
+      "ruleId": "CLIENT_EXPORT_ADDED",
+      "scope": "client",
+      "severity": "INFO"
+    },
+    {
+      "actions": [
+        {
+          "code": "REVIEW_HOST_CALLS",
+          "message": "核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。"
+        }
+      ],
+      "compatibility": "compatible",
+      "direction": "none",
+      "generatedSymbols": [
+        "api.demo.example.getFailure"
+      ],
+      "id": "d6424d518c95570b01632b2394d39b6b56f06828922fa6151ef678abf559ac8f",
+      "impact": "新增导出可按需使用。",
+      "locations": {
+        "after": null,
+        "before": null
+      },
+      "message": "生成客户端新增导出。",
+      "operationKeys": [
+        "GET /failure"
+      ],
+      "reasonCode": "FORMAL_EXPORT_ADDED",
+      "ruleId": "CLIENT_EXPORT_ADDED",
+      "scope": "client",
+      "severity": "INFO"
+    },
+    {
+      "actions": [
+        {
+          "code": "REVIEW_HOST_CALLS",
+          "message": "核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。"
+        }
+      ],
+      "compatibility": "compatible",
+      "direction": "none",
+      "generatedSymbols": [
+        "api.demo.example.downloadFile"
+      ],
+      "id": "fb82535dd1f1da9d835e044b1dcfa79c1cfa81bb3cd443480cd940a6532179ab",
+      "impact": "新增导出可按需使用。",
+      "locations": {
+        "after": null,
+        "before": null
+      },
+      "message": "生成客户端新增导出。",
+      "operationKeys": [
+        "GET /file"
+      ],
+      "reasonCode": "FORMAL_EXPORT_ADDED",
+      "ruleId": "CLIENT_EXPORT_ADDED",
+      "scope": "client",
+      "severity": "INFO"
+    }
+  ],
+  "hostImpact": {
+    "counts": {
+      "existing": 0,
+      "incompatible": 0,
+      "unattributed": 0
+    },
+    "engine": "typescript",
+    "issues": [
+      {
+        "code": "HOST_TYPECHECK_UNAVAILABLE",
+        "level": "warning",
+        "message": "HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。",
+        "scope": "client"
+      }
+    ],
+    "scope": "project",
+    "shown": 1,
+    "status": "unavailable"
+  },
+  "inputs": {
+    "baseline": null,
+    "subject": {
+      "generationInputsSha256": "039b2bbcba6fd183cf1afc766fa0f223f0d2238cab5230ea057cf4738a178625",
+      "namesSha256": "49ea3d03f2733bf63b19142a3b47925e60e588b1770ea17548e38672aac51a9e",
+      "specSha256": "b9f5e4465164d1f7c293c2b512c13fbcd57d1c953d53eea968d2554ee5a55254"
+    }
+  },
+  "kind": "adoption",
+  "naming": {
+    "acceptMoves": false,
+    "acceptRenames": false,
+    "adoptedAfter": {
+      "GET /echo": {
+        "group": "example",
+        "operation": "getEcho"
+      },
+      "GET /failure": {
+        "group": "example",
+        "operation": "getFailure"
+      },
+      "GET /file": {
+        "group": "example",
+        "operation": "downloadFile"
+      }
+    },
+    "adoptedBefore": {},
+    "formalAfter": {
+      "GET /echo": {
+        "group": "example",
+        "operation": "getEcho"
+      },
+      "GET /failure": {
+        "group": "example",
+        "operation": "getFailure"
+      },
+      "GET /file": {
+        "group": "example",
+        "operation": "downloadFile"
+      }
+    },
+    "formalBefore": {},
+    "suggestions": {
+      "GET /echo": {
+        "group": "example",
+        "operation": "getEcho"
+      },
+      "GET /failure": {
+        "group": "example",
+        "operation": "getFailure"
+      },
+      "GET /file": {
+        "group": "example",
+        "operation": "downloadFile"
+      }
+    }
+  },
+  "operationSummaries": {},
+  "profile": {
+    "analysisProfileSha256": "86b97fda30c8242c832ab19ad2f0e4a31fcf8f93be092c566b32e0d6b197375c",
+    "clientTypes": {
+      "dependencySha256": "d730918ae90c067a303249a21a8ca1a981a5eebef30e009993eece1c0193a48e",
+      "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+      "typescriptVersion": "6.0.3",
+      "version": 1
+    },
+    "engine": null,
+    "generator": {
+      "aeTemplateVersion": "ae-template/1.0.0+4d7dc8aaada9874b",
+      "orvalVersion": "8.46.0"
+    },
+    "normalizerVersion": "ae-normalize/1.0.0+897e5967ca71e8ab",
+    "ruleSetVersion": "ae-compat/1.3.0+15eda992fdddf0c6"
+  },
+  "reportVersion": 1,
+  "serverDiagnostics": [],
+  "sourceId": "demo",
+  "summary": {
+    "affectedOperationCount": 3,
+    "conclusion": "not-compared",
+    "counts": {
+      "BREAKING": 0,
+      "INFO": 3,
+      "REVIEW": 0
+    },
+    "highestSeverity": "INFO"
+  }
+}

@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## DEV-15请求AE重构接入：2026-11-07
+
+- 从干净dev@56442df创建feat/nds-api-rebuild，使用AE@759c79c对应alpha.6同一tarball，归档和SHA随本仓保存。删除旧request-init与页面逐接口client，使用运行期配置/AE自动boot及src/api静态入口。
+- 双UI宿主与生成API类型检查、生产构建及实际浏览器调用见[本轮证据](../verification/request-api-v3-20261107.md)。独立OpenAPI/本地协议样例验证参数、原体/完整HTTP、422错误与Blob，不冒充真实RuoYi。
+- DEV-15本机接入已实现待验收，后续跟随DEV-12/14候选迭代。8080不可达；Windows/Linux/其他架构、最低/稳定浏览器矩阵、SSR客户端宿主、真实认证及完整生成器矩阵未验证。无CI接入、发布或自动推送。
+
 ## Node 22.22.2 / pnpm 10.29.2 复验：2026-10-21
 
 - 使用 NVS 并列安装 Node 22.22.2，Corepack 提供仓库固定 pnpm 10.29.2；默认 Node 25 未修改。

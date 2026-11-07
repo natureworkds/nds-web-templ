@@ -1,0 +1,119 @@
+# 在 templ 使用新请求 AE
+
+本页面向第一次在宿主接接口的开发者。当前分支使用已验证的`3.0.0-alpha.6`本地包；它没有发布npm，也不与旧2.0 SDK兼容。需要固定Node22.22.2/pnpm10.29.2，执行目录都是templ仓库根目录。
+
+## 修订记录
+
+| 版本 | 日期 | 修订内容 |
+| --- | --- | --- |
+| v1.0 | 2026-11-07 | DEV-15接入alpha.6同包、双配置/自动boot/静态API、可选协议样例与双UI本地验收方法，明确RuoYi和平台未验边界。 |
+
+## 1. 先理解两份配置
+
+```mermaid
+flowchart LR
+  S[OpenAPI文件或URL] --> J[nds-api.config.json]
+  J --> C[本地pull / diff / apply]
+  C --> G[src/api下的函数和类型]
+  D[public/config.js部署地址] --> R[src/nds-request.config.ts]
+  R --> B[AE客户端boot等待初始化]
+  G --> P[页面只传业务参数]
+  B --> H[AE / Ky发出请求]
+  P --> H
+```
+
+`nds-api.config.json`只负责生成来源和逻辑origin。当前demo源读取`config/request-demo.openapi.json`，生成至`src/api/demo`，绑定origin标签`api`。规范文件明确声明匿名；它是独立协议样例，不是RuoYi规范或其返回类型。
+
+`public/config.js`保存部署地址，修改后刷新页面即可；地址可为宿主代理路径。它仅接受`origins`和可选`requestDemo`，origin字段为`tag/baseURL/timeoutMs`。旧配置中的`name/timeout`需移除/改为`timeoutMs`。这里没有token、回调函数或生成器配置；文件会公开给浏览器。
+
+`src/nds-request.config.ts`将已校验的部署origin交给AE，并在运行时读取凭据。本例provider每次请求从sessionStorage的`nds-access-token`读Bearer材料，仅授权`api`继承；没有token时返回null。只有规范/显式fallback要求认证才注入，demo的`security: []`不会附带token。真实业务应由自己的登录store供给，不把密码/token写入配置或Git，也不把本例当作已经实现登录。
+
+Quasar boot顺序为runtime-config → app → AE客户端boot → uno。AE等待configure后初始化默认实例，并管理HMR/销毁；宿主已删除旧request-init，不再手写initNdsRequest或创建逐接口client。public配置加载错误时独立错误页阻断挂载；现有四个配置回归已覆盖缺失、非法、网络失败和延迟加载。
+
+## 2. 安装和生成
+
+归档保存在`vendor/nds-request-api-3.0.0-alpha.6.tgz`，内容摘要应是：
+
+```text
+26d7861cb78def5676684376d1c08836cfad3fd95b91fe462ca404badd384d97
+```
+
+它与AE的DEV-11归档逐字相同；没有link到邻仓源码。克隆本分支后：
+
+```sh
+pnpm install --frozen-lockfile
+pnpm exec nds-api check
+pnpm exec nds-api pull
+pnpm exec nds-api diff
+pnpm exec nds-api apply
+```
+
+仓库已经保存demo的采用基线与生成物，不需每次启动拉取。pull只准备候选，apply由开发者明确采用；未改规范时不必执行apply。只按已采用版本重生成用`pnpm exec nds-api generate`，预演加`--preview`；它不改基线。Vue宿主调用影响分析目前报告`HOST_VUE_CHECKER_PENDING`，不能用它声称Vue代码兼容；务必另跑下方实际vue-tsc。
+
+`src/api/**`、`.nds-api/baseline/**`和`reports/**`随Git保存，使用LF；不手改生成物或独立格式化。候选、预览、建议、锁与事务临时资料不入Git。现有旧`.nds-api/snapshots`也继续忽略。生成器安装新工程会复制示例配置、已采用基线与生成API；真正的端到端新工程安装矩阵仍需另验。
+
+## 3. 业务调用不写路径或方法
+
+```ts
+import { api } from '@/api';
+
+const body = await api.demo.example.getEcho({ label: '订单页面' });
+body.data.label; // string，来自规范；没有手写DTO或补泛型。
+
+const full = await api.demo.example.getEcho({}, { withResponse: true });
+full.status; // 200
+full.headers; // Headers
+full.body.data.label; // 原始业务响应体
+full.data.data.label; // 默认未解包时与body同类型
+```
+
+`code`只是接口声明的数据字段，AE不默认判断成功码。解包和业务规则由宿主自愿配置。当前样例验证HTTP错误，而不是自动把业务code当异常：
+
+```ts
+try {
+  await api.demo.example.getFailure();
+} catch (error) {
+  if (api.demo.example.getFailure.isError(error, 422)) {
+    console.log(error.response.body.reason); // string
+    console.log(error.response.body.fields); // string[]
+  }
+}
+```
+
+文件接口默认返回Blob；完整模式还可读取Content-Disposition等头。示例读取文件内容和字节数，不宣称已经验证操作系统下载保存对话框。需要无元数据请求时使用AE的http门面；高级多实例用`src/api/factory.ts`的`createGeneratedApi(instance)`，不回退默认实例。
+
+## 4. 本地运行双UI与协议样例
+
+正常`pnpm dev`不会启动假后端、拉规范或自动发业务请求。首页在开发模式显示样例卡片，生产默认隐藏。需要完整运行样例时，先启动显式QA服务：
+
+```sh
+pnpm dev:request-demo --ui local
+```
+
+它只监听127.0.0.1临时端口，打印URL。例如打印`http://127.0.0.1:61000`后，在第二个终端执行：
+
+```sh
+NDS_DEMO_PROXY_TARGET=http://127.0.0.1:61000 pnpm dev
+```
+
+通过页面按钮读取数据/完整响应、观察422错误、读取文件；没有点击时不会发这四类请求。UI选择使用现有`UI_LIB=naive`或`UI_LIB=antd`。两个构建/prepare和开发编译共用`.quasar`，在同一工作树串行运行；完成后Ctrl+C关闭自己启动的服务。
+
+```sh
+UI_LIB=naive pnpm exec quasar prepare
+UI_LIB=naive pnpm typecheck
+UI_LIB=naive pnpm typecheck:api
+pnpm build:naive
+
+UI_LIB=antd pnpm exec quasar prepare
+UI_LIB=antd pnpm typecheck
+UI_LIB=antd pnpm typecheck:api
+pnpm build:antd
+```
+
+`typecheck:api`包含真实生成签名的正反例：参数、envelope、原体/完整响应、422错误模型、Blob、实例工厂。延续宿主既有`skipLibCheck`，不宣称全部第三方声明无错误。生产验证可将本次构建复制到独立目录，再用`pnpm dev:request-demo --ui naive-prod --static <目录>`；该QA静态服务明确开启requestDemo展示卡片，不修改正式public/config.js。
+
+部署普通业务时requestDemo保持false，代理/网关由宿主运维配置；生产不会继承本地开发代理。改用真实服务时先将自己的规范配置为source，再生成并核对调用，不要把demo模型用于真实后端。
+
+## 5. 验证范围
+
+[DEV-15记录](../verification/request-api-v3-20261107.md)及机器证据固定同包SHA、源码/锁摘要、浏览器版本和各命令结果。本轮RuoYi8080不可达，不声称其接口或鉴权成功；Windows、最低浏览器与稳定版矩阵、SSR客户端实际宿主仍未验证。SSE/WS/ticket、批量/幂等helper、高级投影及后续完整候选不在alpha.6的本轮验收里。

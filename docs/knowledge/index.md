@@ -1,5 +1,13 @@
 # 项目知识
 
+- [新AE宿主接入](../development/request-api-v3.md)：alpha.6固定tarball，source与部署地址独立，AE拥有自动boot，示例接口不冒充真实后端；版本/契约变化时重验。
+
+## 修订记录
+
+| 版本 | 日期 | 修订内容 |
+| --- | --- | --- |
+| v1.0 | 2026-11-07 | 从本次实质修改起补记；记录新AE双配置/静态调用、精确归档和本地协议验证边界。 |
+
 - [macOS 接续初验（2026-10-20）](../verification/macos-20261020.md)：记录宿主双 UI 浏览器/构建结果、新 AE 候选 SHA 与未完成的固定工具链/原包验收。
 
 - [提交署名与旧、新 SHA 映射](../verification/author-attribution-20261020.md)：用户指定 natureworkds 身份、原内容不变及 Mac 本地配置要求；历史改写后按映射引用旧验收记录。

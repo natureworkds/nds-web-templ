@@ -270,6 +270,45 @@
           "evidence": "用户已指定两仓远端并完成 GCM 设备登录（会话 34841 退出 0）。直连 ls-remote 返回重置/443 超时，HTTP/1.1 重试亦失败。用户恢复网络后确认系统 ProxyEnable=1、ProxyServer=127.0.0.1:7890；单次 Git 使用 http.proxy 后两个远端查询均退出 0 且为空，无需修改全局配置。底层直连失败原因仍未知，代理是本机缓解方式；重试计同一事件。写权限及上传仍以实际 push/远端 SHA 为准。"
         }
       ]
+    },
+    {
+      "id": "MEM-0018",
+      "fingerprint": "hooks:own-generated-hook:substring-mismatch",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "首次安装prepare误拒已由固定simple-git-hooks生成的hook；原检查只查小写标记，实际为大写环境变量和声明命令。复用AE已验证的精确模板+命令归属检查，非完全相等自定义hook继续拒绝；重新frozen安装/prepare和10项治理通过。 见verification/request-api-v3-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0019",
+      "fingerprint": "fixture:static-history:encoded-route-dot",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "Naive生产现有UI测试首轮7/8，验收服务用path.extname把含IP点号的编码iframe路由判成缺失资源而404。改为HTML Accept请求走SPA fallback，资源404保留；重跑结果及before日志见本轮证据。 见verification/request-api-v3-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0020",
+      "fingerprint": "evidence:governance:output-link-bootstrap-cycle",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "采集器要求治理通过，治理又检查采集器尚未输出的JSON/日志/截图，产生先后依赖循环；增加显式--prepare归档阶段，标prepared-awaiting-governance，不冒充完成，文件就绪后治理/默认严格采集验证。见scripts/verify-request-evidence.mjs及verification/request-api-v3-20261107.md。"
+        }
+      ]
     }
   ]
 }

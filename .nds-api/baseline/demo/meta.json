@@ -1,0 +1,232 @@
+{
+  "adapter": {
+    "format": "openapi",
+    "version": "3.0.3"
+  },
+  "analysisProfile": {
+    "analysisProfileSha256": "86b97fda30c8242c832ab19ad2f0e4a31fcf8f93be092c566b32e0d6b197375c",
+    "clientTypes": {
+      "dependencySha256": "d730918ae90c067a303249a21a8ca1a981a5eebef30e009993eece1c0193a48e",
+      "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+      "typescriptVersion": "6.0.3",
+      "version": 1
+    },
+    "engine": null,
+    "generator": {
+      "aeTemplateVersion": "ae-template/1.0.0+4d7dc8aaada9874b",
+      "orvalVersion": "8.46.0"
+    },
+    "normalizerVersion": "ae-normalize/1.0.0+897e5967ca71e8ab",
+    "ruleSetVersion": "ae-compat/1.3.0+15eda992fdddf0c6"
+  },
+  "appliedAt": "2026-11-07T12:39:52.554Z",
+  "canonicalization": {
+    "profile": "canonical-collections-v1",
+    "skippedCollections": []
+  },
+  "dependencies": [
+    {
+      "documentId": "source:demo",
+      "sha256": "7175227e62786091a6e8f4e969ce234106643e564f995be214e00b6a97d4a7d6"
+    }
+  ],
+  "generationInputs": {
+    "formatting": {
+      "engine": "auto"
+    },
+    "grouping": {
+      "aliases": {},
+      "by": "tag"
+    },
+    "include": null,
+    "operationAliases": {},
+    "operationPolicy": {},
+    "originTag": "api",
+    "output": "src/api/demo",
+    "response": null,
+    "sourceId": "demo"
+  },
+  "generationInputsSha256": "039b2bbcba6fd183cf1afc766fa0f223f0d2238cab5230ea057cf4738a178625",
+  "locations": {
+    "": {
+      "documentId": "source:demo",
+      "pointer": ""
+    },
+    "/info": {
+      "documentId": "source:demo",
+      "pointer": "/info"
+    },
+    "/paths": {
+      "documentId": "source:demo",
+      "pointer": "/paths"
+    },
+    "/paths/~1echo": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1echo"
+    },
+    "/paths/~1echo/get": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1echo/get"
+    },
+    "/paths/~1echo/get/parameters/0": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1echo/get/parameters/0"
+    },
+    "/paths/~1echo/get/parameters/0/schema": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1echo/get/parameters/0/schema"
+    },
+    "/paths/~1echo/get/responses": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1echo/get/responses"
+    },
+    "/paths/~1echo/get/responses/200": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1echo/get/responses/200"
+    },
+    "/paths/~1echo/get/responses/200/content": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1echo/get/responses/200/content"
+    },
+    "/paths/~1echo/get/responses/200/content/application~1json": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1echo/get/responses/200/content/application~1json"
+    },
+    "/paths/~1echo/get/responses/200/content/application~1json/schema": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1echo/get/responses/200/content/application~1json/schema"
+    },
+    "/paths/~1echo/get/responses/200/content/application~1json/schema/properties/code": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1echo/get/responses/200/content/application~1json/schema/properties/code"
+    },
+    "/paths/~1echo/get/responses/200/content/application~1json/schema/properties/data": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1echo/get/responses/200/content/application~1json/schema/properties/data"
+    },
+    "/paths/~1echo/get/responses/200/content/application~1json/schema/properties/data/properties/label": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1echo/get/responses/200/content/application~1json/schema/properties/data/properties/label"
+    },
+    "/paths/~1echo/get/responses/200/content/application~1json/schema/properties/data/properties/source": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1echo/get/responses/200/content/application~1json/schema/properties/data/properties/source"
+    },
+    "/paths/~1failure": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure"
+    },
+    "/paths/~1failure/get": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get"
+    },
+    "/paths/~1failure/get/responses": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get/responses"
+    },
+    "/paths/~1failure/get/responses/200": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get/responses/200"
+    },
+    "/paths/~1failure/get/responses/200/content": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get/responses/200/content"
+    },
+    "/paths/~1failure/get/responses/200/content/application~1json": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get/responses/200/content/application~1json"
+    },
+    "/paths/~1failure/get/responses/200/content/application~1json/schema": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get/responses/200/content/application~1json/schema"
+    },
+    "/paths/~1failure/get/responses/200/content/application~1json/schema/properties/code": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get/responses/200/content/application~1json/schema/properties/code"
+    },
+    "/paths/~1failure/get/responses/200/content/application~1json/schema/properties/data": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get/responses/200/content/application~1json/schema/properties/data"
+    },
+    "/paths/~1failure/get/responses/200/content/application~1json/schema/properties/data/properties/label": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get/responses/200/content/application~1json/schema/properties/data/properties/label"
+    },
+    "/paths/~1failure/get/responses/200/content/application~1json/schema/properties/data/properties/source": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get/responses/200/content/application~1json/schema/properties/data/properties/source"
+    },
+    "/paths/~1failure/get/responses/422": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get/responses/422"
+    },
+    "/paths/~1failure/get/responses/422/content": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get/responses/422/content"
+    },
+    "/paths/~1failure/get/responses/422/content/application~1json": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get/responses/422/content/application~1json"
+    },
+    "/paths/~1failure/get/responses/422/content/application~1json/schema": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get/responses/422/content/application~1json/schema"
+    },
+    "/paths/~1failure/get/responses/422/content/application~1json/schema/properties/fields": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get/responses/422/content/application~1json/schema/properties/fields"
+    },
+    "/paths/~1failure/get/responses/422/content/application~1json/schema/properties/fields/items": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get/responses/422/content/application~1json/schema/properties/fields/items"
+    },
+    "/paths/~1failure/get/responses/422/content/application~1json/schema/properties/reason": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1failure/get/responses/422/content/application~1json/schema/properties/reason"
+    },
+    "/paths/~1file": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1file"
+    },
+    "/paths/~1file/get": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1file/get"
+    },
+    "/paths/~1file/get/responses": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1file/get/responses"
+    },
+    "/paths/~1file/get/responses/200": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1file/get/responses/200"
+    },
+    "/paths/~1file/get/responses/200/content": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1file/get/responses/200/content"
+    },
+    "/paths/~1file/get/responses/200/content/application~1octet-stream": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1file/get/responses/200/content/application~1octet-stream"
+    },
+    "/paths/~1file/get/responses/200/content/application~1octet-stream/schema": {
+      "documentId": "source:demo",
+      "pointer": "/paths/~1file/get/responses/200/content/application~1octet-stream/schema"
+    }
+  },
+  "namesSha256": "49ea3d03f2733bf63b19142a3b47925e60e588b1770ea17548e38672aac51a9e",
+  "operationIds": {
+    "derived": [],
+    "profile": "path-full-v1"
+  },
+  "orvalVersion": "8.46.0",
+  "referenceProfile": "local-logical-uri-v2",
+  "snapshotVersion": 1,
+  "sourceId": "demo",
+  "sourceSha256": "7175227e62786091a6e8f4e969ce234106643e564f995be214e00b6a97d4a7d6",
+  "specSha256": "b9f5e4465164d1f7c293c2b512c13fbcd57d1c953d53eea968d2554ee5a55254",
+  "toolVersion": "3.0.0-alpha.6",
+  "upstream": {
+    "credentialVariables": [],
+    "documentId": "source:demo"
+  }
+}

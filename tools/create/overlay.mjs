@@ -1,6 +1,18 @@
 import { cp, mkdir, readFile, writeFile, rm, access } from 'node:fs/promises';
 import path from 'node:path';
-const directories = ['src', 'build', 'packages', 'patches', 'scripts', 'config', 'tests', 'public', '.vscode'];
+const directories = [
+  'src',
+  'build',
+  'packages',
+  'patches',
+  'scripts',
+  'config',
+  'tests',
+  'public',
+  '.vscode',
+  '.nds-api/baseline',
+  '.nds-api/reports'
+];
 const files = [
   '.editorconfig',
   '.gitattributes',
@@ -22,7 +34,8 @@ const files = [
   'LICENSE',
   'AGENTS.md',
   'playwright.config.ts',
-  'quasar.extensions.json'
+  'quasar.extensions.json',
+  'nds-api.config.json'
 ];
 async function exists(file) {
   try {
@@ -133,11 +146,26 @@ export async function applyOverlay(source, options) {
   await write(target, '.node-version', '22.22.2\n');
   for (const file of [
     'docs/development/v1-handbook.md',
+    'docs/development/request-api-v3.md',
     'docs/development/directory-guide.md',
     'docs/verification/ui-usage.json',
     'docs/verification/upstream.json'
   ]) {
-    await write(target, file, await readFile(path.join(source, file), 'utf8'));
+    let text = await readFile(path.join(source, file), 'utf8');
+    if (file === 'docs/development/request-api-v3.md') {
+      const boundary = text.indexOf('## 5. 验证范围');
+      if (boundary < 0) throw new Error('Review generated request guide sections');
+      text =
+        text
+          .slice(0, boundary)
+          .replaceAll('vendor/nds-request-api-3.0.0-alpha.6.tgz', 'vendor/nds-request-api.tgz')
+          .replace(
+            '## 1. 先理解两份配置',
+            '本页说明模板基线alpha.6；本工程实际版本/SHA以package.json和config/local-artifact.json为准，不继承模板的通过结论。\n\n## 1. 先理解两份配置'
+          ) +
+        '## 5. 本工程验证状态\n\n本工程尚未验收。请在本工程独立核对归档、类型、双UI构建/浏览器及平台矩阵；模板版本证据不能代替本工程结果。\n';
+    }
+    await write(target, file, text);
   }
   const policy = await readFile(path.join(source, 'docs/development/agent-governance.md'), 'utf8');
   await write(target, 'docs/development/agent-governance.md', policy);
@@ -206,6 +234,6 @@ export async function applyOverlay(source, options) {
   await writeFile(
     path.join(target, 'README.md'),
     (await readFile(path.join(target, 'README.md'), 'utf8')) +
-      '\n开发前先读 [工程目录与业务扩展约定](docs/development/directory-guide.md)，按 pages/features 组织新业务；新增一级目录须登记职责。\n'
+      '\n开发前先读 [工程目录与业务扩展约定](docs/development/directory-guide.md)，按 pages/features 组织新业务；新增一级目录须登记职责。请求AE见[新手说明](docs/development/request-api-v3.md)，使用src/api静态生成门面。\n'
   );
 }

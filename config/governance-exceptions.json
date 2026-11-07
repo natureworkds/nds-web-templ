@@ -8,7 +8,13 @@
     "src/router/elegant/imports.ts",
     "src/router/elegant/transform.ts",
     "src/typings/elegant-router.d.ts",
-    "src/typings/components.d.ts"
+    "src/typings/components.d.ts",
+    "src/api/bind.ts",
+    "src/api/factory.ts",
+    "src/api/index.ts",
+    "src/api/demo/demo.ts",
+    "src/api/demo/index.ts",
+    "src/api/demo/mutator.ts"
   ],
-  "generator": "build/plugins/router.ts + unplugin-vue-components"
+  "generator": "build/plugins/router.ts + unplugin-vue-components + pnpm exec nds-api apply/generate"
 }

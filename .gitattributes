@@ -8,3 +8,9 @@ docs/architecture/architecture.html whitespace=-blank-at-eol
 docs/architecture/startup.html whitespace=-blank-at-eol
 docs/architecture/plugin.html whitespace=-blank-at-eol
 docs/architecture/http.html whitespace=-blank-at-eol
+
+# AE generated code and adopted specification/report state are versioned with LF.
+src/api/** text eol=lf
+.nds-api/baseline/** text eol=lf
+.nds-api/reports/** text eol=lf
+vendor/*.tgz -text

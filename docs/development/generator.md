@@ -1,8 +1,16 @@
 # 生成器使用与边界
 
+## 修订记录
+
+| 版本 | 日期 | 修订内容 |
+| --- | --- | --- |
+| v1.0 | 2026-11-07 | 从本次实质修改起补记；生成器识别新boot入口、默认精确alpha.6和示例配置/基线，整套生成工程矩阵仍待复验。 |
+
 固定 Node 22.22.2、pnpm 10.29.2；在模板根目录安装依赖后执行：
 
-    pnpm exec node tools/create/index.mjs ../my-app --name my-app --product 我的应用
+    pnpm exec node tools/create/index.mjs ../my-app --name my-app --product 我的应用 --ae-tarball vendor/nds-request-api-3.0.0-alpha.6.tgz --ae-version 3.0.0-alpha.6
+
+本分支未发布registry版本，当前必须显式传入上方同包归档。生成器5项本地回归已通过；本轮没有执行完整新工程安装/双UI/平台矩阵。请求接入见[宿主使用说明](request-api-v3.md)。
 
 默认使用 create-quasar 5.0.32 官方 app 骨架，随后覆盖 NDS 白名单内容。官方生成器使用固定版本的内部创建入口；升级版本时必须单独审查该入口和生成结果，不能直接改 latest。源码见 tools/create/official.mjs。
 

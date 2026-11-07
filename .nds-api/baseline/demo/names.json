@@ -1,0 +1,23 @@
+{
+  "namesVersion": 1,
+  "operations": {
+    "3d746178584c6e6ff47d2879ec608d9e47ab6336ff18eb98b404d08141a0e4a9": {
+      "group": "example",
+      "method": "GET",
+      "name": "getFailure",
+      "path": "/failure"
+    },
+    "62067f5b17c07cb93c2077f998fe1f8dc4de6ce902cb608997dc65ab5ca9b505": {
+      "group": "example",
+      "method": "GET",
+      "name": "getEcho",
+      "path": "/echo"
+    },
+    "acab9bbcb864e9b27080547b964590f2ac313c67ed92889e641c57a7f9a43693": {
+      "group": "example",
+      "method": "GET",
+      "name": "downloadFile",
+      "path": "/file"
+    }
+  }
+}

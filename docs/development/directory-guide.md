@@ -1,5 +1,11 @@
 # nds-web-templ 目录与业务编码要求
 
+## 修订记录
+
+| 版本 | 日期 | 修订内容 |
+| --- | --- | --- |
+| v1.0 | 2026-11-07 | 从本次实质修改起补记；登记src/api受管生成物、双配置与新AE boot，临时预览排除手写源码检查。 |
+
 用途：第一次阅读 nds-web-templ 时知道“每层负责什么”，新增业务时知道“应该放哪里、怎样编码”。本文随本仓库维护，单独下载本仓库即可阅读；生成器输出的业务工程也沿用这些约定。先读根 README 完成运行，再按本页定位源码。
 
 标记含义：**业务**可以按规则扩展；**框架**维护共同能力；**生成**由工具写入；**工具/资料**不参与浏览器业务执行。不是所有目录都需要每个开发者修改。
@@ -20,7 +26,7 @@ nds-web-templ/
 └─ docs/      本仓库文档与验收记录
 ```
 
-所有示例路径都相对本仓库根目录。正式代码通过声明的包依赖使用独立能力，不通过 ../ 导入仓库外源码；业务源码不写入临时工具目录。`.nds-api` 是 CLI 在宿主本地保存的 OpenAPI 快照和变更基线，不提交原始规范或凭据。
+所有示例路径都相对本仓库根目录。正式代码通过声明的包依赖使用独立能力，不通过 ../ 导入仓库外源码；业务源码不写入临时工具目录。`.nds-api/baseline`和reports保存已采用规范及报告，随Git管理；候选/预览/建议/事务不入库，不保存凭据。src/api由nds-api生成，不手工编辑。
 
 ## 2. 仓库根目录
 
@@ -49,6 +55,8 @@ nds-web-templ/
 
 patches 的逐项用途、Windows 故障原理、pnpm 安装注入链、只读检查与升级撤除步骤见 [补丁目录说明](../../patches/README.md)。补丁文件、workspace 注册和锁文件需要一起维护。
 
+请求AE的开发期根JSON与运行期src/nds-request.config.ts、public/config.js协作见[新手说明](request-api-v3.md)。旧request-init已删除，AE boot负责默认实例所有权。
+
 根文件也有分工：package.json 声明命令和依赖，pnpm-workspace.yaml 声明 workspace 包，pnpm-lock.yaml 固定依赖结果；quasar.config.ts 装配应用与 boot，uno.config.ts 配置样式工具；.env\* 是构建配置；AGENTS.md 是协作规则入口。不要新增 main.ts 绕过 Quasar 的启动装配。
 
 | packages 子目录 | 用途                         |
@@ -75,7 +83,8 @@ workspace 包不反向导入宿主 src。只有出现稳定的跨工程使用需
 | router/elegant                       | 文件路由生成结果                                    | **生成**；用 pnpm gen-route 更新，不手改掩盖扫描问题              |
 | layouts/                             | base-layout、blank-layout 等外壳                    | **框架**；页面内容不直接写进布局                                  |
 | ui-libs/                             | 构建时 UI 选择、Naive/Ant 适配和共同组件契约        | **框架**；页面不能直接按 UI 库写两套业务分支                      |
-| boot/                                | runtime-config、app、request-init、Uno 等初始化入口 | **框架**；按启动依赖顺序维护，不塞入某个页面的数据加载            |
+| api/ | nds-api按source生成的函数/模型/门面 | 生成；用pull/apply或generate维护，业务不手写DTO补泛型 |
+| boot/                                | runtime-config、app、AE客户端boot、Uno等初始化入口 | **框架**；按启动依赖顺序维护，不塞入某个页面的数据加载            |
 | config/                              | 部署 API 配置加载、校验和错误展示                   | **框架**；业务请求参数放业务域，不混成部署配置                    |
 | plugins/                             | dayjs、i18n、图标、反馈、进度等应用级第三方能力装配 | **框架**；不是所有“插件”或业务 helper 的收纳箱                    |
 | theme/、styles/                      | 共享主题、全局样式                                  | **框架**；仅一个页面使用的样式留在对应组件                        |
@@ -131,7 +140,7 @@ api.ts 增长后可在**同一业务域内**拆为 api/；types.ts 同理按实�
 
 - **正常新增**：已有 pages/<域>、features/<域>、tests/<域> 内按职责扩展；不需要修改根目录清单。
 - **需要说明的新边界**：根目录、src 一级目录或 packages 新包。先说明既有目录为何不合适、负责什么、允许依赖谁、是否发布/生成，再同步本说明与 config/directory-policy.json。涉及跨工程架构变化时记录 ADR。
-- **避免别名重复**：不并建 src/api、src/services、src/service、src/modules、src/business、src/common 等职责重叠的入口；业务接口归 features/<域>/api.ts 或 api/，框架请求协议归独立请求包。
+- **避免别名重复**：src/api由AE独占管理生成函数/类型，不再作为手写业务入口；不并建src/services、src/service、src/modules、src/business、src/common等重复入口。业务编排可放features/<域>/api.ts并调用生成API，框架请求协议归独立请求包。
 - **临时内容**：演示与调试放本地 .workbuddy 或测试 fixtures；稳定自动化用 scripts/tests，不建根目录 temp、demo、backup 等作为长期产品入口。
 
 pnpm check:governance 现在读取 directory-policy.json，检查根目录、src 一级目录、packages 一级目录，发现未登记的目录会失败；目录名之外还必须登记非空职责。已登记的可选目录允许不存在，不会自动创建。这个检查已经接入现有提交钩子和 CI 的治理命令。

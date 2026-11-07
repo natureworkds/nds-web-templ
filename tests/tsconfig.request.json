@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "include": ["./request-generated-types.ts", "../src/api/**/*.ts"],
+  "exclude": []
+}

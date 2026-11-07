@@ -9,8 +9,19 @@ export default defineConfig(ctx => {
   const env = loadEnv(ctx.dev ? 'dev' : 'prod', ctx.appPaths.appDir, 'VITE_');
   const viteEnv = env as unknown as Env.ImportMeta;
   const buildTime = new Date().toISOString();
+  const demoTarget = process.env.NDS_DEMO_PROXY_TARGET;
+  if (demoTarget) {
+    const url = new URL(demoTarget);
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password)
+      throw new Error('NDS_DEMO_PROXY_TARGET must be an HTTP(S) URL without credentials');
+  }
   return {
-    boot: ['runtime-config', 'app', 'request-init', 'uno'],
+    boot: [
+      'runtime-config',
+      'app',
+      { path: '~quasar-app-extension-nds-request-api/quasar/boot', server: false },
+      'uno'
+    ],
     css: [],
     extras: [],
     sourceFiles: { router: 'src/router/index', store: 'src/stores/index' },
@@ -50,7 +61,7 @@ export default defineConfig(ctx => {
       port: Number(process.env.NDS_DEV_PORT || 9527),
       open: false,
       host: '127.0.0.1',
-      proxy: createViteProxy(viteEnv, ctx.dev)
+      proxy: demoTarget ? { '/api/': { target: demoTarget, changeOrigin: true } } : createViteProxy(viteEnv, ctx.dev)
     },
     framework: { plugins: [] },
     animations: []

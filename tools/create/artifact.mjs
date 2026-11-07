@@ -25,7 +25,15 @@ export function inspectArtifact(compressed, expectedVersion) {
   const pkg = JSON.parse(manifest.toString());
   if (pkg.name !== 'quasar-app-extension-nds-request-api' || pkg.version !== expectedVersion)
     throw new Error('AE tarball name/version does not match --ae-version');
-  for (const file of ['src/index.js', 'src/runtime/boot.register.ts', 'dist/client/index.js', 'dist/client/index.d.ts'])
+  for (const file of [
+    'src/index.js',
+    'src/install.js',
+    'src/uninstall.js',
+    'dist/client/quasar-boot.js',
+    'dist/client/quasar.d.ts',
+    'dist/client/index.js',
+    'dist/client/index.d.ts'
+  ])
     if (!entries.has('package/' + file)) throw new Error('Incomplete AE tarball: ' + file);
   return pkg.version;
 }

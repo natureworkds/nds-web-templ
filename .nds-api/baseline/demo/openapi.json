@@ -1,0 +1,159 @@
+{
+  "info": {
+    "title": "Templ explicit protocol example, not RuoYi",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/echo": {
+      "get": {
+        "operationId": "getEcho",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "label",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "data": {
+                      "properties": {
+                        "label": {
+                          "type": "string"
+                        },
+                        "source": {
+                          "enum": [
+                            "protocol-fixture"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "source"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Declared protocol fixture response"
+          }
+        },
+        "tags": [
+          "example"
+        ]
+      }
+    },
+    "/failure": {
+      "get": {
+        "operationId": "getFailure",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "data": {
+                      "properties": {
+                        "label": {
+                          "type": "string"
+                        },
+                        "source": {
+                          "enum": [
+                            "protocol-fixture"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "source"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Declared protocol fixture response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "fields": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "fields",
+                    "reason"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Declared protocol fixture response"
+          }
+        },
+        "tags": [
+          "example"
+        ]
+      }
+    },
+    "/file": {
+      "get": {
+        "operationId": "downloadFile",
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Binary protocol file"
+          }
+        },
+        "tags": [
+          "example"
+        ]
+      }
+    }
+  },
+  "security": []
+}

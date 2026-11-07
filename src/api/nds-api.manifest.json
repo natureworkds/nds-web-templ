@@ -1,0 +1,145 @@
+{
+  "files": {
+    "src/api/bind.ts": {
+      "kind": "binding",
+      "profileId": "3bdde3a7dc83a93ed1f272d9553154303a82d0d028aa3dc06591178af626241e",
+      "sha256": "ffe39807e2095111e746581cac282e4e79ee0db9f65286a579e8f0c5d815b7c2",
+      "sourceIds": ["demo"]
+    },
+    "src/api/demo/demo.ts": {
+      "kind": "orval-client",
+      "profileId": "ad03a05277dbfc0805eba36cb93258cd4a10960720cf0b15f52a06ced8cf90cf",
+      "sha256": "c26a9c7850449ab23c55d0240bd9c85faf3db511e4521a37ea268cf7f721f999",
+      "sourceIds": ["demo"]
+    },
+    "src/api/demo/index.ts": {
+      "kind": "source-entry",
+      "profileId": "adf5b58efb9aebd6f9802b1bad8e33b5bf08f2856683df33d57bb0ae34d6dc98",
+      "sha256": "04211ef1dc826f0e153f5fb7cae49a9ca7912d432de915e3fa7f28cf291d077f",
+      "sourceIds": ["demo"]
+    },
+    "src/api/demo/mutator.ts": {
+      "kind": "mutator",
+      "profileId": "27880f1d16f8516ca5242af338ae37fedd33178cb9d86100623930424f19b88a",
+      "sha256": "f2efc219f73538571657286ca8ec363d94873b189e33cda3dc052b0786d838d4",
+      "sourceIds": ["demo"]
+    },
+    "src/api/factory.ts": {
+      "kind": "factory",
+      "profileId": "273fbedcb97e88719295de5f266ccdde2d4b4f8a0b59049cc7a896a6c097728c",
+      "sha256": "fee930c5f16be2e382b81292a6e97c65cf9191883259a7e942adf3a2a5f09387",
+      "sourceIds": ["demo"]
+    },
+    "src/api/index.ts": {
+      "kind": "root-entry",
+      "profileId": "3e5cbeaf1d3f1c2bf33aacf0875368ddea0f97cb122ac29b115072ae94e7d1f0",
+      "sha256": "172593eda6a96b3736b3ed696e3225aea55adb02a2753edca5075c8834051afe",
+      "sourceIds": ["demo"]
+    }
+  },
+  "manifestProfileId": "7d67749101f4eddf0b0958536e88a1df7dd3ef304ec6b21846260608dcf353da",
+  "manifestVersion": 1,
+  "profiles": {
+    "273fbedcb97e88719295de5f266ccdde2d4b4f8a0b59049cc7a896a6c097728c": {
+      "formatter": {
+        "configSha256": "e73ad08d797ff1068663fe684eedb13386f6b5f99459394b7ad84a47dea08799",
+        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
+        "name": "oxfmt",
+        "provider": "host",
+        "version": "0.49.0"
+      },
+      "normalizerVersion": "ae-normalize/1.0.0+897e5967ca71e8ab",
+      "orvalVersion": "8.46.0",
+      "templateVersion": "ae-template/1.0.0+4d7dc8aaada9874b",
+      "toolVersion": "3.0.0-alpha.6"
+    },
+    "27880f1d16f8516ca5242af338ae37fedd33178cb9d86100623930424f19b88a": {
+      "formatter": {
+        "configSha256": "82e5686a514fd44052edfc20d8fa209bf3e90696e90bcc092a843d13ad70f9a7",
+        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
+        "name": "oxfmt",
+        "provider": "host",
+        "version": "0.49.0"
+      },
+      "normalizerVersion": "ae-normalize/1.0.0+897e5967ca71e8ab",
+      "orvalVersion": "8.46.0",
+      "templateVersion": "ae-template/1.0.0+4d7dc8aaada9874b",
+      "toolVersion": "3.0.0-alpha.6"
+    },
+    "3bdde3a7dc83a93ed1f272d9553154303a82d0d028aa3dc06591178af626241e": {
+      "formatter": {
+        "configSha256": "d87e85271132052779c10de0086dffacddc080ae19a982c35f3f3e3d948cff1d",
+        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
+        "name": "oxfmt",
+        "provider": "host",
+        "version": "0.49.0"
+      },
+      "normalizerVersion": "ae-normalize/1.0.0+897e5967ca71e8ab",
+      "orvalVersion": "8.46.0",
+      "templateVersion": "ae-template/1.0.0+4d7dc8aaada9874b",
+      "toolVersion": "3.0.0-alpha.6"
+    },
+    "3e5cbeaf1d3f1c2bf33aacf0875368ddea0f97cb122ac29b115072ae94e7d1f0": {
+      "formatter": {
+        "configSha256": "b99894d991a7eaf8afa9ee97784f45767e98d21562e2ddc9b02c57d757830323",
+        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
+        "name": "oxfmt",
+        "provider": "host",
+        "version": "0.49.0"
+      },
+      "normalizerVersion": "ae-normalize/1.0.0+897e5967ca71e8ab",
+      "orvalVersion": "8.46.0",
+      "templateVersion": "ae-template/1.0.0+4d7dc8aaada9874b",
+      "toolVersion": "3.0.0-alpha.6"
+    },
+    "7d67749101f4eddf0b0958536e88a1df7dd3ef304ec6b21846260608dcf353da": {
+      "formatter": {
+        "configSha256": "0a4b0de8fd27fe9395cca9d07e0d717dd5c0f6585f1491f0d536ce2e385a1cb9",
+        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
+        "name": "oxfmt",
+        "provider": "host",
+        "version": "0.49.0"
+      },
+      "normalizerVersion": "ae-normalize/1.0.0+897e5967ca71e8ab",
+      "orvalVersion": "8.46.0",
+      "templateVersion": "ae-template/1.0.0+4d7dc8aaada9874b",
+      "toolVersion": "3.0.0-alpha.6"
+    },
+    "ad03a05277dbfc0805eba36cb93258cd4a10960720cf0b15f52a06ced8cf90cf": {
+      "formatter": {
+        "configSha256": "9daf718439b734432dbf8e0690a06c0df5d46522e271467c2afb20367e1ebb2f",
+        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
+        "name": "oxfmt",
+        "provider": "host",
+        "version": "0.49.0"
+      },
+      "normalizerVersion": "ae-normalize/1.0.0+897e5967ca71e8ab",
+      "orvalVersion": "8.46.0",
+      "templateVersion": "ae-template/1.0.0+4d7dc8aaada9874b",
+      "toolVersion": "3.0.0-alpha.6"
+    },
+    "adf5b58efb9aebd6f9802b1bad8e33b5bf08f2856683df33d57bb0ae34d6dc98": {
+      "formatter": {
+        "configSha256": "e872f5800262a6960ef7533b4c4a19fd57b7d136645227978552a0a901853316",
+        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
+        "name": "oxfmt",
+        "provider": "host",
+        "version": "0.49.0"
+      },
+      "normalizerVersion": "ae-normalize/1.0.0+897e5967ca71e8ab",
+      "orvalVersion": "8.46.0",
+      "templateVersion": "ae-template/1.0.0+4d7dc8aaada9874b",
+      "toolVersion": "3.0.0-alpha.6"
+    }
+  },
+  "sources": {
+    "demo": {
+      "configSha256": "039b2bbcba6fd183cf1afc766fa0f223f0d2238cab5230ea057cf4738a178625",
+      "namesSha256": "49ea3d03f2733bf63b19142a3b47925e60e588b1770ea17548e38672aac51a9e",
+      "namesVersion": 1,
+      "origin": "api",
+      "output": "src/api/demo",
+      "specSha256": "b9f5e4465164d1f7c293c2b512c13fbcd57d1c953d53eea968d2554ee5a55254"
+    }
+  }
+}

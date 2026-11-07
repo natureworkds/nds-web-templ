@@ -71,7 +71,10 @@ function candidatePackage(name, version, complete = true) {
   if (complete)
     for (const file of [
       'src/index.js',
-      'src/runtime/boot.register.ts',
+      'src/install.js',
+      'src/uninstall.js',
+      'dist/client/quasar-boot.js',
+      'dist/client/quasar.d.ts',
       'dist/client/index.js',
       'dist/client/index.d.ts'
     ])
@@ -94,8 +97,8 @@ function candidatePackage(name, version, complete = true) {
 }
 test('tarball 名称、版本和运行入口必须在写出工程前核对', () => {
   const name = 'quasar-app-extension-nds-request-api';
-  assert.equal(inspectArtifact(candidatePackage(name, '2.0.0'), '2.0.0'), '2.0.0');
-  assert.throws(() => inspectArtifact(candidatePackage('unrelated-package', '2.0.0'), '2.0.0'));
-  assert.throws(() => inspectArtifact(candidatePackage(name, '2.1.0'), '2.0.0'));
-  assert.throws(() => inspectArtifact(candidatePackage(name, '2.0.0', false), '2.0.0'));
+  assert.equal(inspectArtifact(candidatePackage(name, '3.0.0-alpha.6'), '3.0.0-alpha.6'), '3.0.0-alpha.6');
+  assert.throws(() => inspectArtifact(candidatePackage('unrelated-package', '3.0.0-alpha.6'), '3.0.0-alpha.6'));
+  assert.throws(() => inspectArtifact(candidatePackage(name, '3.0.0-alpha.7'), '3.0.0-alpha.6'));
+  assert.throws(() => inspectArtifact(candidatePackage(name, '3.0.0-alpha.6', false), '3.0.0-alpha.6'));
 });

@@ -1,12 +1,11 @@
-import { parseRuntimeConfig } from 'quasar-app-extension-nds-request-api';
-import type { NdsRequestConfig } from 'quasar-app-extension-nds-request-api';
+import { parseDeploymentConfig, type DeploymentConfig } from './deployment';
 declare global {
   interface Window {
     __NDS_CFG__?: unknown;
   }
 }
-let config: NdsRequestConfig | undefined;
-export function getRuntimeConfig(): NdsRequestConfig {
+let config: DeploymentConfig | undefined;
+export function getRuntimeConfig(): DeploymentConfig {
   if (!config) throw new Error('Runtime configuration has not been validated');
   return config;
 }
@@ -34,7 +33,7 @@ export async function loadRuntimeConfig(): Promise<void> {
     );
     document.head.append(script);
   });
-  config = parseRuntimeConfig(window['__NDS_CFG__']);
+  config = parseDeploymentConfig(window['__NDS_CFG__']);
 }
 export function showConfigurationError(error: unknown): void {
   const panel = document.createElement('main');

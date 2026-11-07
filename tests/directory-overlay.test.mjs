@@ -25,6 +25,11 @@ test('真实 overlay 输出包含目录说明、规则入口和可执行的目�
     assert.match(await read('docs/development/directory-guide.md'), /features/u);
     assert.match(await read('scripts/check-governance.mjs'), /checkDirectories/u);
     assert.match(await read('scripts/governance/directories.mjs'), /目录未登记/u);
+    const requestGuide = await read('docs/development/request-api-v3.md');
+    assert.match(requestGuide, /本工程尚未验收/u);
+    assert.doesNotMatch(requestGuide, /verification\/request-api-v3-20261107\.md/u);
+    await read('nds-api.config.json');
+    await read('.nds-api/baseline/demo/openapi.json');
     const patchGuide = await read('patches/README.md');
     assert.match(patchGuide, /不继承模板仓库的安装、构建或平台验收结论/u);
     assert.doesNotMatch(patchGuide, /本次实际进行了只读核对|acceptance-windows\.json|tools\/create\/overlay/u);

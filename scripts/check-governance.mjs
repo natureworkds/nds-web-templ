@@ -16,6 +16,7 @@ const excluded = new Set([
   '.codex',
   '.claude',
   '.workbuddy',
+  '.nds-api',
   'test-results',
   'playwright-report'
 ]);

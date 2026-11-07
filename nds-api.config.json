@@ -1,9 +1,14 @@
 {
-  "source": {
-    "id": "ruoyi-local",
-    "kind": "url",
-    "location": "http://127.0.0.1:8080/v3/api-docs"
-  },
-  "includeOperationIds": ["getCode", "getInfo_6", "list_4", "download_1"],
-  "output": "src/pages/home"
+  "version": 1,
+  "sources": [
+    {
+      "id": "demo",
+      "origin": "api",
+      "spec": {
+        "type": "file",
+        "path": "config/request-demo.openapi.json"
+      },
+      "output": "src/api/demo"
+    }
+  ]
 }

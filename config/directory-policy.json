@@ -11,7 +11,7 @@
       ".claude": "继承的工具配置，不放产品源码",
       ".vscode": "共享编辑器配置",
       ".workbuddy": "本地临时执行资料，不放产品源码",
-      ".nds-api": "本地 OpenAPI 快照与差异基线，不提交源规范或凭据",
+      ".nds-api": "AE受管基线/变化报告入Git；候选/预览/建议/事务临时状态不入库",
       ".quasar": "Quasar 自动生成目录",
       "node_modules": "安装的依赖",
       "dist": "构建产物",
@@ -49,7 +49,8 @@
       "theme": "共享主题配置与转换",
       "typings": "全局声明与生成类型",
       "ui-libs": "Naive/Ant 适配与共同契约",
-      "utils": "跨业务的纯工具函数"
+      "utils": "跨业务的纯工具函数",
+      "api": "nds-api按source生成的受管API/类型/实例工厂；不得手改"
     },
     "packages": {
       "color": "颜色算法",
