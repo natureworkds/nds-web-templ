@@ -1,5 +1,6 @@
 import { cp, mkdir, readFile, writeFile, rm, access } from 'node:fs/promises';
 import path from 'node:path';
+import { generatedRequestGuide } from './request-guide.mjs';
 const directories = [
   'src',
   'build',
@@ -153,17 +154,7 @@ export async function applyOverlay(source, options) {
   ]) {
     let text = await readFile(path.join(source, file), 'utf8');
     if (file === 'docs/development/request-api-v3.md') {
-      const boundary = text.indexOf('## 5. 验证范围');
-      if (boundary < 0) throw new Error('Review generated request guide sections');
-      text =
-        text
-          .slice(0, boundary)
-          .replaceAll('vendor/nds-request-api-3.0.0-alpha.6.tgz', 'vendor/nds-request-api.tgz')
-          .replace(
-            '## 1. 先理解两份配置',
-            '本页说明模板基线alpha.6；本工程实际版本/SHA以package.json和config/local-artifact.json为准，不继承模板的通过结论。\n\n## 1. 先理解两份配置'
-          ) +
-        '## 5. 本工程验证状态\n\n本工程尚未验收。请在本工程独立核对归档、类型、双UI构建/浏览器及平台矩阵；模板版本证据不能代替本工程结果。\n';
+      text = generatedRequestGuide(options);
     }
     await write(target, file, text);
   }

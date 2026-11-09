@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "recordVersion": "1.0",
+  "date": "2026-11-09",
+  "branch": "feat/nds-api-rebuild",
+  "baselineCommit": "8d07015e",
+  "artifact": {
+    "file": "vendor/nds-request-api-3.0.0-alpha.7.tgz",
+    "version": "3.0.0-alpha.7",
+    "sha256": "bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328",
+    "aeSourceCommit": "ed21845",
+    "installed": "node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+nds-request-api-3.0.0-alpha.7.tgz_@qua_a96ec7b6bf5152905f131aad00d810e7/node_modules/quasar-app-extension-nds-request-api"
+  },
+  "environment": {
+    "node": "22.22.2",
+    "pnpm": "10.29.2",
+    "os": "darwin",
+    "arch": "arm64"
+  },
+  "commands": [
+    {
+      "command": "install",
+      "exitCode": 0
+    },
+    {
+      "command": "generate-demo",
+      "exitCode": 0
+    },
+    {
+      "command": "generate-ruoyi",
+      "exitCode": 0
+    },
+    {
+      "command": "typecheck",
+      "exitCode": 0
+    },
+    {
+      "command": "typecheck-api",
+      "exitCode": 0
+    },
+    {
+      "command": "build-naive",
+      "exitCode": 0
+    },
+    {
+      "command": "build-antd",
+      "exitCode": 0
+    },
+    {
+      "command": "ui-naive",
+      "exitCode": 0
+    },
+    {
+      "command": "ui-antd",
+      "exitCode": 0
+    },
+    {
+      "command": "generator-tests",
+      "exitCode": 0
+    },
+    {
+      "command": "governance",
+      "exitCode": 0
+    },
+    {
+      "command": "governance-tests",
+      "exitCode": 0
+    }
+  ],
+  "observations": {
+    "naive": {
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "ui": "naive",
+      "records": [
+        {
+          "mode": "data",
+          "body": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          }
+        },
+        {
+          "mode": "full",
+          "body": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          },
+          "data": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          },
+          "status": 200,
+          "header": "templ-v3"
+        },
+        {
+          "mode": "error",
+          "kind": "http",
+          "code": "API_HTTP_FAILED",
+          "status": 422,
+          "reason": "Declared protocol validation failure",
+          "fields": ["label"]
+        },
+        {
+          "mode": "file",
+          "status": 200,
+          "size": 29,
+          "type": "application/octet-stream",
+          "text": "NDS alpha.6 protocol fixture\n",
+          "disposition": "attachment; filename=\"example.txt\""
+        }
+      ]
+    },
+    "antd": {
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "ui": "antd",
+      "records": [
+        {
+          "mode": "data",
+          "body": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          }
+        },
+        {
+          "mode": "full",
+          "body": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          },
+          "data": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          },
+          "status": 200,
+          "header": "templ-v3"
+        },
+        {
+          "mode": "error",
+          "kind": "http",
+          "code": "API_HTTP_FAILED",
+          "status": 422,
+          "reason": "Declared protocol validation failure",
+          "fields": ["label"]
+        },
+        {
+          "mode": "file",
+          "status": 200,
+          "size": 29,
+          "type": "application/octet-stream",
+          "text": "NDS alpha.6 protocol fixture\n",
+          "disposition": "attachment; filename=\"example.txt\""
+        }
+      ]
+    }
+  },
+  "network": {
+    "naive": [
+      {
+        "method": "GET",
+        "path": "/api/echo",
+        "query": [["label", "templ"]],
+        "authorizationPresent": false,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/echo",
+        "query": [["label", "templ"]],
+        "authorizationPresent": false,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/failure",
+        "query": [],
+        "authorizationPresent": false,
+        "status": 422
+      },
+      {
+        "method": "GET",
+        "path": "/api/file",
+        "query": [],
+        "authorizationPresent": false,
+        "status": 200,
+        "bodySha256": "a74aa9f7ba0b7c23eddc1e2d27e2629ae2424b359ec61984c25d11467606eba0"
+      }
+    ],
+    "antd": [
+      {
+        "method": "GET",
+        "path": "/api/echo",
+        "query": [["label", "templ"]],
+        "authorizationPresent": false,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/echo",
+        "query": [["label", "templ"]],
+        "authorizationPresent": false,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/failure",
+        "query": [],
+        "authorizationPresent": false,
+        "status": 422
+      },
+      {
+        "method": "GET",
+        "path": "/api/file",
+        "query": [],
+        "authorizationPresent": false,
+        "status": 200,
+        "bodySha256": "a74aa9f7ba0b7c23eddc1e2d27e2629ae2424b359ec61984c25d11467606eba0"
+      }
+    ]
+  },
+  "suites": {
+    "naive": {
+      "passed": 8,
+      "failed": 0,
+      "reportSha256": "6ad9937257a0e5dc6b7a14c52fc8a62d3ee94cc258b6b677f93c3de514aadbf3"
+    },
+    "antd": {
+      "passed": 8,
+      "failed": 0,
+      "reportSha256": "80de5ce546cdc87e473442abe890563215f9217312df885ca1ff3eac9c6fc6ad"
+    }
+  },
+  "baselineUnchangedFrom": "8d07015e",
+  "baselineSha256": {
+    ".nds-api/baseline/demo/meta.json": "7b947f8c5b9d420e626b6593518b8c7ab56adffee73724ef576ac1c20d034a20",
+    ".nds-api/baseline/demo/names.json": "49ea3d03f2733bf63b19142a3b47925e60e588b1770ea17548e38672aac51a9e",
+    ".nds-api/baseline/demo/openapi.json": "b9f5e4465164d1f7c293c2b512c13fbcd57d1c953d53eea968d2554ee5a55254",
+    ".nds-api/baseline/ruoyi/meta.json": "d79d49f9c70ef228bf3e48a36c2b4efb1d3e11a3b036bc5399e8fc75de77cded",
+    ".nds-api/baseline/ruoyi/names.json": "af900fbea84a5f955f4b04cfc27e457ab15fb9f656d8337aee1c913f1ed05df7",
+    ".nds-api/baseline/ruoyi/openapi.json": "8baf45b357f6eeaff10dadcb520a8d03813720d4045be93c879f1b6737e68946"
+  },
+  "generatedSha256": {
+    "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+    "src/api/demo/mutator.ts": "57a45a4571225b38cf0d0a7c80a729e71eed03633cbd66f9b0c4e7c267147559",
+    "src/api/ruoyi/mutator.ts": "51c30c8b203f3cb6d0de0684fe9c76dcd793b482cd1f8dba3d5321d535342f57",
+    "src/api/nds-api.manifest.json": "65b505e4f2c76b7989b87546719d092598ecf2ec0a3728f0acf6924ff93355cf",
+    "package.json": "095b97822fdfeca01ebef39cf1a63f2bcae868f6ebb01d6249ba655872aeab92",
+    "pnpm-lock.yaml": "2551825b100525357cb61cbad4269d51e81182e848187b777d77c9074b740bef",
+    "tools/create/request-guide.mjs": "fc60ba44d8bebb65e7ec936eff30bf6e9cd3ca682743811527c526b156cfb690",
+    "tools/create/overlay.mjs": "e0ffaf31024fd38c0e4b802a89e815707a94aa6c986549381befc4abdf2a7d22",
+    "tools/create/options.mjs": "8890264d9a863bd4767a0a12d87638da905e44a8e15098cf7064d0db0bb5f991"
+  },
+  "reportLimits": [
+    "HOST_VUE_CHECKER_PENDING",
+    "CLIENT_TYPE_PROBE_LIMIT on ruoyi",
+    "Generator-environment review remains independent from successful vue-tsc"
+  ],
+  "console": "One intentional HTTP422 resource error per UI; generated error is caught and shown, not a claim of zero console errors.",
+  "ruoyi": {
+    "reachable": false,
+    "probe": "curl 127.0.0.1:8080/v3/api-docs: connection refused / HTTP000",
+    "freshSourceRead": false
+  },
+  "notVerified": [
+    "Alpha.7 templ dev proxy recheck",
+    "Windows and minimum/stable browser matrix",
+    "SSR-client/multi-app/stream and resource matrix",
+    "Real backend token/refresh/ticket/durable idempotency"
+  ],
+  "evidenceTransform": "Only synthetic protocol values; workspace/user paths and ANSI removed, trailing whitespace normalized; screenshots show this isolated test session."
+}

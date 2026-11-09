@@ -1,6 +1,16 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { parseOptions } from '../tools/create/options.mjs';
+import { generatedRequestGuide } from '../tools/create/request-guide.mjs';
+test('生成工程指南使用自己的版本和归档身份，不继承模板验收或路径', () => {
+  const registry = generatedRequestGuide({ aeVersion: '3.0.0-alpha.8' });
+  assert.match(registry, /精确依赖版本为3\.0\.0-alpha\.8/u);
+  assert.doesNotMatch(registry, /alpha\.6|\.\.\/verification\//u);
+  const internal = generatedRequestGuide({ aeVersion: '3.0.0-alpha.8', aeTarball: 'private-location.tgz' });
+  assert.match(internal, /vendor\/nds-request-api\.tgz/u);
+  assert.match(internal, /config\/local-artifact\.json/u);
+  assert.doesNotMatch(internal, /private-location|精确依赖版本为|\.\.\/verification\//u);
+});
 test('生成器拒绝未知参数、无值、非精确版本和不合法部署路径', () => {
   for (const options of [
     ['--unknown'],

@@ -4,14 +4,15 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.2 | 2026-11-09 | 升级同一alpha.7归档，双UI类型/生产/UI与四模式HTTP通过；基线不变，8080本轮不可达，平台/完整SDK仍待验。 |
 | v1.1 | 2026-11-07 | RuoYi恢复后增加真实source/生成调用，双UI生产与Naive开发代理补验；8080不可达限制解除，认证成功和平台仍待验。 |
 | v1.0 | 2026-11-07 | 从本次实质修改起补记；DEV-15在重构分支接入alpha.6同包、自动boot与生成API，双UI验证入口和边界同步。 |
 
 基于 RuoYi-Plus-Soybean 公开上游改造的 Quasar CLI Vite 基座，当前处于 V1 本地实施阶段。保留布局、主题、静态导航、标签页、国际化和基础组件；V1 无登录、权限与业务后端依赖。
 
-RuoYi8080现已恢复，并完成[真实接口补验](docs/verification/ruoyi-live-20261107.md)；此前不可达结论仅指启动前。当前仅验证公开接口和未登录响应，不代表登录态成功。
+RuoYi在2026-11-07曾恢复并完成[真实接口补验](docs/verification/ruoyi-live-20261107.md)；2026-11-09复核连接失败。本轮按已采用基线离线生成，不把历史成功外推为当前可达或登录态成功。
 
-当前`feat/nds-api-rebuild`使用仓库vendor中的AE 3.0.0-alpha.6，源码起点为dev@56442df；新手接入见[请求AE使用说明](docs/development/request-api-v3.md)，实际结果见[DEV-15验证](docs/verification/request-api-v3-20261107.md)。下面较早的Windows/Linux/旧候选结论不代替新包验收。
+当前feat/nds-api-rebuild使用vendor中的同一AE 3.0.0-alpha.7归档，源码起点为dev@56442df；新手接入见[请求AE使用说明](docs/development/request-api-v3.md)，新包结果见[alpha.7双UI验证](docs/verification/request-api-alpha7-20261109.md)。下面较早的Windows/Linux/旧候选结论不代替新包验收。
 
 实际结果与未完成事项见 [执行记录](docs/verification/progress.md)，智能体先读 [AGENTS.md](AGENTS.md)。
 

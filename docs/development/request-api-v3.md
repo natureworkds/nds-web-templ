@@ -1,13 +1,16 @@
 # 在 templ 使用新请求 AE
 
-本页面向第一次在宿主接接口的开发者。当前分支使用已验证的`3.0.0-alpha.6`本地包；它没有发布npm，也不与旧2.0 SDK兼容。需要固定Node22.22.2/pnpm10.29.2，执行目录都是templ仓库根目录。
+本页面向第一次在宿主接接口的开发者。当前分支使用已有局部验证的`3.0.0-alpha.7`本地包；它没有发布npm，也不与旧2.0 SDK兼容。需要固定Node22.22.2/pnpm10.29.2，执行目录都是templ仓库根目录。
 
 ## 修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.2 | 2026-11-09 | 当前候选切alpha.7并更新归档SHA，双UI生产/生成API验证与离线基线说明；保留真实后端/平台待验。 |
 | v1.1 | 2026-11-07 | 增加真实RuoYi来源、origin fallback/可选业务码策略与诊断覆盖；说明已恢复8080、实际文档差异及局部source命令。 |
 | v1.0 | 2026-11-07 | DEV-15接入alpha.6同包、双配置/自动boot/静态API、可选协议样例与双UI本地验收方法，明确RuoYi和平台未验边界。 |
+
+本轮实际范围见[alpha.7双UI记录](../verification/request-api-alpha7-20261109.md)：类型、生产构建、既有UI和HTTP四模式已补；本模板浏览器的流/高级投影/资源及平台矩阵仍未全部验收，不套用旧alpha.6记录。
 
 ## 1. 先理解两份配置
 
@@ -33,13 +36,13 @@ Quasar boot顺序为runtime-config → app → AE客户端boot → uno。AE等�
 
 ## 2. 安装和生成
 
-归档保存在`vendor/nds-request-api-3.0.0-alpha.6.tgz`，内容摘要应是：
+归档保存在`vendor/nds-request-api-3.0.0-alpha.7.tgz`，内容摘要应是：
 
 ```text
-26d7861cb78def5676684376d1c08836cfad3fd95b91fe462ca404badd384d97
+bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328
 ```
 
-它与AE的DEV-11归档逐字相同；没有link到邻仓源码。克隆本分支后：
+它与AE首次alpha.7归档（来源提交ed21845）逐字相同；没有link到邻仓源码。克隆本分支后：
 
 ```sh
 pnpm install --frozen-lockfile
@@ -117,7 +120,7 @@ pnpm build:antd
 
 ## 4.1 真实RuoYi接入
 
-本机8080现已启动。运行`pnpm exec nds-api pull --source ruoyi`，审阅后`apply --source ruoyi`；裸pull会读取全部来源，离线只处理demo时保持显式选择。运行期模块在开发/样例模式添加ruoyi origin，baseURL为`/ruoyi/`，开发用`NDS_RUOYI_PROXY_TARGET=http://127.0.0.1:8080 pnpm dev`提供代理。生产必须由宿主网关配置，规范servers不替代部署路由。
+2026-11-09本机8080连接失败；本轮仅按已采用基线generate。服务恢复后再运行`pnpm exec nds-api pull --source ruoyi`，审阅后`apply --source ruoyi`；裸pull会读取全部来源，离线只处理demo时保持显式选择。运行期模块在开发/样例模式添加ruoyi origin，baseURL为`/ruoyi/`，开发用`NDS_RUOYI_PROXY_TARGET=http://127.0.0.1:8080 pnpm dev`提供代理。生产必须由宿主网关配置，规范servers不替代部署路由。
 
 真实规范没有security声明，宿主明确给ruoyi origin配置Bearer fallback，公开验证码通过一次operationPolicy声明匿名。source业务策略显式使用`/code`和`/msg`，200通过、401映射认证拒绝；这是宿主选择，SDK默认没有此业务规则。全局provider仍从运行时store读取，未提供有效token不宣称鉴权成功。
 
@@ -127,4 +130,4 @@ pnpm build:antd
 
 ## 5. 验证范围
 
-[DEV-15记录](../verification/request-api-v3-20261107.md)及机器证据固定同包SHA、源码/锁摘要、浏览器版本和各命令结果。初轮夹具验证时8080不可达；恢复后的公开/未登录接口证据见上方真实补验，仍不声称鉴权成功；Windows、最低浏览器与稳定版矩阵、SSR客户端实际宿主仍未验证。SSE/WS/ticket、批量/幂等helper、高级投影及后续完整候选不在alpha.6的本轮验收里。
+当前范围以[alpha.7双UI记录](../verification/request-api-alpha7-20261109.md)为准，保存同包SHA、源码/锁摘要、类型/构建、浏览器版本及四模式请求；模板浏览器的流/高级投影/资源和完整平台尚未验收。[旧DEV-15记录](../verification/request-api-v3-20261107.md)及2026-11-07真实补验保留当时alpha.6范围，不用于声明本轮8080可达或有效认证成功。

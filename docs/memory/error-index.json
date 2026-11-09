@@ -322,6 +322,45 @@
           "evidence": "开发页面已实际请求3次，性能列表恰为250条且仍停留启动资源，计数误为0；独立网络日志确认路径/状态。增大并清空本轮测量缓冲后显式重复，计数0/1/2/3通过。原响应和测量失败保留，不归为SDK漏发/重放。见verification/ruoyi-live-20261107.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0022",
+      "fingerprint": "evidence:git-show:baseline-output-buffer",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-09",
+          "evidence": "采集历史ruoyi/meta.json时git show输出触发ENOBUFS；当前文件已读取，按其byteLength+64KiB设本次maxBuffer后6份基线逐字节比较通过。AE依赖采集首次缺JSON为同故障后续，不计新独立事件；后续只在前序成功后运行。见verification/request-api-alpha7-20261109.md及scripts/verify-alpha7-evidence.mjs。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0023",
+      "fingerprint": "generator:request-guide:template-history-and-version-leak",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-09",
+          "evidence": "真实overlay回归4/5：请求指南带未复制的alpha7/真实RuoYi验收链接，旧硬编码alpha6路径变换也失效。改为按options独立生成本工程指南，版本/内部归档指向本工程身份，不继承模板SHA/验收；6/6含真实导出治理通过。见verification/request-api-alpha7-20261109.md及generator-tests-before日志。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0024",
+      "fingerprint": "generator:fixture:duplicate-guide-binding",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-09",
+          "evidence": "加强overlay断言前未注意后文已有requestGuide变量，重复const在运行前被解析器拒绝。复用既有读取，再node --check和6项回归通过；同轮修补不重复计数，SDK不变。见verification/request-api-alpha7-20261109.md及generator-types-before日志。"
+        }
+      ]
     }
   ]
 }

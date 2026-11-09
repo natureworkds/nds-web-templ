@@ -1,0 +1,859 @@
+COMMAND LOG: install
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 1009, reused 1, downloaded 1, added 0
+Progress: resolved 1010, reused 1, downloaded 1, added 0
+Progress: resolved 1056, reused 1, downloaded 1, added 0
+Progress: resolved 1057, reused 1, downloaded 1, added 0
+Progress: resolved 1066, reused 1, downloaded 1, added 0
+Progress: resolved 1078, reused 1, downloaded 1, added 0
+Progress: resolved 1081, reused 1, downloaded 1, added 0
+Progress: resolved 1085, reused 1, downloaded 1, added 0
+ WARN  Request took 11901ms: https://registry.npmjs.org/esbuild
+Progress: resolved 1115, reused 1, downloaded 1, added 0
+Progress: resolved 1127, reused 1, downloaded 1, added 0
+ WARN  Request took 13724ms: https://registry.npmjs.org/@types%2Fnode
+Progress: resolved 1128, reused 1, downloaded 1, added 0
+Progress: resolved 1129, reused 1, downloaded 1, added 0
+Progress: resolved 1130, reused 1, downloaded 1, added 0
+Progress: resolved 1137, reused 1, downloaded 1, added 0
+Progress: resolved 1142, reused 1, downloaded 1, added 0
+Progress: resolved 1144, reused 1, downloaded 1, added 0
+ WARN  5 deprecated subdependencies found: resolve-url@0.2.1, source-map-resolve@0.5.3, source-map-url@0.4.1, stable@0.1.8, urix@0.1.0
+Progress: resolved 1144, reused 1, downloaded 1, added 0, done
+ WARN  Issues with peer dependencies found
+.
+├─┬ vite-plugin-vue-devtools 8.1.2
+│ └─┬ vite-plugin-inspect 11.3.3
+│   ├── ✕ unmet peer vite@"^6.0.0 || ^7.0.0-0": found 8.3.4
+│   └─┬ vite-dev-rpc 1.1.0
+│     └── ✕ unmet peer vite@"^2.9.0 || ^3.0.0-0 || ^4.0.0-0 || ^5.0.0-0 || ^6.0.1 || ^7.0.0-0": found 8.3.4
+└─┬ quasar-app-extension-nds-request-api 3.0.0-alpha.7
+  └─┬ orval 8.46.0
+    └─┬ @commander-js/extra-typings 15.0.0
+      └── ✕ unmet peer commander@~15.0.0: found 15.1.0
+
+Packages: +1 -1
++-
+. postinstall$ quasar prepare --silent
+. postinstall: Done
+. prepare$ quasar prepare --silent && node scripts/setup-hooks.mjs
+. prepare: [INFO] Successfully set the pre-commit with command: pnpm check:governance
+. prepare: [INFO] Successfully set the commit-msg with command: node scripts/verify-commit-msg.mjs "$1"
+. prepare: [INFO] Successfully set all git hooks
+. prepare: Local commit-msg/pre-commit installed; CI still independently checks them.
+. prepare: Done
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: core-js@3.50.0.                                     │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 28.5s using pnpm v10.29.2
+
+
+COMMAND LOG: generate-demo
+requested: demo; actionable: demo
+preview: .nds-api/preview/45c67d5c-1d50-425e-b32e-b4af10d19c0e; 基线保持只读
+committed: generate; sources: demo
+demo: BREAKING 0 · REVIEW 1 · INFO 0
+analysis partial; api not-applicable; client partial
+REVIEW GENERATION_ENVIRONMENT_CHANGED  — 实际生成配置、工具/模板或格式profile变化。
+  impact: 这是生成环境变化，不自动归因到服务端；类型比较基于当前实际正式G和同一当前依赖。
+  REVIEW_GENERATED_API: 结合L4代码、当前profile及类型报告核对，不自动采用。
+  before: unavailable
+  after: unavailable
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 3 paths
+
+unique changed paths: 3
+
+
+COMMAND LOG: generate-ruoyi
+requested: ruoyi; actionable: ruoyi
+preview: .nds-api/preview/2b59d9a0-32f1-4cf3-bda5-69a1e0bb4455; 基线保持只读
+committed: generate; sources: ruoyi
+ruoyi: BREAKING 0 · REVIEW 1 · INFO 0
+analysis partial; api not-applicable; client partial
+REVIEW GENERATION_ENVIRONMENT_CHANGED  — 实际生成配置、工具/模板或格式profile变化。
+  impact: 这是生成环境变化，不自动归因到服务端；类型比较基于当前实际正式G和同一当前依赖。
+  REVIEW_GENERATED_API: 结合L4代码、当前profile及类型报告核对，不自动采用。
+  before: unavailable
+  after: unavailable
+WARNING CLIENT_TYPE_PROBE_LIMIT: 此source类型结构或分析预算未完成；保留已有事实，不证明其余兼容。
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 2 paths
+
+unique changed paths: 2
+
+
+COMMAND LOG: typecheck
+
+> nds-web-templ@2.2.0 typecheck <TEMPL>
+> vue-tsc --noEmit --skipLibCheck
+
+
+
+COMMAND LOG: typecheck-api
+
+> nds-web-templ@2.2.0 typecheck:api <TEMPL>
+> vue-tsc -p tests/tsconfig.request.json --noEmit --skipLibCheck
+
+
+
+COMMAND LOG: build-naive
+
+> nds-web-templ@2.2.0 build:naive <TEMPL>
+> node scripts/test-ui.mjs naive build
+
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.4
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; dotenv files: .env)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: VITE_; dotenv files: .env
+ App • Removing build artifacts: <TEMPL>/dist/spa
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 1226ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════════════════╦══════════════╦══════════════╗
+ ║                                       Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                      assets/403-ZYCQa2Pf.js ║      0.24 KB ║      0.20 KB ║
+ ║                      assets/404-CAFWjW8O.js ║      0.24 KB ║      0.20 KB ║
+ ║                      assets/500-Bs4SAUIM.js ║      0.24 KB ║      0.20 KB ║
+ ║                    assets/Close-bEwtQV0C.js ║      3.15 KB ║      1.27 KB ║
+ ║                    assets/Input-DOgOGU0i.js ║     31.27 KB ║      9.36 KB ║
+ ║               assets/InputGroup-BW14FpH0.js ║      5.87 KB ║      1.99 KB ║
+ ║                   assets/Switch-BPuX2VmD.js ║    122.65 KB ║     32.80 KB ║
+ ║                    assets/_url_-BQUFFHff.js ║      0.61 KB ║      0.45 KB ║
+ ║                      assets/app-4vJly3m5.js ║      8.34 KB ║      3.41 KB ║
+ ║                   assets/client-CaFOPWsh.js ║     64.78 KB ║     19.76 KB ║
+ ║             assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║           assets/exception-base-DQcoKYkf.js ║      0.75 KB ║      0.52 KB ║
+ ║              assets/global-menu-00EhRey2.js ║     37.84 KB ║      9.63 KB ║
+ ║                     assets/home-CXhyg38E.js ║     18.53 KB ║      6.66 KB ║
+ ║                    assets/index-BW-VBfsC.js ║    293.44 KB ║     92.99 KB ║
+ ║                  assets/locales-DtGTHLCq.js ║    330.87 KB ║    105.50 KB ║
+ ║              assets/quasar-boot-CzSk8jYl.js ║      4.64 KB ║      2.06 KB ║
+ ║         assets/rolldown-runtime-XKyaHtl9.js ║      0.71 KB ║      0.42 KB ║
+ ║                  assets/runtime-Cf3ZyzTS.js ║      2.38 KB ║      1.14 KB ║
+ ║           assets/runtime-config-C0X2H0zi.js ║      0.16 KB ║      0.15 KB ║
+ ║ assets/runtime-core.esm-bundler-BiJA_nJQ.js ║     81.63 KB ║     31.53 KB ║
+ ║             assets/search-modal-DW9YLWgh.js ║      6.05 KB ║      2.62 KB ║
+ ║                      assets/src-BBxjHpPP.js ║      1.71 KB ║      0.89 KB ║
+ ║                    assets/theme-BKfUL_KC.js ║    101.08 KB ║     32.79 KB ║
+ ║             assets/theme-drawer-DyNLbgf8.js ║     81.83 KB ║     20.67 KB ║
+ ║              assets/ui-contract-D_GweKFc.js ║    110.99 KB ║     32.06 KB ║
+ ║                                   config.js ║      0.30 KB ║      0.24 KB ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                     assets/app-CxdnNV18.css ║      5.69 KB ║      1.84 KB ║
+ ║             assets/global-menu-DXicyWBj.css ║      0.07 KB ║      0.09 KB ║
+ ║                   assets/index-C6agD2Tz.css ║    216.57 KB ║     37.01 KB ║
+ ║            assets/search-modal-C5d6czBX.css ║      0.26 KB ║      0.18 KB ║
+ ║            assets/theme-drawer-DLs_XGLA.css ║      6.35 KB ║      0.75 KB ║
+ ║                     assets/uno-LZy6DsBI.css ║     14.77 KB ║      3.17 KB ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                                  index.html ║      1.01 KB ║      0.50 KB ║
+ ╠═════════════════════════════════════════════╬══════════════╬══════════════╣
+ ║                         Total JS (27 files) ║   1329.63 KB ║            - ║
+ ║                         Total CSS (6 files) ║    243.71 KB ║            - ║
+ ║                         Total HTML (1 file) ║      1.01 KB ║            - ║
+ ╚═════════════════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.4
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <TEMPL>/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+
+COMMAND LOG: build-antd
+
+> nds-web-templ@2.2.0 build:antd <TEMPL>
+> node scripts/test-ui.mjs antd build
+
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.4
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; dotenv files: .env)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: VITE_; dotenv files: .env
+ App • Removing build artifacts: <TEMPL>/dist/spa
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 962ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════════════════╦══════════════╦══════════════╗
+ ║                                       Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                      assets/403-CsneeoZS.js ║      0.24 KB ║      0.20 KB ║
+ ║                      assets/404-BDyPRLTH.js ║      0.24 KB ║      0.20 KB ║
+ ║                      assets/500-CJ7x2UiX.js ║      0.24 KB ║      0.20 KB ║
+ ║                   assets/NBadge-Dt5Es-gR.js ║    118.52 KB ║     35.24 KB ║
+ ║                    assets/NCard-DWfsn6hR.js ║     17.66 KB ║      5.56 KB ║
+ ║                   assets/NInput-BRzXTN7w.js ║     44.46 KB ║     13.21 KB ║
+ ║                    assets/_url_-BQUFFHff.js ║      0.61 KB ║      0.45 KB ║
+ ║                      assets/app-DaRMHp7k.js ║      8.34 KB ║      3.41 KB ║
+ ║                   assets/client-DAAwGa8I.js ║     64.78 KB ║     19.76 KB ║
+ ║             assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║           assets/exception-base-Bz43MH4N.js ║      0.75 KB ║      0.51 KB ║
+ ║              assets/global-menu-DFnb5VCv.js ║     11.32 KB ║      3.45 KB ║
+ ║                     assets/home-C_tK1PfR.js ║     18.53 KB ║      6.66 KB ║
+ ║                    assets/index-Dcqsiwdi.js ║    232.28 KB ║     77.96 KB ║
+ ║                  assets/locales-D87xQPnq.js ║    409.09 KB ║    131.49 KB ║
+ ║              assets/quasar-boot-DTsk0COQ.js ║      4.64 KB ║      2.06 KB ║
+ ║         assets/rolldown-runtime-XKyaHtl9.js ║      0.71 KB ║      0.42 KB ║
+ ║                  assets/runtime-Cf3ZyzTS.js ║      2.38 KB ║      1.14 KB ║
+ ║           assets/runtime-config-BOF9IUPx.js ║      0.16 KB ║      0.15 KB ║
+ ║ assets/runtime-core.esm-bundler-BiJA_nJQ.js ║     81.63 KB ║     31.53 KB ║
+ ║             assets/search-modal-Dz5LOVkT.js ║      6.56 KB ║      2.81 KB ║
+ ║                     assets/tabs-CZ_kIuM-.js ║     36.78 KB ║     12.80 KB ║
+ ║             assets/theme-drawer-BsUSvBtT.js ║     55.39 KB ║     15.23 KB ║
+ ║                    assets/theme-msJbkf0L.js ║     96.15 KB ║     37.88 KB ║
+ ║              assets/ui-contract-DMCehFmT.js ║    189.16 KB ║     56.41 KB ║
+ ║                                   config.js ║      0.30 KB ║      0.24 KB ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                     assets/app-CxdnNV18.css ║      5.69 KB ║      1.84 KB ║
+ ║             assets/global-menu-DXicyWBj.css ║      0.07 KB ║      0.09 KB ║
+ ║                   assets/index-C6agD2Tz.css ║    216.57 KB ║     37.01 KB ║
+ ║                 assets/locales-C2fTIFp5.css ║      0.24 KB ║      0.14 KB ║
+ ║            assets/search-modal-C5d6czBX.css ║      0.26 KB ║      0.18 KB ║
+ ║            assets/theme-drawer-DLs_XGLA.css ║      6.35 KB ║      0.75 KB ║
+ ║                     assets/uno-LZy6DsBI.css ║     14.77 KB ║      3.17 KB ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                                  index.html ║      1.01 KB ║      0.50 KB ║
+ ╠═════════════════════════════════════════════╬══════════════╬══════════════╣
+ ║                         Total JS (26 files) ║   1420.25 KB ║            - ║
+ ║                         Total CSS (7 files) ║    243.95 KB ║            - ║
+ ║                         Total HTML (1 file) ║      1.01 KB ║            - ║
+ ╚═════════════════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.4
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <TEMPL>/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+
+COMMAND LOG: ui-naive
+
+> nds-web-templ@2.2.0 test:ui:naive <TEMPL>
+> node scripts/test-ui.mjs naive test --url=http://127.0.0.1:9542
+
+
+Running 8 tests using 1 worker
+
+(node:38122) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/iframe.spec.ts:3:1 › iframe 同源/外源 HTTP 与无效地址 (494ms)
+  ✓  2 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：missing (178ms)
+  ✓  3 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：invalid (178ms)
+  ✓  4 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：network (172ms)
+  ✓  5 tests/e2e/runtime-config.spec.ts:26:1 › 配置延迟加载完成前不挂载页面，完成后仍不自动发送业务/认证请求 (276ms)
+  ✓  6 tests/e2e/shell.spec.ts:4:1 › 无认证首屏、静态路由、输入、真实确认和主题抽屉 (11.4s)
+  ✓  7 tests/e2e/shell.spec.ts:120:1 › 异常页使用空布局并能返回首页 (679ms)
+  ✓  8 tests/e2e/table-contract.spec.ts:3:1 › 表格的横线、竖线和底边属性在双库都有实际效果 (361ms)
+
+  8 passed (14.4s)
+
+
+COMMAND LOG: ui-antd
+
+> nds-web-templ@2.2.0 test:ui:antd <TEMPL>
+> node scripts/test-ui.mjs antd test --url=http://127.0.0.1:9543
+
+
+Running 8 tests using 1 worker
+
+(node:38238) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/iframe.spec.ts:3:1 › iframe 同源/外源 HTTP 与无效地址 (476ms)
+  ✓  2 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：missing (183ms)
+  ✓  3 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：invalid (176ms)
+  ✓  4 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：network (213ms)
+  ✓  5 tests/e2e/runtime-config.spec.ts:26:1 › 配置延迟加载完成前不挂载页面，完成后仍不自动发送业务/认证请求 (301ms)
+  ✓  6 tests/e2e/shell.spec.ts:4:1 › 无认证首屏、静态路由、输入、真实确认和主题抽屉 (13.3s)
+  ✓  7 tests/e2e/shell.spec.ts:120:1 › 异常页使用空布局并能返回首页 (772ms)
+  ✓  8 tests/e2e/table-contract.spec.ts:3:1 › 表格的横线、竖线和底边属性在双库都有实际效果 (413ms)
+
+  8 passed (16.4s)
+
+
+COMMAND LOG: generator-tests
+
+> nds-web-templ@2.2.0 test:generator <TEMPL>
+> node --test tests/generator.test.mjs tests/directory-overlay.test.mjs
+
+TAP version 13
+# Subtest: 真实 overlay 输出包含目录说明、规则入口和可执行的目录检查器
+ok 1 - 真实 overlay 输出包含目录说明、规则入口和可执行的目录检查器
+  ---
+  duration_ms: 275.899
+  type: 'test'
+  ...
+# Subtest: 生成工程指南使用自己的版本和归档身份，不继承模板验收或路径
+ok 2 - 生成工程指南使用自己的版本和归档身份，不继承模板验收或路径
+  ---
+  duration_ms: 0.375542
+  type: 'test'
+  ...
+# Subtest: 生成器拒绝未知参数、无值、非精确版本和不合法部署路径
+ok 3 - 生成器拒绝未知参数、无值、非精确版本和不合法部署路径
+  ---
+  duration_ms: 0.255792
+  type: 'test'
+  ...
+# Subtest: 生成器区分构建 UI/base、元数据和显式内部 tarball
+ok 4 - 生成器区分构建 UI/base、元数据和显式内部 tarball
+  ---
+  duration_ms: 0.126292
+  type: 'test'
+  ...
+# Subtest: 输出目录拒绝源树、非空目录、文件及通往源树的目录链接
+ok 5 - 输出目录拒绝源树、非空目录、文件及通往源树的目录链接
+  ---
+  duration_ms: 4.4895
+  type: 'test'
+  ...
+# Subtest: tarball 名称、版本和运行入口必须在写出工程前核对
+ok 6 - tarball 名称、版本和运行入口必须在写出工程前核对
+  ---
+  duration_ms: 1.590625
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 306.504458
+
+
+COMMAND LOG: governance
+
+> nds-web-templ@2.2.0 check:governance <TEMPL>
+> node scripts/check-governance.mjs
+
+治理检查：4 项拆分提示、0 项迁移基线、24 条错误记忆
+提示 packages/color/src/constant/palette.ts: 355 行，修改时评估职责
+提示 src/locales/langs/en-us.ts: 333 行，修改时评估职责
+提示 src/locales/langs/zh-cn.ts: 329 行，修改时评估职责
+提示 src/stores/modules/tab/index.ts: 329 行，修改时评估职责
+治理硬门禁通过；提示不等于硬失败，语义审查仍需人工判断。
+
+
+COMMAND LOG: governance-tests
+
+> nds-web-templ@2.2.0 test:governance <TEMPL>
+> node --test tests/governance.test.mjs tests/commit-range.test.mjs tests/directory-policy.test.mjs tests/hook-ownership.test.mjs
+
+TAP version 13
+# Subtest: 提交范围排除上游历史，但拒绝新增英文描述与不合规 PR 标题
+ok 1 - 提交范围排除上游历史，但拒绝新增英文描述与不合规 PR 标题
+  ---
+  duration_ms: 169.390084
+  type: 'test'
+  ...
+# Subtest: 目录政策允许正常扩展业务域与尚未创建的登记目录
+ok 2 - 目录政策允许正常扩展业务域与尚未创建的登记目录
+  ---
+  duration_ms: 4.534625
+  type: 'test'
+  ...
+# Subtest: 未登记的根目录、src 一级目录和公共包均被阻断
+ok 3 - 未登记的根目录、src 一级目录和公共包均被阻断
+  ---
+  duration_ms: 2.848625
+  type: 'test'
+  ...
+# Subtest: 无效配置、逃逸路径、空职责和缺失说明不能静默通过
+ok 4 - 无效配置、逃逸路径、空职责和缺失说明不能静默通过
+  ---
+  duration_ms: 1.298584
+  type: 'test'
+  ...
+# Subtest: 行数边界：300/301 提示，500/501 阻断
+ok 5 - 行数边界：300/301 提示，500/501 阻断
+  ---
+  duration_ms: 1.118709
+  type: 'test'
+  ...
+# Subtest: 空行不计、注释计入，CRLF 和末尾换行不改变统计
+ok 6 - 空行不计、注释计入，CRLF 和末尾换行不改变统计
+  ---
+  duration_ms: 0.072625
+  type: 'test'
+  ...
+# Subtest: Vue 整文件计数；历史超限基线不得增长
+ok 7 - Vue 整文件计数；历史超限基线不得增长
+  ---
+  duration_ms: 0.263875
+  type: 'test'
+  ...
+# Subtest: 提交格式：中文描述、中英混排和真实 breaking 标识
+ok 8 - 提交格式：中文描述、中英混排和真实 breaking 标识
+  ---
+  duration_ms: 0.783916
+  type: 'test'
+  ...
+# Subtest: 错误事件按独立证据去重，第三次要求详细记录和防复发状态
+ok 9 - 错误事件按独立证据去重，第三次要求详细记录和防复发状态
+  ---
+  duration_ms: 0.206375
+  type: 'test'
+  ...
+# Subtest: recognize exact installed simple-git-hooks output without overriding custom hooks
+ok 10 - recognize exact installed simple-git-hooks output without overriding custom hooks
+  ---
+  duration_ms: 3.823291
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 198.60225
+
+
+EXPECTED PRE-FIX FAILURE: generator-tests-before
+
+> nds-web-templ@2.2.0 test:generator <TEMPL>
+> node --test tests/generator.test.mjs tests/directory-overlay.test.mjs
+
+TAP version 13
+# Subtest: 真实 overlay 输出包含目录说明、规则入口和可执行的目录检查器
+not ok 1 - 真实 overlay 输出包含目录说明、规则入口和可执行的目录检查器
+  ---
+  duration_ms: 214.591667
+  type: 'test'
+  location: '<TEMPL>/tests/directory-overlay.test.mjs:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    治理检查：4 项拆分提示、0 项迁移基线、0 条错误记忆
+    提示 packages/color/src/constant/palette.ts: 355 行，修改时评估职责
+    提示 src/locales/langs/en-us.ts: 333 行，修改时评估职责
+    提示 src/locales/langs/zh-cn.ts: 329 行，修改时评估职责
+    提示 src/stores/modules/tab/index.ts: 329 行，修改时评估职责
+    docs/development/request-api-v3.md: 断链 ../verification/request-api-alpha7-20261109.md
+    docs/development/request-api-v3.md: 断链 ../verification/ruoyi-live-20261107.md
+
+
+    1 !== 0
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<TEMPL>/tests/directory-overlay.test.mjs:45:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: 生成器拒绝未知参数、无值、非精确版本和不合法部署路径
+ok 2 - 生成器拒绝未知参数、无值、非精确版本和不合法部署路径
+  ---
+  duration_ms: 0.545625
+  type: 'test'
+  ...
+# Subtest: 生成器区分构建 UI/base、元数据和显式内部 tarball
+ok 3 - 生成器区分构建 UI/base、元数据和显式内部 tarball
+  ---
+  duration_ms: 0.109
+  type: 'test'
+  ...
+# Subtest: 输出目录拒绝源树、非空目录、文件及通往源树的目录链接
+ok 4 - 输出目录拒绝源树、非空目录、文件及通往源树的目录链接
+  ---
+  duration_ms: 4.318292
+  type: 'test'
+  ...
+# Subtest: tarball 名称、版本和运行入口必须在写出工程前核对
+ok 5 - tarball 名称、版本和运行入口必须在写出工程前核对
+  ---
+  duration_ms: 1.236292
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 244.532
+ ELIFECYCLE  Command failed with exit code 1.
+
+
+EXPECTED PRE-FIX FAILURE: generator-types-before
+
+> nds-web-templ@2.2.0 test:generator <TEMPL>
+> node --test tests/generator.test.mjs tests/directory-overlay.test.mjs
+
+TAP version 13
+# file://<TEMPL>/tests/directory-overlay.test.mjs:32
+#     const requestGuide = await read('docs/development/request-api-v3.md');
+#           ^
+# SyntaxError: Identifier 'requestGuide' has already been declared
+#     at compileSourceTextModule (node:internal/modules/esm/utils:346:16)
+#     at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:107:18)
+#     at \#translate (node:internal/modules/esm/loader:546:20)
+#     at afterLoad (node:internal/modules/esm/loader:596:29)
+#     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:601:12)
+#     at \#createModuleJob (node:internal/modules/esm/loader:624:36)
+#     at \#getJobFromResolveResult (node:internal/modules/esm/loader:343:34)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:311:41)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:664:25)
+# Node.js v22.22.2
+# Subtest: tests/directory-overlay.test.mjs
+not ok 1 - tests/directory-overlay.test.mjs
+  ---
+  duration_ms: 21.748833
+  type: 'test'
+  location: '<TEMPL>/tests/directory-overlay.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 生成工程指南使用自己的版本和归档身份，不继承模板验收或路径
+ok 2 - 生成工程指南使用自己的版本和归档身份，不继承模板验收或路径
+  ---
+  duration_ms: 0.339125
+  type: 'test'
+  ...
+# Subtest: 生成器拒绝未知参数、无值、非精确版本和不合法部署路径
+ok 3 - 生成器拒绝未知参数、无值、非精确版本和不合法部署路径
+  ---
+  duration_ms: 0.23625
+  type: 'test'
+  ...
+# Subtest: 生成器区分构建 UI/base、元数据和显式内部 tarball
+ok 4 - 生成器区分构建 UI/base、元数据和显式内部 tarball
+  ---
+  duration_ms: 0.115542
+  type: 'test'
+  ...
+# Subtest: 输出目录拒绝源树、非空目录、文件及通往源树的目录链接
+ok 5 - 输出目录拒绝源树、非空目录、文件及通往源树的目录链接
+  ---
+  duration_ms: 3.99875
+  type: 'test'
+  ...
+# Subtest: tarball 名称、版本和运行入口必须在写出工程前核对
+ok 6 - tarball 名称、版本和运行入口必须在写出工程前核对
+  ---
+  duration_ms: 1.230792
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35.944083
+ ELIFECYCLE  Command failed with exit code 1.
+
+
+BROWSER CLI: antd-api.cli.txt
+### Result
+{"ua":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36","ui":"antd","records":[{"mode":"data","body":{"code":200,"data":{"label":"templ","source":"protocol-fixture"}}},{"mode":"full","body":{"code":200,"data":{"label":"templ","source":"protocol-fixture"}},"data":{"code":200,"data":{"label":"templ","source":"protocol-fixture"}},"status":200,"header":"templ-v3"},{"mode":"error","kind":"http","code":"API_HTTP_FAILED","status":422,"reason":"Declared protocol validation failure","fields":["label"]},{"mode":"file","status":200,"size":29,"type":"application/octet-stream","text":"NDS alpha.6 protocol fixture\n","disposition":"attachment; filename=\"example.txt\""}]}
+### Ran Playwright code
+```js
+await (async (page) => { const result=page.getByTestId('request-result'); const records=[]; for(const mode of ['data','full','error','file']){await page.getByTestId('request-'+mode).click(); await page.waitForFunction(m=>{try{return JSON.parse(document.querySelector('[data-testid=request-result]').textContent).mode===m}catch{return false}},mode); records.push(JSON.parse(await result.textContent()));} await page.screenshot({path:'output/playwright/antd-api.png',fullPage:true}); return {ua:await page.evaluate(()=>navigator.userAgent),ui:await page.getByTestId('request-ui').textContent(),records}; })(page);
+```
+### Open tabs
+- 0: [首页](http://127.0.0.1:9542/home)
+- 1: (current) [首页](http://127.0.0.1:9543/home)
+### Page
+- Page URL: http://127.0.0.1:9543/home
+- Page Title: 首页
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-11-09T01-29-31-655Z.log#L1
+
+
+BROWSER CLI: antd-console.cli.txt
+### Result
+Total messages: 1 (Errors: 1, Warnings: 0)
+
+[ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:9543/api/failure:0
+
+
+BROWSER CLI: antd-open.cli.txt
+### Result
+- 0: [首页](http://127.0.0.1:9542/home)
+- 1: (current) [NDS Web Template](http://127.0.0.1:9543/)
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:9543');
+```
+### Open tabs
+- 0: [首页](http://127.0.0.1:9542/home)
+- 1: (current) [首页](http://127.0.0.1:9543/home)
+### Page
+- Page URL: http://127.0.0.1:9543/home
+- Page Title: 首页
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-11-09T01-29-31-776Z.yml)
+
+
+BROWSER CLI: antd-snapshot.cli.txt
+### Open tabs
+- 0: [首页](http://127.0.0.1:9542/home)
+- 1: (current) [首页](http://127.0.0.1:9543/home)
+### Page
+- Page URL: http://127.0.0.1:9543/home
+- Page Title: 首页
+### Snapshot
+```yaml
+- generic [ref=e7]:
+  - banner [ref=e8]:
+    - generic [ref=e9]:
+      - button [ref=e10] [cursor=pointer]
+      - navigation [ref=e15]:
+        - list [ref=e16]:
+          - listitem [ref=e17]:
+            - generic [ref=e18]: 首页
+      - generic [ref=e21]:
+        - button "搜索" [ref=e22] [cursor=pointer]
+        - button [ref=e26] [cursor=pointer]
+        - button "切换语言" [ref=e31] [cursor=pointer]
+        - button "主题模式" [ref=e34] [cursor=pointer]
+        - button "主题配置" [ref=e37] [cursor=pointer]
+        - generic [ref=e40]: NDS
+  - generic [ref=e43]:
+    - generic [ref=e44]: 首页
+    - button "刷新页面" [ref=e52] [cursor=pointer]
+    - button [ref=e56] [cursor=pointer]
+  - complementary [ref=e61]:
+    - generic [ref=e62]:
+      - link [ref=e63] [cursor=pointer]:
+        - /url: /
+        - heading "NDS Web Template" [level=2] [ref=e67]
+      - region "scrollable content" [ref=e129]:
+        - menu [ref=e131]:
+          - menuitem "首页" [ref=e132] [cursor=pointer]
+          - menuitem "UI 契约示例" [ref=e136] [cursor=pointer]
+  - main [ref=e69]:
+    - generic [ref=e70]:
+      - heading "NDS Web Template" [level=1] [ref=e71]
+      - paragraph [ref=e72]: 首页
+      - generic [ref=e73]:
+        - paragraph [ref=e74]: Quasar · Vue · TypeScript
+        - paragraph [ref=e75]: V1 基座：静态导航、布局、主题、国际化和独立请求扩展。
+      - generic [ref=e76]:
+        - generic [ref=e77]: 生成 API 调用样例
+        - generic [ref=e80]:
+          - paragraph [ref=e81]: 当前 UI： antd 。这是独立协议样例，需要显式启动本地夹具；不代表 RuoYi 服务。
+          - paragraph [ref=e82]: 业务只传参数。默认保留完整业务响应体；完整模式提供 HTTP 状态/头，错误由宿主展示。
+          - textbox "请求参数 label" [ref=e84]: templ
+          - generic [ref=e85]:
+            - button "读取数据" [ref=e86] [cursor=pointer]
+            - button "读取完整响应" [ref=e88] [cursor=pointer]
+            - button "查看 HTTP 错误" [ref=e90] [cursor=pointer]
+            - button "读取文件" [ref=e92] [cursor=pointer]
+          - generic [ref=e94]: 尚未发起请求
+      - generic [ref=e95]:
+        - generic [ref=e96]: 真实 RuoYi 生成 API
+        - generic [ref=e99]:
+          - paragraph [ref=e100]: 当前 UI： antd 。数据来自本机 RuoYi；需要宿主配置 /ruoyi 代理。
+          - paragraph [ref=e101]: 只验证公开接口与未登录行为，不代表鉴权成功。401业务码由宿主策略显式处理，原始响应可局部保留。
+          - generic [ref=e102]:
+            - button "真实验证码" [ref=e103] [cursor=pointer]
+            - button "缺凭据检查" [ref=e105] [cursor=pointer]
+            - button "原始鉴权响应" [ref=e107] [cursor=pointer]
+            - button "宿主业务码策略" [ref=e109] [cursor=pointer]
+          - generic [ref=e111]: 真实 RuoYi：尚未发起请求
+  - contentinfo [ref=e112]:
+    - link "Copyright MIT © 2024 马铃薯头" [ref=e114] [cursor=pointer]:
+      - /url: https://blog.xlsea.cn
+```
+
+
+BROWSER CLI: close.cli.txt
+Browser 'templ-a7' closed
+
+
+
+BROWSER CLI: naive-api.cli.txt
+### Result
+{"ua":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36","ui":"naive","records":[{"mode":"data","body":{"code":200,"data":{"label":"templ","source":"protocol-fixture"}}},{"mode":"full","body":{"code":200,"data":{"label":"templ","source":"protocol-fixture"}},"data":{"code":200,"data":{"label":"templ","source":"protocol-fixture"}},"status":200,"header":"templ-v3"},{"mode":"error","kind":"http","code":"API_HTTP_FAILED","status":422,"reason":"Declared protocol validation failure","fields":["label"]},{"mode":"file","status":200,"size":29,"type":"application/octet-stream","text":"NDS alpha.6 protocol fixture\n","disposition":"attachment; filename=\"example.txt\""}]}
+### Ran Playwright code
+```js
+await (async (page) => { const result=page.getByTestId('request-result'); const records=[]; for(const mode of ['data','full','error','file']){await page.getByTestId('request-'+mode).click(); await page.waitForFunction(m=>{try{return JSON.parse(document.querySelector('[data-testid=request-result]').textContent).mode===m}catch{return false}},mode); records.push(JSON.parse(await result.textContent()));} await page.screenshot({path:'output/playwright/naive-api.png',fullPage:true}); return {ua:await page.evaluate(()=>navigator.userAgent),ui:await page.getByTestId('request-ui').textContent(),records}; })(page);
+```
+### Page
+- Page URL: http://127.0.0.1:9542/home
+- Page Title: 首页
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-11-09T01-27-08-086Z.log#L1
+
+
+BROWSER CLI: naive-open.cli.txt
+### Browser `templ-a7` opened with pid 39099.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:9542');
+```
+### Page
+- Page URL: http://127.0.0.1:9542/home
+- Page Title: 首页
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-11-09T01-27-08-206Z.yml)
+
+
+BROWSER CLI: naive-snapshot.cli.txt
+### Page
+- Page URL: http://127.0.0.1:9542/home
+- Page Title: 首页
+### Snapshot
+```yaml
+- generic [ref=e7]:
+  - banner [ref=e8]:
+    - generic [ref=e9]:
+      - button [ref=e10] [cursor=pointer]
+      - navigation "Breadcrumb" [ref=e16]:
+        - list [ref=e17]:
+          - listitem [ref=e18]:
+            - generic [ref=e19]: 首页
+      - generic [ref=e22]:
+        - button "搜索" [ref=e23] [cursor=pointer]
+        - button [ref=e28] [cursor=pointer]
+        - button "切换语言" [ref=e34] [cursor=pointer]
+        - button "主题模式" [ref=e38] [cursor=pointer]
+        - button "主题配置" [ref=e42] [cursor=pointer]
+        - generic [ref=e46]: NDS
+  - generic [ref=e48]:
+    - generic [ref=e49]: 首页
+    - button "刷新页面" [ref=e57] [cursor=pointer]
+    - button [ref=e62] [cursor=pointer]
+  - complementary [ref=e67]:
+    - generic [ref=e68]:
+      - link [ref=e69] [cursor=pointer]:
+        - /url: /
+        - heading "NDS Web Template" [level=2] [ref=e73]
+      - region "scrollable content" [ref=e133]:
+        - menu [ref=e135]:
+          - menuitem "首页" [ref=e136]:
+            - img [aria-hidden] [ref=e137] [cursor=pointer]
+            - text: 首页
+          - menuitem "UI 契约示例" [ref=e139]:
+            - img [aria-hidden] [ref=e140] [cursor=pointer]
+            - text: UI 契约示例
+  - main [ref=e75]:
+    - generic [ref=e76]:
+      - heading "NDS Web Template" [level=1] [ref=e77]
+      - paragraph [ref=e78]: 首页
+      - generic [ref=e79]:
+        - paragraph [ref=e80]: Quasar · Vue · TypeScript
+        - paragraph [ref=e81]: V1 基座：静态导航、布局、主题、国际化和独立请求扩展。
+      - generic [ref=e82]:
+        - heading [ref=e83]:
+          - heading "生成 API 调用样例" [ref=e84]
+        - paragraph [ref=e85]: 当前 UI： naive 。这是独立协议样例，需要显式启动本地夹具；不代表 RuoYi 服务。
+        - paragraph [ref=e86]: 业务只传参数。默认保留完整业务响应体；完整模式提供 HTTP 状态/头，错误由宿主展示。
+        - generic "请求参数 label" [ref=e87]:
+          - textbox "请输入" [ref=e90]: templ
+        - generic [ref=e91]:
+          - button "读取数据" [ref=e92] [cursor=pointer]
+          - button "读取完整响应" [ref=e94] [cursor=pointer]
+          - button "查看 HTTP 错误" [ref=e96] [cursor=pointer]
+          - button "读取文件" [ref=e98] [cursor=pointer]
+        - generic [ref=e100]: 尚未发起请求
+      - generic [ref=e101]:
+        - heading [ref=e102]:
+          - heading "真实 RuoYi 生成 API" [ref=e103]
+        - paragraph [ref=e104]: 当前 UI： naive 。数据来自本机 RuoYi；需要宿主配置 /ruoyi 代理。
+        - paragraph [ref=e105]: 只验证公开接口与未登录行为，不代表鉴权成功。401业务码由宿主策略显式处理，原始响应可局部保留。
+        - generic [ref=e106]:
+          - button "真实验证码" [ref=e107] [cursor=pointer]
+          - button "缺凭据检查" [ref=e109] [cursor=pointer]
+          - button "原始鉴权响应" [ref=e111] [cursor=pointer]
+          - button "宿主业务码策略" [ref=e113] [cursor=pointer]
+        - generic [ref=e115]: 真实 RuoYi：尚未发起请求
+  - contentinfo [ref=e116]:
+    - link "Copyright MIT © 2024 马铃薯头" [ref=e118] [cursor=pointer]:
+      - /url: https://blog.xlsea.cn
+```

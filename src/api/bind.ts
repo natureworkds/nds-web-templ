@@ -11,6 +11,15 @@ export interface Descriptor {
   readonly method: NonNullable<HttpRequestOptions['method']>;
   readonly path: string;
   readonly arity: number;
+  readonly idempotency?: {
+    readonly required: boolean;
+    readonly type?: string;
+    readonly minLength?: number;
+    readonly maxLength?: number;
+    readonly enum?: readonly string[];
+    readonly const?: string;
+    readonly pattern?: string;
+  };
   readonly errorStatuses: readonly number[];
   readonly statuses: readonly number[];
   readonly requirements?: AuthRequirements;
@@ -19,7 +28,11 @@ export interface Descriptor {
   readonly responses?: Readonly<
     Record<
       string,
-      readonly { readonly mediaType: string; readonly kind: NonNullable<HttpRequestOptions['responseType']> }[]
+      readonly {
+        readonly mediaType: string;
+        readonly kind: NonNullable<HttpRequestOptions['responseType']>;
+        readonly projection?: unknown;
+      }[]
     >
   >;
 }
@@ -80,76 +93,36 @@ export function bindOperation<
 >(descriptor: Descriptor, instance: NdsAPI | undefined, prepare: (args: P) => Prepared): GeneratedOperation<P, S, E> {
   if (instance !== undefined) createHttp(instance);
   const metadata = Object.freeze({ ...descriptor.meta });
-  const identity = Object.freeze({ sourceId: metadata.sourceId, method: descriptor.method, path: descriptor.path });
+  const identity = Object.freeze({
+    sourceId: metadata.sourceId,
+    origin: descriptor.origin,
+    method: descriptor.method,
+    path: descriptor.path
+  });
   const invoke = (...args: unknown[]) => {
     try {
-      const selected = instance ?? getNdsRequest();
-      if (args.length > descriptor.arity + 1)
-        throw new ApiConfigError('Too many operation arguments', {
-          errorCode: 'API_CONFIG_INVALID',
-          context: { phase: 'routing' }
-        });
-      const provided = args[descriptor.arity];
-      if (provided !== undefined && (provided === null || typeof provided !== 'object' || Array.isArray(provided)))
-        throw new ApiConfigError('Invalid operation options', {
-          errorCode: 'API_CONFIG_INVALID',
-          context: { phase: 'routing' }
-        });
-      const options = (provided ?? {}) as RequestOptions;
-      for (const key of Object.keys(options))
-        if (!allowed.has(key))
-          throw new ApiConfigError('Unsupported operation option', {
-            errorCode: 'API_CONFIG_INVALID',
-            context: { phase: 'routing' }
-          });
-      const input = prepare(args.slice(0, descriptor.arity) as unknown as P);
-      const { path, encodedQuery, ...prepared } = input;
-      const headers = new Headers(input.headers);
-      new Headers(options.headers).forEach((value, key) => headers.set(key, value));
-      if (input.body instanceof FormData && headers.has('Content-Type'))
-        throw new ApiConfigError('Multipart Content-Type must be assigned by Fetch', {
-          errorCode: 'API_CONFIG_INVALID',
-          context: { phase: 'routing' }
-        });
-      const declaredType = input.headers?.get('Content-Type');
-      if (declaredType && headers.get('Content-Type')?.toLowerCase() !== declaredType.toLowerCase())
-        throw new ApiConfigError('Generated body Content-Type cannot be overridden', {
-          errorCode: 'API_CONFIG_INVALID',
-          context: { phase: 'routing' }
-        });
-      return selected.request(path, {
-        ...options,
-        ...prepared,
-        withResponse: options.withResponse ?? false,
-        origin: descriptor.origin,
-        method: descriptor.method,
-        headers,
-        [binding]: { ...descriptor, encodedQuery }
-      } as HttpRequestOptions & { withResponse: boolean });
+      const { selected, path, options } = prepareInvocation(descriptor, instance, prepare, args, allowed);
+      return selected.request(path, { ...options, withResponse: options.withResponse ?? false });
     } catch (error) {
-      const context = {
-        ...(ApiError.is(error) ? error.context : { phase: 'routing' as const }),
-        originTag: descriptor.origin,
-        sourceId: metadata.sourceId,
-        group: metadata.group,
-        operation: metadata.operation,
-        operationId: metadata.operationId,
-        method: descriptor.method,
-        path: descriptor.path
-      };
-      if (ApiError.is(error) && error.kind !== 'config') return Promise.reject(error);
-      return Promise.reject(
-        new ApiConfigError(ApiError.is(error) ? error.message : 'Generated request preparation failed', {
-          errorCode: ApiError.is(error) ? error.errorCode : 'API_CONFIG_INVALID',
-          context,
-          cause: error
-        })
-      );
+      return Promise.reject(bindingError(error, descriptor));
     }
   };
   Object.defineProperties(invoke, {
     $meta: { value: metadata },
     [operationTarget]: { value: identity },
+    [Symbol.for('nds-api.operation-input/1')]: {
+      value: Object.freeze({
+        prepare(input: unknown) {
+          const args = descriptor.arity === 0 ? [] : descriptor.arity === 1 ? [input] : input;
+          if ((descriptor.arity === 0 && input !== undefined) || !Array.isArray(args) || args.length > descriptor.arity)
+            throw new ApiConfigError('Context input must be the single argument or the operation argument tuple', {
+              errorCode: 'API_IDEMPOTENCY_CONTEXT_INVALID',
+              context: { phase: 'routing' }
+            });
+          return prepare(args as unknown as P);
+        }
+      })
+    },
     isError: {
       value: (error: unknown, status: number) =>
         ApiError.is(error) &&
@@ -167,6 +140,152 @@ export function bindOperation<
 
 export function frozenRecord<T extends object>(value: T): Readonly<T> {
   return Object.freeze(Object.assign(Object.create(null) as T, value));
+}
+
+// Generated by nds-api. Do not edit manually.
+/** Shared argument/header/parameter preparation; protocol-specific entry points own failure delivery. */
+function prepareInvocation<P extends readonly unknown[]>(
+  descriptor: Descriptor,
+  instance: NdsAPI | undefined,
+  prepare: (args: P) => Prepared,
+  args: readonly unknown[],
+  accepted: ReadonlySet<string>
+) {
+  const selected = instance ?? getNdsRequest();
+  createHttp(selected);
+  if (args.length > descriptor.arity + 1)
+    throw new ApiConfigError('Too many operation arguments', {
+      errorCode: 'API_CONFIG_INVALID',
+      context: { phase: 'routing' }
+    });
+  const provided = args[descriptor.arity];
+  if (provided !== undefined && (provided === null || typeof provided !== 'object' || Array.isArray(provided)))
+    throw new ApiConfigError('Invalid operation options', {
+      errorCode: 'API_CONFIG_INVALID',
+      context: { phase: 'routing' }
+    });
+  const options = (provided ?? {}) as RequestOptions;
+  for (const key of Object.keys(options))
+    if (!accepted.has(key))
+      throw new ApiConfigError('Unsupported operation option', {
+        errorCode: 'API_CONFIG_INVALID',
+        context: { phase: 'routing' }
+      });
+  const input = prepare(args.slice(0, descriptor.arity) as unknown as P);
+  const { path, encodedQuery, ...prepared } = input;
+  const headers = new Headers(input.headers);
+  new Headers(options.headers).forEach((value, key) => headers.set(key, value));
+  const key = options.idempotency?.key ?? headers.get('Idempotency-Key');
+  const slot = descriptor.idempotency;
+  if (options.idempotency && headers.has('Idempotency-Key') && headers.get('Idempotency-Key') !== key)
+    throw new ApiConfigError('Idempotency key conflicts with context', {
+      errorCode: 'API_IDEMPOTENCY_CONTEXT_INVALID',
+      context: { phase: 'routing' }
+    });
+  if (
+    slot &&
+    ((slot.required && !key) ||
+      (key != null &&
+        (typeof key !== 'string' ||
+          key.length < (slot.minLength ?? 0) ||
+          key.length > (slot.maxLength ?? Infinity) ||
+          (slot.enum && !slot.enum.includes(key)) ||
+          (slot.const !== undefined && slot.const !== key) ||
+          (slot.pattern && !new RegExp(slot.pattern, 'u').test(key)))))
+  )
+    throw new ApiConfigError('Idempotency key does not satisfy the declared header slot', {
+      errorCode: 'API_IDEMPOTENCY_CONTEXT_INVALID',
+      context: { phase: 'routing' }
+    });
+  if (options.idempotency && key) headers.set('Idempotency-Key', key);
+  if (input.body instanceof FormData && headers.has('Content-Type'))
+    throw new ApiConfigError('Multipart Content-Type must be assigned by Fetch', {
+      errorCode: 'API_CONFIG_INVALID',
+      context: { phase: 'routing' }
+    });
+  const declaredType = input.headers?.get('Content-Type');
+  if (declaredType && headers.get('Content-Type')?.toLowerCase() !== declaredType.toLowerCase())
+    throw new ApiConfigError('Generated body Content-Type cannot be overridden', {
+      errorCode: 'API_CONFIG_INVALID',
+      context: { phase: 'routing' }
+    });
+  return {
+    selected,
+    path,
+    options: {
+      ...options,
+      ...prepared,
+      origin: descriptor.origin,
+      method: descriptor.method,
+      headers,
+      [binding]: { ...descriptor, encodedQuery }
+    } as HttpRequestOptions
+  };
+}
+function bindingError(error: unknown, descriptor: Descriptor) {
+  if (ApiError.is(error) && error.kind !== 'config') return error;
+  return new ApiConfigError(ApiError.is(error) ? error.message : 'Generated request preparation failed', {
+    errorCode: ApiError.is(error) ? error.errorCode : 'API_CONFIG_INVALID',
+    context: {
+      ...(ApiError.is(error) ? error.context : { phase: 'routing' as const }),
+      originTag: descriptor.origin,
+      sourceId: descriptor.meta.sourceId,
+      group: descriptor.meta.group,
+      operation: descriptor.meta.operation,
+      operationId: descriptor.meta.operationId,
+      method: descriptor.method,
+      path: descriptor.path
+    },
+    cause: error
+  });
+}
+
+// Generated by nds-api. Do not edit manually.
+import { createSseClient } from 'quasar-app-extension-nds-request-api/sse';
+import type { SseCallOptions } from 'quasar-app-extension-nds-request-api/sse';
+import type { GeneratedStreamOperation } from 'quasar-app-extension-nds-request-api/generated';
+
+const streamAllowed = new Set([
+  'signal',
+  'headers',
+  'auth',
+  'authReplay',
+  'credentials',
+  'timeoutMs',
+  'retry',
+  'idempotency',
+  'dedupe',
+  'resumeFrom',
+  'reconnect',
+  'limits'
+]);
+/** Metadata and request arguments come from the same Orval pass as HTTP operations.
+ * A stream is not callable/thenable; selecting the instance happens synchronously. */
+export function bindStreamOperation<P extends readonly unknown[]>(
+  descriptor: Descriptor,
+  instance: NdsAPI | undefined,
+  prepare: (args: P) => Prepared
+): GeneratedStreamOperation<P, unknown> {
+  if (instance !== undefined) createHttp(instance);
+  const metadata = Object.freeze({ ...descriptor.meta });
+  const stream = (...args: [...P, options?: SseCallOptions]) => {
+    try {
+      const { selected, path, options } = prepareInvocation(descriptor, instance, prepare, args, streamAllowed);
+      return createSseClient(selected, { ...options, path });
+    } catch (error) {
+      throw bindingError(error, descriptor);
+    }
+  };
+  return Object.freeze({
+    $meta: metadata,
+    [operationTarget]: Object.freeze({
+      sourceId: metadata.sourceId,
+      origin: descriptor.origin,
+      method: descriptor.method,
+      path: descriptor.path
+    }),
+    stream
+  });
 }
 
 // Internal input IR shared by parameter and form-body serializers.
@@ -500,3 +619,54 @@ function prepareBody(result: Prepared & { headers: Headers }, body?: RequestBody
   headers.set('Content-Type', body.mediaType);
   return { ...result, body: encoded.join('&').replace(/%20/gu, '+') };
 }
+
+// Generated by nds-api. Do not edit manually.
+type ProjectionKey<T, K extends string> = K extends keyof T
+  ? K
+  : K extends `${infer N extends number}`
+    ? `${N}` extends K
+      ? N extends keyof T
+        ? N
+        : never
+      : never
+    : never;
+type ProjectionPath<T, P extends readonly string[]> = T extends null | undefined
+  ? T
+  : P extends readonly [infer K extends string, ...infer R extends string[]]
+    ? ProjectionPath<T[ProjectionKey<T, K>], R>
+    : T;
+type ProjectionReplace<T, K extends keyof T, V> = V extends unknown
+  ? Omit<T, K> &
+      (V extends undefined
+        ? {} extends Pick<T, K>
+          ? { [Q in keyof T as Q extends K ? Q : never]?: never }
+          : { [Q in keyof T as Q extends K ? Q : never]-?: V }
+        : { [Q in keyof T as Q extends K ? Q : never]-?: V })
+  : never;
+// Split only intermediate nodes. A shared nested union is selected before any output field is read.
+type ProjectionExpandPath<T, P extends readonly string[]> = T extends null | undefined
+  ? T
+  : P extends readonly [infer K extends string, ...infer R extends string[]]
+    ? R extends []
+      ? T
+      : ProjectionReplace<T, ProjectionKey<T, K>, ProjectionExpandPath<T[ProjectionKey<T, K>], R>>
+    : T;
+type ProjectionExpandFields<T, F extends readonly (readonly [string, readonly string[]])[]> = F extends readonly [
+  infer H extends readonly [string, readonly string[]],
+  ...infer R extends readonly (readonly [string, readonly string[]])[]
+]
+  ? ProjectionExpandFields<ProjectionExpandPath<T, H[1]>, R>
+  : T;
+type ProjectionMap<T, F extends readonly (readonly [string, readonly string[]])[]> = T extends null | undefined
+  ? T
+  : { [Field in F[number] as Field[0]]: ProjectionPath<T, Field[1]> };
+export type ProjectionData<T, P> = T extends null | undefined
+  ? T
+  : P extends { readonly kind: 'path'; readonly path: infer Path extends readonly string[] }
+    ? ProjectionPath<T, Path>
+    : P extends {
+          readonly kind: 'map';
+          readonly fields: infer Fields extends readonly (readonly [string, readonly string[]])[];
+        }
+      ? ProjectionMap<ProjectionExpandFields<T, Fields>, Fields>
+      : T;
