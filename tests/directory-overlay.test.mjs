@@ -26,7 +26,7 @@ test('真实 overlay 输出包含目录说明、规则入口和可执行的目�
     assert.match(await read('scripts/check-governance.mjs'), /checkDirectories/u);
     assert.match(await read('scripts/governance/directories.mjs'), /目录未登记/u);
     const requestGuide = await read('docs/development/request-api-v3.md');
-    assert.match(requestGuide, /3\.0\.0-alpha\.7/u);
+    assert.ok(requestGuide.includes('精确依赖版本为' + options.aeVersion));
     assert.doesNotMatch(requestGuide, /\.\.\/verification\/|26d7861c|bcb193e8/u);
     assert.match(requestGuide, /本工程尚未验收/u);
     assert.doesNotMatch(requestGuide, /verification\/request-api-v3-20261107\.md/u);

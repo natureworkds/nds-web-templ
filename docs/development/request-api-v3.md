@@ -1,16 +1,19 @@
 # 在 templ 使用新请求 AE
 
-本页面向第一次在宿主接接口的开发者。当前分支使用已有局部验证的`3.0.0-alpha.7`本地包；它没有发布npm，也不与旧2.0 SDK兼容。需要固定Node22.22.2/pnpm10.29.2，执行目录都是templ仓库根目录。
+2026-11-15：[alpha.8同包复验](../verification/request-api-alpha8-20261115.md)：接入同alpha.8归档并保持alpha.7冻结；双UI类型/生产/UI各8项/页面各4次请求及templ依赖Chrome迟到响应通过，6份基线不变，完整平台/资源仍待验。
+
+本页面向第一次在宿主接接口的开发者。当前分支使用已有局部验证的`3.0.0-alpha.8`本地包；它没有发布npm，也不与旧2.0 SDK兼容。需要固定Node22.22.2/pnpm10.29.2，执行目录都是templ仓库根目录。
 
 ## 修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.3 | 2026-11-15 | 接入同alpha.8归档并保持alpha.7冻结；双UI类型/生产/UI各8项/页面各4次请求及templ依赖Chrome迟到响应通过，6份基线不变，完整平台/资源仍待验。 |
 | v1.2 | 2026-11-09 | 当前候选切alpha.7并更新归档SHA，双UI生产/生成API验证与离线基线说明；保留真实后端/平台待验。 |
 | v1.1 | 2026-11-07 | 增加真实RuoYi来源、origin fallback/可选业务码策略与诊断覆盖；说明已恢复8080、实际文档差异及局部source命令。 |
 | v1.0 | 2026-11-07 | DEV-15接入alpha.6同包、双配置/自动boot/静态API、可选协议样例与双UI本地验收方法，明确RuoYi和平台未验边界。 |
 
-本轮实际范围见[alpha.7双UI记录](../verification/request-api-alpha7-20261109.md)：类型、生产构建、既有UI和HTTP四模式已补；本模板浏览器的流/高级投影/资源及平台矩阵仍未全部验收，不套用旧alpha.6记录。
+本轮实际范围见[alpha.8同包记录](../verification/request-api-alpha8-20261115.md)：类型、生产构建、既有UI和HTTP四模式已补；本模板浏览器的流/高级投影/资源及平台矩阵仍未全部验收，不套用旧alpha.6记录。
 
 ## 1. 先理解两份配置
 
@@ -36,13 +39,13 @@ Quasar boot顺序为runtime-config → app → AE客户端boot → uno。AE等�
 
 ## 2. 安装和生成
 
-归档保存在`vendor/nds-request-api-3.0.0-alpha.7.tgz`，内容摘要应是：
+归档保存在`vendor/nds-request-api-3.0.0-alpha.8.tgz`，内容摘要应是：
 
 ```text
-bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328
+64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499
 ```
 
-它与AE首次alpha.7归档（来源提交ed21845）逐字相同；没有link到邻仓源码。克隆本分支后：
+它与AE首次alpha.8归档（来源提交99f864b，包含解码隔离修复）逐字相同；没有link到邻仓源码。克隆本分支后：
 
 ```sh
 pnpm install --frozen-lockfile
@@ -130,4 +133,4 @@ pnpm build:antd
 
 ## 5. 验证范围
 
-当前范围以[alpha.7双UI记录](../verification/request-api-alpha7-20261109.md)为准，保存同包SHA、源码/锁摘要、类型/构建、浏览器版本及四模式请求；模板浏览器的流/高级投影/资源和完整平台尚未验收。[旧DEV-15记录](../verification/request-api-v3-20261107.md)及2026-11-07真实补验保留当时alpha.6范围，不用于声明本轮8080可达或有效认证成功。
+当前范围以[alpha.8同包记录](../verification/request-api-alpha8-20261115.md)为准，保存同包SHA、源码/锁摘要、类型/构建、浏览器版本及四模式请求；模板浏览器的流/高级投影/资源和完整平台尚未验收。[旧DEV-15记录](../verification/request-api-v3-20261107.md)及2026-11-07真实补验保留当时alpha.6范围，不用于声明本轮8080可达或有效认证成功。

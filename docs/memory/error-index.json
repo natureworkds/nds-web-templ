@@ -27,7 +27,7 @@
       "id": "MEM-0002",
       "fingerprint": "agent:read-path:guess-before-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 7,
+      "occurrences": 8,
       "status": "mitigated",
       "path": "errors/MEM-0002.md",
       "events": [
@@ -58,6 +58,10 @@
         {
           "date": "2026-10-20",
           "evidence": "分批提交后的范围复核假定两个仓库都有 scripts/verify-commit-range.mjs，AE 报 MODULE_NOT_FOUND。重新 rg --files 确认 AE 实际提供 verify-ci-commits.mjs；改用该入口及精确 before SHA 的本地事件文件，不触发 Actions、不访问远端。缺失脚本未执行，已完成提交未受影响；本次定位周期计一次。"
+        },
+        {
+          "date": "2026-11-15",
+          "evidence": "alpha.8任务先猜tests/ui.spec.ts和src/views/tools/request-demo等旧式路径，并将AE相对日志目录用于templ工作目录，出现只读缺失。按逐仓rg --files清单定位实际tests/e2e、src/pages和src/components/common/request-demo.vue后继续；本任务同一定位周期合计一次。详细记忆同步，不影响SDK/归档。见verification/request-api-alpha8-20261115.md。"
         }
       ]
     },
@@ -359,6 +363,19 @@
         {
           "date": "2026-11-09",
           "evidence": "加强overlay断言前未注意后文已有requestGuide变量，重复const在运行前被解析器拒绝。复用既有读取，再node --check和6项回归通过；同轮修补不重复计数，SDK不变。见verification/request-api-alpha7-20261109.md及generator-types-before日志。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0025",
+      "fingerprint": "generator:overlay-test:stale-default-version-literal",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-15",
+          "evidence": "默认候选升alpha.8后真实overlay首次5/6，测试仍要求指南包含alpha.7。改为检查指南精确版本与options.aeVersion一致后6/6，归档名称/版本/入口负例保留。初始与重跑日志摘要见verification/request-api-alpha8-20261115.md.json；非SDK或生成模型错误。"
         }
       ]
     }

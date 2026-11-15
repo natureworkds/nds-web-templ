@@ -1,5 +1,13 @@
 # 当前实施状态
 
+## 同alpha.8候选接入：2026-11-15
+
+- [本轮记录](../verification/request-api-alpha8-20261115.md)：vendor/依赖/锁升级同归档，SHA256=64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499；alpha.7未重打，SDK关键模块与归档一致。
+- 安装prepare、两source只读generate、宿主/API类型、双UI生产和原有UI各8项通过；页面各4次GET验证原体/full/422/Blob。6份基线逐文件SHA不变，CLI的Vue影响不可用与ruoyi partial保持原义。
+- 使用templ实际安装依赖的隔离Chrome样例完成10阶段迟到响应快照，两组旧体进入策略0、最终成功交付0；实际templ页面另行验证，不向产品添加实验页面。
+- 生成器默认精确版本同步alpha.8；旧overlay测试写死alpha.7，改为实际输入版本后6项通过，身份/缺入口负例保留。自有服务与Chrome已停止，无CI/发布/推送。
+- DEV-15仍已实现待验收，DEV-16/E/AC/F未全部完成。新候选HMR/manual/卸载、模板浏览器流/高级投影完整矩阵、Windows/其余浏览器/SSR、真实token及长期/资源校准继续未验证。
+
 ## 同alpha.7候选接入：2026-11-09
 
 - [本轮记录](../verification/request-api-alpha7-20261109.md)：依赖/vendor/锁升级同bcb193e8归档，包内generate处理demo/ruoyi，6份基线逐字节不变；宿主/API正反类型、双UI生产构建和原有UI各8项通过，两个生产页面共8次HTTP验证原体/full/422/Blob。

@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "date": "2026-11-15",
+  "candidate": {
+    "version": "3.0.0-alpha.8",
+    "sha256": "64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499",
+    "sourceCommit": "99f864ba7351dfa32369f6910653caa1e01bba97",
+    "fixCommit": "20c8d45",
+    "artifact": "<AE>/.workbuddy/install-v3/3.0.0-alpha.8/artifacts/quasar-app-extension-nds-request-api-3.0.0-alpha.8.tgz",
+    "templArtifact": "vendor/nds-request-api-3.0.0-alpha.8.tgz",
+    "readmeInArchive": "v1.17",
+    "packedOnce": true,
+    "criticalHashes": {
+      "dist/client/core/response.js": "3306622690ae94204e03b3dbac0f1777d1b2dfea72b9ff246feff8024490fd09",
+      "dist/client/core/request.js": "c8992a956b643f4406df4e0bef4cbfbe6f98ba5dfc357c6aa0959a9b8e4b2b7c",
+      "dist/client/version.js": "346c71a18c33efe197b2af50659f660c8195e1f78bfd2fc263abca866c0b44de"
+    },
+    "missingAuditedFileRejected": true
+  },
+  "environment": {
+    "node": "v22.22.2",
+    "arch": "arm64",
+    "platform": "darwin",
+    "pnpm": "10.29.2",
+    "chrome": "Chrome/157.0.8103.52"
+  },
+  "installed": {
+    "folder": "<TEMPL>/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+nds-request-api-3.0.0-alpha.8.tgz_@qua_f29c8b1bf336440bd74d7c0dde649753/node_modules/quasar-app-extension-nds-request-api",
+    "version": "3.0.0-alpha.8",
+    "criticalHashes": {
+      "dist/client/core/response.js": "3306622690ae94204e03b3dbac0f1777d1b2dfea72b9ff246feff8024490fd09",
+      "dist/client/core/request.js": "c8992a956b643f4406df4e0bef4cbfbe6f98ba5dfc357c6aa0959a9b8e4b2b7c",
+      "dist/client/version.js": "346c71a18c33efe197b2af50659f660c8195e1f78bfd2fc263abca866c0b44de"
+    }
+  },
+  "baselineSha256": {
+    ".nds-api/baseline/demo/meta.json": "7b947f8c5b9d420e626b6593518b8c7ab56adffee73724ef576ac1c20d034a20",
+    ".nds-api/baseline/demo/names.json": "49ea3d03f2733bf63b19142a3b47925e60e588b1770ea17548e38672aac51a9e",
+    ".nds-api/baseline/demo/openapi.json": "b9f5e4465164d1f7c293c2b512c13fbcd57d1c953d53eea968d2554ee5a55254",
+    ".nds-api/baseline/ruoyi/meta.json": "d79d49f9c70ef228bf3e48a36c2b4efb1d3e11a3b036bc5399e8fc75de77cded",
+    ".nds-api/baseline/ruoyi/names.json": "af900fbea84a5f955f4b04cfc27e457ab15fb9f656d8337aee1c913f1ed05df7",
+    ".nds-api/baseline/ruoyi/openapi.json": "8baf45b357f6eeaff10dadcb520a8d03813720d4045be93c879f1b6737e68946"
+  },
+  "ui": [
+    {
+      "ui": "naive",
+      "suite": {
+        "passed": 8,
+        "failed": 0
+      },
+      "observed": [
+        {
+          "testId": "request-demo"
+        },
+        {
+          "testId": "request-ui"
+        },
+        {
+          "testId": "request-data",
+          "text": "读取数据"
+        },
+        {
+          "testId": "request-full",
+          "text": "读取完整响应"
+        },
+        {
+          "testId": "request-error",
+          "text": "查看 HTTP 错误"
+        },
+        {
+          "testId": "request-file",
+          "text": "读取文件"
+        },
+        {
+          "testId": "request-result"
+        }
+      ],
+      "results": [
+        {
+          "mode": "data",
+          "body": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          }
+        },
+        {
+          "mode": "full",
+          "body": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          },
+          "data": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          },
+          "status": 200,
+          "header": "templ-v3"
+        },
+        {
+          "mode": "error",
+          "kind": "http",
+          "code": "API_HTTP_FAILED",
+          "status": 422,
+          "reason": "Declared protocol validation failure",
+          "fields": ["label"]
+        },
+        {
+          "mode": "file",
+          "status": 200,
+          "size": 29,
+          "type": "application/octet-stream",
+          "text": "NDS alpha.6 protocol fixture\n",
+          "disposition": "attachment; filename=\"example.txt\""
+        }
+      ],
+      "network": [
+        {
+          "method": "GET",
+          "path": "/api/echo",
+          "query": [["label", "templ"]],
+          "authorizationPresent": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/echo",
+          "query": [["label", "templ"]],
+          "authorizationPresent": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/failure",
+          "query": [],
+          "authorizationPresent": false,
+          "status": 422
+        },
+        {
+          "method": "GET",
+          "path": "/api/file",
+          "query": [],
+          "authorizationPresent": false,
+          "status": 200,
+          "bodySha256": "a74aa9f7ba0b7c23eddc1e2d27e2629ae2424b359ec61984c25d11467606eba0"
+        }
+      ]
+    },
+    {
+      "ui": "antd",
+      "suite": {
+        "passed": 8,
+        "failed": 0
+      },
+      "observed": [
+        {
+          "testId": "request-demo"
+        },
+        {
+          "testId": "request-ui"
+        },
+        {
+          "testId": "request-data",
+          "text": "读取数据"
+        },
+        {
+          "testId": "request-full",
+          "text": "读取完整响应"
+        },
+        {
+          "testId": "request-error",
+          "text": "查看 HTTP 错误"
+        },
+        {
+          "testId": "request-file",
+          "text": "读取文件"
+        },
+        {
+          "testId": "request-result"
+        }
+      ],
+      "results": [
+        {
+          "mode": "data",
+          "body": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          }
+        },
+        {
+          "mode": "full",
+          "body": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          },
+          "data": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          },
+          "status": 200,
+          "header": "templ-v3"
+        },
+        {
+          "mode": "error",
+          "kind": "http",
+          "code": "API_HTTP_FAILED",
+          "status": 422,
+          "reason": "Declared protocol validation failure",
+          "fields": ["label"]
+        },
+        {
+          "mode": "file",
+          "status": 200,
+          "size": 29,
+          "type": "application/octet-stream",
+          "text": "NDS alpha.6 protocol fixture\n",
+          "disposition": "attachment; filename=\"example.txt\""
+        }
+      ],
+      "network": [
+        {
+          "method": "GET",
+          "path": "/api/echo",
+          "query": [["label", "templ"]],
+          "authorizationPresent": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/echo",
+          "query": [["label", "templ"]],
+          "authorizationPresent": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/failure",
+          "query": [],
+          "authorizationPresent": false,
+          "status": 422
+        },
+        {
+          "method": "GET",
+          "path": "/api/file",
+          "query": [],
+          "authorizationPresent": false,
+          "status": 200,
+          "bodySha256": "a74aa9f7ba0b7c23eddc1e2d27e2629ae2424b359ec61984c25d11467606eba0"
+        }
+      ]
+    }
+  ],
+  "commandLogs": {
+    "install": {
+      "path": ".workbuddy/alpha8-20261115/install.log",
+      "sha256": "7257d59e45fe0a08d6e2eb5777260d21ce74ffc7ecf54c18ed11eff7d77d8400"
+    },
+    "generate-demo": {
+      "path": ".workbuddy/alpha8-20261115/generate-demo.log",
+      "sha256": "94c49bd6067d4b0109a3ff577fcd01819a4eb1f53c4cc35523f918e254e640a3"
+    },
+    "generate-ruoyi": {
+      "path": ".workbuddy/alpha8-20261115/generate-ruoyi.log",
+      "sha256": "bd028bbcb046ed3dee70e33b7da95e8b0c563daa182c9b928402afd0c9581bb5"
+    },
+    "typecheck": {
+      "path": ".workbuddy/alpha8-20261115/typecheck.log",
+      "sha256": "6cbc1c7d32980dc2104593c2cde6a0dc35eecf75f06562bc270ca05d7c224492"
+    },
+    "typecheck-api": {
+      "path": ".workbuddy/alpha8-20261115/typecheck-api.log",
+      "sha256": "6ee6c0a248b62d42f6eb208ea1e8bb41f00b13652f0f2a3ab35b73b9eb66ff1f"
+    },
+    "build-naive": {
+      "path": ".workbuddy/alpha8-20261115/build-naive.log",
+      "sha256": "8366cd07eb87a38207f2a0028308bba0e4d98476db8d49e1a8b8546509932227"
+    },
+    "build-antd": {
+      "path": ".workbuddy/alpha8-20261115/build-antd.log",
+      "sha256": "3f79c952c83cd28d32d4326cacd024031adc1853d7ad766ecc9fb6df8b436c0f"
+    },
+    "generator-tests": {
+      "path": ".workbuddy/alpha8-20261115/generator-tests.log",
+      "sha256": "369e5a940ba85bfe871228c5ea0327b58fb22a266477683ff6deb1e0a11ff18d"
+    },
+    "generator-tests-retry": {
+      "path": ".workbuddy/alpha8-20261115/generator-tests-retry.log",
+      "sha256": "7860761103c34d97d750973b834c58f22510143fd5cf4784d42ec35b54a1ba81"
+    }
+  },
+  "lateProfile": {
+    "source": "AE docs/verification/dev16-alpha8-20261115.json",
+    "sha256": "64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499",
+    "policyCalls": 0,
+    "delivered": 0,
+    "snapshots": 10
+  },
+  "notVerified": [
+    "Windows and minimum/other browser matrix",
+    "SSR client, new-candidate HMR/manual/uninstall recheck",
+    "Idempotency/dedupe heap positive controls, full resource defaults, overnight/natural GC/background and process RSS",
+    "Real RuoYi authenticated access or persistent server idempotency; this run uses explicit fixtures"
+  ]
+}
