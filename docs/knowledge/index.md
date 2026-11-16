@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-11-16：[alpha.9同包复验](../verification/request-api-alpha9-20261116.md)：同归档冻结安装、两source只读生成、类型/双UI生产、原有UI各8项及请求各4条通过，6基线不变；完整平台/资源仍未验。
+
 2026-11-15：[alpha.8同包复验](../verification/request-api-alpha8-20261115.md)：接入同alpha.8归档并保持alpha.7冻结；双UI类型/生产/UI各8项/页面各4次请求及templ依赖Chrome迟到响应通过，6份基线不变，完整平台/资源仍待验。
 
 - [alpha.7双UI](../verification/request-api-alpha7-20261109.md)：实际安装版本和tarball SHA证明候选身份，文件样例中的alpha.6正文只是稳定协议载荷。generate保留基线，Vue影响检查不可用/客户端partial不被独立vue-tsc通过覆盖；422资源错误与宿主捕获的结构化异常分别记录。
@@ -8,12 +10,13 @@
 
 - [RuoYi真实补验](../verification/ruoyi-live-20261107.md)：文档无security不能等于匿名；HTTP200不等于业务成功，类型忠实于规范但不修复后端nullable/状态不一致。
 
-- [新AE宿主接入](../development/request-api-v3.md)：alpha.8固定tarball，source与部署地址独立，AE拥有自动boot，示例接口不冒充真实后端；版本/契约变化时重验。
+- [新AE宿主接入](../development/request-api-v3.md)：alpha.9固定tarball，source与部署地址独立，AE拥有自动boot，示例接口不冒充真实后端；版本/契约变化时重验。
 
 ## 修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.4 | 2026-11-16 | 同alpha.9完成冻结安装/基线生成/双UI类型生产及浏览器，6基线不变；历史归档冻结，完整平台和资源仍未验。 |
 | v1.3 | 2026-11-15 | 接入同alpha.8归档并保持alpha.7冻结；双UI类型/生产/UI各8项/页面各4次请求及templ依赖Chrome迟到响应通过，6份基线不变，完整平台/资源仍待验。 |
 | v1.2 | 2026-11-09 | alpha.7同包与只读基线/双UI生产验证；报告partial与独立vue-tsc分层，主动422保留控制台记录，文件载荷文字不作SDK版本证据。 |
 | v1.1 | 2026-11-07 | 记录HTTP200/code401原体与宿主策略分离、无认证声明需显式fallback，以及真实网络/性能缓冲计量边界。 |

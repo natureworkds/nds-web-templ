@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## 同alpha.9候选接入：2026-11-16
+
+- [实际记录](../verification/request-api-alpha9-20261116.md)：同alpha.9新JS/TS安装、自动HMR/manual/销毁与卸载通过16GET/各21文件保护；templ双UI类型/生产/各8UI及各4请求、6生成器通过，6基线不变。完整资源/平台及同包SSR/多应用待验。
+- 同一SHA `0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b`；旧归档保留，SDK关键模块与归档相同，src/api实际字节未变，仅manifest元信息更新。AE独立JS/TS生命周期卸载不移除templ依赖。
+- RuoYi8080本轮ECONNREFUSED，未拉取/采用最新规范，不声明鉴权成功；CLI Vue影响不可用/client partial保持原义。服务和Chrome收尾，完整E/AC/F不提前完成，无CI/发布/推送。
+
 ## 同alpha.8候选接入：2026-11-15
 
 - [本轮记录](../verification/request-api-alpha8-20261115.md)：vendor/依赖/锁升级同归档，SHA256=64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499；alpha.7未重打，SDK关键模块与归档一致。
