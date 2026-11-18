@@ -4,6 +4,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.1 | 2026-11-18 | alpha.10 vendor/锁/生成器精确版本一致；不增加实验产品路由，隔离验证与真实双UI分责。 |
 | v1.0 | 2026-11-07 | 从本次实质修改起补记；登记src/api受管生成物、双配置与新AE boot，临时预览排除手写源码检查。 |
 
 用途：第一次阅读 nds-web-templ 时知道“每层负责什么”，新增业务时知道“应该放哪里、怎样编码”。本文随本仓库维护，单独下载本仓库即可阅读；生成器输出的业务工程也沿用这些约定。先读根 README 完成运行，再按本页定位源码。
@@ -152,3 +153,7 @@ pnpm check:governance 现在读取 directory-policy.json，检查根目录、src
 docs/architecture 放交互图和源码导读；development 放操作规范；decisions 放架构决策（ADR，即记录为何选择某种设计）；knowledge 放可复用结论；memory 放错误与防复发记录；tasks 放当前进度；verification 放真实验证证据。业务说明优先补已有分区，不平行再建一套 wiki。
 
 来源与核验：2026-10-18 实际目录、package.json、pnpm-workspace.yaml、quasar.config.ts、build/plugins/router.ts、src/router/elegant/imports.ts、tools/create/overlay.mjs。目录职责来自当前实现；features 扩展点与目录检查是本次新增约定。生成器会复制此说明、政策和检查器，新工程仍需自行执行检查，不能继承模板的验收结论。目录政策或生成器改变时复查本文。
+
+## alpha.10验证的职责边界
+
+继续沿用src/api、src/nds-request.config.ts和AE自动boot；本轮只换同归档依赖、锁和生成器精确版本，9个API文件不手改。既有请求演示页负责真实双UI四模式，迟到认证/堆快照放AE仓库隔离探针，不新增产品测试路由。vendor旧归档保留；生成器默认10为本地未发布候选，使用外部工程时提供对应tarball，不能当作已发布npm版本。

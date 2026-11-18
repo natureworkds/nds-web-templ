@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## 同alpha.10候选接入：2026-11-18
+
+- [本轮记录](../verification/request-api-alpha10-20261118.md)：同alpha.10 templ双UI类型/生产/各8项及各4HTTP、6生成器通过，6基线/9API不变；独立JS/TS生命周期16GET/各21文件保护，templ依赖迟到响应10快照/7类型负例通过；完整平台/资源未验。
+- vendor/依赖锁/生成器默认版本统一10，全部69客户端JS匹配原tarball；只generate不pull/采用，CLI Vue unavailable/client partial不被独立类型通过覆盖。
+- 独立JS/TS宿主卸载不移除templ；迟到认证是templ安装依赖的隔离生产探针，不是产品登录全流程或自然GC/长时结论。RuoYi8080ECONNREFUSED，真实鉴权未验；完整DEV/F不提前完成，无CI/推送/npm发布。
+
 ## 同alpha.9候选接入：2026-11-16
 
 - [实际记录](../verification/request-api-alpha9-20261116.md)：同alpha.9新JS/TS安装、自动HMR/manual/销毁与卸载通过16GET/各21文件保护；templ双UI类型/生产/各8UI及各4请求、6生成器通过，6基线不变。完整资源/平台及同包SSR/多应用待验。
