@@ -1,0 +1,425 @@
+{
+  "version": "3.0.0-alpha.11",
+  "date": "2026-11-24",
+  "sha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+  "node": "22.22.2",
+  "pnpm": "10.29.2",
+  "browser": "Chrome/157.0.8103.80",
+  "sdkCommit": "1be13a1",
+  "templBase": "98f852f0",
+  "clientHashes": {
+    "dist/client/core/auth-choice.js": "065d0ceff662e5eb93bf0388f8d62120d5614479c42dfe80efda81fa0b496660",
+    "dist/client/core/auth-config.js": "2bd0bde69393c45a14bcda6bfe66cbb48de242f155efa033c6c323388fa8fa4f",
+    "dist/client/core/auth-encode.js": "ac7b281c491a764011f1a6d7a44aee45291992e88efba2c15432f4f65086eede",
+    "dist/client/core/auth-injection.js": "187baa55ddd2fa8a1be7b399a6153a09c21ab1d6ab0c86eea4e925075ad30e22",
+    "dist/client/core/auth-requirements.js": "255ba6e42f3ee437dc8721a705be9c00b93168fded3f903e75ca5dca3385a07f",
+    "dist/client/auth-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "dist/client/auth.js": "c947ba734801cdca4bbe341a430c8e3c5df079334432dcebedacda67847b02e1",
+    "dist/client/core/auth.js": "1ba3c10e4204af2f5a75a65520d8b4169adebd2959855cc23303729a6ff260f6",
+    "dist/client/core/capabilities.js": "fd1cf4219e3a14a06d703587f46c681ff94113f52708c564c9a96fc292e35c2c",
+    "dist/client/core/config.js": "a9813935e0486b572823fcc4bcc42d7c0d1d0e3c7344358c28ecdf04e704205f",
+    "dist/client/streams/consumers.js": "6fbb53e771f65698e0d2d4b003dc505711c08b1653fe472c045cd4e3fa511e98",
+    "dist/client/core/control-work.js": "d041f15f22971bf2aff32240b33b1c2d2a2815a7284852d483823db3b62bd619",
+    "dist/client/core.js": "9cb321ab71afee23e2b8475fe6e59b9544f18f54de79efd3ba0c489af52ff11d",
+    "dist/client/core/deadline.js": "f880d385050b22b2b91f14e36ca1b1c2515b77a8d61e386f4ac55905d1c6ee92",
+    "dist/client/core/dedupe-result.js": "5e735cd5cc41f9f4494e7faa4ffc2ad5b62f26150d47ba229d83ca3d77c04103",
+    "dist/client/core/dedupe.js": "de91155f672d54aeb010b93130a753a775189ee87276ce60314cf402615d3ee2",
+    "dist/client/core/error-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "dist/client/errors.js": "fb9a9d2d0c58dbf4c14cba149443010cf4beb0b85ff6da53adda32be034c67a1",
+    "dist/client/generated-types.js": "cc3d0bbdbceba0d58db6e9cf1080ccd2f1df7c39c707be7b61d62607bedf7890",
+    "dist/client/generated.js": "432564c39b21e3868fcf7e4d8cf26e213dc54299e791335cbd784686cc69b2b2",
+    "dist/client/core/guards.js": "2fdcf1e6f8b5c99a3cb3da6abff52e1b1acbadcab30b4e936c2998747058ba6e",
+    "dist/client/core/helper-input.js": "48ca04641be44b19c5ba7e9911d856a7346bd5fc2ed04ae8b546a72fad47b280",
+    "dist/client/helper-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "dist/client/helpers.js": "3ba97f0f88d055e5af017f0d452cb44b219e2fdfe2a945296274ee57a9810c9a",
+    "dist/client/core/idempotency-code.js": "a1e379ea027362a8f117ea37358dfdbf6555daadcbf7b853b311df80a8de259b",
+    "dist/client/core/idempotency.js": "2ba59799854cf8019e5135ee4385ed4c7822c6b33c615debaa017d5dbba9594e",
+    "dist/client/index.js": "f9420edb0516500a8fec469eafcd0f1a34138dde9130853756b8387084db6b8e",
+    "dist/client/core/media.js": "2e567809d6ed326e669abe9a4e305c2eb996186e92cdb585faae8f1094d1a5a5",
+    "dist/client/streams/observers.js": "6e0fa9dbb41eadde3fde1eb8c1b0d123ef786759310a7dd29125165dd49ffc6d",
+    "dist/client/core/operation-input.js": "552f5a9beb47437114f0c560a37f40a4351bcba0dc129aa3121346fae184e3d6",
+    "dist/client/core/operation.js": "e4e72da14e71752fe98dd5b042284922303059effe92036b718d5a73152b30e8",
+    "dist/client/policies.js": "aa4fd8c7fe0bc46dbaebc8e16aea5c0e686d5ff54b274b98ac41bcbde95f0a11",
+    "dist/client/core/policy-decision.js": "5c11479ea1205083e67c582c6cae33653ffa307fdf7d077c0356fc4eed166503",
+    "dist/client/policy-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "dist/client/core/projection-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "dist/client/core/projection.js": "8869df684f29d90396f0c34e39376345f05854c92b5e7e5d21e1284f01da2d1e",
+    "dist/client/quasar-boot.js": "3b06c3728b391f604751f0083472a15947ce44f617757d854b2ab587f00b3729",
+    "dist/client/quasar-owner.js": "543c925c2b608e4e6c260189062481db3efe54cb9368ce20a7bdf3e73e2b69a1",
+    "dist/client/quasar-setup.js": "6cfa18b876d95f76219aff3d63067edec004be7688986f3177977379a7d5778d",
+    "dist/client/quasar.js": "ddaf1010fc15e00eb714071273a06981363107f2db20d745d68e0955b957bdb2",
+    "dist/client/core/queue.js": "e4c42d0806a166293e4a887ca0119b0387984939fda0d18cc1cd50411ef5c289",
+    "dist/client/core/recovery-config.js": "b1f66726fcb7c6c3dd4a14546161e80eeec9e27b390f67ee2566b8b411e479c5",
+    "dist/client/core/recovery-context.js": "ff45b3e2a338e0c5f80344b47699e211c14afa663a8d1f8a44e63f7898ffa396",
+    "dist/client/core/recovery-task.js": "59c1ff97c55bf1adffb522482e2244b489c5a9432ecb320d315feec4756a17af",
+    "dist/client/core/recovery.js": "3a358a1ad67134a66b403b90020b2b8f0022110cfad596fe1c23b23b29eb983c",
+    "dist/client/core/replay.js": "9c63017a41427aa70d3dbefffc53de6c632aff65b519f461ef680fffbdef0bb7",
+    "dist/client/core/request-input.js": "ab873dd8cc1b070be2b0cd2c56ae0ec38b5ef909495069e35c359d24b7084248",
+    "dist/client/core/request.js": "a76329d34cd7ec5ccea7ee98a65eec39dc7e9780d1f7d49907aca1fce6105c38",
+    "dist/client/streams/resources.js": "3924a9ab4498484a11ead1df3ffd61f37e25912bb8e117211be9eb9b6691a27a",
+    "dist/client/core/response.js": "c00cd895ca771c115f51644af8c6c878f71f168f50abe7af395f38fe116eec4e",
+    "dist/client/runtime.js": "7be2ecf8125e9ce534c80f1c57da4e568b1b1db2b2b117146be44e33c6d77aee",
+    "dist/client/core/signals.js": "e04e1dda89f69c8de3e1b19bba14f67b96cdbf09351bf44d6199570292e92511",
+    "dist/client/streams/sse-config.js": "0acdb8315fcf67eff6b3ead90541e7041fec821d4b7b341a6690abeb7418071d",
+    "dist/client/streams/sse-parser.js": "f6810eec185be8e247f9468f768efc29f2542c2d4ac259cd27cb359e7bf2f54d",
+    "dist/client/streams/sse-reader.js": "3dd4afb822880707bcfc9772cfd7110717f1fb09ee2acfd5932f8a6db57b2f0d",
+    "dist/client/sse.js": "2ce99e654f582b8f1469ef4497a3dab973e22eab756427be3627191f063316c4",
+    "dist/client/core/state.js": "f0da59b708831acc20291385e11da3af83f7ba3bc25ef586d400c086ae10b865",
+    "dist/client/stream-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "dist/client/core/transport.js": "8ed2a039df53daa108a25184506a69f3937386b086135b682837ab815792d114",
+    "dist/client/core/types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "dist/client/core/url.js": "d9985ec7425e29ce8057fffbcf72673ea28b77230d4482c6cf4d8f25766ca016",
+    "dist/client/version.js": "efd42daa20e55d18b5f48c59ce04477f10040dbe7cc9f3cc2de9f24c9a5334c8",
+    "dist/client/streams/ws-config.js": "4e6a3eeca9699502f986ad4ce8fc647cde70f1b8d5395e21a0260d3678afa5c2",
+    "dist/client/streams/ws-connection.js": "18588cf307dc6433ed164e3e6d8a671de08f47b2a88fc4631e1cc6a2c0703986",
+    "dist/client/streams/ws-data.js": "70710a0e480b9280a11c1ffa97bf1dcb5f01355ea2f67469ba942ebfada581cb",
+    "dist/client/streams/ws-heartbeat.js": "ccd8941c0e3ed835800ba247ed73d860bec2231397b7eba07423573e14a705c8",
+    "dist/client/streams/ws-messages.js": "5c3dce0ea71e2d06e07c5a2ceb2155a0ff1266acb681ec62011e4bab96631945",
+    "dist/client/streams/ws-ticket.js": "b78659dff87db22020183af5cf33383f69a67ad6f18d9abffb2e8991dc661c4f",
+    "dist/client/ws.js": "6dcc45a369df75c099143d307a8f9ed735c8ca135f58a426b93ed8c94ea74201"
+  },
+  "lockSha256": "51b18e8acd1961349692d0ef7dd2d514e913ac2b245154121f5f446ecfa44144",
+  "baselineHashes": {
+    ".nds-api/baseline/demo/meta.json": "7b947f8c5b9d420e626b6593518b8c7ab56adffee73724ef576ac1c20d034a20",
+    ".nds-api/baseline/demo/names.json": "49ea3d03f2733bf63b19142a3b47925e60e588b1770ea17548e38672aac51a9e",
+    ".nds-api/baseline/demo/openapi.json": "b9f5e4465164d1f7c293c2b512c13fbcd57d1c953d53eea968d2554ee5a55254",
+    ".nds-api/baseline/ruoyi/meta.json": "d79d49f9c70ef228bf3e48a36c2b4efb1d3e11a3b036bc5399e8fc75de77cded",
+    ".nds-api/baseline/ruoyi/names.json": "af900fbea84a5f955f4b04cfc27e457ab15fb9f656d8337aee1c913f1ed05df7",
+    ".nds-api/baseline/ruoyi/openapi.json": "8baf45b357f6eeaff10dadcb520a8d03813720d4045be93c879f1b6737e68946"
+  },
+  "generatedHashes": {
+    "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+    "src/api/demo/demo.ts": "c26a9c7850449ab23c55d0240bd9c85faf3db511e4521a37ea268cf7f721f999",
+    "src/api/demo/index.ts": "04211ef1dc826f0e153f5fb7cae49a9ca7912d432de915e3fa7f28cf291d077f",
+    "src/api/demo/mutator.ts": "57a45a4571225b38cf0d0a7c80a729e71eed03633cbd66f9b0c4e7c267147559",
+    "src/api/factory.ts": "66f15f579393d13affc3f890b564e3258c3c47d08c72a0fe6156509eef5dde80",
+    "src/api/index.ts": "95d8b9a70c68df56b31ba774195217ddcc9ee2a2d7bbf9585c0cffba2a2c740f",
+    "src/api/nds-api.manifest.json": "eb008431d6b38a2bd81e9b635858fece7d96c43f1f590d28e9657b48833cafb1",
+    "src/api/ruoyi/index.ts": "3ba8aead8efe1777af7a5e48672b6c793ac3352cf3717baf127b530509bf36a6",
+    "src/api/ruoyi/mutator.ts": "51c30c8b203f3cb6d0de0684fe9c76dcd793b482cd1f8dba3d5321d535342f57",
+    "src/api/ruoyi/ruoyi.ts": "23f19a2f954d8b77352beee5f61d5c4bc602e6e34c3ac35a9271162615b1d895"
+  },
+  "commands": [
+    {
+      "args": [
+        "install",
+        "--frozen-lockfile"
+      ],
+      "code": 0,
+      "sha256": "1e0dd637523ef59b34db2fd225af75229a1068bba6984d088197eaec5ad7ef47"
+    },
+    {
+      "args": [
+        "exec",
+        "nds-api",
+        "generate",
+        "--source",
+        "demo"
+      ],
+      "code": 0,
+      "sha256": "0a9ab46b59c82906ae5bdbc42244d9ee4edd7b1efab066e0656d95aa20a8707c"
+    },
+    {
+      "args": [
+        "exec",
+        "nds-api",
+        "generate",
+        "--source",
+        "ruoyi"
+      ],
+      "code": 0,
+      "sha256": "0386e07286aee4f807fb691292071fa44d67350228ae307983a8e101275219d7"
+    },
+    {
+      "args": [
+        "typecheck"
+      ],
+      "code": 0,
+      "sha256": "6cbc1c7d32980dc2104593c2cde6a0dc35eecf75f06562bc270ca05d7c224492"
+    },
+    {
+      "args": [
+        "typecheck:api"
+      ],
+      "code": 0,
+      "sha256": "6ee6c0a248b62d42f6eb208ea1e8bb41f00b13652f0f2a3ab35b73b9eb66ff1f"
+    },
+    {
+      "args": [
+        "build:naive"
+      ],
+      "code": 0,
+      "sha256": "d52512fcdcde48458e61902199122d1a09ce5563b76e5902cca3fe37168897e9"
+    },
+    {
+      "args": [
+        "build:antd"
+      ],
+      "code": 0,
+      "sha256": "0ad2579ba32a29d9b32f7633b11ca5e1f8b3d1f20d99501f06ff9389bc0194d7"
+    },
+    {
+      "args": [
+        "test:generator"
+      ],
+      "code": 0,
+      "sha256": "8641215856deb2a98d3f91766723a8e15cdcaa87f04541bafd58105221d490e9"
+    }
+  ],
+  "ui": [
+    {
+      "ui": "naive",
+      "suite": {
+        "passed": 8,
+        "failed": 0
+      },
+      "observed": [
+        {
+          "testId": "request-demo"
+        },
+        {
+          "testId": "request-ui"
+        },
+        {
+          "testId": "request-data",
+          "text": "读取数据"
+        },
+        {
+          "testId": "request-full",
+          "text": "读取完整响应"
+        },
+        {
+          "testId": "request-error",
+          "text": "查看 HTTP 错误"
+        },
+        {
+          "testId": "request-file",
+          "text": "读取文件"
+        },
+        {
+          "testId": "request-result"
+        }
+      ],
+      "results": [
+        {
+          "mode": "data",
+          "body": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          }
+        },
+        {
+          "mode": "full",
+          "body": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          },
+          "data": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          },
+          "status": 200,
+          "header": "templ-v3"
+        },
+        {
+          "mode": "error",
+          "kind": "http",
+          "code": "API_HTTP_FAILED",
+          "status": 422,
+          "reason": "Declared protocol validation failure",
+          "fields": [
+            "label"
+          ]
+        },
+        {
+          "mode": "file",
+          "status": 200,
+          "size": 29,
+          "type": "application/octet-stream",
+          "text": "NDS alpha.6 protocol fixture\n",
+          "disposition": "attachment; filename=\"example.txt\""
+        }
+      ],
+      "network": [
+        {
+          "method": "GET",
+          "path": "/api/echo",
+          "query": [
+            [
+              "label",
+              "templ"
+            ]
+          ],
+          "authorizationPresent": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/echo",
+          "query": [
+            [
+              "label",
+              "templ"
+            ]
+          ],
+          "authorizationPresent": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/failure",
+          "query": [],
+          "authorizationPresent": false,
+          "status": 422
+        },
+        {
+          "method": "GET",
+          "path": "/api/file",
+          "query": [],
+          "authorizationPresent": false,
+          "status": 200,
+          "bodySha256": "a74aa9f7ba0b7c23eddc1e2d27e2629ae2424b359ec61984c25d11467606eba0"
+        }
+      ]
+    },
+    {
+      "ui": "antd",
+      "suite": {
+        "passed": 8,
+        "failed": 0
+      },
+      "observed": [
+        {
+          "testId": "request-demo"
+        },
+        {
+          "testId": "request-ui"
+        },
+        {
+          "testId": "request-data",
+          "text": "读取数据"
+        },
+        {
+          "testId": "request-full",
+          "text": "读取完整响应"
+        },
+        {
+          "testId": "request-error",
+          "text": "查看 HTTP 错误"
+        },
+        {
+          "testId": "request-file",
+          "text": "读取文件"
+        },
+        {
+          "testId": "request-result"
+        }
+      ],
+      "results": [
+        {
+          "mode": "data",
+          "body": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          }
+        },
+        {
+          "mode": "full",
+          "body": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          },
+          "data": {
+            "code": 200,
+            "data": {
+              "label": "templ",
+              "source": "protocol-fixture"
+            }
+          },
+          "status": 200,
+          "header": "templ-v3"
+        },
+        {
+          "mode": "error",
+          "kind": "http",
+          "code": "API_HTTP_FAILED",
+          "status": 422,
+          "reason": "Declared protocol validation failure",
+          "fields": [
+            "label"
+          ]
+        },
+        {
+          "mode": "file",
+          "status": 200,
+          "size": 29,
+          "type": "application/octet-stream",
+          "text": "NDS alpha.6 protocol fixture\n",
+          "disposition": "attachment; filename=\"example.txt\""
+        }
+      ],
+      "network": [
+        {
+          "method": "GET",
+          "path": "/api/echo",
+          "query": [
+            [
+              "label",
+              "templ"
+            ]
+          ],
+          "authorizationPresent": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/echo",
+          "query": [
+            [
+              "label",
+              "templ"
+            ]
+          ],
+          "authorizationPresent": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/failure",
+          "query": [],
+          "authorizationPresent": false,
+          "status": 422
+        },
+        {
+          "method": "GET",
+          "path": "/api/file",
+          "query": [],
+          "authorizationPresent": false,
+          "status": 200,
+          "bodySha256": "a74aa9f7ba0b7c23eddc1e2d27e2629ae2424b359ec61984c25d11467606eba0"
+        }
+      ]
+    }
+  ],
+  "browserEvidenceSha256": "6460f295e2ebd09525ee5c7c673b35dcc747d30ff3c280f8ccd87d8b85237f3c",
+  "ruoyiDocsProbe": {
+    "port": 8080,
+    "curlExit": 7,
+    "httpStatus": null
+  }
+}

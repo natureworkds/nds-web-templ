@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## alpha.11 双 UI 接入（2026-11-24）
+
+冻结安装、双 source 生成、类型、双 UI 生产构建通过。各页面 8 项 UI 测试、4 次协议调用通过。真实鉴权及完整平台仍待验证。[同包验证](../verification/request-api-alpha11-20261124.md)
+
 ## 同alpha.10候选接入：2026-11-18
 
 - [本轮记录](../verification/request-api-alpha10-20261118.md)：同alpha.10 templ双UI类型/生产/各8项及各4HTTP、6生成器通过，6基线/9API不变；独立JS/TS生命周期16GET/各21文件保护，templ依赖迟到响应10快照/7类型负例通过；完整平台/资源未验。

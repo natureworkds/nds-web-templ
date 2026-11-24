@@ -1,0 +1,20 @@
+# alpha.11 在 templ 的双 UI 接入验证
+
+Naive UI 和 Ant Design Vue 均使用 AE 提交 `1be13a1` 的同一份本地候选包，SHA256 为 `55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850`。两个生产页面各通过 8 项 UI 测试和下列 4 次实际 HTTP 调用。[机器记录、模块与命令摘要](request-api-alpha11-20261124.json)
+
+| 生成 API 使用方式 | 两套 UI 的服务端和页面结果 |
+| --- | --- |
+| 直接取业务数据 | GET /api/echo，200，业务数据 label 为 templ |
+| 请求完整 HTTP 响应 | GET /api/echo，200，指定响应头为 templ-v3，原始响应体与 data 相同 |
+| 捕获结构化错误 | GET /api/failure，422，API_HTTP_FAILED，返回字段 label |
+| 下载文件 | GET /api/file，200，收到 29 B Blob，文件名 example.txt |
+
+在 Node 22.22.2、pnpm 10.29.2、Chrome 157.0.8103.80 下，先更新锁再冻结安装。69 个已安装客户端模块逐项匹配归档。demo 和 ruoyi 从已采用基线重新生成；6 份基线、9 份 TypeScript 文件与起点提交逐字节一致。manifest 更新了工具元数据。宿主类型检查、API 类型用例、双 UI 生产构建和 6 项生成器测试均通过。
+
+复验从 templ 根目录运行 `pnpm install --frozen-lockfile`，分别运行 `pnpm exec nds-api generate --source demo` 和 `pnpm exec nds-api generate --source ruoyi`，随后运行 `pnpm typecheck`、`pnpm typecheck:api`、`pnpm build:naive`、`pnpm build:antd`。四种调用使用回环协议服务，均未发送认证头。
+
+本机 RuoYi 8080 拒绝连接，真实鉴权未验证。CLI 报告 HOST_VUE_CHECKER_PENDING，ruoyi 另有 CLIENT_TYPE_PROBE_LIMIT；本轮 Vue 类型结论来自独立 vue-tsc。跨平台、templ 长连接联合负载仍待验证。
+
+| 版本 | 日期 | 修订 |
+| --- | --- | --- |
+| v1.0 | 2026-11-24 | 记录同包冻结安装、基线生成、双 UI 生产页面与实际请求。 |
