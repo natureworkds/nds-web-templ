@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## RL30 双 UI 本机压力（2026-11-24）
+
+alpha.11 的 templ 双 UI 在本机 Chrome 各通过 RL30 联合压力样例，32 MiB 实例接收上限、共享存储计量和带 16 B 缓冲卸载归零均已实测。 [宿主验证记录](../verification/request-api-alpha11-20261124.md)。
+
 ## alpha.11 双 UI 接入（2026-11-24）
 
 冻结安装、双 source 生成、类型、双 UI 生产构建通过。各页面 8 项 UI 测试、4 次协议调用通过。真实鉴权及完整平台仍待验证。[同包验证](../verification/request-api-alpha11-20261124.md)

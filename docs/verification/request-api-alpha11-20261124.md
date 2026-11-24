@@ -13,8 +13,15 @@ Naive UI 和 Ant Design Vue 均使用 AE 提交 `1be13a1` 的同一份本地候�
 
 复验从 templ 根目录运行 `pnpm install --frozen-lockfile`，分别运行 `pnpm exec nds-api generate --source demo` 和 `pnpm exec nds-api generate --source ruoyi`，随后运行 `pnpm typecheck`、`pnpm typecheck:api`、`pnpm build:naive`、`pnpm build:antd`。四种调用使用回环协议服务，均未发送认证头。
 
-本机 RuoYi 8080 拒绝连接，真实鉴权未验证。CLI 报告 HOST_VUE_CHECKER_PENDING，ruoyi 另有 CLIENT_TYPE_PROBE_LIMIT；本轮 Vue 类型结论来自独立 vue-tsc。跨平台、templ 长连接联合负载仍待验证。
+本机 RuoYi 8080 拒绝连接，真实鉴权未验证。CLI 报告 HOST_VUE_CHECKER_PENDING，ruoyi 另有 CLIENT_TYPE_PROBE_LIMIT；本轮 Vue 类型结论来自独立 vue-tsc。本轮使用 HTTP；后续长连接压力结果见下节。
+
+## RL30 本机长连接联合压力
+
+在本提交版本的宿主副本中，临时加入生成的 HTTP/SSE 及由组件拥有的显式实例。两种生产 UI 各 36 次 HTTP、25 次 WS 握手。16 个实例连接、单连接 16 名消费者、实例 64 名消费者及 32 MiB 实例接收上限均触发预期边界。共享 64 B 底层仅计一次；两个慢消费者共享 16 B 待取帧，释放一人后仍占 16 B。移除 Vue 组件后客户端计量与服务端活动连接归零。Windows、最低及其余稳定浏览器与真实生产容量仍待验。
+
+在同级 AE 仓库根目录执行 `node scripts/run-templ-rl30-v3.mjs ../nds-web-templ repeat01`。详细数据与四次准备或夹具失败保存在 AE 的 docs/verification/dev16-alpha11-templ-rl30-20261124.json。
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-11-24 | 补充同包双 UI 的非空缓冲卸载与联合压力。 |
 | v1.0 | 2026-11-24 | 记录同包冻结安装、基线生成、双 UI 生产页面与实际请求。 |
