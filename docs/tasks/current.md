@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## RL30 原生 Safari（2026-11-24）
+
+Safari 27.2 已用同一 alpha.11 通过 RL30 的 templ 双 UI 联合压力。两套页面各完成 36 次 HTTP、25 次 WS 握手，共享计量和带 16 B 缓冲的卸载断言均通过。 [宿主验证记录](../verification/request-api-alpha11-20261124.md)。
+
 ## RL30 双 UI 本机压力（2026-11-24）
 
 alpha.11 的 templ 双 UI 在本机 Chrome 各通过 RL30 联合压力样例，32 MiB 实例接收上限、共享存储计量和带 16 B 缓冲卸载归零均已实测。 [宿主验证记录](../verification/request-api-alpha11-20261124.md)。

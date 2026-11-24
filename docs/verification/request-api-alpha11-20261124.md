@@ -21,7 +21,10 @@ Naive UI 和 Ant Design Vue 均使用 AE 提交 `1be13a1` 的同一份本地候�
 
 在同级 AE 仓库根目录执行 `node scripts/run-templ-rl30-v3.mjs ../nds-web-templ repeat01`。详细数据与四次准备或夹具失败保存在 AE 的 docs/verification/dev16-alpha11-templ-rl30-20261124.json。
 
+Safari 27.2 已用同一 alpha.11 通过 RL30 的 templ 双 UI 联合压力。两套页面各完成 36 次 HTTP、25 次 WS 握手，共享计量和带 16 B 缓冲的卸载断言均通过。 Safari 在同源页面中运行相同生产组件；WebDriver 创建会话曾两次被拒。机器读数见同级 AE 仓库 docs/verification/dev16-alpha11-safari-rl30-20261124.json。Windows、Safari 17.4、其余约定浏览器和生产容量仍待验。
+
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.2 | 2026-11-24 | 增补 Safari 27.2 的同包联合压力与卸载实测。 |
 | v1.1 | 2026-11-24 | 补充同包双 UI 的非空缓冲卸载与联合压力。 |
 | v1.0 | 2026-11-24 | 记录同包冻结安装、基线生成、双 UI 生产页面与实际请求。 |
