@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · Chrome 最低版本与 Windows 交接（2026-11-25）
+
+macOS Chrome 119.0.6045.105 和 157.0.8103.80 已在重新构建的 templ 双 UI 上通过同包压力。Windows 排在最终验收，RL30 整项仍为未验证。 [Windows 最终验收交接](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev16-alpha11-windows-handoff.md)。
+
 ## RL30 Firefox 124.0 / 161.0（2026-11-25）
 
 Firefox 124.0 与稳定版 161.0 在 SSE 首字节立即发出时通过 alpha.11 的 templ 双 UI 压力、共享缓冲与卸载验证。仅响应头对照四组均超时。 [宿主验收记录](../verification/request-api-alpha11-20261124.md)。

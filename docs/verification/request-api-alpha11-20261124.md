@@ -25,8 +25,13 @@ Safari 27.2 已用同一 alpha.11 通过 RL30 的 templ 双 UI 联合压力。�
 
 Firefox 124.0 与稳定版 161.0 在 SSE 首字节立即发出时通过 alpha.11 的 templ 双 UI 压力、共享缓冲与卸载验证。仅响应头对照四组均超时。 原始仅响应头每组 7 HTTP、0 WS。服务端提供首字节后，每组 36 HTTP、25 WS，32 MiB 边界成立，64 B 底层仅计一次，卸载前 16 B 的缓冲归零。其余缺环境项目仍未验证。详细结果见 AE 仓库 docs/verification/dev16-alpha11-firefox-rl30-20261125.json。
 
+## Chrome 最低版本与 Windows 最终交接
+
+macOS Chrome 119.0.6045.105 和 157.0.8103.80 已在重新构建的 templ 双 UI 上通过同包压力。Windows 排在最终验收，RL30 整项仍为未验证。 每组 36 次 HTTP、25 次 WS，32 MiB、共享 64 B、卸载前 16 B 及卸载归零均通过。[Windows 最终验收交接](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev16-alpha11-windows-handoff.md)。
+
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.4 | 2026-11-25 | 增补 Chrome 119/157 新构建实测与 Windows 最终交接。 |
 | v1.3 | 2026-11-25 | 增补 Firefox 两版本条件性结果与首轮失败。 |
 | v1.2 | 2026-11-24 | 增补 Safari 27.2 的同包联合压力与卸载实测。 |
 | v1.1 | 2026-11-24 | 补充同包双 UI 的非空缓冲卸载与联合压力。 |
