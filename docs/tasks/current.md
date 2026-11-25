@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## RL30 Firefox 124.0 / 161.0（2026-11-25）
+
+Firefox 124.0 与稳定版 161.0 在 SSE 首字节立即发出时通过 alpha.11 的 templ 双 UI 压力、共享缓冲与卸载验证。仅响应头对照四组均超时。 [宿主验收记录](../verification/request-api-alpha11-20261124.md)。
+
 ## RL30 原生 Safari（2026-11-24）
 
 Safari 27.2 已用同一 alpha.11 通过 RL30 的 templ 双 UI 联合压力。两套页面各完成 36 次 HTTP、25 次 WS 握手，共享计量和带 16 B 缓冲的卸载断言均通过。 [宿主验证记录](../verification/request-api-alpha11-20261124.md)。
