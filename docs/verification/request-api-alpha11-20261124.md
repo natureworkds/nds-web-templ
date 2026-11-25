@@ -13,7 +13,7 @@ Naive UI 和 Ant Design Vue 均使用 AE 提交 `1be13a1` 的同一份本地候�
 
 复验从 templ 根目录运行 `pnpm install --frozen-lockfile`，分别运行 `pnpm exec nds-api generate --source demo` 和 `pnpm exec nds-api generate --source ruoyi`，随后运行 `pnpm typecheck`、`pnpm typecheck:api`、`pnpm build:naive`、`pnpm build:antd`。四种调用使用回环协议服务，均未发送认证头。
 
-本机 RuoYi 8080 拒绝连接，真实鉴权未验证。CLI 报告 HOST_VUE_CHECKER_PENDING，ruoyi 另有 CLIENT_TYPE_PROBE_LIMIT；本轮 Vue 类型结论来自独立 vue-tsc。本轮使用 HTTP；后续长连接压力结果见下节。
+11 月 24 日采样时 8080 拒绝连接。11 月 25 日恢复后的结果见[同包真实联调](../verification/dev15-alpha11-ruoyi-live-20261125.md)。有效 token 仍未验证。CLI 报告 HOST_VUE_CHECKER_PENDING，ruoyi 另有 CLIENT_TYPE_PROBE_LIMIT；本轮 Vue 类型结论来自独立 vue-tsc。本轮使用 HTTP；后续长连接压力结果见下节。
 
 ## RL30 本机长连接联合压力
 
@@ -31,6 +31,7 @@ macOS Chrome 119.0.6045.105 和 157.0.8103.80 已在重新构建的 templ 双 UI
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.5 | 2026-11-25 | 关联真实服务恢复后的同包文档与双 UI 结果。 |
 | v1.4 | 2026-11-25 | 增补 Chrome 119/157 新构建实测与 Windows 最终交接。 |
 | v1.3 | 2026-11-25 | 增补 Firefox 两版本条件性结果与首轮失败。 |
 | v1.2 | 2026-11-24 | 增补 Safari 27.2 的同包联合压力与卸载实测。 |

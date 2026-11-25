@@ -1,0 +1,282 @@
+{
+  "revision": "1.0",
+  "date": "2026-11-25",
+  "templ": "b2fbe88e",
+  "candidateSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+  "verifiedInstalledModules": 69,
+  "backend": {
+    "url": "http://127.0.0.1:8080/v3/api-docs",
+    "jarSha256": "a76d16e31e88bd0e38a36f0cc98180dccae47a3c4fa7ce9a09cff6d4a93afd62",
+    "java": "21.0.10-tem",
+    "profile": "dev",
+    "version": "3.1.0",
+    "paths": 288,
+    "operations": 313,
+    "rawSha256": "a312f615464134a21af5b8742b55b038d30bc9b87ead7bbe8df9a8a66645db44",
+    "schemes": []
+  },
+  "cli": {
+    "actualCheck": "ruoyi: 已采用过; spec unchanged; naming unchanged; config unchanged",
+    "actualPull": "ruoyi: BREAKING 0 · REVIEW 0 · INFO 0",
+    "positiveControl": "Isolated earlier fixture adds required previousContractFlag to GET /auth/code; remote document is the unchanged live service.",
+    "changedCheck": "ruoyi: 已采用过; spec changed; naming unchanged; config unchanged",
+    "diff": {
+      "affectedOperationCount": 1,
+      "conclusion": "review",
+      "counts": {
+        "BREAKING": 0,
+        "INFO": 0,
+        "REVIEW": 1
+      },
+      "highestSeverity": "REVIEW"
+    },
+    "findings": [
+      {
+        "actions": [
+          {
+            "code": "UPDATE_INPUT",
+            "message": "按影响说明核对调用点与原文，再自主决定 apply 或 discard；报告不自动采用。"
+          }
+        ],
+        "compatibility": "unknown",
+        "direction": "request",
+        "generatedSymbols": [],
+        "id": "9b431c5a7b3171e47c73c2e36100ba1039b3e7f79572f0f162a0800c2e22f76b",
+        "impact": "旧调用的参数、请求体或编码可能不再被接受；核对旧请求与新规范。",
+        "locations": {
+          "after": {
+            "documentId": "source:ruoyi",
+            "pointer": "/paths/~1auth~1code/get"
+          },
+          "before": {
+            "documentId": "source:ruoyi",
+            "pointer": "/paths/~1auth~1code/get/parameters/0"
+          }
+        },
+        "message": "参数声明移除，服务端是否仍接受旧参数无法由缺失声明证明。",
+        "operationKeys": [
+          "GET /auth/code"
+        ],
+        "reasonCode": "TYPE_OR_SERIALIZATION_CHANGED",
+        "ruleId": "TYPE_OR_SERIALIZATION_CHANGED",
+        "scope": "api",
+        "severity": "REVIEW"
+      }
+    ],
+    "apply": "ruoyi: BREAKING 3 · REVIEW 1 · INFO 0",
+    "afterCheck": "ruoyi: 已采用过; spec unchanged; naming unchanged; config unchanged",
+    "beforeExplicitApply": {
+      ".nds-api/baseline/ruoyi/openapi.json": "45afb7c69a4aed8a0904b9b8ad821bcd8604023596a9c06b23d5e4823a7cbee3",
+      "src/api/ruoyi/ruoyi.ts": "345001bea5a8da14dba7de39ef9f1f1af7f419aac0bdf528c0bb932a45a4d7b9"
+    },
+    "afterExplicitApply": {
+      ".nds-api/baseline/ruoyi/openapi.json": "8baf45b357f6eeaff10dadcb520a8d03813720d4045be93c879f1b6737e68946",
+      "src/api/ruoyi/ruoyi.ts": "23f19a2f954d8b77352beee5f61d5c4bc602e6e34c3ac35a9271162615b1d895"
+    }
+  },
+  "failures": {
+    "host-check.log": "{\"code\":\"CLI_ARGUMENT_INVALID\",\"level\":\"error\",\"message\":\"遇到未登记的参数或位置参数。\",\"sourceId\":\"\",\"stage\":\"arguments\",\"location\":{\"documentId\":\"cli\",\"pointer\":\"\"},\"suggestion\":\"执行 nds-api --help 查看七个命令和已支持参数。\"}",
+    "host-v2-diff.log": "{\"code\":\"CLI_SOURCE_STATE_INVALID\",\"level\":\"error\",\"message\":\"diff 不适用于 ruoyi 的 synced 状态。\",\"sourceId\":\"ruoyi\",\"stage\":\"planning\",\"location\":{\"documentId\":\"source:ruoyi\",\"pointer\":\"\"},\"suggestion\":\"先 pull 建立候选，或选择确有待审候选的 source。\"}",
+    "positive-v2-apply.log": "requested: ruoyi; actionable: ruoyi\n{\"code\":\"GENERATION_FAILED\",\"level\":\"error\",\"message\":\"固定 Orval/AE 组合未能生成完整产物；正式文件和基线未写入。\",\"sourceId\":\"ruoyi\",\"stage\":\"generation\",\"location\":{\"documentId\":\"source:ruoyi\",\"pointer\":\"\"},\"suggestion\":\"根据诊断中的阶段和位置处理后重试；遗留事务以恢复结果为准。\"}",
+    "host-v2-generate.log": "requested: ruoyi; actionable: ruoyi\n{\"code\":\"GENERATION_FAILED\",\"level\":\"error\",\"message\":\"固定 Orval/AE 组合未能生成完整产物；正式文件和基线未写入。\",\"sourceId\":\"ruoyi\",\"stage\":\"generation\",\"location\":{\"documentId\":\"source:ruoyi\",\"pointer\":\"\"},\"suggestion\":\"根据诊断中的阶段和位置处理后重试；遗留事务以恢复结果为准。\"}"
+  },
+  "uis": {
+    "naive": {
+      "browser": {
+        "ui": "naive",
+        "hasToken": false,
+        "requests": [
+          {
+            "path": "/ruoyi/auth/code",
+            "method": "GET",
+            "sameOrigin": true,
+            "hasAuthorization": false
+          },
+          {
+            "path": "/ruoyi/system/user/getInfo",
+            "method": "GET",
+            "sameOrigin": true,
+            "hasAuthorization": false
+          },
+          {
+            "path": "/ruoyi/system/user/getInfo",
+            "method": "GET",
+            "sameOrigin": true,
+            "hasAuthorization": false
+          }
+        ],
+        "replies": [
+          200,
+          200,
+          200
+        ],
+        "steps": [
+          {
+            "mode": "captcha",
+            "count": 1,
+            "result": {
+              "mode": "captcha",
+              "status": 200,
+              "code": 200,
+              "captchaEnabled": true,
+              "hasUuid": true,
+              "imageLength": 4032
+            }
+          },
+          {
+            "mode": "missing",
+            "count": 0,
+            "result": {
+              "mode": "missing",
+              "name": "ApiAuthError",
+              "kind": "auth",
+              "errorCode": "AUTH_CREDENTIAL_MISSING",
+              "message": "ApiAuthError: AUTH_CREDENTIAL_MISSING",
+              "requestId": "req-4c76147f-da46-4883-bfc5-551692ff7400",
+              "operation": "getCurrentUser",
+              "method": "GET",
+              "path": "/system/user/getInfo"
+            }
+          },
+          {
+            "mode": "raw",
+            "count": 1,
+            "result": {
+              "mode": "raw",
+              "status": 200,
+              "code": 401,
+              "message": "登录状态异常，请重新登录"
+            }
+          },
+          {
+            "mode": "policy",
+            "count": 1,
+            "result": {
+              "mode": "policy",
+              "name": "ApiAuthError",
+              "kind": "auth",
+              "errorCode": "AUTH_REJECTED",
+              "message": "ApiAuthError: AUTH_REJECTED",
+              "status": 200,
+              "requestId": "req-c8e201ea-497a-4e9a-b4d0-1fe166e78df5",
+              "operation": "getCurrentUser",
+              "method": "GET",
+              "path": "/system/user/getInfo",
+              "code": 401
+            }
+          }
+        ],
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "productionIndexSha256": "9c772e0cbc95657cb4c958edb1816d2d221f40235269e80a1820b9b4e460e5bb",
+      "hosting": "Quasar dev proxy; production separately built",
+      "localLogs": {
+        "naive-prepare.log": "cf213a8c1b2a37437aad2b9ac71ff7d0d87d246b402920fa015dbeab48ce3ea4",
+        "naive-type.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "naive-api-type.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "naive-build.log": "f1060cb68bf0fd7d31c6943afd57795f628a9e8c6f86b10a3d56077acd732d05",
+        "naive-first-dev.log": "4fbfc46e2bc4e53d162c2220e2f467e103d719ce4cc0fca3d3c001d4fc2b68cf",
+        "naive-first-measure.log": "e0929ac256f959b537711fa42c18c10a4befa2d81cf636e4ed9ad95ce29a792b"
+      }
+    },
+    "antd": {
+      "browser": {
+        "ui": "antd",
+        "hasToken": false,
+        "requests": [
+          {
+            "path": "/ruoyi/auth/code",
+            "method": "GET",
+            "sameOrigin": true,
+            "hasAuthorization": false
+          },
+          {
+            "path": "/ruoyi/system/user/getInfo",
+            "method": "GET",
+            "sameOrigin": true,
+            "hasAuthorization": false
+          },
+          {
+            "path": "/ruoyi/system/user/getInfo",
+            "method": "GET",
+            "sameOrigin": true,
+            "hasAuthorization": false
+          }
+        ],
+        "replies": [
+          200,
+          200,
+          200
+        ],
+        "steps": [
+          {
+            "mode": "captcha",
+            "count": 1,
+            "result": {
+              "mode": "captcha",
+              "status": 200,
+              "code": 200,
+              "captchaEnabled": true,
+              "hasUuid": true,
+              "imageLength": 4932
+            }
+          },
+          {
+            "mode": "missing",
+            "count": 0,
+            "result": {
+              "mode": "missing",
+              "name": "ApiAuthError",
+              "kind": "auth",
+              "errorCode": "AUTH_CREDENTIAL_MISSING",
+              "message": "ApiAuthError: AUTH_CREDENTIAL_MISSING",
+              "requestId": "req-5b3fa9fa-0fed-4ef9-acdc-c941f161b201",
+              "operation": "getCurrentUser",
+              "method": "GET",
+              "path": "/system/user/getInfo"
+            }
+          },
+          {
+            "mode": "raw",
+            "count": 1,
+            "result": {
+              "mode": "raw",
+              "status": 200,
+              "code": 401,
+              "message": "登录状态异常，请重新登录"
+            }
+          },
+          {
+            "mode": "policy",
+            "count": 1,
+            "result": {
+              "mode": "policy",
+              "name": "ApiAuthError",
+              "kind": "auth",
+              "errorCode": "AUTH_REJECTED",
+              "message": "ApiAuthError: AUTH_REJECTED",
+              "status": 200,
+              "requestId": "req-2fd85b8e-bfe9-45bb-a4f5-be7186a7d799",
+              "operation": "getCurrentUser",
+              "method": "GET",
+              "path": "/system/user/getInfo",
+              "code": 401
+            }
+          }
+        ],
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "productionIndexSha256": "f43763f8282e3dee241021f07d502d439be4d2b3996b460d000c7b88073a47f6",
+      "hosting": "Quasar dev proxy; production separately built",
+      "localLogs": {
+        "antd-prepare.log": "cf213a8c1b2a37437aad2b9ac71ff7d0d87d246b402920fa015dbeab48ce3ea4",
+        "antd-type.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "antd-api-type.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "antd-build.log": "a5a1739e43c9b74559f59fc978505f103e85ca590a21e5f2c18dda9d6d3bdf51",
+        "antd-first-dev.log": "40658ca13ed852846fbb87c4a6ee5058d28ad18b00cf77cfe7eeead789e29c61",
+        "antd-first-measure.log": "20b39bcae0d420b46dbb5eddb49adbefc37a9668cb7de7f8fd5ec9f8e8e4d9cd"
+      }
+    }
+  },
+  "verifiedAuthenticated": false
+}
