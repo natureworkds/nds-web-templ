@@ -1,0 +1,265 @@
+{
+  "revision": "1.0",
+  "date": "2026-11-25",
+  "candidate": "3.0.0-alpha.11",
+  "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+  "verifiedClientModules": 69,
+  "hostCommit": "1c58ab12855c7d1ce5b8ac0832746eb7cefee48b",
+  "node": "22.22.2",
+  "upstream": "http://127.0.0.1:8080/",
+  "server": "Apache/2.4.67",
+  "apacheConfig": "ServerRoot \"<RUN>\"\nServerName 127.0.0.1\nPidFile \"<RUN>/apache.pid\"\nErrorLog \"<RUN>/error.log\"\nLoadModule mpm_event_module /usr/libexec/apache2/mod_mpm_event.so\nLoadModule unixd_module /usr/libexec/apache2/mod_unixd.so\nLoadModule authz_core_module /usr/libexec/apache2/mod_authz_core.so\nLoadModule authz_host_module /usr/libexec/apache2/mod_authz_host.so\nLoadModule dir_module /usr/libexec/apache2/mod_dir.so\nLoadModule mime_module /usr/libexec/apache2/mod_mime.so\nLoadModule log_config_module /usr/libexec/apache2/mod_log_config.so\nLoadModule proxy_module /usr/libexec/apache2/mod_proxy.so\nLoadModule proxy_http_module /usr/libexec/apache2/mod_proxy_http.so\nTypesConfig /etc/apache2/mime.types\nProxyRequests Off\nLogFormat \"%m %U %>s %R %{proxy-status}n\" audit\nListen 127.0.0.1:9542\n<VirtualHost 127.0.0.1:9542>\n  DocumentRoot \"<RUN>/naive\"\n  <Directory \"<RUN>/naive\">\n    Require local\n    AllowOverride None\n    Options None\n    DirectoryIndex index.html\n    FallbackResource /index.html\n  </Directory>\n  ProxyPass /ruoyi/ http://127.0.0.1:8080/\n  ProxyPassReverse /ruoyi/ http://127.0.0.1:8080/\n  CustomLog \"<RUN>/naive-access.log\" audit\n</VirtualHost>\nListen 127.0.0.1:9543\n<VirtualHost 127.0.0.1:9543>\n  DocumentRoot \"<RUN>/antd\"\n  <Directory \"<RUN>/antd\">\n    Require local\n    AllowOverride None\n    Options None\n    DirectoryIndex index.html\n    FallbackResource /index.html\n  </Directory>\n  ProxyPass /ruoyi/ http://127.0.0.1:8080/\n  ProxyPassReverse /ruoyi/ http://127.0.0.1:8080/\n  CustomLog \"<RUN>/antd-access.log\" audit\n</VirtualHost>\n\nDefaultRuntimeDir \"<RUN>\"\nMutex file:<RUN> default\n",
+  "deploymentConfig": "window.__NDS_CFG__ = {\n  requestDemo: true,\n  origins: [\n    { tag: 'api', baseURL: window.location.origin + '/api/' },\n    { tag: 'ruoyi', baseURL: window.location.origin + '/ruoyi/' }\n  ]\n};\n",
+  "accessFields": [
+    "method",
+    "publicPath",
+    "downstreamHttpStatus",
+    "handler",
+    "upstreamHttpStatus"
+  ],
+  "uis": {
+    "naive": {
+      "scripts": [
+        "/assets/index-bF1GXqSd.js"
+      ],
+      "ui": "naive",
+      "hasToken": false,
+      "requests": [
+        {
+          "path": "/ruoyi/auth/code",
+          "method": "GET",
+          "sameOrigin": true,
+          "hasAuthorization": false
+        },
+        {
+          "path": "/ruoyi/system/user/getInfo",
+          "method": "GET",
+          "sameOrigin": true,
+          "hasAuthorization": false
+        },
+        {
+          "path": "/ruoyi/system/user/getInfo",
+          "method": "GET",
+          "sameOrigin": true,
+          "hasAuthorization": false
+        }
+      ],
+      "replies": [
+        200,
+        200,
+        200
+      ],
+      "steps": [
+        {
+          "mode": "captcha",
+          "count": 1,
+          "result": {
+            "mode": "captcha",
+            "status": 200,
+            "code": 200,
+            "captchaEnabled": true,
+            "hasUuid": true,
+            "imageLength": 4400
+          }
+        },
+        {
+          "mode": "missing",
+          "count": 0,
+          "result": {
+            "mode": "missing",
+            "name": "ApiAuthError",
+            "kind": "auth",
+            "errorCode": "AUTH_CREDENTIAL_MISSING",
+            "message": "ApiAuthError: AUTH_CREDENTIAL_MISSING",
+            "requestId": "req-a7b71115-900a-472c-bf7d-a5ff24a339c9",
+            "operation": "getCurrentUser",
+            "method": "GET",
+            "path": "/system/user/getInfo"
+          }
+        },
+        {
+          "mode": "raw",
+          "count": 1,
+          "result": {
+            "mode": "raw",
+            "status": 200,
+            "code": 401,
+            "message": "登录状态异常，请重新登录"
+          }
+        },
+        {
+          "mode": "policy",
+          "count": 1,
+          "result": {
+            "mode": "policy",
+            "name": "ApiAuthError",
+            "kind": "auth",
+            "errorCode": "AUTH_REJECTED",
+            "message": "ApiAuthError: AUTH_REJECTED",
+            "status": 200,
+            "requestId": "req-387f20cc-563b-411d-9dd5-381b46354340",
+            "operation": "getCurrentUser",
+            "method": "GET",
+            "path": "/system/user/getInfo",
+            "code": 401
+          }
+        }
+      ],
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "baseUrl": "http://127.0.0.1:9542",
+      "apacheRequests": [
+        [
+          "GET",
+          "/ruoyi/auth/code",
+          "200",
+          "proxy-server",
+          "200"
+        ],
+        [
+          "GET",
+          "/ruoyi/system/user/getInfo",
+          "200",
+          "proxy-server",
+          "200"
+        ],
+        [
+          "GET",
+          "/ruoyi/system/user/getInfo",
+          "200",
+          "proxy-server",
+          "200"
+        ]
+      ],
+      "staticHashes": {
+        "/home": "9e3c92963bed9ceaf6e08ef2a08f0eb450ed279316a99d8f6f41fec7ec76d1ff",
+        "/config.js": "7f02854076aa6b4c1c95f0bbcbda00da871a47f321424ab899ea209c823ea96a",
+        "/assets/index-bF1GXqSd.js": "2d95e3d6aba944c9701ed42c7959d2fa6a6164c0dde99d47fbef02ec043daf4d"
+      },
+      "productionBuildLogSha256": "7e3bd8562c662322a6c3aba32b12a9c3cccb8c291f5f7cc45dcdb0dc411a8f6f"
+    },
+    "antd": {
+      "scripts": [
+        "/assets/index-Bk-4dPeJ.js"
+      ],
+      "ui": "antd",
+      "hasToken": false,
+      "requests": [
+        {
+          "path": "/ruoyi/auth/code",
+          "method": "GET",
+          "sameOrigin": true,
+          "hasAuthorization": false
+        },
+        {
+          "path": "/ruoyi/system/user/getInfo",
+          "method": "GET",
+          "sameOrigin": true,
+          "hasAuthorization": false
+        },
+        {
+          "path": "/ruoyi/system/user/getInfo",
+          "method": "GET",
+          "sameOrigin": true,
+          "hasAuthorization": false
+        }
+      ],
+      "replies": [
+        200,
+        200,
+        200
+      ],
+      "steps": [
+        {
+          "mode": "captcha",
+          "count": 1,
+          "result": {
+            "mode": "captcha",
+            "status": 200,
+            "code": 200,
+            "captchaEnabled": true,
+            "hasUuid": true,
+            "imageLength": 4552
+          }
+        },
+        {
+          "mode": "missing",
+          "count": 0,
+          "result": {
+            "mode": "missing",
+            "name": "ApiAuthError",
+            "kind": "auth",
+            "errorCode": "AUTH_CREDENTIAL_MISSING",
+            "message": "ApiAuthError: AUTH_CREDENTIAL_MISSING",
+            "requestId": "req-65b1627f-15c9-40f3-ae86-f5018749065a",
+            "operation": "getCurrentUser",
+            "method": "GET",
+            "path": "/system/user/getInfo"
+          }
+        },
+        {
+          "mode": "raw",
+          "count": 1,
+          "result": {
+            "mode": "raw",
+            "status": 200,
+            "code": 401,
+            "message": "登录状态异常，请重新登录"
+          }
+        },
+        {
+          "mode": "policy",
+          "count": 1,
+          "result": {
+            "mode": "policy",
+            "name": "ApiAuthError",
+            "kind": "auth",
+            "errorCode": "AUTH_REJECTED",
+            "message": "ApiAuthError: AUTH_REJECTED",
+            "status": 200,
+            "requestId": "req-8bc63745-e130-4b7f-9811-62549bcfb54b",
+            "operation": "getCurrentUser",
+            "method": "GET",
+            "path": "/system/user/getInfo",
+            "code": 401
+          }
+        }
+      ],
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "baseUrl": "http://127.0.0.1:9543",
+      "apacheRequests": [
+        [
+          "GET",
+          "/ruoyi/auth/code",
+          "200",
+          "proxy-server",
+          "200"
+        ],
+        [
+          "GET",
+          "/ruoyi/system/user/getInfo",
+          "200",
+          "proxy-server",
+          "200"
+        ],
+        [
+          "GET",
+          "/ruoyi/system/user/getInfo",
+          "200",
+          "proxy-server",
+          "200"
+        ]
+      ],
+      "staticHashes": {
+        "/home": "849a39afde32d42d33a3e9d0f5de0ff70a64f72811b176be980e55895797256e",
+        "/config.js": "7f02854076aa6b4c1c95f0bbcbda00da871a47f321424ab899ea209c823ea96a",
+        "/assets/index-Bk-4dPeJ.js": "3f0ae60bfc2b5762cb3883f476daca4ae20f8fd3774b9ff7faba1ccd0582670c"
+      },
+      "productionBuildLogSha256": "b85b5d765f6034edba5dc2c78c8d442f86a799fabc9e84a64b4b1f42dd2a45fb"
+    }
+  },
+  "firstStartFailure": {
+    "code": "AH00023 / AH02478",
+    "detail": "Default proxy mutex directory unavailable; set DefaultRuntimeDir and Mutex in the isolated run directory."
+  },
+  "verifiedAuthenticated": false
+}
