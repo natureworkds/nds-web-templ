@@ -1,6 +1,6 @@
 import path from 'node:path';
 export function parseOptions(args) {
-  const result = { ui: 'naive', base: '/', aeVersion: '3.0.0-alpha.11', install: true, git: true };
+  const result = { ui: 'naive', base: '/', aeVersion: '3.0.0-alpha.12', install: true, git: true };
   const keys = new Map([
     ['name', 'name'],
     ['product', 'product'],
@@ -67,7 +67,7 @@ export const help = `Create an NDS application from create-quasar 5.0.32 + a ver
 Usage: pnpm exec node tools/create/index.mjs <directory> [options]
   --name <npm-name> --product <title> --description <text> --author <text>
   --ui naive|antd --base /path/ --repository <https-url> --proxy-target <http-url>
-  --ae-version <exact-version>  Published registry version (default: 3.0.0-alpha.11; unpublished, use --ae-tarball; verified before writing)
+  --ae-version <exact-version>  Published registry version (default: 3.0.0-alpha.12; unpublished, use --ae-tarball; verified before writing)
   --ae-tarball <file.tgz>      Explicit internal test mode; copied inside the output directory
   --no-install --no-git
 Nonempty targets are rejected. No push, global config changes or authentication are performed.`;
