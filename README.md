@@ -1,5 +1,7 @@
 # NDS Web Template
 
+2026-11-27：同一alpha.12在五版浏览器双UI联合压力通过，共360HTTP/250WS。32MiB、共享计量与显式组件卸载归零已核对；完整平台仍待验。[本机RL30](docs/verification/request-api-alpha12-rl30-20261127.md)。
+
 当前候选为 `3.0.0-alpha.12`。双UI完成同包安装、基线生成、类型/生产构建与Chrome调用，六份基线保持不变。[alpha.12同包验证](docs/verification/request-api-alpha12-20261126.md)。以下alpha.11记录保留历史时点。[alpha.11 同包验证](docs/verification/request-api-alpha11-20261124.md)。
 
 2026-11-18：[alpha.10宿主接续](docs/verification/request-api-alpha10-20261118.md)：同alpha.10 templ双UI类型/生产/各8项及各4HTTP、6生成器通过，6基线/9API不变；独立JS/TS生命周期16GET/各21文件保护，templ依赖迟到响应10快照/7类型负例通过；完整平台/资源未验。
@@ -12,6 +14,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.8 | 2026-11-27 | 同包五版双UI RL30本机达标，完整平台/原iframe反例/有效token边界保留。 |
 | v1.7 | 2026-11-26 | 当前候选升级到冻结alpha.12；双UI安装/生成/类型/生产/浏览器通过，关联SSR证据并保留CLI及平台限制。 |
 | v1.6 | 2026-11-24 | 更新 alpha.11 安装、宿主接入和验证入口。 |
 | v1.5 | 2026-11-18 | 同alpha.10 templ双UI类型/生产/各8项及各4HTTP、6生成器通过，6基线/9API不变；独立JS/TS生命周期16GET/各21文件保护，templ依赖迟到响应10快照/7类型负例通过；完整平台/资源未验。 |
