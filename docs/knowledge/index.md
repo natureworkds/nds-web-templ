@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-11-27：alpha.12独立探针长期窗口达标，静态/source性能预算通过；lazy体积未达继续延期。[范围与数据](../verification/request-api-alpha12-performance-20261127.md)。完整平台、自然GC/RSS和有效token仍未验。
+
 2026-11-27：同一alpha.12在五版浏览器双UI联合压力通过，共360HTTP/250WS。32MiB、共享计量与显式组件卸载归零已核对；完整平台仍待验。[本机RL30](../verification/request-api-alpha12-rl30-20261127.md)。
 
 当前候选为 `3.0.0-alpha.12`。双UI完成同包安装、基线生成、类型/生产构建与Chrome调用，六份基线保持不变。[alpha.12同包验证](../verification/request-api-alpha12-20261126.md)。以下alpha.11记录保留历史时点。[alpha.11 同包验证](../verification/request-api-alpha11-20261124.md)。
@@ -22,6 +24,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.9 | 2026-11-27 | 关联同包长期与生产入口结果，lazy体积失败保留，宿主业务源码不变。 |
 | v1.8 | 2026-11-27 | 同包五版双UI RL30本机达标，完整平台/原iframe反例/有效token边界保留。 |
 | v1.7 | 2026-11-26 | 当前候选升级到冻结alpha.12；双UI安装/生成/类型/生产/浏览器通过，关联SSR证据并保留CLI及平台限制。 |
 | v1.6 | 2026-11-24 | 更新 alpha.11 安装、宿主接入和验证入口。 |

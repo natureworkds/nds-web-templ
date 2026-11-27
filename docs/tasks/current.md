@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · alpha.12 长期与入口（2026-11-27）
+
+同包借用安装依赖的独立探针中，两组长期四窗口达标；静态/source预算通过，lazy首屏节省差81B、full首载超3049B而延期。[复验说明](../verification/request-api-alpha12-performance-20261127.md)。本轮不改templ业务代码，完整平台/自然GC/真实鉴权仍未验，Windows最后。
+
 ## DEV-16 · alpha.12 RL30（2026-11-27）
 
 五版双UI联合压力10组360HTTP/250WS通过，32MiB、共享64B/16B与显式卸载归零成立。[本机证据](../verification/request-api-alpha12-rl30-20261127.md)。完整平台仍待验；有效token未验证，Safari iframe原反例保留，Windows最后。
