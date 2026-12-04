@@ -344,12 +344,16 @@
       "id": "MEM-0023",
       "fingerprint": "generator:request-guide:template-history-and-version-leak",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-09",
           "evidence": "真实overlay回归4/5：请求指南带未复制的alpha7/真实RuoYi验收链接，旧硬编码alpha6路径变换也失效。改为按options独立生成本工程指南，版本/内部归档指向本工程身份，不继承模板SHA/验收；6/6含真实导出治理通过。见verification/request-api-alpha7-20261109.md及generator-tests-before日志。"
+        },
+        {
+          "date": "2026-12-04",
+          "evidence": "第二次同根因：目录指南会复制到新宿主，本轮添加模板专有验收链接造成真实overlay治理5/6（断链）；移除链接与固定候选身份后6/6。原generator-doc-failed.log与pass日志分存，不修改SDK或放宽治理。见verification/request-api-alpha13-20261204.md。"
         }
       ]
     },

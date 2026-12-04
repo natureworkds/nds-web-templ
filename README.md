@@ -4,7 +4,7 @@
 
 2026-11-27：同一alpha.12在五版浏览器双UI联合压力通过，共360HTTP/250WS。32MiB、共享计量与显式组件卸载归零已核对；完整平台仍待验。[本机RL30](docs/verification/request-api-alpha12-rl30-20261127.md)。
 
-当前候选为 `3.0.0-alpha.12`。双UI完成同包安装、基线生成、类型/生产构建与Chrome调用，六份基线保持不变。[alpha.12同包验证](docs/verification/request-api-alpha12-20261126.md)。以下alpha.11记录保留历史时点。[alpha.11 同包验证](docs/verification/request-api-alpha11-20261124.md)。
+当前候选为 `3.0.0-alpha.13`。同包双UI安装、两源生成、各自类型检查、生产构建和Chrome调用通过；六份基线和九份生成TS不变。[alpha.13同包验证](docs/verification/request-api-alpha13-20261204.md)。alpha.12及以下记录保留各自历史范围，Windows原生与新候选完整平台/资源仍未验证。
 
 2026-11-18：[alpha.10宿主接续](docs/verification/request-api-alpha10-20261118.md)：同alpha.10 templ双UI类型/生产/各8项及各4HTTP、6生成器通过，6基线/9API不变；独立JS/TS生命周期16GET/各21文件保护，templ依赖迟到响应10快照/7类型负例通过；完整平台/资源未验。
 
@@ -16,6 +16,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.10 | 2026-12-04 | 升级冻结alpha.13；同包安装/两源生成/双UI类型生产浏览器通过，关联SSR；原失败、CLI partial和Windows未验保留。 |
 | v1.9 | 2026-11-27 | 关联同包长期与生产入口结果，lazy体积失败保留，宿主业务源码不变。 |
 | v1.8 | 2026-11-27 | 同包五版双UI RL30本机达标，完整平台/原iframe反例/有效token边界保留。 |
 | v1.7 | 2026-11-26 | 当前候选升级到冻结alpha.12；双UI安装/生成/类型/生产/浏览器通过，关联SSR证据并保留CLI及平台限制。 |
@@ -31,13 +32,13 @@
 
 RuoYi在2026-11-07曾恢复并完成[真实接口补验](docs/verification/ruoyi-live-20261107.md)；2026-11-09复核连接失败。本轮继续按已采用基线离线生成，不把历史成功外推为当前可达或登录态成功。
 
-当前feat/nds-api-rebuild使用vendor中的同一AE 3.0.0-alpha.11归档，源码起点为dev@56442df；新手接入见[请求AE使用说明](docs/development/request-api-v3.md)，新包结果见[alpha.11双UI验证](docs/verification/request-api-alpha11-20261124.md)。下面较早的Windows/Linux/旧候选结论不代替新包验收。
+当前feat/nds-api-rebuild使用vendor中的同一AE 3.0.0-alpha.13归档，源码起点为dev@56442df；新手接入见[请求AE使用说明](docs/development/request-api-v3.md)，新包结果见[alpha.13双UI验证](docs/verification/request-api-alpha13-20261204.md)。下面较早的Windows/Linux/旧候选结论不代替新包验收。
 
 实际结果与未完成事项见 [执行记录](docs/verification/progress.md)，智能体先读 [AGENTS.md](AGENTS.md)。
 
 阶段范围、已完成内容与剩余交付门禁见 [V1 / V2 范围与实施状态](docs/development/v1-v2-scope-and-status.md)；V1 核心实现及主要本地验收已完成，完整交付/公开发行与 V2 实施仍待推进。
 
-换机继续工作先看 [Mac 接续实施与验收清单](docs/tasks/mac-handoff.md)：包含成果提交/迁移、仓库外候选包恢复、Mac 命令、待办和真实 CI/发行前提。该清单为旧2.0候选的换机记录；当前重构分支已保存alpha.11同归档和SHA，旧候选与换机记录按各自历史范围使用。
+换机继续工作先看 [Mac 接续实施与验收清单](docs/tasks/mac-handoff.md)：包含成果提交/迁移、仓库外候选包恢复、Mac 命令、待办和真实 CI/发行前提。该清单为旧2.0候选的换机记录；当前重构分支已保存alpha.13同归档和SHA，旧候选与换机记录按各自历史范围使用。
 
 第一次接触工程，先看 [新手架构图解](docs/architecture/README.md)：四张交互图串起整体职责、启动顺序、插件接入与 HTTP 内部调用，并提供按需求找源码的导航。
 
@@ -75,7 +76,7 @@ pnpm check:governance
 
 ## 配置与发布状态
 
-.env 仅承载资源 base、路由模式、标题和可选开发代理。public/config.js 承载部署 API 配置；校验失败显示独立错误界面并阻断请求初始化。已接入独立请求 AE，由src/nds-request.config.ts配合AE客户端boot自动初始化，业务静态调用src/api，不发默认业务/认证请求。当前使用alpha.11内部tarball，SDK已具备SSE/WS；templ完整长连接/投影矩阵仍待验证，正式公开须另验供给和完整范围。生产 history 路由托管须配置 index.html fallback；hashed 资源与配置文件缓存策略分别验收。
+.env 仅承载资源 base、路由模式、标题和可选开发代理。public/config.js 承载部署 API 配置；校验失败显示独立错误界面并阻断请求初始化。已接入独立请求 AE，由src/nds-request.config.ts配合AE客户端boot自动初始化，业务静态调用src/api，不发默认业务/认证请求。当前使用alpha.13内部tarball，SDK已具备SSE/WS；templ完整长连接/投影矩阵仍待验证，正式公开须另验供给和完整范围。生产 history 路由托管须配置 index.html fallback；hashed 资源与配置文件缓存策略分别验收。
 
 目标仓库为 natureworkds/nds-web-templ；2026-10-20 已上传 main/dev 并核对远端 SHA。该历史 dev 基线使用 --branch dev；当前本地重构工作在 feat/nds-api-rebuild，按实际远端分支选择，不将历史指令冒充新分支交付。公开节奏仍为先请求 AE、后稳定宿主；Git 上传不代表公开内容/用户/发行门禁完成。
 

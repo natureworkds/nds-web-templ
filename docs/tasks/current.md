@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-15/17 · alpha.13 同包宿主（2026-12-04）
+
+当前候选为 `3.0.0-alpha.13`。同包双UI安装、两源生成、各自类型检查、生产构建和Chrome调用通过；六份基线和九份生成TS不变。[alpha.13同包验证](../verification/request-api-alpha13-20261204.md)。alpha.12及以下记录保留各自历史范围，Windows原生与新候选完整平台/资源仍未验证。 实际根目录冻结安装/两源generate/类型通过；生产和Chrome在受控源码副本验证后提升四个集成文件及vendor同包，六基线九TS不变。SSR同包Chrome/Safari开发生产24HTTP/4WS；CLI Vue pending/ruoyi partial独立保留。DEV-15/17继续开发中，Windows最后。
+
 ## DEV-16 · alpha.12 长期与入口（2026-11-27）
 
 同包借用安装依赖的独立探针中，两组长期四窗口达标；静态/source预算通过，lazy首屏节省差81B、full首载超3049B而延期。[复验说明](../verification/request-api-alpha12-performance-20261127.md)。本轮不改templ业务代码，完整平台/自然GC/真实鉴权仍未验，Windows最后。

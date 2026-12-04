@@ -2,167 +2,63 @@
   "files": {
     "src/api/bind.ts": {
       "kind": "binding",
-      "profileId": "3e39f85bbc30e61dd279065dc1ff2024434b4e338eb362cdbf1059dc4d60a802",
+      "profileId": "24810106a85c4501a28dd6ae1584023d46c049163d655dedcabdd0c713945b37",
       "sha256": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
       "sourceIds": ["demo", "ruoyi"]
     },
     "src/api/demo/demo.ts": {
       "kind": "orval-client",
-      "profileId": "9b789a98b5b6624b784652c10a48637583a30ed5627552bd30d5e7d8cc4f2ff7",
+      "profileId": "a597d05fd112eba426d77c58ed784b0847c3f823c3e17bb578232af4adc9af6e",
       "sha256": "c26a9c7850449ab23c55d0240bd9c85faf3db511e4521a37ea268cf7f721f999",
       "sourceIds": ["demo"]
     },
     "src/api/demo/index.ts": {
       "kind": "source-entry",
-      "profileId": "ebbc949ddca65c470c819c3c02a7ef80a3d6b2cc60c40adc17d184dae50bb7b4",
+      "profileId": "97a3a547e847f1bbe0832e5970b111c97d51fb390305df24764360ba42602c7e",
       "sha256": "04211ef1dc826f0e153f5fb7cae49a9ca7912d432de915e3fa7f28cf291d077f",
       "sourceIds": ["demo"]
     },
     "src/api/demo/mutator.ts": {
       "kind": "mutator",
-      "profileId": "54c43d127230a2f4e0db45206d6a0f62583ced01870097d7fe16b471ac4a388c",
+      "profileId": "1cf0a092e628d4264a60c8021fd05fa1557c05b976f3153db5aa60cf1b5d221a",
       "sha256": "57a45a4571225b38cf0d0a7c80a729e71eed03633cbd66f9b0c4e7c267147559",
       "sourceIds": ["demo"]
     },
     "src/api/factory.ts": {
       "kind": "factory",
-      "profileId": "e32a579ea65b119d260f95178bd739084a4d1c6643d870ff50dc5f855fa12719",
+      "profileId": "6f976a9dee336669801094ae2b60cc09b0a2470d171b156f7518a166355c80d9",
       "sha256": "66f15f579393d13affc3f890b564e3258c3c47d08c72a0fe6156509eef5dde80",
       "sourceIds": ["demo", "ruoyi"]
     },
     "src/api/index.ts": {
       "kind": "root-entry",
-      "profileId": "72234d387af74e057572c2770b97d8cbadffd660d33bdd6f5561e84504438d4e",
+      "profileId": "4dbcc48900921ca85c558d3643ae043b2db076967e2292a626ae2d282b4d4eec",
       "sha256": "95d8b9a70c68df56b31ba774195217ddcc9ee2a2d7bbf9585c0cffba2a2c740f",
       "sourceIds": ["demo", "ruoyi"]
     },
     "src/api/ruoyi/index.ts": {
       "kind": "source-entry",
-      "profileId": "de317b556af1a48c8b5058d96eed1b6c80539a1e9452067ca67408fb97a7fb10",
+      "profileId": "84489858d489fa9a40e59989c3ef4b4f6b886fef67a911ba768ef1d8a0d7c8fb",
       "sha256": "3ba8aead8efe1777af7a5e48672b6c793ac3352cf3717baf127b530509bf36a6",
       "sourceIds": ["ruoyi"]
     },
     "src/api/ruoyi/mutator.ts": {
       "kind": "mutator",
-      "profileId": "3de7f11205d81ba763dfd36f5a2f68b8c7dcb576edb0fd2c0293db6e1b839468",
+      "profileId": "f2cb687c4377db6188740674404bc7dff552af4550a75e932da0c49c41ee7aa4",
       "sha256": "51c30c8b203f3cb6d0de0684fe9c76dcd793b482cd1f8dba3d5321d535342f57",
       "sourceIds": ["ruoyi"]
     },
     "src/api/ruoyi/ruoyi.ts": {
       "kind": "orval-client",
-      "profileId": "e5325cf02539e17774abdee88014750bb5ebdb2882735c55100e7090ca224e18",
+      "profileId": "1bbe08fba91542b0307036ebeaa77bcec0787cd6cbb2c49ff521e3146ec6c9ec",
       "sha256": "23f19a2f954d8b77352beee5f61d5c4bc602e6e34c3ac35a9271162615b1d895",
       "sourceIds": ["ruoyi"]
     }
   },
-  "manifestProfileId": "6fc9c403b77b0a8915fc4edb6f6f49d50c4ce0ee8f88139c163506993ae63d85",
+  "manifestProfileId": "2c675759df1b907c4f9b61b9417a083fb8bf6575786073b23447a80244c0aefb",
   "manifestVersion": 1,
   "profiles": {
-    "3de7f11205d81ba763dfd36f5a2f68b8c7dcb576edb0fd2c0293db6e1b839468": {
-      "formatter": {
-        "configSha256": "0037620f6ba938f6342c4c134b4868f7bb45dc36c39b821d079355163f23babd",
-        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
-        "name": "oxfmt",
-        "provider": "host",
-        "version": "0.49.0"
-      },
-      "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
-      "orvalVersion": "8.46.0",
-      "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
-      "toolVersion": "3.0.0-alpha.12"
-    },
-    "3e39f85bbc30e61dd279065dc1ff2024434b4e338eb362cdbf1059dc4d60a802": {
-      "formatter": {
-        "configSha256": "5c3fbb1ef466894fb8444a7064036721ae623a49b11710822c0edcf853186265",
-        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
-        "name": "oxfmt",
-        "provider": "host",
-        "version": "0.49.0"
-      },
-      "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
-      "orvalVersion": "8.46.0",
-      "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
-      "toolVersion": "3.0.0-alpha.12"
-    },
-    "54c43d127230a2f4e0db45206d6a0f62583ced01870097d7fe16b471ac4a388c": {
-      "formatter": {
-        "configSha256": "a89aea5653c791d8399e8055f4cdc720dad046439e439398bb505658fb9454cf",
-        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
-        "name": "oxfmt",
-        "provider": "host",
-        "version": "0.49.0"
-      },
-      "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
-      "orvalVersion": "8.46.0",
-      "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
-      "toolVersion": "3.0.0-alpha.12"
-    },
-    "6fc9c403b77b0a8915fc4edb6f6f49d50c4ce0ee8f88139c163506993ae63d85": {
-      "formatter": {
-        "configSha256": "8c1553cb7c9b83792a35e2705421ed3448f08c5a1fc849d602392a5fe437a251",
-        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
-        "name": "oxfmt",
-        "provider": "host",
-        "version": "0.49.0"
-      },
-      "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
-      "orvalVersion": "8.46.0",
-      "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
-      "toolVersion": "3.0.0-alpha.12"
-    },
-    "72234d387af74e057572c2770b97d8cbadffd660d33bdd6f5561e84504438d4e": {
-      "formatter": {
-        "configSha256": "ca9bd6d07a1cb9416082d0b94f09f990e92375875ac9d7e97e7e8670119d996a",
-        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
-        "name": "oxfmt",
-        "provider": "host",
-        "version": "0.49.0"
-      },
-      "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
-      "orvalVersion": "8.46.0",
-      "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
-      "toolVersion": "3.0.0-alpha.12"
-    },
-    "9b789a98b5b6624b784652c10a48637583a30ed5627552bd30d5e7d8cc4f2ff7": {
-      "formatter": {
-        "configSha256": "32cd0e82b24a777bb6892368649801079a84e0913ce17e9f5a74b2018db043d6",
-        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
-        "name": "oxfmt",
-        "provider": "host",
-        "version": "0.49.0"
-      },
-      "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
-      "orvalVersion": "8.46.0",
-      "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
-      "toolVersion": "3.0.0-alpha.12"
-    },
-    "de317b556af1a48c8b5058d96eed1b6c80539a1e9452067ca67408fb97a7fb10": {
-      "formatter": {
-        "configSha256": "9d64258202818843f80e95290f9ce639e103781a5394d1384acd4558a182a2d5",
-        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
-        "name": "oxfmt",
-        "provider": "host",
-        "version": "0.49.0"
-      },
-      "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
-      "orvalVersion": "8.46.0",
-      "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
-      "toolVersion": "3.0.0-alpha.12"
-    },
-    "e32a579ea65b119d260f95178bd739084a4d1c6643d870ff50dc5f855fa12719": {
-      "formatter": {
-        "configSha256": "41002547513790d6d4a0a6cce5201bee9f4d0ee9d37c7585f193bf9aa3a74f11",
-        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
-        "name": "oxfmt",
-        "provider": "host",
-        "version": "0.49.0"
-      },
-      "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
-      "orvalVersion": "8.46.0",
-      "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
-      "toolVersion": "3.0.0-alpha.12"
-    },
-    "e5325cf02539e17774abdee88014750bb5ebdb2882735c55100e7090ca224e18": {
+    "1bbe08fba91542b0307036ebeaa77bcec0787cd6cbb2c49ff521e3146ec6c9ec": {
       "formatter": {
         "configSha256": "b59f7f9f5b06f7d16c792ff185bd00908ba73a31f83a636f194feecfac558ed7",
         "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
@@ -173,9 +69,87 @@
       "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
       "orvalVersion": "8.46.0",
       "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
-      "toolVersion": "3.0.0-alpha.12"
+      "toolVersion": "3.0.0-alpha.13"
     },
-    "ebbc949ddca65c470c819c3c02a7ef80a3d6b2cc60c40adc17d184dae50bb7b4": {
+    "1cf0a092e628d4264a60c8021fd05fa1557c05b976f3153db5aa60cf1b5d221a": {
+      "formatter": {
+        "configSha256": "a89aea5653c791d8399e8055f4cdc720dad046439e439398bb505658fb9454cf",
+        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
+        "name": "oxfmt",
+        "provider": "host",
+        "version": "0.49.0"
+      },
+      "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
+      "orvalVersion": "8.46.0",
+      "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
+      "toolVersion": "3.0.0-alpha.13"
+    },
+    "24810106a85c4501a28dd6ae1584023d46c049163d655dedcabdd0c713945b37": {
+      "formatter": {
+        "configSha256": "5c3fbb1ef466894fb8444a7064036721ae623a49b11710822c0edcf853186265",
+        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
+        "name": "oxfmt",
+        "provider": "host",
+        "version": "0.49.0"
+      },
+      "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
+      "orvalVersion": "8.46.0",
+      "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
+      "toolVersion": "3.0.0-alpha.13"
+    },
+    "2c675759df1b907c4f9b61b9417a083fb8bf6575786073b23447a80244c0aefb": {
+      "formatter": {
+        "configSha256": "8c1553cb7c9b83792a35e2705421ed3448f08c5a1fc849d602392a5fe437a251",
+        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
+        "name": "oxfmt",
+        "provider": "host",
+        "version": "0.49.0"
+      },
+      "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
+      "orvalVersion": "8.46.0",
+      "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
+      "toolVersion": "3.0.0-alpha.13"
+    },
+    "4dbcc48900921ca85c558d3643ae043b2db076967e2292a626ae2d282b4d4eec": {
+      "formatter": {
+        "configSha256": "ca9bd6d07a1cb9416082d0b94f09f990e92375875ac9d7e97e7e8670119d996a",
+        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
+        "name": "oxfmt",
+        "provider": "host",
+        "version": "0.49.0"
+      },
+      "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
+      "orvalVersion": "8.46.0",
+      "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
+      "toolVersion": "3.0.0-alpha.13"
+    },
+    "6f976a9dee336669801094ae2b60cc09b0a2470d171b156f7518a166355c80d9": {
+      "formatter": {
+        "configSha256": "41002547513790d6d4a0a6cce5201bee9f4d0ee9d37c7585f193bf9aa3a74f11",
+        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
+        "name": "oxfmt",
+        "provider": "host",
+        "version": "0.49.0"
+      },
+      "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
+      "orvalVersion": "8.46.0",
+      "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
+      "toolVersion": "3.0.0-alpha.13"
+    },
+    "84489858d489fa9a40e59989c3ef4b4f6b886fef67a911ba768ef1d8a0d7c8fb": {
+      "formatter": {
+        "configSha256": "9d64258202818843f80e95290f9ce639e103781a5394d1384acd4558a182a2d5",
+        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
+        "name": "oxfmt",
+        "provider": "host",
+        "version": "0.49.0"
+      },
+      "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
+      "orvalVersion": "8.46.0",
+      "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
+      "toolVersion": "3.0.0-alpha.13"
+    },
+    "97a3a547e847f1bbe0832e5970b111c97d51fb390305df24764360ba42602c7e": {
       "formatter": {
         "configSha256": "117e8f399e498fbc13a4a93acf4dc8bf555b7802414a9933ac289b662c9c5536",
         "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
@@ -186,7 +160,33 @@
       "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
       "orvalVersion": "8.46.0",
       "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
-      "toolVersion": "3.0.0-alpha.12"
+      "toolVersion": "3.0.0-alpha.13"
+    },
+    "a597d05fd112eba426d77c58ed784b0847c3f823c3e17bb578232af4adc9af6e": {
+      "formatter": {
+        "configSha256": "32cd0e82b24a777bb6892368649801079a84e0913ce17e9f5a74b2018db043d6",
+        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
+        "name": "oxfmt",
+        "provider": "host",
+        "version": "0.49.0"
+      },
+      "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
+      "orvalVersion": "8.46.0",
+      "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
+      "toolVersion": "3.0.0-alpha.13"
+    },
+    "f2cb687c4377db6188740674404bc7dff552af4550a75e932da0c49c41ee7aa4": {
+      "formatter": {
+        "configSha256": "0037620f6ba938f6342c4c134b4868f7bb45dc36c39b821d079355163f23babd",
+        "dependenciesSha256": "246a071da0f1ef32f0fd144b340713f76fa0b2a3479b2cee6d45cf93dc554e76",
+        "name": "oxfmt",
+        "provider": "host",
+        "version": "0.49.0"
+      },
+      "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
+      "orvalVersion": "8.46.0",
+      "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
+      "toolVersion": "3.0.0-alpha.13"
     }
   },
   "sources": {

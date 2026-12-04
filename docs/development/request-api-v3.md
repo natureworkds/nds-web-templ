@@ -1,6 +1,6 @@
 # 在 templ 使用新请求 AE
 
-当前候选为 `3.0.0-alpha.12`。双UI完成同包安装、基线生成、类型/生产构建与Chrome调用，六份基线保持不变。[alpha.12同包验证](../verification/request-api-alpha12-20261126.md)。以下alpha.11记录保留历史时点。[alpha.11 同包验证](../verification/request-api-alpha11-20261124.md)。
+当前候选为 `3.0.0-alpha.13`。同包双UI安装、两源生成、各自类型检查、生产构建和Chrome调用通过；六份基线和九份生成TS不变。[alpha.13同包验证](../verification/request-api-alpha13-20261204.md)。alpha.12及以下记录保留各自历史范围，Windows原生与新候选完整平台/资源仍未验证。
 
 2026-11-18：[alpha.10宿主接续](../verification/request-api-alpha10-20261118.md)：同alpha.10 templ双UI类型/生产/各8项及各4HTTP、6生成器通过，6基线/9API不变；独立JS/TS生命周期16GET/各21文件保护，templ依赖迟到响应10快照/7类型负例通过；完整平台/资源未验。
 
@@ -8,12 +8,13 @@
 
 2026-11-15：[alpha.8同包复验](../verification/request-api-alpha8-20261115.md)：接入同alpha.8归档并保持alpha.7冻结；双UI类型/生产/UI各8项/页面各4次请求及templ依赖Chrome迟到响应通过，6份基线不变，完整平台/资源仍待验。
 
-本页面向第一次在宿主接接口的开发者。当前分支使用本轮已复验的`3.0.0-alpha.12`本地包；它没有发布npm，也不与旧2.0 SDK兼容。需要固定Node22.22.2/pnpm10.29.2，执行目录都是templ仓库根目录。
+本页面向第一次在宿主接接口的开发者。当前分支使用本轮已复验的`3.0.0-alpha.13`本地包；它没有发布npm，也不与旧2.0 SDK兼容。需要固定Node22.22.2/pnpm10.29.2，执行目录都是templ仓库根目录。
 
 ## 修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.8 | 2026-12-04 | 升级冻结alpha.13；同包安装/两源生成/双UI类型生产浏览器通过，关联SSR；原失败、CLI partial和Windows未验保留。 |
 | v1.7 | 2026-11-26 | 当前候选升级到冻结alpha.12；双UI安装/生成/类型/生产/浏览器通过，关联SSR证据并保留CLI及平台限制。 |
 | v1.6 | 2026-11-24 | 更新 alpha.11 安装、宿主接入和验证入口。 |
 | v1.5 | 2026-11-18 | 清理旧alpha.8摘要/来源误写，固定当前alpha.10身份； 同alpha.10 templ双UI类型/生产/各8项及各4HTTP、6生成器通过，6基线/9API不变；独立JS/TS生命周期16GET/各21文件保护，templ依赖迟到响应10快照/7类型负例通过；完整平台/资源未验。 |
@@ -23,7 +24,7 @@
 | v1.1 | 2026-11-07 | 增加真实RuoYi来源、origin fallback/可选业务码策略与诊断覆盖；说明已恢复8080、实际文档差异及局部source命令。 |
 | v1.0 | 2026-11-07 | DEV-15接入alpha.6同包、双配置/自动boot/静态API、可选协议样例与双UI本地验收方法，明确RuoYi和平台未验边界。 |
 
-本轮验证范围包括双 UI 生产构建、类型检查及浏览器页面的四种生成调用。[alpha.11 同包验证](../verification/request-api-alpha11-20261124.md)。独立宿主生命周期和迟到响应的历史测试见上方相应版本记录。
+本轮同alpha.13验证双UI生产构建、各自类型检查及页面四种生成调用。[alpha.13同包验证](../verification/request-api-alpha13-20261204.md)。独立宿主生命周期和迟到响应的历史测试见上方相应版本记录。
 
 ## 1. 先理解两份配置
 
@@ -49,13 +50,13 @@ Quasar boot顺序为runtime-config → app → AE客户端boot → uno。AE等�
 
 ## 2. 安装和生成
 
-归档保存在`vendor/nds-request-api-3.0.0-alpha.11.tgz`，内容摘要应是：
+归档保存在`vendor/nds-request-api-3.0.0-alpha.13.tgz`，内容摘要应是：
 
 ```text
-55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850
+5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea
 ```
 
-该文件复制自 AE 的 RL33 修复候选（提交 `1be13a1`）。在 templ 根目录执行以下命令。
+该文件复制自 AE 的 alpha.13 枚举值空间修复候选，本轮验收源码为 `431c59c`，按上面的 SHA256 识别同包。在 templ 根目录执行以下命令。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -143,6 +144,6 @@ pnpm build:antd
 
 ## 5. 验证范围
 
-本轮验证范围包括双 UI 生产构建、类型检查及浏览器页面的四种生成调用。[alpha.11 同包验证](../verification/request-api-alpha11-20261124.md)。独立宿主生命周期和迟到响应的历史测试见上方相应版本记录。
+本轮同alpha.13验证双UI生产构建、各自类型检查及页面四种生成调用。[alpha.13同包验证](../verification/request-api-alpha13-20261204.md)。独立宿主生命周期和迟到响应的历史测试见上方相应版本记录。
 
-当前alpha.11继承alpha.9的能力预检：缺少所需浏览器API时在凭据和发网前得到API_CAPABILITY_MISSING；只用HTTP不因缺少未用SSE/WS能力而初始化失败。不是最低浏览器版本已通过，参见本页最新验证记录。
+alpha.11历史能力预检：缺少所需浏览器API时在凭据和发网前得到API_CAPABILITY_MISSING；只用HTTP不因缺少未用SSE/WS能力而初始化失败。不是最低浏览器版本已通过，参见本页最新验证记录。
