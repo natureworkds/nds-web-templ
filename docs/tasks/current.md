@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · alpha.13 本机联合压力（2026-12-04）
+
+同alpha.13本机4版双UI资源压力通过（288HTTP/200WS）；Safari Ant原观测启动失败保留，RL30标未达标，诊断轮不覆盖。Windows及完整平台未验证，留到最后。 [alpha.13本机RL30](../verification/request-api-alpha13-rl30-20261204.md) 源码/包未改；24组独立矩阵与本机宿主压力分列。长期堆/入口预算仍需alpha.13重测，旧候选不继承，原失败保留。
+
 ## DEV-15/17 · alpha.13 同包宿主（2026-12-04）
 
 当前候选为 `3.0.0-alpha.13`。同包双UI安装、两源生成、各自类型检查、生产构建和Chrome调用通过；六份基线和九份生成TS不变。[alpha.13同包验证](../verification/request-api-alpha13-20261204.md)。alpha.12及以下记录保留各自历史范围，Windows原生与新候选完整平台/资源仍未验证。 实际根目录冻结安装/两源generate/类型通过；生产和Chrome在受控源码副本验证后提升四个集成文件及vendor同包，六基线九TS不变。SSR同包Chrome/Safari开发生产24HTTP/4WS；CLI Vue pending/ruoyi partial独立保留。DEV-15/17继续开发中，Windows最后。
