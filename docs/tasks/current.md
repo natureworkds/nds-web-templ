@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · Safari Ant 隔离复验（2026-12-04）
+
+e6181d7/01c0e1f9已推送；同alpha.13的Safari隔离11组/21次UI均通过（756HTTP/525WS），12次独立origin；修正夹具缺资源仍200的问题。原Safari根因未确认、反例保留，RL30整项仍未达标，Windows未验。 [Safari隔离复验](../verification/request-api-alpha13-safari-isolation-20261204.md) 本轮只改AE验收夹具和文档；宿主业务/依赖/基线未改，DEV-16/17/18保持开发中。
+
 ## DEV-16 · alpha.13 本机联合压力（2026-12-04）
 
 同alpha.13本机4版双UI资源压力通过（288HTTP/200WS）；Safari Ant原观测启动失败保留，RL30标未达标，诊断轮不覆盖。Windows及完整平台未验证，留到最后。 [alpha.13本机RL30](../verification/request-api-alpha13-rl30-20261204.md) 源码/包未改；24组独立矩阵与本机宿主压力分列。长期堆/入口预算仍需alpha.13重测，旧候选不继承，原失败保留。

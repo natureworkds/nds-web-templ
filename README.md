@@ -1,5 +1,7 @@
 # NDS Web Template
 
+e6181d7/01c0e1f9已推送；同alpha.13的Safari隔离11组/21次UI均通过（756HTTP/525WS），12次独立origin；修正夹具缺资源仍200的问题。原Safari根因未确认、反例保留，RL30整项仍未达标，Windows未验。 [Safari隔离复验](docs/verification/request-api-alpha13-safari-isolation-20261204.md)
+
 同alpha.13本机4版双UI资源压力通过（288HTTP/200WS）；Safari Ant原观测启动失败保留，RL30标未达标，诊断轮不覆盖。Windows及完整平台未验证，留到最后。 [alpha.13本机RL30](docs/verification/request-api-alpha13-rl30-20261204.md)
 
 2026-11-27：alpha.12独立探针长期窗口达标，静态/source性能预算通过；lazy体积未达继续延期。[范围与数据](docs/verification/request-api-alpha12-performance-20261127.md)。完整平台、自然GC/RSS和有效token仍未验。
@@ -18,6 +20,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.12 | 2026-12-04 | e6181d7/01c0e1f9已推送；同alpha.13的Safari隔离11组/21次UI均通过（756HTTP/525WS），12次独立origin；修正夹具缺资源仍200的问题。原Safari根因未确认、反例保留，RL30整项仍未达标，Windows未验。 |
 | v1.11 | 2026-12-04 | 同alpha.13本机4版双UI资源压力通过（288HTTP/200WS）；Safari Ant原观测启动失败保留，RL30标未达标，诊断轮不覆盖。Windows及完整平台未验证，留到最后。 |
 | v1.10 | 2026-12-04 | 升级冻结alpha.13；同包安装/两源生成/双UI类型生产浏览器通过，关联SSR；原失败、CLI partial和Windows未验保留。 |
 | v1.9 | 2026-11-27 | 关联同包长期与生产入口结果，lazy体积失败保留，宿主业务源码不变。 |

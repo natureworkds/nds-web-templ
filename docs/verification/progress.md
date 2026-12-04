@@ -1,5 +1,7 @@
 # 本地执行记录
 
+2026-12-04：e6181d7/01c0e1f9已推送；同alpha.13的Safari隔离11组/21次UI均通过（756HTTP/525WS），12次独立origin；修正夹具缺资源仍200的问题。原Safari根因未确认、反例保留，RL30整项仍未达标，Windows未验。 [Safari隔离复验](request-api-alpha13-safari-isolation-20261204.md)
+
 2026-12-04：同alpha.13本机4版双UI资源压力通过（288HTTP/200WS）；Safari Ant原观测启动失败保留，RL30标未达标，诊断轮不覆盖。Windows及完整平台未验证，留到最后。 [alpha.13本机RL30](request-api-alpha13-rl30-20261204.md) 独立AE矩阵43/1/0，RL30内另保留Windows/完整平台未验，不把失败包装为未测。
 
 2026-12-04：当前候选为 `3.0.0-alpha.13`。同包双UI安装、两源生成、各自类型检查、生产构建和Chrome调用通过；六份基线和九份生成TS不变。[alpha.13同包验证](request-api-alpha13-20261204.md)。alpha.12及以下记录保留各自历史范围，Windows原生与新候选完整平台/资源仍未验证。 首次缓存缺失失败与修复后空安装通过分列，不以普通skipLibCheck类型检查冒充第三方全声明验收。
