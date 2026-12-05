@@ -1,5 +1,7 @@
 # alpha.13：Safari 固定origin重复与会话状态
 
+2026-12-05后续：f4c5945/ef7fc12c已推送；同alpha.13原生打开双UI两轮4次通过（144HTTP/100WS）。共享/新建驱动仍在POST /session超时；已定位AppIsReady之后的阻塞阶段，GUI bootstrap仅线索，严格会话对照未验证。旧反例及RL30未达标保留，Windows最后。 [新证据](request-api-alpha13-safari-driver-20261205.md) 本页旧JSON保持原字节，后续进展以新证据为准。
+
 origin指协议、主机、端口组成的地址；本页的WebDriver会话是测试工具与Safari之间的自动化控制连接。
 
 5f40b99/18463d1b已推送；同alpha.13固定origin重复41次UI，40通过/1失败（反转后Naive入口未挂载），1440HTTP/1000WS；WebDriver开关/认证已确认，重启前后POST会话均超时，严格会话对照未验证。旧失败保留，RL30仍未达标，Windows最后。 [宿主摘要](request-api-alpha13-safari-sessions-20261205.json)引用AE完整逐轮证据及SHA256，不以宿主普通构建代替原生会话验收。
@@ -18,4 +20,5 @@ RL30保持未达标，严格会话比较、Windows原生与完整平台未验。
 
 | 版本 | 日期 | 内容 |
 | --- | --- | --- |
+| v1.1 | 2026-12-05 | 关联驱动阶段诊断和新原生打开控制，不改历史机器证据或升级RL30状态。 |
 | v1.0 | 2026-12-05 | 同包固定origin重复中的Naive反例及原生会话预检未验边界。 |

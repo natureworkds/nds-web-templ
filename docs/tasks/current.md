@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · Safari驱动诊断（2026-12-05）
+
+f4c5945/ef7fc12c已推送；同alpha.13原生打开双UI两轮4次通过（144HTTP/100WS）。共享/新建驱动仍在POST /session超时；已定位AppIsReady之后的阻塞阶段，GUI bootstrap仅线索，严格会话对照未验证。旧反例及RL30未达标保留，Windows最后。 [宿主证据](../verification/request-api-alpha13-safari-driver-20261205.md) 宿主业务、依赖和生成基线不变；DEV-16/17/18保持开发中。
+
 ## DEV-16 · 固定origin会话（2026-12-05）
 
 5f40b99/18463d1b已推送；同alpha.13固定origin重复41次UI，40通过/1失败（反转后Naive入口未挂载），1440HTTP/1000WS；WebDriver开关/认证已确认，重启前后POST会话均超时，严格会话对照未验证。旧失败保留，RL30仍未达标，Windows最后。 [固定origin会话复验](../verification/request-api-alpha13-safari-sessions-20261205.md)

@@ -1,0 +1,228 @@
+{
+  "version": "1.0",
+  "date": "2026-12-05",
+  "candidate": {
+    "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "totals": {
+    "cases": 3,
+    "uiRuns": 6,
+    "http": 144,
+    "ws": 100,
+    "freshOriginUiRuns": 0,
+    "passedUiRuns": 4,
+    "failedUiRuns": 0,
+    "unverifiedUiRuns": 2
+  },
+  "push": {
+    "ae": "f4c5945",
+    "templ": "ef7fc12c",
+    "observed": [
+      "5f40b99..f4c5945",
+      "18463d1b..ef7fc12c"
+    ],
+    "status": "pushed"
+  },
+  "capabilityProbes": [
+    {
+      "name": "browser-only",
+      "commands": [
+        {
+          "route": "/status",
+          "method": "GET",
+          "elapsedMs": 15,
+          "error": "TypeError"
+        },
+        {
+          "route": "/status",
+          "method": "GET",
+          "elapsedMs": 0,
+          "error": "TypeError"
+        },
+        {
+          "route": "/status",
+          "method": "GET",
+          "elapsedMs": 1,
+          "error": "TypeError"
+        },
+        {
+          "route": "/status",
+          "method": "GET",
+          "elapsedMs": 1,
+          "error": "TypeError"
+        },
+        {
+          "route": "/status",
+          "method": "GET",
+          "status": 200,
+          "elapsedMs": 5
+        },
+        {
+          "route": "/session",
+          "method": "POST",
+          "elapsedMs": 30002,
+          "error": "TimeoutError"
+        }
+      ],
+      "created": false,
+      "failure": "TimeoutError: The operation was aborted due to timeout",
+      "stopped": true
+    },
+    {
+      "name": "pinned-mac",
+      "commands": [
+        {
+          "route": "/status",
+          "method": "GET",
+          "elapsedMs": 2,
+          "error": "TypeError"
+        },
+        {
+          "route": "/status",
+          "method": "GET",
+          "elapsedMs": 1,
+          "error": "TypeError"
+        },
+        {
+          "route": "/status",
+          "method": "GET",
+          "elapsedMs": 1,
+          "error": "TypeError"
+        },
+        {
+          "route": "/status",
+          "method": "GET",
+          "elapsedMs": 0,
+          "error": "TypeError"
+        },
+        {
+          "route": "/status",
+          "method": "GET",
+          "status": 200,
+          "elapsedMs": 2
+        },
+        {
+          "route": "/session",
+          "method": "POST",
+          "elapsedMs": 30000,
+          "error": "TimeoutError"
+        }
+      ],
+      "created": false,
+      "failure": "TimeoutError: The operation was aborted due to timeout",
+      "stopped": true
+    },
+    {
+      "name": "pinned-mac-nosimulator",
+      "commands": [
+        {
+          "route": "/status",
+          "method": "GET",
+          "elapsedMs": 1,
+          "error": "TypeError"
+        },
+        {
+          "route": "/status",
+          "method": "GET",
+          "elapsedMs": 1,
+          "error": "TypeError"
+        },
+        {
+          "route": "/status",
+          "method": "GET",
+          "elapsedMs": 0,
+          "error": "TypeError"
+        },
+        {
+          "route": "/status",
+          "method": "GET",
+          "elapsedMs": 1,
+          "error": "TypeError"
+        },
+        {
+          "route": "/status",
+          "method": "GET",
+          "status": 200,
+          "elapsedMs": 2
+        },
+        {
+          "route": "/session",
+          "method": "POST",
+          "status": 500,
+          "elapsedMs": 1
+        }
+      ],
+      "created": false,
+      "response": {
+        "error": "session not created",
+        "message": "Could not create a session: The 'macOS' platform is incompatible with requested capability: safari:useSimulator."
+      },
+      "stopped": true
+    }
+  ],
+  "findings": {
+    "safariRootCause": "Unconfirmed. New native-open controls pass; old startup failure remains preserved.",
+    "driverStage": "Status200/ready true; AppIsReady -> Requesting New Session; POST /session times out before session ID.",
+    "controls": "browser-only and platformName:mac timed out; safari:useSimulator:false with mac is explicitly rejected, not a supported workaround. Elevated shared/fresh launch did not create a session.",
+    "strictComparison": "Unverified: no usable session ID obtained, so reuse, fresh-session identity and actual DELETE acceptance cannot be asserted.",
+    "overallRl30": "43 passed/1 failed (RL30) retained from alpha.13 matrix. This run adds 4 passed native-open UI and2 unverified preflight UI; it does not erase earlier failures."
+  },
+  "terminalControl": {
+    "status": "未验证：等待用户在Terminal启动独立官方驱动",
+    "toolDenial": "Computer Use is not allowed to use the app 'com.apple.Terminal' for safety reasons.",
+    "command": "/usr/bin/safaridriver -p 9588 --diagnose",
+    "scope": "No Terminal window created and no command typed by automation. External-driver helper protocol fixture passed, not a real Safari acceptance."
+  },
+  "finalChecks": {
+    "tests": {
+      "executor-final.log": {
+        "passed": 16,
+        "failed": 0,
+        "sha256": "d25ecd6aea6382c1bf3073b18b694dca4504697eb1994c639e4981c86ca27afe"
+      },
+      "ae-governance-tests.log": {
+        "passed": 10,
+        "failed": 0,
+        "sha256": "f722bd6cf5d68a959ddf3866a840da6808e055d92e7839b324f6283f866addfb"
+      },
+      "templ-governance-tests.log": {
+        "passed": 10,
+        "failed": 0,
+        "sha256": "0e6419f2ef35e549114e34517b0f5fae27dc4a7ec38429b912a44f88f5e7895b"
+      }
+    },
+    "audit": {
+      "file": ".workbuddy/alpha13-safari-driver-20261205/candidate-audit.json",
+      "sha256": "816ef2018c9c22c9bfeceff50764a3f491ff1f5951108a9d978ff083dd5f1d5e"
+    },
+    "acceptanceVersion": "1.154",
+    "evidencePaths": 154,
+    "missingEvidencePaths": 0,
+    "exports": 25,
+    "publicDeclarations": 8,
+    "oldMachineEvidenceUnchanged": true
+  },
+  "limitations": [
+    "未取得真实WebDriver会话；Terminal启动环境对照仍待用户操作。",
+    "GUI/bootstrap日志关联不是已证实根因；未再次退出Safari或改变安全配置。",
+    "历史固定origin启动失败、Safari DOM-only iframe、Firefox headers-only及lazy失败保留。",
+    "Windows原生和完整平台、alpha.13长期/入口预算及真实RuoYi有效token本轮未验证。"
+  ],
+  "artifactUnchanged": true,
+  "aeEvidence": {
+    "file": "docs/verification/dev16-alpha13-safari-driver-20261205.json",
+    "sha256": "18f0d1090a67d8662c6bcc85067535303eaffe9bf5cecb817231a7cfd4f87e35"
+  },
+  "revisionHistory": [
+    {
+      "version": "1.0",
+      "date": "2026-12-05",
+      "summary": "同alpha.13官方驱动阶段诊断、共享/新建会话预检与原生打开对照；日志关联与未验证边界分列。"
+    }
+  ]
+}
