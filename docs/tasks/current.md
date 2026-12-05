@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · 模块图与最小复现（2026-12-06）
+
+同alpha.13普通进程10UI为8过2败（288HTTP/200WS）；模块图无静态环，捕获Ant托管期Naive入口404，七依赖可导入。五组无SDK最小复现显示入口/依赖404恢复边界不同，根因未闭合；RL30未达标，Windows最后。13d7f4b/9cec55dc已在连接恢复后补推送。 [本轮摘要](../verification/request-api-alpha13-safari-graph-20261206.md) 宿主源码、依赖、生成基线与tarball不变；DEV-16/17/18开发中。
+
 ## DEV-16 · Safari启动模式复验（2026-12-05）
 
 6102ace/babe37bc已推送；同alpha.13确认普通Safari因非自动化启动模式拒绝会话。经授权退出后由驱动启动，共享/每UI新建/保留旧标签反序12UI全过（432HTTP/300WS、6会话各DELETE一次）。退出前固定origin7次Naive模块导入失败保留，原生控制9过7败（324HTTP/225WS）；RL30仍未达标，Windows最后。 [本轮证据](../verification/request-api-alpha13-safari-modules-20261205.md) 宿主源码、依赖和基线不变，普通进程原反例及Windows未验不覆盖。

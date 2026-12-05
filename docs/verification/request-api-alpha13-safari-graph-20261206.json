@@ -1,0 +1,196 @@
+{
+  "version": "1.0",
+  "date": "2026-12-06",
+  "candidate": {
+    "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "totals": {
+    "uiRuns": 10,
+    "passedUiRuns": 8,
+    "failedUiRuns": 2,
+    "http": 288,
+    "ws": 200,
+    "fixedOrigin": {
+      "passed": 6,
+      "failed": 2
+    },
+    "freshOrigin": {
+      "passed": 2,
+      "failed": 0
+    },
+    "minimalCohorts": 5,
+    "minimalHealthyGraphControls": 15
+  },
+  "push": {
+    "status": "requested commits pushed; new diagnosis changes not yet pushed",
+    "ae": "13d7f4b",
+    "templ": "9cec55dc",
+    "https": {
+      "aeExit": 1,
+      "templExit": 128,
+      "error": "Failed to connect to github.com port 443 after about 75000 ms; timeout",
+      "curlProbe": "10s timeout"
+    },
+    "ssh": {
+      "officialHostKeyVerified": true,
+      "fingerprint": "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU",
+      "error": "Permission denied (publickey)",
+      "configuration": "task-only pinned known_hosts; no global settings changed",
+      "source": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints"
+    },
+    "userDecision": "先做本机诊断，稍后补推送",
+    "retry": {
+      "transport": "HTTPS",
+      "timeoutSeconds": 40,
+      "aeExit": 0,
+      "templExit": 0,
+      "refs": {
+        "ae": "13d7f4b6ddf9368c7d1a16b2391a4dbdd380e18a",
+        "templ": "9cec55dce39d4da0b5bb8fa902bc2a08675ee407"
+      },
+      "logs": {
+        "push-ae-retry.txt": "52de46725dd0b7dde4d28ce6720183d71fb6af2a5cff6da66457e1ed37e8519d",
+        "push-templ-retry.txt": "97571f269d4d2bf8cac0f02e0675f0f79106f154676eeea879e3a5062dcac409"
+      },
+      "globalConfigurationChanged": false
+    }
+  },
+  "findings": [
+    "Fresh ordinary Safari passed four fixed-origin UI attempts; ordinary launch alone does not force failure.",
+    "Later two fixed-origin Naive imports rejected; seven direct static dependencies fulfilled each time. During preceding Ant hosting, server logged Naive entry /assets/index-DVXiga1L.js as 404. Initiating page/realm is not identified.",
+    "Naive stage fetch200 exact360805bytes SHA f95a34742052280df89ca86303be411474d3cf02abc049fbf1f763c3fd6d45b7; protocol0. Current static tree parse/missing/unresolved all0, static cycles0; mixed bootstrap backrefs not proof of deadlock.",
+    "Minimal dependency404 Safari persists same/fresh iframe and subsequent healthy top document at9560; healthy neworigin passes. Chrome dependency404 recovery succeeds same/fresh iframe.",
+    "Minimal Safari entry404 stays rejected same realm but fresh iframe succeeds; this differs from real fixed-origin persistent failure, so single entry404 does not completely explain it.",
+    "Actual fresh-origin same frozen SDK two UI pass; this is isolation evidence, not a fix or replacement of fixed-origin acceptance."
+  ],
+  "limitations": [
+    "No browser internal-cache or request-initiator attribution; old failures not retroactively given current trigger.",
+    "No SDK, candidate, host source or baseline rewrite; no extended startup budget; dependency observation occurs after original result.",
+    "RL01–RL44 main status43 passed/1 failed RL30; full platform, Windows native, valid-token authentication, alpha13 long-run/entry budget remain unverified in this turn.",
+    "DEV16/17/18 remain in progress."
+  ],
+  "resourceMatrix": {
+    "path": "docs/verification/dev16-alpha13-rl-matrix-20261204.json",
+    "sha256": "b336c5f3f35639b130dfe569f772eff300ce2aeffeccd74a6ef62e01b5a3c7d8",
+    "counts": {
+      "已达标": 43,
+      "未达标": 1,
+      "未验证": 0
+    },
+    "currentStatus": "43 passed / 1 failed RL30; no row upgraded",
+    "currentEvidence": "docs/verification/dev16-alpha13-safari-graph-20261206.md"
+  },
+  "evidence": [
+    {
+      "repository": "nds-request-api-ae",
+      "path": "docs/verification/dev16-alpha13-safari-graph-20261206.md",
+      "sha256": "d33306d05b407e6d501d7646e8d7e43e4eb25a847c76055bed7946b6df3692d5"
+    },
+    {
+      "repository": "nds-request-api-ae",
+      "path": "docs/verification/dev16-alpha13-safari-graph-20261206.json",
+      "sha256": "9a18f4b61f9b33c55234a4eaf5697fe169473c63a2fc1651217794b7461ba2f8"
+    },
+    {
+      "repository": "nds-request-api-ae",
+      "path": "docs/verification/dev16-alpha13-safari-graph-20261206-dependencies.json",
+      "sha256": "fbe7b3b2ec10ba637dc937d2b3ff3f0aa363e59f82d3cb47c702847da89f51ee"
+    }
+  ],
+  "revisionHistory": [
+    {
+      "version": "1.0",
+      "date": "2026-12-06",
+      "summary": "冻结模块图、普通进程10UI、五组无SDK最小对照；原失败与推送未完成边界保留。"
+    }
+  ],
+  "finalChecks": {
+    "node": "v22.22.2",
+    "regression": {
+      "passed": 20,
+      "failed": 0
+    },
+    "aeGovernance": {
+      "tests": 10,
+      "passed": 10,
+      "hardCheck": "passed"
+    },
+    "templGovernance": {
+      "tests": 10,
+      "passed": 10,
+      "hardCheck": "passed"
+    },
+    "candidateAudit": {
+      "version": "1.1",
+      "date": "2026-12-05",
+      "auditedAt": "2026-12-05T23:35:18.326Z",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v22.22.2"
+      },
+      "candidate": {
+        "version": "3.0.0-alpha.13",
+        "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+        "auditedClientModules": 71
+      },
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "acceptanceVersion": "1.157",
+      "experimentsTotal": 26,
+      "experimentStatuses": {
+        "待开发": 2,
+        "开发中": 24
+      },
+      "acceptanceCriteriaTotal": 154,
+      "acceptanceCriteriaStatuses": {
+        "待开发": 52,
+        "开发中": 102
+      },
+      "uniqueEvidencePaths": 157,
+      "missingEvidencePaths": 0,
+      "alpha12ReportCount": 25,
+      "alpha12Reports": [
+        "dev15-alpha12-templ-ruoyi-live-20261201.md",
+        "dev16-alpha12-entry-20261127.md",
+        "dev16-alpha12-entry-budget-20261127.md",
+        "dev16-alpha12-long-budget-20261127.md",
+        "dev16-alpha12-long-comparison-20261127.md",
+        "dev16-alpha12-rl-matrix-20261127.md",
+        "dev16-alpha12-templ-rl30-20261127.md",
+        "dev17-alpha12-browser-responses-20261201.md",
+        "dev17-alpha12-capabilities-20261201.md",
+        "dev17-alpha12-client-hosts-20261126.md",
+        "dev17-alpha12-enum-extensions-20261204.md",
+        "dev17-alpha12-host-browser-recheck-20261203.md",
+        "dev17-alpha12-iframe-realms-20261201.md",
+        "dev17-alpha12-lifecycle-20261127.md",
+        "dev17-alpha12-public-20261127.md",
+        "dev17-alpha12-quasar-completion-safari-20261203.md",
+        "dev17-alpha12-quasar-deps-20261201.md",
+        "dev17-alpha12-runtime-behavior-20261201.md",
+        "dev17-alpha12-ruoyi-live-auth-20261201.md",
+        "dev17-alpha12-signatures-20261127.md",
+        "dev17-alpha12-sse-cache-20261126.md",
+        "dev18-alpha12-browser-entry-adapter-20261203.md",
+        "dev18-alpha12-handoff-20261201.md",
+        "dev18-alpha12-windows-handoff.md",
+        "dev18-alpha12-windows-readiness-20261203.md"
+      ]
+    },
+    "priorMachineEvidenceUnchanged": true,
+    "tarballSha256Unchanged": true,
+    "logHashes": {
+      "governance-ae.txt": "e6790b23eae5876e7c8c779efdd31263b551cc1f5e15f71c368ec0002e2981ba",
+      "check-ae.txt": "963dae501ed6671d1dbdd77880cb4a7bc1367015943c76c84ca18f598dfb7c08",
+      "governance-templ.txt": "74ed832b00562cf8be9c86b83ca008f83e620b25faff23a03e3ea1378c333acd",
+      "check-templ.txt": "9f451b8b2149c3b5ebe29901f9171c3f9431ecfe51145d58dd647d43bf84eec6",
+      "audit.txt": "83c88d787f136ca553209338d47daa63f06c7b4510eee72b0d9073b834d0b0d7"
+    }
+  }
+}
