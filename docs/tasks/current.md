@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · 固定origin会话（2026-12-05）
+
+5f40b99/18463d1b已推送；同alpha.13固定origin重复41次UI，40通过/1失败（反转后Naive入口未挂载），1440HTTP/1000WS；WebDriver开关/认证已确认，重启前后POST会话均超时，严格会话对照未验证。旧失败保留，RL30仍未达标，Windows最后。 [固定origin会话复验](../verification/request-api-alpha13-safari-sessions-20261205.md)
+
 ## DEV-16 · Safari Ant 隔离复验（2026-12-04）
 
 e6181d7/01c0e1f9已推送；同alpha.13的Safari隔离11组/21次UI均通过（756HTTP/525WS），12次独立origin；修正夹具缺资源仍200的问题。原Safari根因未确认、反例保留，RL30整项仍未达标，Windows未验。 [Safari隔离复验](../verification/request-api-alpha13-safari-isolation-20261204.md) 本轮只改AE验收夹具和文档；宿主业务/依赖/基线未改，DEV-16/17/18保持开发中。
