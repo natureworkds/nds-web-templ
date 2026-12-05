@@ -1,0 +1,197 @@
+{
+  "version": "1.0",
+  "date": "2026-12-05",
+  "candidate": {
+    "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "totals": {
+    "cases": 4,
+    "uiRuns": 8,
+    "http": 108,
+    "ws": 75,
+    "freshOriginUiRuns": 2,
+    "passedUiRuns": 3,
+    "failedUiRuns": 1,
+    "unverifiedUiRuns": 4
+  },
+  "driver": {
+    "endpoint": "http://127.0.0.1:9588",
+    "requests": 8,
+    "http500Responses": 8,
+    "finalStatus": {
+      "value": {
+        "message": "",
+        "ready": true
+      }
+    },
+    "owner": "user-started Terminal driver, retained"
+  },
+  "sharedRecheck": {
+    "transport": "webdriver-shared",
+    "endpoint": "http://127.0.0.1:9588",
+    "started": "2026-12-05T10:16:16.882Z",
+    "failure": {
+      "name": "AssertionError",
+      "message": "{\"value\":{\"error\":\"session not created\",\"message\":\"Could not create a session: The session timed out while connecting to a Safari instance. The following asynchronous operation timed out: Request creation of a new automation session\",\"stacktrace\":\"\"}}",
+      "diagnostics": {
+        "lastStatus": {
+          "value": {
+            "message": "",
+            "ready": true
+          }
+        },
+        "lastCommand": {
+          "method": "POST",
+          "route": "/session"
+        },
+        "lastResponse": {
+          "status": 500,
+          "error": "session not created",
+          "message": "Could not create a session: The session timed out while connecting to a Safari instance. The following asynchronous operation timed out: Request creation of a new automation session"
+        },
+        "commandTiming": {
+          "requestLimitMs": 45000,
+          "elapsedMs": 30014
+        },
+        "lifecycle": {
+          "created": false,
+          "deleted": false,
+          "driverStopped": false,
+          "driverOwnership": "external"
+        },
+        "output": ""
+      }
+    },
+    "completed": "2026-12-05T10:16:46.914Z",
+    "statusAfter": {
+      "status": 200,
+      "body": {
+        "value": {
+          "message": "",
+          "ready": true
+        }
+      }
+    },
+    "source": {
+      "file": ".workbuddy/alpha13-safari-terminal-20261205/shared-recheck.json",
+      "sha256": "167e2a4489f7e2f2bbd846c9353e9161fe83b32684703cd7d026f2a4ff5338be"
+    },
+    "scope": "Exit0 verifies a diagnosed preflight failure, not a successful session or SDK acceptance."
+  },
+  "foregroundControl": {
+    "control": "Safari AX Raise on existing RL30 window",
+    "started": "2026-12-05T10:18:44.445Z",
+    "failure": "AssertionError [ERR_ASSERTION]: {\"value\":{\"error\":\"session not created\",\"message\":\"Could not create a session: The session timed out while connecting to a Safari instance. The following asynchronous operation timed out: Request creation of a new automation session\",\"stacktrace\":\"\"}}",
+    "diagnostics": {
+      "lastStatus": {
+        "value": {
+          "message": "",
+          "ready": true
+        }
+      },
+      "lastCommand": {
+        "method": "POST",
+        "route": "/session"
+      },
+      "lastResponse": {
+        "status": 500,
+        "error": "session not created",
+        "message": "Could not create a session: The session timed out while connecting to a Safari instance. The following asynchronous operation timed out: Request creation of a new automation session"
+      },
+      "commandTiming": {
+        "requestLimitMs": 45000,
+        "elapsedMs": 30014
+      },
+      "lifecycle": {
+        "created": false,
+        "deleted": false,
+        "driverStopped": false,
+        "driverOwnership": "external"
+      },
+      "output": ""
+    },
+    "completed": "2026-12-05T10:19:14.474Z",
+    "source": {
+      "file": ".workbuddy/alpha13-safari-terminal-20261205/foreground-control.json",
+      "sha256": "461149b490ad1f32e035a762379934d84bc293961d5a821d6ab26b70fe27b66d"
+    }
+  },
+  "nativeStartupFinding": {
+    "expectedScripts": [
+      "/assets/index-DVXiga1L.js"
+    ],
+    "expectedPreloads": [
+      "/assets/rolldown-runtime-XKyaHtl9.js",
+      "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+      "/assets/locales-DtGTHLCq.js",
+      "/assets/theme-BAirSx_D.js",
+      "/assets/Close-bEwtQV0C.js",
+      "/assets/preload-helper-BLdHbfdN.js",
+      "/assets/client-D5WxKFOG.js"
+    ],
+    "matchFrozenNaive": true,
+    "allRecordedStaticResponses200": true,
+    "apiProtocolCalls": 0,
+    "scope": "Correct entry DOM and returned bytes do not prove complete module execution or a browser/cache/SDK root cause.",
+    "returnedNaiveHtmlSha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b"
+  },
+  "findings": {
+    "clientObservation": "Original30s client cancellation raced the driver own ~30s HTTP500. Creation-only45s client limit receives complete session-not-created failure; not SDK repair.",
+    "sessionComparison": "Both entry modes and rechecks executed; no usable session created, so shared/fresh identity, actual generated-call behavior and DELETE remain unverified.",
+    "safariRootCause": "Unknown. Terminal launch and AX Raise did not produce a session; bootstrap log messages are not causal proof.",
+    "nativeStartup": "Fixed-origin Ant passed/Naive failed; failed DOM points to exact frozen Naive entry and recorded static responses are200. Independent-origin both passed; failure retained.",
+    "overallRl30": "43passed/1failed RL30 retained; Windows/native full platform unverified."
+  },
+  "finalChecks": {
+    "acceptanceVersion": "1.155",
+    "evidencePaths": 155,
+    "missingEvidencePaths": 0,
+    "exports": 25,
+    "publicDeclarations": 8,
+    "audit": {
+      "file": ".workbuddy/alpha13-safari-terminal-20261205/candidate-audit.json",
+      "sha256": "528877d433ec3dc641d7e6c7ca0f63d60e7a39dbb7409514e36c58c99206032a"
+    },
+    "tests": {
+      "executor.log": {
+        "passed": 16,
+        "failed": 0,
+        "sha256": "176d6fa35841365c7d4fec59c614b82aaefdd3b1252215256978848505422050"
+      },
+      "ae-governance-tests.log": {
+        "passed": 10,
+        "failed": 0,
+        "sha256": "7efd0aec848b7e6b564e88fe29c9590a88e9c6b5d2b696d73675900a3e929723"
+      },
+      "templ-governance-tests.log": {
+        "passed": 10,
+        "failed": 0,
+        "sha256": "24bf958426e955215dc9a188ee7b8cf4a68adecc1d61baec93c54d8cb00bb194"
+      }
+    },
+    "artifactsUnchanged": true,
+    "priorMachineEvidenceUnchanged": true
+  },
+  "limitations": [
+    "WebDriver实际创建、共享ID/新ID比较、生成API调用与DELETE未验证；8次创建均由驱动明确拒绝。",
+    "外部驱动由用户持有且仍ready；未退出Safari、清缓存、扩大权限或停止用户进程。",
+    "固定origin启动反例和Safari DOM-only/Firefox headers-only/lazy失败保留；独立origin通过不替代。",
+    "Windows原生、完整平台、alpha.13长期堆/入口预算及有效token鉴权本轮未验。"
+  ],
+  "aeEvidence": {
+    "file": "docs/verification/dev16-alpha13-safari-terminal-20261205.json",
+    "sha256": "b7647745eb34ea4b4143fd2fbdff30bbe58988e33fdc891fa697b51c0d61b304"
+  },
+  "revisionHistory": [
+    {
+      "version": "1.0",
+      "date": "2026-12-05",
+      "summary": "实际Terminal共享/新建入口与复验；修正客户端30秒掩盖驱动HTTP500；原生同址失败DOM与独立origin通过分列。"
+    }
+  ]
+}

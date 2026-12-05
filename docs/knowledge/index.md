@@ -1,5 +1,7 @@
 # 项目知识
 
+同alpha.13实际连接用户Terminal驱动：8次创建均HTTP500，45秒观测窗口确认驱动自身约30秒创建超时，真实会话行为未验证。原生控制固定origin为1通过/1失败，独立origin两UI通过，合计108HTTP/75WS；失败首次有Naive正确入口DOM和静态200证据。RL30仍未达标，Windows最后。 [宿主摘要](../verification/request-api-alpha13-safari-terminal-20261205.md)
+
 f4c5945/ef7fc12c已推送；同alpha.13原生打开双UI两轮4次通过（144HTTP/100WS）。共享/新建驱动仍在POST /session超时；已定位AppIsReady之后的阻塞阶段，GUI bootstrap仅线索，严格会话对照未验证。旧反例及RL30未达标保留，Windows最后。 [宿主验收摘要](../verification/request-api-alpha13-safari-driver-20261205.md)
 
 5f40b99/18463d1b已推送；同alpha.13固定origin重复41次UI，40通过/1失败（反转后Naive入口未挂载），1440HTTP/1000WS；WebDriver开关/认证已确认，重启前后POST会话均超时，严格会话对照未验证。旧失败保留，RL30仍未达标，Windows最后。 [固定origin会话复验](../verification/request-api-alpha13-safari-sessions-20261205.md)
@@ -32,6 +34,7 @@ e6181d7/01c0e1f9已推送；同alpha.13的Safari隔离11组/21次UI均通过（7
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.15 | 2026-12-05 | 同步Terminal实际HTTP500、原生固定origin新失败和独立origin通过，旧证据保留。 |
 | v1.14 | 2026-12-05 | 同步alpha.13原生双UI控制、驱动预检和Terminal对照未验，保留历史失败。 |
 | v1.13 | 2026-12-05 | 5f40b99/18463d1b已推送；同alpha.13固定origin重复41次UI，40通过/1失败（反转后Naive入口未挂载），1440HTTP/1000WS；WebDriver开关/认证已确认，重启前后POST会话均超时，严格会话对照未验证。旧失败保留，RL30仍未达标，Windows最后。 |
 | v1.12 | 2026-12-04 | e6181d7/01c0e1f9已推送；同alpha.13的Safari隔离11组/21次UI均通过（756HTTP/525WS），12次独立origin；修正夹具缺资源仍200的问题。原Safari根因未确认、反例保留，RL30整项仍未达标，Windows未验。 |

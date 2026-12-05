@@ -1,5 +1,7 @@
 # alpha.13：Safari 驱动诊断与双 UI 对照
 
+后续实测：同alpha.13实际连接用户Terminal驱动：8次创建均HTTP500，45秒观测窗口确认驱动自身约30秒创建超时，真实会话行为未验证。原生控制固定origin为1通过/1失败，独立origin两UI通过，合计108HTTP/75WS；失败首次有Naive正确入口DOM和静态200证据。RL30仍未达标，Windows最后。 [新记录](request-api-alpha13-safari-terminal-20261205.md) 本页JSON仍保留原字节，历史“待启动”状态以本轮已执行记录接续。
+
 AE `f4c5945` 和 templ `ef7fc12c` 已推送。本轮继续使用同一 alpha.13 tarball 和原双 UI 生产构建；宿主源码、依赖、生成 API 和基线没有改动。[机器摘要](request-api-alpha13-safari-driver-20261205.json)绑定 AE 完整证据的路径和 SHA256。
 
 WebDriver 会话是测试工具控制 Safari 的连接，不是 AE 请求实例。本轮固定 origin 原生打开执行 Ant→Naive 两轮，4 次 UI 全通过，共 144 HTTP / 100 WS；32 MiB、共享 64 B 计量、卸载前持有 16 B 与卸载后资源归零均通过。此次成功不覆盖此前固定 origin 切换时 Naive 未挂载的反例，也不证明重启、清缓存或浏览器缺陷已解决。
@@ -20,4 +22,5 @@ RL01–RL44 继续 43 已达标 / 1 未达标（RL30），Windows 原生和完�
 
 | 版本 | 日期 | 内容 |
 | --- | --- | --- |
+| v1.1 | 2026-12-05 | 关联Terminal已执行与客户端竞争修正，历史机器证据不覆盖，RL30状态不升级。 |
 | v1.0 | 2026-12-05 | 同步驱动阶段诊断、原生双 UI 控制、共享/新建预检和 Terminal 对照未验边界，保留失败证据。 |
