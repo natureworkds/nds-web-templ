@@ -1,0 +1,189 @@
+{
+  "version": "1.0",
+  "date": "2026-12-06",
+  "candidate": {
+    "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "darwin",
+    "arch": "arm64",
+    "safari": "27.2"
+  },
+  "push": {
+    "ae": "5fd10b5184a5263949e7a0207eda7f6dc1046e18",
+    "templ": "4bc997a9e2f16ce2513de58f4c0d41e8a04b90d7",
+    "status": "both pushed before diagnostic changes",
+    "transport": "command-scoped HTTP1.1",
+    "aeExit": 0,
+    "templExit": 0,
+    "globalSettingsChanged": false
+  },
+  "totals": {
+    "uiRuns": 17,
+    "passedUiRuns": 17,
+    "failedUiRuns": 0,
+    "http": 612,
+    "ws": 425,
+    "static404": 0,
+    "meaning": "current SDK failure not reproduced; not a fix",
+    "countingScope": "SDK protocol fixture HTTP and WS only; minimal no-SDK probes excluded"
+  },
+  "resourceMatrix": {
+    "path": "docs/verification/dev16-alpha13-rl-matrix-20261204.json",
+    "sha256": "b336c5f3f35639b130dfe569f772eff300ce2aeffeccd74a6ef62e01b5a3c7d8",
+    "counts": {
+      "已达标": 43,
+      "未达标": 1,
+      "未验证": 0
+    },
+    "rl30": "未达标; minimal positive calibration is not SDK acceptance",
+    "upgrade": "none"
+  },
+  "limitations": [
+    "Historical inspector404 has no exact native-object/document bridge; remains unverified.",
+    "Minimal calibration demonstrates speculative-cache failure path on installed Safari, not a universal attribution of all historical failures.",
+    "Native logs contain no request URL/responseID bridge; absence of a normal loader404 is not absence of network404.",
+    "Public WebKit main source is not mapped to installed Safari build;10s expiry is a hypothesis only.",
+    "First separately launched4s sample not proven aligned; only single-orchestrator sample is used as aligned evidence.",
+    "xctrace unavailable; no full Xcode installed. Raw native logs/samples remain private.",
+    "Windows native/full platform/valid-token auth/alpha13 long heap and entry budget remain unverified here; Windows last.",
+    "Original Safari iframe, Firefox headers-only and lazy failures remain preserved; no SDK, host source, generated baseline or tarball changes."
+  ],
+  "aeEvidence": {
+    "md": {
+      "path": "docs/verification/dev16-alpha13-safari-initiator-20261206.md",
+      "sha256": "39dcd2e7fb39a0480f7c687e3ed098b069f65a8bd7ff212b35bfd6eaf05b3806"
+    },
+    "json": {
+      "path": "docs/verification/dev16-alpha13-safari-initiator-20261206.json",
+      "sha256": "3bf806c4a022ce21f982382e5995fc61e75503f6e2a2657588d8b280a4b5cb3c"
+    }
+  },
+  "minimalNoSdk": [
+    {
+      "label": "no-store",
+      "mode": "no-store",
+      "foreign404": 1,
+      "exactResponseIdMatch": true,
+      "laterAExecuted": false,
+      "serverClosed": true,
+      "nativeSymbols": [
+        "WebKit::NetworkCache::SpeculativeLoad::didComplete",
+        "WebKit::NetworkCache::SpeculativeLoad::didFinishLoading",
+        "WebKit::NetworkCache::SpeculativeLoadManager::registerLoad",
+        "WebKit::NetworkCache::SpeculativeLoadManager::revalidateSubresource",
+        "WebKit::NetworkCache::SpeculativeLoadManager::satisfyPendingRequests"
+      ]
+    },
+    {
+      "label": "revalidate",
+      "mode": "revalidate",
+      "foreign404": 1,
+      "exactResponseIdMatch": true,
+      "laterAExecuted": false,
+      "serverClosed": true,
+      "nativeSymbols": [
+        "WebKit::NetworkCache::SpeculativeLoad::didComplete",
+        "WebKit::NetworkCache::SpeculativeLoad::didFinishLoading",
+        "WebKit::NetworkCache::SpeculativeLoadManager::revalidateSubresource",
+        "WebKit::NetworkCache::SpeculativeLoadManager::satisfyPendingRequests"
+      ]
+    },
+    {
+      "label": "asserted",
+      "mode": "no-store",
+      "foreign404": 1,
+      "exactResponseIdMatch": true,
+      "laterAExecuted": false,
+      "serverClosed": true,
+      "nativeSymbols": [
+        "WebKit::NetworkCache::SpeculativeLoad::didComplete",
+        "WebKit::NetworkCache::SpeculativeLoad::didFinishLoading",
+        "WebKit::NetworkCache::SpeculativeLoadManager::registerLoad",
+        "WebKit::NetworkCache::SpeculativeLoadManager::revalidateSubresource",
+        "WebKit::NetworkCache::SpeculativeLoadManager::satisfyPendingRequests"
+      ]
+    }
+  ],
+  "hostChanges": "documentation only; source, dependencies, generated baseline and archive untouched",
+  "finalChecks": {
+    "diagnosticRegressions": {
+      "passed": 26,
+      "failed": 0
+    },
+    "governanceTests": {
+      "ae": 10,
+      "templ": 10,
+      "failed": 0
+    },
+    "governanceHardChecks": {
+      "ae": "passed",
+      "templ": "passed"
+    },
+    "candidateAudit": {
+      "version": "1.1",
+      "date": "2026-12-06",
+      "auditedAt": "2026-12-06T07:35:14.257Z",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v22.22.2"
+      },
+      "candidate": {
+        "version": "3.0.0-alpha.13",
+        "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+        "auditedClientModules": 71
+      },
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "acceptanceVersion": "1.160",
+      "experimentsTotal": 26,
+      "experimentStatuses": {
+        "待开发": 2,
+        "开发中": 24
+      },
+      "acceptanceCriteriaTotal": 154,
+      "acceptanceCriteriaStatuses": {
+        "待开发": 52,
+        "开发中": 102
+      },
+      "uniqueEvidencePaths": 160,
+      "missingEvidencePaths": 0,
+      "alpha12ReportCount": 25,
+      "alpha12Reports": [
+        "dev15-alpha12-templ-ruoyi-live-20261201.md",
+        "dev16-alpha12-entry-20261127.md",
+        "dev16-alpha12-entry-budget-20261127.md",
+        "dev16-alpha12-long-budget-20261127.md",
+        "dev16-alpha12-long-comparison-20261127.md",
+        "dev16-alpha12-rl-matrix-20261127.md",
+        "dev16-alpha12-templ-rl30-20261127.md",
+        "dev17-alpha12-browser-responses-20261201.md",
+        "dev17-alpha12-capabilities-20261201.md",
+        "dev17-alpha12-client-hosts-20261126.md",
+        "dev17-alpha12-enum-extensions-20261204.md",
+        "dev17-alpha12-host-browser-recheck-20261203.md",
+        "dev17-alpha12-iframe-realms-20261201.md",
+        "dev17-alpha12-lifecycle-20261127.md",
+        "dev17-alpha12-public-20261127.md",
+        "dev17-alpha12-quasar-completion-safari-20261203.md",
+        "dev17-alpha12-quasar-deps-20261201.md",
+        "dev17-alpha12-runtime-behavior-20261201.md",
+        "dev17-alpha12-ruoyi-live-auth-20261201.md",
+        "dev17-alpha12-signatures-20261127.md",
+        "dev17-alpha12-sse-cache-20261126.md",
+        "dev18-alpha12-browser-entry-adapter-20261203.md",
+        "dev18-alpha12-handoff-20261201.md",
+        "dev18-alpha12-windows-handoff.md",
+        "dev18-alpha12-windows-readiness-20261203.md"
+      ]
+    },
+    "priorEvidenceAndCandidateUnchanged": true
+  }
+}
