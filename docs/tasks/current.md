@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · 父页上下文与CSS归属（2026-12-06）
+
+6afa3f7/fc696e2f已推送；同alpha.13十UI九过一败（324HTTP/225WS）。修正旧CSS未覆盖边界，新JS/CSS404精确归属后续失败Ant根iframe；历史Task2514及6750/6751获父页URL上下文佐证，上层Page/Frame仍未验，RL30未达标，Windows最后。 [本轮摘要](../verification/request-api-alpha13-safari-ownership-20261206.md) 宿主仅文档变化。
+
 ## DEV-16 · 时间间隔与传输候选（2026-12-06）
 
 d055d6c/73e96855已推送；同alpha.13间隔0/15/40秒双UI六次全过（216HTTP/150WS），40秒组另有两个未归属静态404。最小对照两次立即复用404、15秒两次及40秒一次重新200；历史Task2514/C3658获URL散列正反校准佐证，上层对象仍未验，RL30未达标，Windows最后。 [本轮摘要](../verification/request-api-alpha13-safari-expiry-20261206.md) 本仓仅同步记录。
