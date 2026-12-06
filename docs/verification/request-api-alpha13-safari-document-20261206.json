@@ -1,0 +1,219 @@
+{
+  "version": "1.0",
+  "date": "2026-12-06",
+  "candidate": {
+    "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "darwin",
+    "arch": "arm64",
+    "safari": "27.2"
+  },
+  "push": {
+    "status": "specified commits pushed before diagnosis",
+    "refs": {
+      "ae": "8fd597657c5fc1bedfcc7cc66983057440e8c090",
+      "templ": "9205ed7640a212a34c46dc4f2a4c2129491338a3"
+    },
+    "transport": "command-scoped HTTP1.1",
+    "timeoutSeconds": 40,
+    "aeExit": 0,
+    "templExit": 0,
+    "globalSettingsChanged": false
+  },
+  "totals": {
+    "uiRuns": 26,
+    "passedUiRuns": 23,
+    "failedUiRuns": 3,
+    "http": 828,
+    "ws": 575,
+    "stableUninstrumented": {
+      "ui": 12,
+      "passed": 12,
+      "http": 432,
+      "ws": 300,
+      "orders": {
+        "antd-naive": 3,
+        "naive-antd": 3
+      }
+    },
+    "documentInstrumentedStable": {
+      "ui": 4,
+      "passed": 4
+    },
+    "real404Responses": 4,
+    "failedPageAttributed404": 3,
+    "unattributedInspector404": 1,
+    "calibrationResponsesCorrelated": 3,
+    "countingScope": "SDK protocol fixture HTTP requests and WS upgrades; excludes static files, observation posts and UI icon requests."
+  },
+  "stableHosting": {
+    "files": 64,
+    "manifestSha256": "2145ac06f104f83e5d6eef8474319b532610bc5ee0cb3f2aa897e0f708cccb45",
+    "rule": "assets union only; conflicting same-name digest fails before union writes; current HTML/root config untouched; missing path remains404",
+    "sourceAndCopiedBytesVerified": true
+  },
+  "frozenTrees": {
+    "naive": {
+      "files": 47,
+      "unchanged": true
+    },
+    "antd": {
+      "files": 47,
+      "unchanged": true
+    }
+  },
+  "findings": [
+    "Three actual failed Naive root iframe documents carry exactly one earlier Ant404 response identity each in resource timing, and SCRIPT error for the same entry. Parent binding and original root digest verified; not merely same URL/time/server stage.",
+    "This identifies the failed document using the recorded response metadata, not the browser-internal object that originally issued network I/O. Original request initiator/proxy/preload agent and body reuse remain unverified.",
+    "Parent-only unique navigation still fails; quiet750ms before iframe has no404; root write delay500ms still reproduces. The404 arrives after the recorded root pre-write marker, so no evidence established it preceded HTML delivery. Marker is not a physical delivery timestamp.",
+    "Frame-only unique URL passes in its one round, not adopted as original-mode acceptance.",
+    "Inspector address-bar navigation passes both UIs; backend still has one Ant404 not associated with document observations. No separate effect claim for Network agent vs navigation method.",
+    "Uninstrumented stable assets12UI in both orders all pass; same64-file manifest, original HTML/config and frozen candidate unchanged."
+  ],
+  "limitations": [
+    "Real network issuing Page/Frame/internal caching and inspector unmatched404 remain unverified; no universal claim about Safari or all previous failures.",
+    "Document observer changes served diagnostic HTML; original and served hashes recorded separately. Final source hashes cover extended variants; first groups ran before later flag/delay additions, no old data backfill.",
+    "Observer is bounded and not an exhaustive browser-network capture; old/preflight ID registration alone is not browser execution.",
+    "RL30 main remains failed,43other rows unchanged; DEV16/17/18 in progress. Windows native/full platform/valid-token auth/alpha13 long heap-entry budget unverified here.",
+    "Prior Safari iframe/Firefox headers-only/lazy failures retained; no SDK/new candidate/host source/baseline changes."
+  ],
+  "resourceMatrix": {
+    "path": "docs/verification/dev16-alpha13-rl-matrix-20261204.json",
+    "counts": {
+      "已达标": 43,
+      "未达标": 1,
+      "未验证": 0
+    },
+    "sha256": "b336c5f3f35639b130dfe569f772eff300ce2aeffeccd74a6ef62e01b5a3c7d8",
+    "upgrade": "none"
+  },
+  "revisionHistory": [
+    {
+      "version": "1.0",
+      "date": "2026-12-06",
+      "summary": "精确关联3个失败Naive文档，保留检查器未匹配404，完成12次未注入稳定托管双顺序重复。"
+    }
+  ],
+  "failedDocuments": [
+    {
+      "requestId": "29a218e4-0ead-49d0-b5ad-86b88cecc85b-5",
+      "documentId": "1efd7954-b894-4cbb-bff4-9b8c6510b4a8",
+      "parentPath": "/rl30-naive.html",
+      "framePath": "/"
+    },
+    {
+      "requestId": "8666dc10-8d2c-48ae-8e27-cb5e05a5d170-4",
+      "documentId": "b0e27923-c179-40eb-a4e4-df37626a4ac9",
+      "parentPath": "/rl30-naive.html",
+      "framePath": "/"
+    },
+    {
+      "requestId": "f7dce93c-270d-4f7b-86f3-fcbfdccede3d-3",
+      "documentId": "30cf5d1c-d82c-45c5-880b-30335864b1d3",
+      "parentPath": "/rl30-naive.html",
+      "framePath": "/"
+    }
+  ],
+  "evidence": [
+    {
+      "repository": "nds-request-api-ae",
+      "path": "docs/verification/dev16-alpha13-safari-document-20261206.md",
+      "sha256": "0f7b61ddf6e16da58624757785d82d5c88035584b3f2a2ab07469bcaa2aff95f"
+    },
+    {
+      "repository": "nds-request-api-ae",
+      "path": "docs/verification/dev16-alpha13-safari-document-20261206.json",
+      "sha256": "abfea296782f237ec014c9f22aa168ba3fc8f3c2dbf3f8f1da90ccaf51c27462"
+    }
+  ],
+  "finalChecks": {
+    "node": "v22.22.2",
+    "regression": {
+      "passed": 26,
+      "failed": 0
+    },
+    "aeGovernance": {
+      "passed": 10,
+      "failed": 0,
+      "hardCheck": "passed"
+    },
+    "templGovernance": {
+      "passed": 10,
+      "failed": 0,
+      "hardCheck": "passed"
+    },
+    "candidateAudit": {
+      "version": "1.1",
+      "date": "2026-12-06",
+      "auditedAt": "2026-12-06T01:36:11.307Z",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v22.22.2"
+      },
+      "candidate": {
+        "version": "3.0.0-alpha.13",
+        "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+        "auditedClientModules": 71
+      },
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "acceptanceVersion": "1.159",
+      "experimentsTotal": 26,
+      "experimentStatuses": {
+        "待开发": 2,
+        "开发中": 24
+      },
+      "acceptanceCriteriaTotal": 154,
+      "acceptanceCriteriaStatuses": {
+        "待开发": 52,
+        "开发中": 102
+      },
+      "uniqueEvidencePaths": 159,
+      "missingEvidencePaths": 0,
+      "alpha12ReportCount": 25,
+      "alpha12Reports": [
+        "dev15-alpha12-templ-ruoyi-live-20261201.md",
+        "dev16-alpha12-entry-20261127.md",
+        "dev16-alpha12-entry-budget-20261127.md",
+        "dev16-alpha12-long-budget-20261127.md",
+        "dev16-alpha12-long-comparison-20261127.md",
+        "dev16-alpha12-rl-matrix-20261127.md",
+        "dev16-alpha12-templ-rl30-20261127.md",
+        "dev17-alpha12-browser-responses-20261201.md",
+        "dev17-alpha12-capabilities-20261201.md",
+        "dev17-alpha12-client-hosts-20261126.md",
+        "dev17-alpha12-enum-extensions-20261204.md",
+        "dev17-alpha12-host-browser-recheck-20261203.md",
+        "dev17-alpha12-iframe-realms-20261201.md",
+        "dev17-alpha12-lifecycle-20261127.md",
+        "dev17-alpha12-public-20261127.md",
+        "dev17-alpha12-quasar-completion-safari-20261203.md",
+        "dev17-alpha12-quasar-deps-20261201.md",
+        "dev17-alpha12-runtime-behavior-20261201.md",
+        "dev17-alpha12-ruoyi-live-auth-20261201.md",
+        "dev17-alpha12-signatures-20261127.md",
+        "dev17-alpha12-sse-cache-20261126.md",
+        "dev18-alpha12-browser-entry-adapter-20261203.md",
+        "dev18-alpha12-handoff-20261201.md",
+        "dev18-alpha12-windows-handoff.md",
+        "dev18-alpha12-windows-readiness-20261203.md"
+      ]
+    },
+    "priorEvidenceAndCandidateUnchanged": true,
+    "logHashes": {
+      "governance-ae.txt": "f8153d037bdbb81a0338fc492742a2dd1efef5b8dcfccb7bb557a86e1a2f456c",
+      "check-ae.txt": "81bb83665ba3fbbc2cc1580ef78e48062bf28a5f04dc216ba68691c45b4f5c8f",
+      "governance-templ.txt": "2afe968c2955681f14cedff9cb5f434149a227a30c971216f1ff16e3475a4757",
+      "check-templ.txt": "9f451b8b2149c3b5ebe29901f9171c3f9431ecfe51145d58dd647d43bf84eec6",
+      "audit.txt": "ac18291fe3e3ce506bb2446a5c29654a43a9fd57899d75021c73a238be9b4246"
+    }
+  }
+}
