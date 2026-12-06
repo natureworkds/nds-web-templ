@@ -1,0 +1,320 @@
+{
+  "version": "1.0",
+  "date": "2026-12-06",
+  "candidate": {
+    "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "push": {
+    "ae": "aee861e82021d756135fed72baf6db03fb159d56",
+    "templ": "a09769d0754a3cf7b8b8b93ce9d83cd81801d265",
+    "status": "both specified commits pushed before investigation",
+    "aeExit": 0,
+    "templExit": 0,
+    "transport": "command-scoped HTTP1.1",
+    "globalSettingsChanged": false
+  },
+  "totals": {
+    "ui": 10,
+    "passed": 10,
+    "failed": 0,
+    "http": 360,
+    "ws": 250,
+    "static404": 0,
+    "original": {
+      "ui": 4,
+      "http": 144,
+      "ws": 100
+    },
+    "mimeDiagnostic": {
+      "ui": 4,
+      "http": 144,
+      "ws": 100,
+      "natural404": 0,
+      "notExercised": "native callback for actual SDK spontaneous404 remains unverified"
+    },
+    "stableUnion": {
+      "ui": 2,
+      "http": 72,
+      "ws": 50
+    },
+    "countingScope": "SDK protocol fixture HTTP/WS only;6no-SDK calibration responses excluded"
+  },
+  "resourceMatrix": {
+    "path": "docs/verification/dev16-alpha13-rl-matrix-20261204.json",
+    "sha256": "b336c5f3f35639b130dfe569f772eff300ce2aeffeccd74a6ef62e01b5a3c7d8",
+    "counts": {
+      "已达标": 43,
+      "未达标": 1,
+      "未验证": 0
+    },
+    "rl30": "未达标; minimal positive calibration is not SDK acceptance",
+    "upgrade": "none"
+  },
+  "limitations": [
+    "Six calibrated normal fetch responses bind exact marker to browser document/native NetworkResourceLoader/Page/Frame/Task. This is not proof of a historical speculative issuing object.",
+    "Historical2514/C3658,6750/C9730,6751/C9731 and prior7231/7232 lack the new unique MIME marker; no exact native-response bridge can be retroactively built from retained data.",
+    "Prior JS/CSS response IDs still exactly identify their consuming failed Ant document; native URL/hash/parent context remains corroboration only. Do not compose corroborated edges into exact bindings.",
+    "The explicit native404 diagnostic changes only error MIME, so marked runs remain separate from original-mode acceptance; no natural404 occurred here.",
+    "Existing Safari state was not reset. Fresh-origin calibration does not claim an untouched-browser baseline.",
+    "RL30 remains failed,43other rows unchanged; DEV16/17/18 in progress. Prior Safari iframe/Firefox headers-only/lazy failures retained.",
+    "Windows native/full platform/valid-token auth/alpha13 long heap-entry remain unverified here; Windows last."
+  ],
+  "controlBridges": [
+    {
+      "label": "one",
+      "nativeBridges": [
+        {
+          "path": "/data/parent.json",
+          "responseId": "b93dbc4d-36ae-487d-a506-7c8192debd54-1",
+          "marker": "b93dbc4d-36ae-487d-a506-7c8192debd54",
+          "status": "bound",
+          "owners": [
+            {
+              "processID": 492,
+              "pageProxyID": "4241",
+              "webPageID": "4242",
+              "frameID": "4294967332",
+              "resourceID": "28",
+              "tasks": [
+                {
+                  "task": "7700",
+                  "connections": [
+                    "C11115"
+                  ]
+                }
+              ],
+              "taskBinding": "unique"
+            }
+          ],
+          "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+          "historicalBackfill": false
+        },
+        {
+          "path": "/data/a.json",
+          "responseId": "19ae6139-9b64-4183-90d7-fb030d6b701b-2",
+          "marker": "19ae6139-9b64-4183-90d7-fb030d6b701b",
+          "status": "bound",
+          "owners": [
+            {
+              "processID": 492,
+              "pageProxyID": "4241",
+              "webPageID": "4242",
+              "frameID": "317827579905",
+              "resourceID": "48",
+              "tasks": [
+                {
+                  "task": "7703",
+                  "connections": [
+                    "C11119"
+                  ]
+                }
+              ],
+              "taskBinding": "unique"
+            }
+          ],
+          "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+          "historicalBackfill": false
+        },
+        {
+          "path": "/data/b.json",
+          "responseId": "bc362797-cb87-4f3d-93d2-0f4a649fb836-3",
+          "marker": "bc362797-cb87-4f3d-93d2-0f4a649fb836",
+          "status": "bound",
+          "owners": [
+            {
+              "processID": 492,
+              "pageProxyID": "4241",
+              "webPageID": "4242",
+              "frameID": "317827579906",
+              "resourceID": "51",
+              "tasks": [
+                {
+                  "task": "7704",
+                  "connections": [
+                    "C11120"
+                  ]
+                }
+              ],
+              "taskBinding": "unique"
+            }
+          ],
+          "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+          "historicalBackfill": false
+        }
+      ]
+    },
+    {
+      "label": "repeat",
+      "nativeBridges": [
+        {
+          "path": "/data/parent.json",
+          "responseId": "bb34b727-f3dd-4bac-9e3b-305b26c0844b-1",
+          "marker": "bb34b727-f3dd-4bac-9e3b-305b26c0844b",
+          "status": "bound",
+          "owners": [
+            {
+              "processID": 492,
+              "pageProxyID": "4561",
+              "webPageID": "4562",
+              "frameID": "4294967333",
+              "resourceID": "28",
+              "tasks": [
+                {
+                  "task": "8570",
+                  "connections": [
+                    "C12419"
+                  ]
+                }
+              ],
+              "taskBinding": "unique"
+            }
+          ],
+          "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+          "historicalBackfill": false
+        },
+        {
+          "path": "/data/a.json",
+          "responseId": "c8f8127e-32ef-44a0-88c7-3d2c665c5925-2",
+          "marker": "c8f8127e-32ef-44a0-88c7-3d2c665c5925",
+          "status": "bound",
+          "owners": [
+            {
+              "processID": 492,
+              "pageProxyID": "4561",
+              "webPageID": "4562",
+              "frameID": "326417514497",
+              "resourceID": "47",
+              "tasks": [
+                {
+                  "task": "8573",
+                  "connections": [
+                    "C12423"
+                  ]
+                }
+              ],
+              "taskBinding": "unique"
+            }
+          ],
+          "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+          "historicalBackfill": false
+        },
+        {
+          "path": "/data/b.json",
+          "responseId": "784870a8-6e01-40f0-8e52-3114b4e4d53b-3",
+          "marker": "784870a8-6e01-40f0-8e52-3114b4e4d53b",
+          "status": "bound",
+          "owners": [
+            {
+              "processID": 492,
+              "pageProxyID": "4561",
+              "webPageID": "4562",
+              "frameID": "326417514498",
+              "resourceID": "51",
+              "tasks": [
+                {
+                  "task": "8574",
+                  "connections": [
+                    "C12424"
+                  ]
+                }
+              ],
+              "taskBinding": "unique"
+            }
+          ],
+          "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+          "historicalBackfill": false
+        }
+      ]
+    }
+  ],
+  "aeEvidence": {
+    "md": {
+      "path": "docs/verification/dev16-alpha13-safari-response-bridge-20261206.md",
+      "sha256": "f2f1776130c67d3969f23704b0d9983ab84ced3279d745907f68767bfc2876cb"
+    },
+    "json": {
+      "path": "docs/verification/dev16-alpha13-safari-response-bridge-20261206.json",
+      "sha256": "97a10f2d6cd10a53cd8db34afd3def1adb6decb4a56442b6a5c44a42f9ecebd4"
+    }
+  },
+  "hostChanges": "documentation only; source/dependencies/generated baseline/archive untouched",
+  "finalChecks": {
+    "relatedRegressions": {
+      "passed": 42,
+      "failed": 0
+    },
+    "governanceTests": {
+      "ae": 10,
+      "templ": 10,
+      "failed": 0
+    },
+    "governanceHardChecks": {
+      "ae": "passed",
+      "templ": "passed"
+    },
+    "candidateAudit": {
+      "version": "1.1",
+      "date": "2026-12-06",
+      "auditedAt": "2026-12-06T12:03:06.126Z",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v22.22.2"
+      },
+      "candidate": {
+        "version": "3.0.0-alpha.13",
+        "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+        "auditedClientModules": 71
+      },
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "acceptanceVersion": "1.163",
+      "experimentsTotal": 26,
+      "experimentStatuses": {
+        "待开发": 2,
+        "开发中": 24
+      },
+      "acceptanceCriteriaTotal": 154,
+      "acceptanceCriteriaStatuses": {
+        "待开发": 52,
+        "开发中": 102
+      },
+      "uniqueEvidencePaths": 163,
+      "missingEvidencePaths": 0,
+      "alpha12ReportCount": 25,
+      "alpha12Reports": [
+        "dev15-alpha12-templ-ruoyi-live-20261201.md",
+        "dev16-alpha12-entry-20261127.md",
+        "dev16-alpha12-entry-budget-20261127.md",
+        "dev16-alpha12-long-budget-20261127.md",
+        "dev16-alpha12-long-comparison-20261127.md",
+        "dev16-alpha12-rl-matrix-20261127.md",
+        "dev16-alpha12-templ-rl30-20261127.md",
+        "dev17-alpha12-browser-responses-20261201.md",
+        "dev17-alpha12-capabilities-20261201.md",
+        "dev17-alpha12-client-hosts-20261126.md",
+        "dev17-alpha12-enum-extensions-20261204.md",
+        "dev17-alpha12-host-browser-recheck-20261203.md",
+        "dev17-alpha12-iframe-realms-20261201.md",
+        "dev17-alpha12-lifecycle-20261127.md",
+        "dev17-alpha12-public-20261127.md",
+        "dev17-alpha12-quasar-completion-safari-20261203.md",
+        "dev17-alpha12-quasar-deps-20261201.md",
+        "dev17-alpha12-runtime-behavior-20261201.md",
+        "dev17-alpha12-ruoyi-live-auth-20261201.md",
+        "dev17-alpha12-signatures-20261127.md",
+        "dev17-alpha12-sse-cache-20261126.md",
+        "dev18-alpha12-browser-entry-adapter-20261203.md",
+        "dev18-alpha12-handoff-20261201.md",
+        "dev18-alpha12-windows-handoff.md",
+        "dev18-alpha12-windows-readiness-20261203.md"
+      ]
+    },
+    "priorEvidenceAndCandidateUnchanged": true
+  }
+}

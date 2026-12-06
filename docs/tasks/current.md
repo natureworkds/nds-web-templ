@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · 直接关联与历史边界（2026-12-06）
+
+aee861e/a09769d0已推送；同alpha.13十UI全过（360HTTP/250WS），本轮未复现自然404。六个受控响应以唯一MIME直接绑定原生Page/Frame/Task；历史响应缺标记，不能回填上层对象，旧JS/CSS失败链保留。RL30仍未达标，Windows最后。 [本轮摘要](../verification/request-api-alpha13-safari-response-bridge-20261206.md) 本仓仅文档变化。
+
 ## DEV-16 · 父页上下文与CSS归属（2026-12-06）
 
 6afa3f7/fc696e2f已推送；同alpha.13十UI九过一败（324HTTP/225WS）。修正旧CSS未覆盖边界，新JS/CSS404精确归属后续失败Ant根iframe；历史Task2514及6750/6751获父页URL上下文佐证，上层Page/Frame仍未验，RL30未达标，Windows最后。 [本轮摘要](../verification/request-api-alpha13-safari-ownership-20261206.md) 宿主仅文档变化。
