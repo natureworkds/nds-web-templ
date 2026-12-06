@@ -1,0 +1,161 @@
+{
+  "version": "1.0",
+  "date": "2026-12-06",
+  "candidate": {
+    "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "push": {
+    "ae": "a759b73fc037630cc904229e50c61578d23cc5b3",
+    "templ": "2332b71f82126e7b8e242d5a64d258c857553e2f",
+    "status": "specified commits both pushed before capture",
+    "aeExit": 0,
+    "templExit": 0,
+    "transport": "command-scoped HTTP1.1",
+    "globalSettingsChanged": false
+  },
+  "primaryTotals": {
+    "ui": 22,
+    "passed": 17,
+    "failed": 5,
+    "http": 612,
+    "ws": 425,
+    "marked404": 19
+  },
+  "resourceMatrix": {
+    "path": "docs/verification/dev16-alpha13-rl-matrix-20261204.json",
+    "sha256": "b336c5f3f35639b130dfe569f772eff300ce2aeffeccd74a6ef62e01b5a3c7d8",
+    "counts": {
+      "已达标": 43,
+      "未达标": 1,
+      "未验证": 0
+    },
+    "rl30": "未达标; minimal positive calibration is not SDK acceptance",
+    "upgrade": "none"
+  },
+  "limitations": [
+    "Controlled UI history training produced natural browser requests; this is MIME diagnostic mode, not an untouched browser baseline. No synthetic missing-path request was used for these19primary404.",
+    "7response IDs bind5failed consuming JS/CSS documents;12other primary404 remain document-unattributed. CSS alone causing failure was not isolated.",
+    "Direct native loader/Page/Frame/Task association remains unverified: target MIME strings not found in archived evidence; ordinary archive controls succeed. Missing logs do not prove any specific speculative class.",
+    "LivePID and MIME-prefix streams did not capture their ordinary positive controls; unusable for ruling out target events. Cause unknown.",
+    "One overlapping pair and4invalid executor items remain preserved, excluded from primary acceptance; original timeout cause not assigned to concurrent bind failure.",
+    "New advisory fixture lease does not protect against noncooperating external servers or different temp roots; stale leases fail closed. NativeWindows unverified.",
+    "No historical identity backfill. RL30 remains failed,43other rows unchanged; DEV16/17/18 in progress. Prior Safari iframe/Firefox headers-only/lazy failures retained.",
+    "Windows native/full platform/valid-token auth/alpha13 long heap-entry remain unverified here; Windows last."
+  ],
+  "responseSummary": {
+    "recordedMarked404": 21,
+    "primaryMarked404": 19,
+    "browserAttributed": 7,
+    "nativeDirectBound": 0,
+    "ordinaryArchivePositive": 9
+  },
+  "qualityExclusions": {
+    "overlapUi": 2,
+    "invalidExecutorItems": 4,
+    "livePositiveCalibration": "failed"
+  },
+  "fixtureLaneFix": {
+    "module": "scripts/native-fixture-lane-v3.mjs",
+    "scope": "cooperating runNativeRl30 executions sharing user temporary root; advisory, not a reservation against external servers",
+    "ownership": "atomic mkdir, pid+random token, owner-checked release, no auto stale reclaim or process kill",
+    "unitPassed": 2,
+    "actualCliControl": {
+      "exit": 1,
+      "expectedRefusal": true,
+      "errorCode": "NATIVE_FIXTURE_LANE_BUSY",
+      "createdNativeRunDirectory": false,
+      "leaseReleased": true
+    },
+    "windowsNative": "unverified"
+  },
+  "aeEvidence": {
+    "md": {
+      "path": "docs/verification/dev16-alpha13-safari-natural404-20261206.md",
+      "sha256": "acc5e4fffa95dee3930e8f29ede81f990c3dcfec13de5f133a5052fa6e7f5850"
+    },
+    "json": {
+      "path": "docs/verification/dev16-alpha13-safari-natural404-20261206.json",
+      "sha256": "d96997d5f11154844b57357228c2ec93d26b71fe46c2a824bab614e47cca1adc"
+    }
+  },
+  "hostChanges": "documentation only; source/dependencies/generated baseline/vendor archive untouched",
+  "finalChecks": {
+    "relatedRegressions": {
+      "passed": 44,
+      "failed": 0
+    },
+    "governanceTests": {
+      "ae": 10,
+      "templ": 10,
+      "failed": 0
+    },
+    "governanceHardChecks": {
+      "ae": "passed",
+      "templ": "passed"
+    },
+    "candidateAudit": {
+      "version": "1.1",
+      "date": "2026-12-06",
+      "auditedAt": "2026-12-06T15:14:52.826Z",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v22.22.2"
+      },
+      "candidate": {
+        "version": "3.0.0-alpha.13",
+        "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+        "auditedClientModules": 71
+      },
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "acceptanceVersion": "1.164",
+      "experimentsTotal": 26,
+      "experimentStatuses": {
+        "待开发": 2,
+        "开发中": 24
+      },
+      "acceptanceCriteriaTotal": 154,
+      "acceptanceCriteriaStatuses": {
+        "待开发": 52,
+        "开发中": 102
+      },
+      "uniqueEvidencePaths": 164,
+      "missingEvidencePaths": 0,
+      "alpha12ReportCount": 25,
+      "alpha12Reports": [
+        "dev15-alpha12-templ-ruoyi-live-20261201.md",
+        "dev16-alpha12-entry-20261127.md",
+        "dev16-alpha12-entry-budget-20261127.md",
+        "dev16-alpha12-long-budget-20261127.md",
+        "dev16-alpha12-long-comparison-20261127.md",
+        "dev16-alpha12-rl-matrix-20261127.md",
+        "dev16-alpha12-templ-rl30-20261127.md",
+        "dev17-alpha12-browser-responses-20261201.md",
+        "dev17-alpha12-capabilities-20261201.md",
+        "dev17-alpha12-client-hosts-20261126.md",
+        "dev17-alpha12-enum-extensions-20261204.md",
+        "dev17-alpha12-host-browser-recheck-20261203.md",
+        "dev17-alpha12-iframe-realms-20261201.md",
+        "dev17-alpha12-lifecycle-20261127.md",
+        "dev17-alpha12-public-20261127.md",
+        "dev17-alpha12-quasar-completion-safari-20261203.md",
+        "dev17-alpha12-quasar-deps-20261201.md",
+        "dev17-alpha12-runtime-behavior-20261201.md",
+        "dev17-alpha12-ruoyi-live-auth-20261201.md",
+        "dev17-alpha12-signatures-20261127.md",
+        "dev17-alpha12-sse-cache-20261126.md",
+        "dev18-alpha12-browser-entry-adapter-20261203.md",
+        "dev18-alpha12-handoff-20261201.md",
+        "dev18-alpha12-windows-handoff.md",
+        "dev18-alpha12-windows-readiness-20261203.md"
+      ]
+    },
+    "priorEvidenceAndCandidateUnchanged": true
+  }
+}

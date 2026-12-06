@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · 自然404与原生缺口（2026-12-06）
+
+a759b73/2332b71f已推送；同alpha.13主样本22UI为17过5败（612HTTP/425WS），捕获19条标记自然404，7条精确归属失败JS/CSS文档；原生直接关联仍缺失。另2UI重叠样本及4个端口冲突子项保留排除；加入夹具互斥，RL30未达标，Windows最后。 [本轮摘要](../verification/request-api-alpha13-safari-natural404-20261206.md) 本仓仅文档变化。
+
 ## DEV-16 · 直接关联与历史边界（2026-12-06）
 
 aee861e/a09769d0已推送；同alpha.13十UI全过（360HTTP/250WS），本轮未复现自然404。六个受控响应以唯一MIME直接绑定原生Page/Frame/Task；历史响应缺标记，不能回填上层对象，旧JS/CSS失败链保留。RL30仍未达标，Windows最后。 [本轮摘要](../verification/request-api-alpha13-safari-response-bridge-20261206.md) 本仓仅文档变化。
