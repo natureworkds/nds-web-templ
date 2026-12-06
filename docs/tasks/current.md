@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · 请求链与稳定托管（2026-12-06）
+
+b2437a4/542b8a00已推送；同alpha.13完成20UI反向对照（15过5败、540HTTP/375WS），稳定64个assets的6UI全过，切回原树再失败。已知旧文档/预加载404链校准完成，真实反例具体页面归属仍未验；RL30保持未达标，Windows最后。 [本轮摘要](../verification/request-api-alpha13-safari-stage-20261206.md) 宿主源码、依赖、基线、SDK及同包产物未变；DEV-16/17/18开发中。
+
 ## DEV-16 · 模块图与最小复现（2026-12-06）
 
 同alpha.13普通进程10UI为8过2败（288HTTP/200WS）；模块图无静态环，捕获Ant托管期Naive入口404，七依赖可导入。五组无SDK最小复现显示入口/依赖404恢复边界不同，根因未闭合；RL30未达标，Windows最后。13d7f4b/9cec55dc已在连接恢复后补推送。 [本轮摘要](../verification/request-api-alpha13-safari-graph-20261206.md) 宿主源码、依赖、生成基线与tarball不变；DEV-16/17/18开发中。

@@ -1,0 +1,218 @@
+{
+  "version": "1.0",
+  "date": "2026-12-06",
+  "candidate": {
+    "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "darwin",
+    "arch": "arm64",
+    "safari": "27.2"
+  },
+  "push": {
+    "status": "specified commits pushed before browser diagnosis or source edits",
+    "refs": {
+      "ae": "b2437a48e5233c1429358c99855b2de7d7e64566",
+      "templ": "542b8a000c6c78f350b0abe0578e27401fe10b7b"
+    },
+    "attempts": [
+      {
+        "transport": "HTTPS default",
+        "aeExit": 128,
+        "templExit": 128,
+        "observation": "Operation too slow below1B/s15s"
+      },
+      {
+        "transport": "HTTPS default45s cap",
+        "aeExit": 142,
+        "templExit": 128,
+        "observation": "AE alarm; templ receive timeout"
+      },
+      {
+        "transport": "HTTPS command-scoped HTTP1.1,40s cap",
+        "aeExit": 0,
+        "templExit": 0,
+        "observation": "b2437a4 and542b8a00 pushed"
+      }
+    ],
+    "orderingDecision": "先等待推送成功，再执行诊断",
+    "networkChecks": {
+      "systemDnsCurl": "Resolving timed out after5003ms",
+      "publicDnsAnswer": "1.1.1.1 returned172.182.252.133",
+      "singleResolveHttpsProbe": 200,
+      "usedForGit": "not asserted; push did not pin the queried IP",
+      "globalSettingsChanged": false,
+      "protocolCause": "unverified; success with command-only HTTP1.1 does not prove HTTP2 was cause"
+    }
+  },
+  "totals": {
+    "uiRuns": 20,
+    "passedUiRuns": 15,
+    "failedUiRuns": 5,
+    "http": 540,
+    "ws": 375,
+    "switchingTagged": {
+      "passed": 4,
+      "failed": 0
+    },
+    "switchingOriginalUrl": {
+      "passed": 5,
+      "failed": 5
+    },
+    "stableOriginalUrl": {
+      "passed": 6,
+      "failed": 0
+    },
+    "calibrationValidScenarios": 5,
+    "calibrationRawResults": 6,
+    "calibrationAssertionFailuresRetained": 1
+  },
+  "stableHosting": {
+    "files": 64,
+    "manifestSha256": "2145ac06f104f83e5d6eef8474319b532610bc5ee0cb3f2aa897e0f708cccb45",
+    "rule": "assets union only; conflicting same-name digest fails before union writes; current HTML/root config untouched; missing path remains404",
+    "sourceAndCopiedBytesVerified": true
+  },
+  "frozenTrees": {
+    "naive": {
+      "files": 47,
+      "indexHtmlSha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b"
+    },
+    "antd": {
+      "files": 47,
+      "indexHtmlSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a"
+    }
+  },
+  "findings": [
+    "Switching original URL:five Naive failures preceded by Ant serving Naive entry404. Actual context path /, destination script,cors,same-origin; no per-document identity in the real failing requests.",
+    "Tagged current-document parent->iframe->entry chain verified; tagged group has no404 and cannot retrospectively identify failing pages.",
+    "Same original URL sequence: switching fails, stable-union6UI passes, revert switching fails, restore stable passes. This isolates local fixture asset availability; not a frozen SDK fix.",
+    "Controlled known-old-frame entry/dependency request chains carry document Referer with old tag in this Safari; first test assumption of dependency Referer always module URL was wrong and failed separately.",
+    "Controlled dependency404 without modulepreload recovers in fresh iframe; with prior modulepreload it stays rejected. Stable union makes both preload and new iframe succeed. Browser internals and exact real triggering page still unverified."
+  ],
+  "limitations": [
+    "All runs ordinary Safari27.2/macOS; no browser restart, cache clear or webdriver.",
+    "Original fixed-origin default still fails; stable mode is explicit diagnosis, not a silent acceptance replacement. RL30 remains failed,43other rows unchanged.",
+    "Real failure page identity/native preload initiator unresolved despite known-frame calibration; no universal cache-bug attribution.",
+    "Full platform/Windows native/valid-token auth/alpha13 long heap and entry budget not covered here. Prior Safari iframe/Firefox headers-only/lazy failures retained.",
+    "DEV16/17/18 remain in progress; no CI/npm/new candidate or SDK modifications."
+  ],
+  "resourceMatrix": {
+    "path": "docs/verification/dev16-alpha13-rl-matrix-20261204.json",
+    "counts": {
+      "已达标": 43,
+      "未达标": 1,
+      "未验证": 0
+    },
+    "sha256": "b336c5f3f35639b130dfe569f772eff300ce2aeffeccd74a6ef62e01b5a3c7d8",
+    "upgrade": "none"
+  },
+  "revisionHistory": [
+    {
+      "version": "1.0",
+      "date": "2026-12-06",
+      "summary": "20UI原地址反向对照、已知文档/预加载404链及64文件稳定托管；原失败与真实发起页面归属边界保留。"
+    }
+  ],
+  "evidence": [
+    {
+      "repository": "nds-request-api-ae",
+      "path": "docs/verification/dev16-alpha13-safari-stage-20261206.md",
+      "sha256": "882d409d0cba2d2101b6a7cca64f172cc9ad70611eadbc1423843887e7e68913"
+    },
+    {
+      "repository": "nds-request-api-ae",
+      "path": "docs/verification/dev16-alpha13-safari-stage-20261206.json",
+      "sha256": "26d4d8d4c67af6eb3e805df01581d9925ce16834610560ee8d69266f1247d6a2"
+    }
+  ],
+  "finalChecks": {
+    "node": "v22.22.2",
+    "regression": {
+      "passed": 22,
+      "failed": 0
+    },
+    "aeGovernance": {
+      "passed": 10,
+      "failed": 0,
+      "hardCheck": "passed"
+    },
+    "templGovernance": {
+      "passed": 10,
+      "failed": 0,
+      "hardCheck": "passed"
+    },
+    "candidateAudit": {
+      "version": "1.1",
+      "date": "2026-12-06",
+      "auditedAt": "2026-12-06T01:02:15.711Z",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v22.22.2"
+      },
+      "candidate": {
+        "version": "3.0.0-alpha.13",
+        "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+        "auditedClientModules": 71
+      },
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "acceptanceVersion": "1.158",
+      "experimentsTotal": 26,
+      "experimentStatuses": {
+        "待开发": 2,
+        "开发中": 24
+      },
+      "acceptanceCriteriaTotal": 154,
+      "acceptanceCriteriaStatuses": {
+        "待开发": 52,
+        "开发中": 102
+      },
+      "uniqueEvidencePaths": 158,
+      "missingEvidencePaths": 0,
+      "alpha12ReportCount": 25,
+      "alpha12Reports": [
+        "dev15-alpha12-templ-ruoyi-live-20261201.md",
+        "dev16-alpha12-entry-20261127.md",
+        "dev16-alpha12-entry-budget-20261127.md",
+        "dev16-alpha12-long-budget-20261127.md",
+        "dev16-alpha12-long-comparison-20261127.md",
+        "dev16-alpha12-rl-matrix-20261127.md",
+        "dev16-alpha12-templ-rl30-20261127.md",
+        "dev17-alpha12-browser-responses-20261201.md",
+        "dev17-alpha12-capabilities-20261201.md",
+        "dev17-alpha12-client-hosts-20261126.md",
+        "dev17-alpha12-enum-extensions-20261204.md",
+        "dev17-alpha12-host-browser-recheck-20261203.md",
+        "dev17-alpha12-iframe-realms-20261201.md",
+        "dev17-alpha12-lifecycle-20261127.md",
+        "dev17-alpha12-public-20261127.md",
+        "dev17-alpha12-quasar-completion-safari-20261203.md",
+        "dev17-alpha12-quasar-deps-20261201.md",
+        "dev17-alpha12-runtime-behavior-20261201.md",
+        "dev17-alpha12-ruoyi-live-auth-20261201.md",
+        "dev17-alpha12-signatures-20261127.md",
+        "dev17-alpha12-sse-cache-20261126.md",
+        "dev18-alpha12-browser-entry-adapter-20261203.md",
+        "dev18-alpha12-handoff-20261201.md",
+        "dev18-alpha12-windows-handoff.md",
+        "dev18-alpha12-windows-readiness-20261203.md"
+      ]
+    },
+    "priorEvidenceAndTarballUnchanged": true,
+    "logHashes": {
+      "governance-ae.txt": "33f8e3e01964d70ba6cf86e57674a1487ed611779221e708a8932d22348721ed",
+      "check-ae.txt": "5444b255e9a7e35741464cda0eb526553941e8d27b5eba0045619b94f6d19068",
+      "governance-templ.txt": "2f4234955e36c96afe339440914cf1348a9399c494e9a8ac9001c1b3fb7f8971",
+      "check-templ.txt": "9f451b8b2149c3b5ebe29901f9171c3f9431ecfe51145d58dd647d43bf84eec6",
+      "audit.txt": "3731b7ecaec7eaefb75616274aef1188e13d921fd85c5292688b4dce88b6165f"
+    }
+  }
+}

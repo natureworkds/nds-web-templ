@@ -1,5 +1,7 @@
 # NDS Web Template
 
+b2437a4/542b8a00已推送；同alpha.13完成20UI反向对照（15过5败、540HTTP/375WS），稳定64个assets的6UI全过，切回原树再失败。已知旧文档/预加载404链校准完成，真实反例具体页面归属仍未验；RL30保持未达标，Windows最后。 [本轮摘要](docs/verification/request-api-alpha13-safari-stage-20261206.md)
+
 同alpha.13普通进程10UI为8过2败（288HTTP/200WS）；模块图无静态环，捕获Ant托管期Naive入口404，七依赖可导入。五组无SDK最小复现显示入口/依赖404恢复边界不同，根因未闭合；RL30未达标，Windows最后。13d7f4b/9cec55dc已在连接恢复后补推送。 [本轮摘要](docs/verification/request-api-alpha13-safari-graph-20261206.md)
 
 6102ace/babe37bc已推送；同alpha.13确认普通Safari因非自动化启动模式拒绝会话。经授权退出后由驱动启动，共享/每UI新建/保留旧标签反序12UI全过（432HTTP/300WS、6会话各DELETE一次）。退出前固定origin7次Naive模块导入失败保留，原生控制9过7败（324HTTP/225WS）；RL30仍未达标，Windows最后。 [宿主摘要](docs/verification/request-api-alpha13-safari-modules-20261205.md)
@@ -30,6 +32,7 @@ e6181d7/01c0e1f9已推送；同alpha.13的Safari隔离11组/21次UI均通过（7
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.18 | 2026-12-06 | 补齐跨阶段请求上下文、预加载发起链及64文件稳定托管反向对照，保留原失败和具体页面归属边界。 |
 | v1.17 | 2026-12-06 | 同步模块图、双UI与无SDK最小复现，保留不同404恢复边界和推送待办。 |
 | v1.16 | 2026-12-05 | 同步Safari驱动启动后三种模式通过与普通进程模块失败，保留旧证据。 |
 | v1.15 | 2026-12-05 | 同步Terminal实际HTTP500、原生固定origin新失败和独立origin通过，旧证据保留。 |
