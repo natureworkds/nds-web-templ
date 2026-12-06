@@ -1,0 +1,217 @@
+{
+  "version": "1.0",
+  "date": "2026-12-06",
+  "candidate": {
+    "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "push": {
+    "ae": "d055d6c4f1001d6983908ddb6dcc6d85d6eb8604",
+    "templ": "73e96855994eb1f1e7214534d1a2f99da7f207b5",
+    "status": "both specified commits pushed before diagnosis",
+    "aeExit": 0,
+    "templExit": 0,
+    "transport": "command-scoped HTTP1.1",
+    "globalSettingsChanged": false
+  },
+  "totals": {
+    "ui": 6,
+    "passed": 6,
+    "http": 216,
+    "ws": 150,
+    "static404": 2
+  },
+  "expiryCalibration": [
+    {
+      "label": "immediate-one",
+      "requestedMs": 0,
+      "measuredDelayMs": 6.998749999998836,
+      "outcome": "reused404"
+    },
+    {
+      "label": "fifteen-one",
+      "requestedMs": 15000,
+      "measuredDelayMs": 15026.216667,
+      "outcome": "refetched200"
+    },
+    {
+      "label": "immediate-two",
+      "requestedMs": 0,
+      "measuredDelayMs": 35.245209000000614,
+      "outcome": "reused404"
+    },
+    {
+      "label": "fifteen-two",
+      "requestedMs": 15000,
+      "measuredDelayMs": 15035.727875,
+      "outcome": "refetched200"
+    },
+    {
+      "label": "forty-one",
+      "requestedMs": 40000,
+      "measuredDelayMs": 40010.120416000005,
+      "outcome": "refetched200"
+    }
+  ],
+  "nativeAttribution": {
+    "validCalibration": true,
+    "timingRule": "Nearest native connection within80ms and separated from next candidate by>5ms; corroboration, not an exact response bridge.",
+    "calibration": [
+      {
+        "sequence": 0,
+        "path": "/assets/index-DVXiga1L.js",
+        "matched": true,
+        "deltaMs": -35
+      },
+      {
+        "sequence": 1,
+        "path": "/assets/index-Dq5UrK7z.js",
+        "matched": true,
+        "deltaMs": -35
+      },
+      {
+        "sequence": 2,
+        "path": "/assets/index-DVXiga1L.js",
+        "matched": true,
+        "deltaMs": -35
+      },
+      {
+        "sequence": 3,
+        "path": "/native-url-control.json",
+        "matched": true,
+        "deltaMs": -35
+      },
+      {
+        "sequence": 4,
+        "path": "/assets/index-DVXiga1L.js",
+        "matched": true,
+        "deltaMs": -36
+      }
+    ],
+    "historical404Transactions": 1,
+    "candidates": [
+      {
+        "connection": "C3658",
+        "task": "2514",
+        "method": "GET",
+        "status": 404,
+        "inboundBodyBytes": 15,
+        "timestamp": "2026-12-06 09:22:43.294865+0800",
+        "calibratedTargetUrlHashMatches": true,
+        "normalLoaderReference": false
+      }
+    ],
+    "upperLevelPageFrameOrSpeculativeObject": "unverified",
+    "exactResponseIdBridge": false,
+    "limitation": "32bit diagnostic hashes can collide. Path matching relies on controlled sequential timing; historical originating object cannot be reconstructed from this alone."
+  },
+  "resourceMatrix": {
+    "path": "docs/verification/dev16-alpha13-rl-matrix-20261204.json",
+    "sha256": "b336c5f3f35639b130dfe569f772eff300ce2aeffeccd74a6ef62e01b5a3c7d8",
+    "counts": {
+      "已达标": 43,
+      "未达标": 1,
+      "未验证": 0
+    },
+    "rl30": "未达标; minimal positive calibration is not SDK acceptance",
+    "upgrade": "none"
+  },
+  "aeEvidence": {
+    "md": {
+      "path": "docs/verification/dev16-alpha13-safari-expiry-20261206.md",
+      "sha256": "5b228635e766f9a78437628a079469330055f703ad45d6aef6c374518ea3e30d"
+    },
+    "json": {
+      "path": "docs/verification/dev16-alpha13-safari-expiry-20261206.json",
+      "sha256": "01b1ab8e8a3b9ca50635c142b150110480c03c9921f2b5f76a74c4913bd0fed2"
+    }
+  },
+  "limitations": [
+    "Transport candidate2514/C3658 is corroborated by unique404/port9560/15bytes/controlled URL-hash agreement; not an exact responseID or collision-free URL bridge.",
+    "Historical Page/Frame and originating upper-level SpeculativeLoad object remain unverified.",
+    "New forty-second SDK group has two static404 but current UI succeeds; neither response ID matched document observations. Do not equate UI pass with no static errors.",
+    "Same candidate remained frozen; source/host/baselines not modified. First-response Page/Frame recovery and exact internal expiry remain open.",
+    "RL30 remains failed,43other rows unchanged; DEV16/17/18 in progress.",
+    "Original Safari iframe/Firefox headers-only/lazy failures preserved. Windows native/full platform/valid-token auth/alpha13 long heap-entry budget remain unverified here. Windows last."
+  ],
+  "hostChanges": "documentation only; source/dependencies/generated baseline/archive untouched",
+  "finalChecks": {
+    "diagnosticRegressions": {
+      "passed": 31,
+      "failed": 0,
+      "prior27and30RunsPreserved": true
+    },
+    "governanceTests": {
+      "ae": 10,
+      "templ": 10,
+      "failed": 0
+    },
+    "governanceHardChecks": {
+      "ae": "passed",
+      "templ": "passed"
+    },
+    "candidateAudit": {
+      "version": "1.1",
+      "date": "2026-12-06",
+      "auditedAt": "2026-12-06T08:45:38.399Z",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v22.22.2"
+      },
+      "candidate": {
+        "version": "3.0.0-alpha.13",
+        "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+        "auditedClientModules": 71
+      },
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "acceptanceVersion": "1.161",
+      "experimentsTotal": 26,
+      "experimentStatuses": {
+        "待开发": 2,
+        "开发中": 24
+      },
+      "acceptanceCriteriaTotal": 154,
+      "acceptanceCriteriaStatuses": {
+        "待开发": 52,
+        "开发中": 102
+      },
+      "uniqueEvidencePaths": 161,
+      "missingEvidencePaths": 0,
+      "alpha12ReportCount": 25,
+      "alpha12Reports": [
+        "dev15-alpha12-templ-ruoyi-live-20261201.md",
+        "dev16-alpha12-entry-20261127.md",
+        "dev16-alpha12-entry-budget-20261127.md",
+        "dev16-alpha12-long-budget-20261127.md",
+        "dev16-alpha12-long-comparison-20261127.md",
+        "dev16-alpha12-rl-matrix-20261127.md",
+        "dev16-alpha12-templ-rl30-20261127.md",
+        "dev17-alpha12-browser-responses-20261201.md",
+        "dev17-alpha12-capabilities-20261201.md",
+        "dev17-alpha12-client-hosts-20261126.md",
+        "dev17-alpha12-enum-extensions-20261204.md",
+        "dev17-alpha12-host-browser-recheck-20261203.md",
+        "dev17-alpha12-iframe-realms-20261201.md",
+        "dev17-alpha12-lifecycle-20261127.md",
+        "dev17-alpha12-public-20261127.md",
+        "dev17-alpha12-quasar-completion-safari-20261203.md",
+        "dev17-alpha12-quasar-deps-20261201.md",
+        "dev17-alpha12-runtime-behavior-20261201.md",
+        "dev17-alpha12-ruoyi-live-auth-20261201.md",
+        "dev17-alpha12-signatures-20261127.md",
+        "dev17-alpha12-sse-cache-20261126.md",
+        "dev18-alpha12-browser-entry-adapter-20261203.md",
+        "dev18-alpha12-handoff-20261201.md",
+        "dev18-alpha12-windows-handoff.md",
+        "dev18-alpha12-windows-readiness-20261203.md"
+      ]
+    },
+    "priorEvidenceAndCandidateUnchanged": true
+  }
+}
