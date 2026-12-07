@@ -1,0 +1,413 @@
+{
+  "version": "1.0",
+  "date": "2026-12-07",
+  "candidate": {
+    "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "push": {
+    "ae": "846142ecd233541a45c0b4b01b9d08425e940910",
+    "templ": "68808c56bd538f96b89d6a4dbdc25071b968ccfe",
+    "aeExit": 0,
+    "templExit": 0,
+    "transport": "command-scoped HTTP1.1",
+    "completedBeforeDiagnostics": true,
+    "globalSettingsChanged": false
+  },
+  "ordinaryControls": {
+    "runs": 4,
+    "responses": 12,
+    "expected200": 8,
+    "synthetic404": 4,
+    "archivePageFrameTaskBound": 12,
+    "networkingLiveObserved": 0,
+    "notSdkCalls": true,
+    "noNatural404Generated": true
+  },
+  "priorNatural404Recheck": {
+    "records": 1,
+    "primary": 19,
+    "excluded": 2,
+    "documentAttributed": 7,
+    "documentUnattributed": 12,
+    "direct": [
+      {
+        "path": "/assets/index-DVXiga1L.js",
+        "responseId": "6b3757f5-6087-4307-bdde-34f05641c66c-5",
+        "marker": "5df986c5-387e-483c-99e8-9d68d3e4a12b",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/index-DVXiga1L.js",
+        "responseId": "476fe534-22b6-4bd1-8d41-efae86add472-4",
+        "marker": "12cecba4-903e-483a-a85b-8e06775ca94b",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/index-DVXiga1L.js",
+        "responseId": "7a6f518d-f084-4bab-93d8-5efcb68a9a74-4",
+        "marker": "b783cdb1-b61e-496d-8d25-cd2a40b3c21a",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/index-DVXiga1L.js",
+        "responseId": "75f66a36-34d0-4fc1-8dea-2d409ea7812a-4",
+        "marker": "32b265e4-72a0-41ed-aa2b-3441ebf0d274",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/index-DVXiga1L.js",
+        "responseId": "088ea466-f000-41ee-8d4c-912ed4beff23-3",
+        "marker": "c2c7a3a2-674c-4429-8da0-5e4d06743cb8",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/index-Dq5UrK7z.js",
+        "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-3",
+        "marker": "9ef1d744-6b57-495d-995a-aaf982a7e4aa",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/locales-D87xQPnq.js",
+        "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-6",
+        "marker": "9655f2a3-61c6-4354-8a42-73cbc26b3ada",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/theme-Dua-9Ver.js",
+        "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-7",
+        "marker": "4d3050eb-f35c-4be6-b170-02ca5cf7df79",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/locales-C2fTIFp5.css",
+        "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-10",
+        "marker": "534353e8-12b5-459f-b62b-c1f9fd561aaa",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/runtime-config-D802bAWc.js",
+        "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-12",
+        "marker": "b5dc9cb3-dc4f-49a9-b586-76d7bfaf58d4",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/app-DjGRdxBe.js",
+        "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-14",
+        "marker": "11003d11-9413-4506-b751-c4ff61139dc8",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/quasar-boot-DIKkdJta.js",
+        "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-16",
+        "marker": "2b316afe-3dc1-452c-aa68-385d0d8103df",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/home-ChdWu30z.js",
+        "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-19",
+        "marker": "82d1d599-89bd-494a-8789-9ca58f45aaab",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/NInput-BRzXTN7w.js",
+        "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-20",
+        "marker": "56f9843e-4f56-43aa-bf9f-1aa273be4a38",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/NCard-DWfsn6hR.js",
+        "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-21",
+        "marker": "6847c871-76d3-464c-a940-b31ad69fc1f6",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/tabs-CZ_kIuM-.js",
+        "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-22",
+        "marker": "64bfb8ff-20f6-4cae-8bca-9138a79f5ee1",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/global-menu-CvD4Xrh7.js",
+        "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-23",
+        "marker": "eb6933f6-b20e-4fc4-9435-134b6164e7d6",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/index-Dq5UrK7z.js",
+        "responseId": "f384945e-f38f-4346-bb8a-494828e666e3-6",
+        "marker": "58653cac-aacc-43f9-bf41-fad88763e460",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      },
+      {
+        "path": "/assets/locales-C2fTIFp5.css",
+        "responseId": "f384945e-f38f-4346-bb8a-494828e666e3-7",
+        "marker": "ac63fcb7-ab9b-40da-8554-0b03dfdc5a45",
+        "status": "missing",
+        "owners": [],
+        "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+        "historicalBackfill": false
+      }
+    ],
+    "historicalBackfill": false,
+    "queryDiagnostics": 1,
+    "matchingNativeResponseEvents": 0
+  },
+  "rootCause": {
+    "status": "unverified",
+    "confirmedBoundary": "same-UID live delivery shows Safari486 but not Networking492 while archive contains its controls",
+    "excludedSingleFactorExplanations": [
+      "All log output broken: contradicted by3unique logger markers in each of4format/termination variants.",
+      "No WebKit live events: contradicted by1106Safari-main WebKit events in subsystem stream.",
+      "Only one PID predicate typo or debug-level choice: explicitPID/default/debug/name/path and broad subsystem streams reproduce missingNetworking while archive12controls bind.",
+      "Target only waiting for archive persistence: delayed prior-window query still lacks direct target markers; does not prove permanent absence."
+    ],
+    "notProven": [
+      "OS global/process stream policy or privilege cause",
+      "WebKit defect or a particular speculative/cache object for natural404",
+      "Complete target-process live logging coverage"
+    ]
+  },
+  "resourceMatrix": {
+    "path": "docs/verification/dev16-alpha13-rl-matrix-20261204.json",
+    "sha256": "b336c5f3f35639b130dfe569f772eff300ce2aeffeccd74a6ef62e01b5a3c7d8",
+    "counts": {
+      "已达标": 43,
+      "未达标": 1,
+      "未验证": 0
+    },
+    "rl30": "未达标; minimal positive calibration is not SDK acceptance",
+    "upgrade": "none"
+  },
+  "limitations": [
+    "Prior19primary natural404:7consuming-document associations and12unattributed; all direct native loader/Page/Frame/Task links remain unverified. Two overlapped404 remain excluded. No historical backfill.",
+    "One delayed archive query row is log tool query metadata, not a target response; parser excludes it.",
+    "Live stream positives from logger and Safari main do not calibrate Networking. Root config read unavailable; no config mutation, restart, sudo password prompt or safety setting change.",
+    "Stable-assets twoUI success does not close original fixed-origin startup failure. No new original-mode stress while target-process live observation remains uncalibrated.",
+    "RL30 failed; DEV16/17/18 in progress. Retain startup/Safari iframe/Firefox headers-only/lazy failures.",
+    "Valid-token auth, alpha13 long heap/entry budgets, full platform and Windows native remain unverified; Windows last."
+  ],
+  "stableSdkControl": {
+    "passed": 2,
+    "failed": 0,
+    "http": 72,
+    "ws": 50,
+    "allResourcesReleased": true
+  },
+  "aeEvidence": {
+    "md": {
+      "path": "docs/verification/dev16-alpha13-safari-logstream-20261207.md",
+      "sha256": "1a456d94fe6473f6bc0bbdc6fd7b40e5aa18ebac71d3f456ed15034d87e4a92e"
+    },
+    "json": {
+      "path": "docs/verification/dev16-alpha13-safari-logstream-20261207.json",
+      "sha256": "d7e941a54ec26e648da9885d4f64828622050bbedd986798b784ffba57809781"
+    }
+  },
+  "hostChanges": "documentation only; source/dependencies/generated baselines/vendor unchanged",
+  "finalChecks": {
+    "regressions": {
+      "passed": 49,
+      "failed": 0,
+      "logSha256": "c3ca9a67db139297c4f69b0583fa5ee98d336d65d1db09efaf8f76d71aa978b7"
+    },
+    "governance": {
+      "aeTests": {
+        "passed": 10,
+        "failed": 0,
+        "logSha256": "506404c85958eba2b1e8d8ff97bfa58a48f0565daf27134f6d8750eaf4e83216"
+      },
+      "aeHardGate": "passed;4existing split warnings",
+      "aeGateLogSha256": "0ab21034057e9bfb2344230fc2fcc6b9e40f4c4c5f9775ea3ad3b8c27c856110",
+      "templTests": {
+        "passed": 10,
+        "failed": 0,
+        "logSha256": "d3b430238f0c5a36a3619b50e162b0574869cebd2e54e358affca43ebfe5417e"
+      },
+      "templHardGate": "passed;4existing split warnings",
+      "templGateLogSha256": "9f451b8b2149c3b5ebe29901f9171c3f9431ecfe51145d58dd647d43bf84eec6",
+      "finalAeNode22Gate": {
+        "status": "passed",
+        "warnings": 4,
+        "errorRegistryEntries": 218,
+        "logSha256": "53c61d585dd084c70fd529b8a7fe6ae7225b1870fcec5c259a1853a66bcd573d"
+      }
+    },
+    "candidateAudit": {
+      "version": "1.1",
+      "date": "2026-12-07",
+      "auditedAt": "2026-12-07T06:24:57.840Z",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v22.22.2"
+      },
+      "candidate": {
+        "version": "3.0.0-alpha.13",
+        "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+        "auditedClientModules": 71
+      },
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "acceptanceVersion": "1.165",
+      "experimentsTotal": 26,
+      "experimentStatuses": {
+        "待开发": 2,
+        "开发中": 24
+      },
+      "acceptanceCriteriaTotal": 154,
+      "acceptanceCriteriaStatuses": {
+        "待开发": 52,
+        "开发中": 102
+      },
+      "uniqueEvidencePaths": 165,
+      "missingEvidencePaths": 0,
+      "alpha12ReportCount": 25,
+      "alpha12Reports": [
+        "dev15-alpha12-templ-ruoyi-live-20261201.md",
+        "dev16-alpha12-entry-20261127.md",
+        "dev16-alpha12-entry-budget-20261127.md",
+        "dev16-alpha12-long-budget-20261127.md",
+        "dev16-alpha12-long-comparison-20261127.md",
+        "dev16-alpha12-rl-matrix-20261127.md",
+        "dev16-alpha12-templ-rl30-20261127.md",
+        "dev17-alpha12-browser-responses-20261201.md",
+        "dev17-alpha12-capabilities-20261201.md",
+        "dev17-alpha12-client-hosts-20261126.md",
+        "dev17-alpha12-enum-extensions-20261204.md",
+        "dev17-alpha12-host-browser-recheck-20261203.md",
+        "dev17-alpha12-iframe-realms-20261201.md",
+        "dev17-alpha12-lifecycle-20261127.md",
+        "dev17-alpha12-public-20261127.md",
+        "dev17-alpha12-quasar-completion-safari-20261203.md",
+        "dev17-alpha12-quasar-deps-20261201.md",
+        "dev17-alpha12-runtime-behavior-20261201.md",
+        "dev17-alpha12-ruoyi-live-auth-20261201.md",
+        "dev17-alpha12-signatures-20261127.md",
+        "dev17-alpha12-sse-cache-20261126.md",
+        "dev18-alpha12-browser-entry-adapter-20261203.md",
+        "dev18-alpha12-handoff-20261201.md",
+        "dev18-alpha12-windows-handoff.md",
+        "dev18-alpha12-windows-readiness-20261203.md"
+      ]
+    },
+    "candidateAuditSha256": "a122eb142aaf9403076409cd26b9e1d9522bf680c982fa2794debf355a233ff5",
+    "oldReportAndMatrixBytesUnchanged": true,
+    "noNewPackageOrSdkSourceChanges": true,
+    "windowsNative": "unverified"
+  },
+  "excludedAndFailedEvidence": {
+    "plannedSandboxControl": {
+      "streamExits": [
+        64,
+        64,
+        64
+      ],
+      "browserControlExits": [
+        1,
+        1
+      ],
+      "logError": "Cannot run while sandboxed",
+      "listenError": "listen EPERM 127.0.0.1",
+      "sdkCalls": 0,
+      "expectedNegativeEnvironmentControl": true,
+      "source": ".workbuddy/alpha13-safari-logstream-20261207/sandbox/manifest.json"
+    },
+    "initialArchiveSyntax": {
+      "exit": 64,
+      "error": "Failed conversion using %Y-%m-%d %H:%M:%S",
+      "invalidInput": "2026-12-07T06:13:13+0000",
+      "corrected": "explicit Asia/Shanghai conversion, YYYY-MM-DD HH:MM:SS; separate new outputs",
+      "notAnEmptyArchive": true
+    },
+    "initialUnitAssertion": {
+      "passed": 9,
+      "failed": 1,
+      "expectedLine": 6,
+      "actualLine": 5,
+      "cause": "incorrect test line number; parser already rejected truncated record",
+      "fixed": "expected actual line5; full49 tests subsequently pass",
+      "scope": "diagnostic test, not SDK failure"
+    },
+    "readPathFailure": {
+      "attempted": ".workbuddy/alpha13-safari-natural-20261206/persist.py",
+      "actual": ".workbuddy/alpha13-safari-natural-20261206/write-evidence.py",
+      "scope": "read-only path assumption; no SDK effect"
+    },
+    "readonlyConfiguration": {
+      "unprivileged": "log: Must be root to run config command",
+      "noninteractiveSudo": "sudo: a password is required",
+      "sudoExit": 1,
+      "configurationVerified": false,
+      "configurationChanged": false,
+      "noInteractivePasswordOrSafariRestart": true
+    },
+    "priorOverlapAndPortFailures": "unchanged; prior report SHA bound below",
+    "commitHookRuntimeDeviation": {
+      "observedNode": "v25.6.0",
+      "scope": "first git commit hook only; all49diagnostic tests and independent governance under22.22.2",
+      "correction": "export Node22 PATH, rerun governance and save revision with Node22 hook",
+      "notNode25Acceptance": true,
+      "excerptSha256": "2bc4b7266ac7c9bef055c8e081bfc51fedce27413f3440cfcc8ea477deee822f"
+    }
+  },
+  "aeSourceCommit": "1470044ee3773172e00f2ec231396c816062656b"
+}
