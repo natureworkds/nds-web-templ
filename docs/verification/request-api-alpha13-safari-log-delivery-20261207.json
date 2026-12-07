@@ -1,0 +1,239 @@
+{
+  "version": "1.0",
+  "date": "2026-12-07",
+  "candidate": {
+    "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "push": {
+    "ae": "846142ecd233541a45c0b4b01b9d08425e940910",
+    "templ": "68808c56bd538f96b89d6a4dbdc25071b968ccfe",
+    "aeExit": 0,
+    "templExit": 0,
+    "transport": "command-scoped HTTP1.1",
+    "completedBeforeDiagnostics": true,
+    "globalSettingsChanged": false
+  },
+  "ordinaryControlsThisFollowup": {
+    "runs": 5,
+    "responses": 15,
+    "http200": 10,
+    "synthetic404": 5,
+    "archivePageFrameTaskBound": 15,
+    "target492LiveObserved": 0,
+    "sdkCalls": 0,
+    "notNatural404": true
+  },
+  "deliveryDiagnostics": {
+    "admitted": [
+      66927,
+      66928,
+      68958
+    ],
+    "warmClients": [
+      {
+        "pid": 66927,
+        "selector": "explicit --process492",
+        "evidence": "exact archived invocation args"
+      },
+      {
+        "pid": 66928,
+        "selector": "WebKit subsystem OR logger marker",
+        "evidence": "exact archived invocation args"
+      }
+    ],
+    "broadClientDrops": {
+      "pid": 66928,
+      "dropped": 2387,
+      "total": 879688,
+      "attribution": "exact PID in diagnosticd plus exact invocation args",
+      "sdkResourceOverflow": false,
+      "targetControlDropProven": false
+    },
+    "targetOnly": {
+      "pid": 68958,
+      "admission": "explicit allowed due admin status",
+      "postedFilterContains492": true,
+      "clearedAfterStop": true,
+      "diagnosticRows": 8,
+      "droppedMessagesObserved": 0,
+      "completeNoDropGuarantee": false
+    },
+    "configurationCause": "unverified; admission is separate from root-only config read",
+    "diagnosticdWindowRows": 12
+  },
+  "conclusions": {
+    "confirmed": [
+      "diagnosticd explicitly admits all3own log clients due admin status; not blanket stream access denied",
+      "exact archived argv binds66928 to broadWebKit/logger subscription; diagnosticd reports its2387of879688dropped messages",
+      "target-only68958 admitted, PID492 filter posted then cleared;0target live events,6controls archive-bound",
+      "15known responses from5browser control runs all complete before configured listener timeout; no root/config changes"
+    ],
+    "excludedAsSufficientSingleCauses": [
+      "only a few seconds registration warmup:controls at40/75seconds still target-live0",
+      "only broad subscription pressure:target-only35second comparison remains0",
+      "all Networking processes invisible:62live events belong to2other NetworkingPIDs",
+      "root-only config read refusal means stream admission denied:explicit allow records contradict it"
+    ],
+    "notProven": [
+      "root cause of PID492 live non-delivery",
+      "which exact events were dropped; cannot assert they are any target response",
+      "complete absence of drops in the target-only stream:0diagnostic reports is not a guarantee",
+      "the native objects or first Tasks of19old natural404; no historical identity backfill"
+    ]
+  },
+  "priorNatural404Status": {
+    "primary": 19,
+    "directNativeBound": 0,
+    "newNatural404": 0,
+    "newNativeTargetQueryThisFollowup": false,
+    "recheckReference": "docs/verification/dev16-alpha13-safari-logstream-20261207.json",
+    "responseDocumentAssociations": 7,
+    "distinctFailedDocuments": 5,
+    "unattributedResponses": 12
+  },
+  "sdkRecheckThisFollowup": {
+    "calls": 0,
+    "reason": "diagnostic-only continuation; prior1470044same-candidate stable2UI72HTTP50WS is referenced, not re-counted"
+  },
+  "processLabelCorrection": {
+    "initialChatLabel": "WebContent",
+    "actualImageBasename": "com.apple.WebKit.Networking",
+    "pids": [
+      67131,
+      67161
+    ],
+    "events": [
+      31,
+      31
+    ],
+    "verifiedFrom": "actual live processImagePath for every row",
+    "controlOwnership": "unverified; do not assign these processes to the MIME controls",
+    "correctedInChat": true
+  },
+  "rootConfiguration": {
+    "status": "unverified",
+    "priorNoninteractiveRead": "sudo password required",
+    "userResult": "not received",
+    "configurationChanged": false,
+    "noSafariQuitOrRestart": true
+  },
+  "resourceMatrix": {
+    "path": "docs/verification/dev16-alpha13-rl-matrix-20261204.json",
+    "sha256": "b336c5f3f35639b130dfe569f772eff300ce2aeffeccd74a6ef62e01b5a3c7d8",
+    "counts": {
+      "已达标": 43,
+      "未达标": 1,
+      "未验证": 0
+    },
+    "rl30": "未达标; minimal positive calibration is not SDK acceptance",
+    "upgrade": "none"
+  },
+  "limitations": [
+    "15ordinary MIME controls are not generated API or natural404 requests; no new SDK traffic in this followup. Prior stable-host72HTTP50WS not double counted.",
+    "Only explicit markers bind their own archivePage/Frame/Task. OtherNetworkingPID visibility andOSstreamdrops do not identify old requests.",
+    "PID492 live non-delivery root cause, root process config and full observation completeness remain unverified. No OS settings, stream:live, restart or credentials changes.",
+    "RL30 remains failed, DEV16/17/18 in progress. Keep original startup/Safari iframe/Firefox headers-only/lazy and overlap/port failure evidence.",
+    "Valid-token auth, alpha13 long heap-entry, full platform andWindows native unverified;Windows last."
+  ],
+  "aeEvidence": {
+    "md": {
+      "path": "docs/verification/dev16-alpha13-safari-log-delivery-20261207.md",
+      "sha256": "73199323d3feb41177aa507aab49d7b8b7fb2ff519a15f1fefbafb7d88acb1ba"
+    },
+    "json": {
+      "path": "docs/verification/dev16-alpha13-safari-log-delivery-20261207.json",
+      "sha256": "d5465ab54f0c1a51fdaaef57cdff48d44a048845a5dc5338082a51dfe427d135"
+    }
+  },
+  "hostChanges": "documentation only",
+  "finalChecks": {
+    "codeChangesThisFollowup": false,
+    "priorRelevantRegressions": {
+      "passed": 49,
+      "failed": 0,
+      "source": "docs/verification/dev16-alpha13-safari-logstream-20261207.json",
+      "notRerunOrCountedAsSdkCalls": true
+    },
+    "governance": {
+      "aePassed": 10,
+      "templPassed": 10,
+      "aeHardGate": "passed;4existing warnings",
+      "templHardGate": "passed;4existing warnings",
+      "node": "v22.22.2",
+      "logs": {
+        "delivery-governance-tests.log": "607b5922a3304def8c66996c227a33fb406e9217bed6440ac87a2fdb681ada1d",
+        "delivery-templ-governance-tests.log": "c0c9184cf85a2a61b106dc4ef98a0435f0aadda82c17ce7c3795a60e9e74e6d5",
+        "delivery-governance-check.log": "83428f29d57458da8fa50463d4790cc6964a47804b77f03778354af42a4ff5f5",
+        "delivery-templ-governance-check.log": "9f451b8b2149c3b5ebe29901f9171c3f9431ecfe51145d58dd647d43bf84eec6"
+      }
+    },
+    "candidateAudit": {
+      "version": "1.1",
+      "date": "2026-12-07",
+      "auditedAt": "2026-12-07T06:39:59.824Z",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v22.22.2"
+      },
+      "candidate": {
+        "version": "3.0.0-alpha.13",
+        "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+        "auditedClientModules": 71
+      },
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "acceptanceVersion": "1.166",
+      "experimentsTotal": 26,
+      "experimentStatuses": {
+        "待开发": 2,
+        "开发中": 24
+      },
+      "acceptanceCriteriaTotal": 154,
+      "acceptanceCriteriaStatuses": {
+        "待开发": 52,
+        "开发中": 102
+      },
+      "uniqueEvidencePaths": 166,
+      "missingEvidencePaths": 0,
+      "alpha12ReportCount": 25,
+      "alpha12Reports": [
+        "dev15-alpha12-templ-ruoyi-live-20261201.md",
+        "dev16-alpha12-entry-20261127.md",
+        "dev16-alpha12-entry-budget-20261127.md",
+        "dev16-alpha12-long-budget-20261127.md",
+        "dev16-alpha12-long-comparison-20261127.md",
+        "dev16-alpha12-rl-matrix-20261127.md",
+        "dev16-alpha12-templ-rl30-20261127.md",
+        "dev17-alpha12-browser-responses-20261201.md",
+        "dev17-alpha12-capabilities-20261201.md",
+        "dev17-alpha12-client-hosts-20261126.md",
+        "dev17-alpha12-enum-extensions-20261204.md",
+        "dev17-alpha12-host-browser-recheck-20261203.md",
+        "dev17-alpha12-iframe-realms-20261201.md",
+        "dev17-alpha12-lifecycle-20261127.md",
+        "dev17-alpha12-public-20261127.md",
+        "dev17-alpha12-quasar-completion-safari-20261203.md",
+        "dev17-alpha12-quasar-deps-20261201.md",
+        "dev17-alpha12-runtime-behavior-20261201.md",
+        "dev17-alpha12-ruoyi-live-auth-20261201.md",
+        "dev17-alpha12-signatures-20261127.md",
+        "dev17-alpha12-sse-cache-20261126.md",
+        "dev18-alpha12-browser-entry-adapter-20261203.md",
+        "dev18-alpha12-handoff-20261201.md",
+        "dev18-alpha12-windows-handoff.md",
+        "dev18-alpha12-windows-readiness-20261203.md"
+      ]
+    },
+    "candidateAuditSha256": "bb61ae82db2a3565311531cd99a8f4a2df62b53266136c02f5f7130763a861e0",
+    "oldEvidenceBytesUnchanged": true,
+    "twoArtifactsSha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "rawLogsCommitted": false
+  },
+  "aeSourceCommit": "e92385b020953d06b5cd58a40e21ebebf742e049"
+}
