@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · 管理员只读查询待返回（2026-12-07）
+
+已推送AE e92385b与templ cb7e147a，两仓远端跟踪SHA一致。本轮ps未发现旧486/492，也未找到当前Safari/Networking；转交全局/WebKit/Network只读查询，管理员输出待返回。不能将当前或新进程配置回填给历史492，RL30未达标，Windows最后。 [当前交接](../verification/request-api-alpha13-admin-log-query-20261207.md) 本仓仅文档变化，无新浏览器验收。
+
 ## DEV-16 · 自然404与原生缺口（2026-12-06）
 
 a759b73/2332b71f已推送；同alpha.13主样本22UI为17过5败（612HTTP/425WS），捕获19条标记自然404，7条精确归属失败JS/CSS文档；原生直接关联仍缺失。另2UI重叠样本及4个端口冲突子项保留排除；加入夹具互斥，RL30未达标，Windows最后。 [本轮摘要](../verification/request-api-alpha13-safari-natural404-20261206.md) 本仓仅文档变化。
