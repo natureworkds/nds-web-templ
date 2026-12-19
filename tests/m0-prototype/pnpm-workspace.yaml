@@ -1,0 +1,10 @@
+packages:
+  - 'sdk-lite'
+  - 'host-c'
+  - 'plugin-a'
+  - 'plugin-b'
+onlyBuiltDependencies:
+  - esbuild
+  - rolldown
+shamefullyHoist: true
+linkWorkspacePackages: true

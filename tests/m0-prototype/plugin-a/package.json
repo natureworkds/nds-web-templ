@@ -1,0 +1,28 @@
+{
+  "name": "m0-plugin-a",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build && node scripts/emit-manifest.mjs"
+  },
+  "peerDependencies": {
+    "@nds/plugin-sdk": "^3.0.0-m0.1",
+    "pinia": "^3.0.0",
+    "tdesign-vue-next": "^1.21.0",
+    "vue": "^3.5.0",
+    "vue-router": "^5.0.0"
+  },
+  "devDependencies": {
+    "@module-federation/vite": "1.26.1",
+    "@nds/plugin-sdk": "workspace:*",
+    "@vitejs/plugin-vue": "6.0.6",
+    "less": "4.3.0",
+    "pinia": "3.0.4",
+    "tdesign-vue-next": "1.21.1",
+    "typescript": "6.0.3",
+    "vite": "8.3.4",
+    "vue": "3.5.34",
+    "vue-router": "5.0.7"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "nds-m0-prototype",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:host": "pnpm --filter m0-host-c build",
+    "build:plugin-a": "pnpm --filter m0-plugin-a build",
+    "build:plugin-a:v110": "M0_PLUGIN_VERSION=1.1.0 pnpm --filter m0-plugin-a build",
+    "build:plugin-a:conflict": "M0_PLUGIN_VARIANT=conflict M0_PLUGIN_VERSION=1.2.0 pnpm --filter m0-plugin-a build",
+    "build:plugin-b": "pnpm --filter m0-plugin-b build",
+    "build:all": "pnpm build:host && pnpm build:plugin-a && pnpm build:plugin-a:v110 && pnpm build:plugin-a:conflict && pnpm build:plugin-b",
+    "verify": "node verify/m0.spec.mjs"
+  },
+  "engines": {
+    "node": "^22.22.0",
+    "pnpm": ">=10.29.2"
+  }
+}

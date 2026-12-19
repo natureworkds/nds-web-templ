@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 3.0 升级 · M0 生产级热插拔原型实测完成（2026-12-19）
+
+已在隔离分支 `feat/v3-m0-prototype` 的 `tests/m0-prototype/` 完成 M0 生产级热插拔原型搭建与全量自动化验证（V1–V7 全绿，零页面错误）。实测锁定 `@quasar/app-vite@3.10.2` + `vite@8.3.4` + `@module-federation/vite@1.26.1` + `@module-federation/runtime@2.9.7` + `tdesign-vue-next@1.21.1` + `@tdesign-vue-next/chat@0.7.0`（纯 Less、零 SCSS），确认采用 Vite Module Federation（无需回退 Remote ESM），并锁定版本限定容器命名规范 `<pluginId>__v<version>` 及 `@tdesign-vue-next/chat` 宿主独占懒加载边界。2.2.0 根目录业务与锁文件未改动；Windows、100 轮装卸压测及 M1–M5 尚未展开。详见 [M0 实测报告](../verification/v3-m0-hotplug-prototype-20261219.md) 与 [ADR-0003](../decisions/ADR-0003-v3-m0-remote-plugin-runtime.md)。
+
 ## DEV-16 · 管理员只读查询待返回（2026-12-07）
 
 已推送AE e92385b与templ cb7e147a，两仓远端跟踪SHA一致。本轮ps未发现旧486/492，也未找到当前Safari/Networking；转交全局/WebKit/Network只读查询，管理员输出待返回。不能将当前或新进程配置回填给历史492，RL30未达标，Windows最后。 [当前交接](../verification/request-api-alpha13-admin-log-query-20261207.md) 本仓仅文档变化，无新浏览器验收。

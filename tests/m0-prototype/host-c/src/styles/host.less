@@ -1,0 +1,33 @@
+@import 'tdesign-vue-next/es/style/index.css';
+
+:root {
+  --nds-host-bg: #f5f7fa;
+  --nds-host-surface: #ffffff;
+  --nds-host-border: #dcdcdc;
+}
+
+html,
+body,
+#q-app {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--nds-host-bg);
+  font-family: var(--td-font-family);
+}
+
+.nds-host-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.nds-host-header {
+  height: 56px;
+  padding: 0 20px;
+  background: var(--nds-host-surface);
+  border-bottom: 1px solid var(--nds-host-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

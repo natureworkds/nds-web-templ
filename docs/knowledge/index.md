@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-19：[3.0 M0 热插拔原型实测](../verification/v3-m0-hotplug-prototype-20261219.md)与[ADR-0003](../decisions/ADR-0003-v3-m0-remote-plugin-runtime.md)：实测确认 `@module-federation/vite@1.26.1` 兼容 `@quasar/app-vite@3.10.2`（Vite `8.3.4`），锁定版本限定容器名 `<pluginId>__v<version>` 解决热更缓存复用；`@tdesign-vue-next/chat` 不可放进 MF `shared`（否则破坏首屏懒加载）；slot 清理须按 `instanceId` 双键校验。Windows 与 M1–M5 待后续阶段验证。
+
 已推送AE e92385b与templ cb7e147a，两仓远端跟踪SHA一致。本轮ps未发现旧486/492，也未找到当前Safari/Networking；转交全局/WebKit/Network只读查询，管理员输出待返回。不能将当前或新进程配置回填给历史492，RL30未达标，Windows最后。 [管理员查询交接](../verification/request-api-alpha13-admin-log-query-20261207.md)
 
 同alpha.13普通进程10UI为8过2败（288HTTP/200WS）；模块图无静态环，捕获Ant托管期Naive入口404，七依赖可导入。五组无SDK最小复现显示入口/依赖404恢复边界不同，根因未闭合；RL30未达标，Windows最后。13d7f4b/9cec55dc已在连接恢复后补推送。 [本轮摘要](../verification/request-api-alpha13-safari-graph-20261206.md)
