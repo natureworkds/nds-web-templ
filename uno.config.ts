@@ -1,26 +1,14 @@
-import { defineConfig, transformerDirectives, transformerVariantGroup, presetWind3 } from 'unocss';
-import { presetSoybeanAdmin } from '@nds/uno-preset';
-import { themeVars } from './src/theme/vars';
+import { defineConfig, presetWind3, transformerDirectives, transformerVariantGroup } from 'unocss';
 
 export default defineConfig({
   content: {
     pipeline: {
-      exclude: ['node_modules', 'dist']
-    }
-  },
-  theme: {
-    ...themeVars,
-    fontSize: {
-      'icon-xs': '0.875rem',
-      'icon-small': '1rem',
-      icon: '1.125rem',
-      'icon-large': '1.5rem',
-      'icon-xl': '2rem'
+      exclude: ['node_modules', 'dist', 'tests/m0-prototype']
     }
   },
   shortcuts: {
-    'card-wrapper': 'rd-8px shadow-sm'
+    'nds-card': 'rounded-8px bg-[var(--td-bg-color-container)] border border-[var(--td-component-stroke)] p-4'
   },
   transformers: [transformerDirectives(), transformerVariantGroup()],
-  presets: [presetWind3({ dark: 'class' }), presetSoybeanAdmin()]
+  presets: [presetWind3({ dark: 'class' })]
 });

@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 3.0 升级 · M1 契约固化与可运行宿主实测完成（2026-12-19）
+
+已在分支 `feat/v3-rebuild` 完成纯净 3.0.0 宿主升级与 `@nds/plugin-sdk` 契约冻结：`pnpm typecheck:sdk`（`--strict` 正反例）、`pnpm typecheck`、`pnpm test:unit`（4/4）、`pnpm build`、`pnpm test:m1:e2e`（首页渲染、深链接刷新、配置错误阻断与 AI 首屏零加载）及 `pnpm check:governance` 全绿通过。已移除 2.x 双 UI/SCSS/隐式路由遗留并同步目录治理政策；M2–M5（App-as-a-Plugin、6 布局/大屏、AI 高危确认、生成器与跨平台压测）待后续阶段展开。详见 [M1 实测报告](../verification/v3-m1-sdk-and-host-20261219.md)。
+
 ## 3.0 升级 · M0 生产级热插拔原型实测完成（2026-12-19）
 
 已在隔离分支 `feat/v3-m0-prototype` 的 `tests/m0-prototype/` 完成 M0 生产级热插拔原型搭建与全量自动化验证（V1–V7 全绿，零页面错误）。实测锁定 `@quasar/app-vite@3.10.2` + `vite@8.3.4` + `@module-federation/vite@1.26.1` + `@module-federation/runtime@2.9.7` + `tdesign-vue-next@1.21.1` + `@tdesign-vue-next/chat@0.7.0`（纯 Less、零 SCSS），确认采用 Vite Module Federation（无需回退 Remote ESM），并锁定版本限定容器命名规范 `<pluginId>__v<version>` 及 `@tdesign-vue-next/chat` 宿主独占懒加载边界。2.2.0 根目录业务与锁文件未改动；Windows、100 轮装卸压测及 M1–M5 尚未展开。详见 [M0 实测报告](../verification/v3-m0-hotplug-prototype-20261219.md) 与 [ADR-0003](../decisions/ADR-0003-v3-m0-remote-plugin-runtime.md)。

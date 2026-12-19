@@ -3,19 +3,22 @@ import { defineNdsRequestConfig } from 'quasar-app-extension-nds-request-api/qua
 import { createBearerAuthProvider } from 'quasar-app-extension-nds-request-api/auth';
 import { getRuntimeConfig, showConfigurationError } from './config/runtime';
 
-// The AE owns initialization/HMR/destruction. Read browser state only during configure/requests.
 export default defineNdsRequestConfig({
   configure() {
     try {
       const deployment = getRuntimeConfig();
-      const configured: OriginConfig[] = [...deployment.origins];
-      if ((import.meta.env.DEV || deployment.requestDemo) && !configured.some(origin => origin.tag === 'ruoyi'))
-        configured.push({ tag: 'ruoyi', baseURL: '/ruoyi/' });
-      const origins = configured.map(origin =>
-        origin.tag === 'ruoyi'
-          ? { ...origin, auth: { fallback: { type: 'http' as const, scheme: 'bearer' as const } } }
-          : origin
-      );
+      const origins: OriginConfig[] = deployment.origins.map(origin => ({
+        tag: origin.tag,
+        baseURL: origin.baseURL,
+        ...(origin.timeoutMs ? { timeoutMs: origin.timeoutMs } : {}),
+        ...(origin.authDomain === 'host-sso'
+          ? { auth: { fallback: { type: 'http' as const, scheme: 'bearer' as const } } }
+          : {})
+      }));
+      const ssoOrigins = deployment.origins
+        .filter(origin => origin.authDomain === 'host-sso' || (!origin.authDomain && origin.tag === 'api'))
+        .map(origin => origin.tag);
+
       return {
         origins,
         responsePolicies: {
@@ -37,7 +40,7 @@ export default defineNdsRequestConfig({
               return token ? { token } : null;
             }
           }),
-          inheritOrigins: origins.filter(origin => ['api', 'ruoyi'].includes(origin.tag)).map(origin => origin.tag)
+          inheritOrigins: ssoOrigins
         }
       };
     } catch (error) {

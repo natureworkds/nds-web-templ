@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v2.0 | 2026-12-19 | 升级至 3.0.0 目录政策：新增 `packages/plugin-sdk`、`src/ai`，移除 2.x `src/ui-libs`、`src/enum`、`packages/color`、`packages/materials`。 |
 | v1.3 | 2026-12-04 | 明确候选身份留在工程自身README；真实overlay检出本仓链接不可复制后移除，保留通用目录职责。 |
 | v1.2 | 2026-11-26 | alpha.12沿用vendor/锁/生成器精确版本，SSE修复包不重打；本机SSR证据与templ SPA双UI分开记录。 |
 | v1.1 | 2026-11-18 | alpha.10 vendor/锁/生成器精确版本一致；不增加实验产品路由，隔离验证与真实双UI分责。 |
