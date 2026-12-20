@@ -46,6 +46,7 @@
   "type": "module",
   "scripts": {
     "build": "quasar build",
+    "build:plugin": "vite build -c build/vite.plugin.config.ts && node build/scripts/emit-plugin-manifest.mjs",
     "check:commits": "node scripts/verify-ci-commits.mjs",
     "check:governance": "node scripts/check-governance.mjs",
     "cleanup": "sa cleanup",
@@ -61,6 +62,7 @@
     "setup:hooks": "node scripts/setup-hooks.mjs",
     "test:governance": "node --test tests/governance.test.mjs tests/commit-range.test.mjs tests/directory-policy.test.mjs tests/hook-ownership.test.mjs",
     "test:m1:e2e": "node tests/m1-host.e2e.mjs",
+    "test:m2:e2e": "node tests/m2-plugin.e2e.mjs",
     "test:unit": "tsx --test tests/unit/*.test.ts",
     "typecheck": "vue-tsc --noEmit --skipLibCheck",
     "typecheck:sdk": "tsc -p packages/plugin-sdk/tsconfig.json --noEmit"

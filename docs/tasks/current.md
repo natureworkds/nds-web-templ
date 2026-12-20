@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 3.0 升级 · M2 App-as-a-Plugin 与事务装卸实测完成（2026-12-20）
+
+已在分支 `feat/v3-rebuild` 完成 `PluginHost` Shadow Staging 事务升级（依赖拓扑排序与防环、跨插件冲突预检、升级失败 LIFO 回滚保旧实例）、双构建命令 `pnpm build:plugin`（`src/plugin-export.ts`）以及无壳示例域 `demo-map` / `demo-dispatch` 三种运行方式实测。8 项门禁（`typecheck:sdk`、`typecheck`、`test:unit` 7/7、`build`、`build:plugin`、`test:m1:e2e`、`test:m2:e2e`、`check:governance`）全绿通过；M3–M5 待后续展开。详见 [M2 实测报告](../verification/v3-m2-app-as-a-plugin-20261220.md)。
+
 ## 3.0 升级 · M1 契约固化与可运行宿主实测完成（2026-12-19）
 
 已在分支 `feat/v3-rebuild` 完成纯净 3.0.0 宿主升级与 `@nds/plugin-sdk` 契约冻结：`pnpm typecheck:sdk`（`--strict` 正反例）、`pnpm typecheck`、`pnpm test:unit`（4/4）、`pnpm build`、`pnpm test:m1:e2e`（首页渲染、深链接刷新、配置错误阻断与 AI 首屏零加载）及 `pnpm check:governance` 全绿通过。已移除 2.x 双 UI/SCSS/隐式路由遗留并同步目录治理政策；M2–M5（App-as-a-Plugin、6 布局/大屏、AI 高危确认、生成器与跨平台压测）待后续阶段展开。详见 [M1 实测报告](../verification/v3-m1-sdk-and-host-20261219.md)。

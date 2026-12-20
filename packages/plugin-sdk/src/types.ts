@@ -96,6 +96,9 @@ export interface NdsPlugin<TOptions = void> {
   id: string;
   version: string;
   shells?: ShellType[];
+  mountPrefix?: string;
+  requires?: Record<string, string>;
+  optionalRequires?: Record<string, string>;
   install?: (ctx: NdsPluginContext, options?: TOptions) => void | Promise<void>;
   deactivate?: () => void | Promise<void>;
   routes?: RouteRecordRaw[];
