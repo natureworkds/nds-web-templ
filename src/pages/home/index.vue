@@ -12,6 +12,9 @@
         <t-tag theme="primary" variant="light" data-testid="plugin-count-tag">
           Active Plugins: {{ pluginCount }} ({{ pluginIds }})
         </t-tag>
+        <t-tag theme="default" variant="light" data-testid="home-session-counter">
+          Session Counter: {{ layoutStore.sessionCounter }}
+        </t-tag>
       </div>
     </div>
 
@@ -50,9 +53,11 @@ import { computed, inject, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { getRuntimeConfig } from '../../config/runtime';
 import type { PluginHost } from '../../plugins/host/plugin-host';
+import { useLayoutStore } from '../../stores/layout';
 
 const router = useRouter();
 const host = inject<PluginHost>('nds-plugin-host');
+const layoutStore = useLayoutStore();
 const runtimeConfig = getRuntimeConfig();
 const remoteStatus = ref('');
 

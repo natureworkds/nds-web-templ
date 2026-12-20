@@ -182,3 +182,49 @@ test('PluginHost: upgrade failure performs LIFO rollback and preserves active v1
   assert.equal(await host.actions.dispatchDynamic('map.ping', {}, z.string()), 'v2.0.1-ok');
   assert.ok(host.slots['map.main']);
 });
+
+test('PluginHost: R18 active-route unload aborts on cancelled leave guard and redirects safely when allowed', async () => {
+  const app = createApp(Dummy);
+  const pinia = createPinia();
+  app.use(pinia);
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/', name: 'host-home', component: Dummy }]
+  });
+  const host = createPluginHost({ app, router, pinia });
+
+  let blockLeave = true;
+  const removeGuard = router.beforeEach((to, from) => {
+    if (from.path === '/active-p/view' && to.path === '/' && blockLeave) {
+      return false;
+    }
+    return true;
+  });
+
+  await host.installPlugin(
+    defineNdsPlugin({
+      id: 'active-p',
+      version: '1.0.0',
+      mountPrefix: '/active-p',
+      routes: [{ path: 'view', name: 'active-p.view', component: Dummy }]
+    })
+  );
+
+  await router.push('/active-p/view');
+  assert.equal(router.currentRoute.value.path, '/active-p/view');
+
+  // Guard blocks leave -> unload must abort and preserve plugin
+  const cancelled = await host.unloadPlugin('active-p');
+  assert.equal(cancelled.unloaded, false);
+  assert.equal(cancelled.reason, 'navigation_cancelled');
+  assert.equal(host.activeMap.has('active-p'), true);
+  assert.equal(router.currentRoute.value.path, '/active-p/view');
+
+  // Guard allows leave -> redirects safely to '/' and disposes plugin
+  blockLeave = false;
+  const ok = await host.unloadPlugin('active-p');
+  assert.equal(ok.unloaded, true);
+  assert.equal(host.activeMap.has('active-p'), false);
+  assert.equal(router.currentRoute.value.path, '/');
+  removeGuard();
+});

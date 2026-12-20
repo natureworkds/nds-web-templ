@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { ADMIN_LAYOUT_LIST, LAYOUT_REGISTRY } from '../../src/layouts/admin/layout-registry.ts';
+import { sliceMenuTree, type NavMenuItem } from '../../src/layouts/admin/use-menu-slicer.ts';
+
+const sampleTree: NavMenuItem[] = [
+  {
+    key: 'workspace',
+    label: '工作台',
+    children: [
+      { key: 'home', label: '首页', path: '/' },
+      { key: 'detail', label: '详情', path: '/workspace/detail/42' }
+    ]
+  },
+  {
+    key: 'solo',
+    label: '单页入口',
+    path: '/solo'
+  }
+];
+
+test('LAYOUT_REGISTRY: exposes all 6 enterprise navigation layouts declaratively', () => {
+  assert.equal(ADMIN_LAYOUT_LIST.length, 6);
+  assert.deepEqual(Object.keys(LAYOUT_REGISTRY), [
+    'side',
+    'top',
+    'mix',
+    'dual-column',
+    'mix-vertical',
+    'mix-horizontal'
+  ]);
+});
+
+test('sliceMenuTree: slices top/rail/side menus accurately across all 6 modes and hideSubWhenEmpty', () => {
+  const side = sliceMenuTree(sampleTree, 'side', '/workspace/detail/42');
+  assert.equal(side.topItems.length, 0);
+  assert.equal(side.railItems.length, 0);
+  assert.equal(side.sideItems.length, 2);
+  assert.equal(side.showSubSider, true);
+
+  const top = sliceMenuTree(sampleTree, 'top', '/workspace/detail/42');
+  assert.equal(top.topItems.length, 2);
+  assert.equal(top.sideItems.length, 0);
+  assert.equal(top.showSubSider, false);
+
+  const mix = sliceMenuTree(sampleTree, 'mix', '/workspace/detail/42');
+  assert.equal(mix.topItems.length, 2);
+  assert.equal(mix.sideItems.length, 2);
+  assert.equal(mix.activeRootKey, 'workspace');
+  assert.equal(mix.activeLeafKey, 'detail');
+
+  const dual = sliceMenuTree(sampleTree, 'dual-column', '/workspace/detail/42');
+  assert.equal(dual.railItems.length, 2);
+  assert.equal(dual.sideItems.length, 2);
+
+  // hideSubWhenEmpty hides sub-sider when active root has no children
+  const dualSolo = sliceMenuTree(sampleTree, 'dual-column', '/solo', true);
+  assert.equal(dualSolo.sideItems.length, 0);
+  assert.equal(dualSolo.showSubSider, false);
+
+  const mixH = sliceMenuTree(sampleTree, 'mix-horizontal', '/workspace/detail/42');
+  assert.equal(mixH.topItems.length, 2);
+  assert.equal(mixH.railItems.length, 2);
+  assert.equal(mixH.sideItems.length, 2);
+});

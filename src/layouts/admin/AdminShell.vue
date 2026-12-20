@@ -1,51 +1,259 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-[var(--td-bg-color-page)]" data-shell="admin" data-testid="admin-shell">
+  <div
+    class="min-h-screen flex bg-[var(--td-bg-color-page)]"
+    :class="cap.headerScope === 'full-width' ? 'flex-col' : 'flex-row'"
+    data-shell="admin"
+    :data-layout-mode="layoutStore.layout"
+    data-testid="admin-shell"
+  >
+    <!-- Full-width Header (top / mix / mix-horizontal) -->
     <header
-      class="h-[var(--nds-header-height)] px-5 bg-[var(--td-bg-color-container)] border-b border-[var(--nds-panel-border)] flex items-center justify-between"
+      v-if="cap.headerScope === 'full-width'"
+      class="h-[var(--nds-header-height)] px-4 bg-[var(--td-bg-color-container)] border-b border-[var(--nds-panel-border)] flex items-center justify-between gap-4 shrink-0"
+      data-testid="admin-header-full"
     >
-      <div class="flex items-center gap-3">
-        <span class="font-semibold text-base" data-testid="host-brand">NDS Web Templ 3.0</span>
-        <t-tag size="small" theme="primary" variant="light">TDesign + AI Native</t-tag>
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="font-semibold text-base shrink-0" data-testid="host-brand">NDS 3.0</span>
+        <nav v-if="sliced.topItems.length" class="flex items-center gap-1" data-testid="admin-top-nav">
+          <t-button
+            v-for="item in sliced.topItems"
+            :key="item.key"
+            size="small"
+            :theme="sliced.activeRootKey === item.key ? 'primary' : 'default'"
+            :variant="sliced.activeRootKey === item.key ? 'base' : 'text'"
+            @click="navigateTo(item.path)"
+          >
+            {{ item.label }}
+          </t-button>
+        </nav>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
+        <t-select
+          :value="layoutStore.layout"
+          size="small"
+          class="w-32"
+          data-testid="layout-mode-select"
+          @change="(val: unknown) => layoutStore.setLayout(val as AdminLayoutMode)"
+        >
+          <t-option v-for="opt in ADMIN_LAYOUT_LIST" :key="opt.mode" :value="opt.mode" :label="opt.label" />
+        </t-select>
+        <t-button size="small" variant="outline" data-testid="goto-screen-btn" @click="router.push('/screen/command')">
+          大屏壳
+        </t-button>
+        <t-button size="small" variant="text" data-testid="toggle-theme-btn" @click="toggleTheme">
+          {{ layoutStore.themeMode === 'dark' ? '亮色' : '暗色' }}
+        </t-button>
         <t-button size="small" theme="primary" data-testid="open-copilot-btn" @click="openAiAssistant()">
           AI 助手
         </t-button>
       </div>
     </header>
-    <div class="flex flex-1 min-h-0">
-      <aside
-        class="w-[var(--nds-sider-width)] bg-[var(--td-bg-color-container)] border-r border-[var(--nds-panel-border)] p-3 flex flex-col gap-1"
+
+    <div class="flex flex-1 min-h-0 min-w-0">
+      <!-- Dual-column narrow rail (semantic list + t-tooltip, pure token styling) -->
+      <nav
+        v-if="cap.sideNav === 'dual-rail'"
+        class="bg-[var(--td-bg-color-container)] border-r border-[var(--nds-panel-border)] py-3 px-2 flex flex-col items-center gap-2 shrink-0"
+        :style="{ width: `${layoutStore.layoutExt.railWidth}px` }"
+        data-testid="admin-dual-rail"
       >
-        <t-button
-          block
-          variant="text"
-          class="justify-start"
-          data-testid="nav-home"
-          @click="router.push('/')"
-        >
-          工作台首页
-        </t-button>
-        <t-button
-          block
-          variant="text"
-          class="justify-start"
-          data-testid="nav-detail"
-          @click="router.push('/workspace/detail/42')"
-        >
-          深链接详情页 (#42)
-        </t-button>
+        <t-tooltip v-for="item in sliced.railItems" :key="item.key" :content="item.label" placement="right">
+          <button
+            type="button"
+            class="w-full py-2 px-1 rounded text-xs border-0 cursor-pointer transition-colors"
+            :class="
+              sliced.activeRootKey === item.key
+                ? 'bg-[var(--td-brand-color-light)] text-[var(--td-brand-color)] font-semibold'
+                : 'bg-transparent text-[var(--td-text-color-secondary)] hover:bg-[var(--td-bg-color-container-hover)]'
+            "
+            @click="navigateTo(item.path)"
+          >
+            {{ layoutStore.layoutExt.showRailTitle ? item.shortLabel : item.label.slice(0, 1) }}
+          </button>
+        </t-tooltip>
+      </nav>
+
+      <!-- Single or secondary Sider -->
+      <aside
+        v-if="sliced.showSubSider"
+        class="bg-[var(--td-bg-color-container)] border-r border-[var(--nds-panel-border)] p-3 flex flex-col gap-1 shrink-0"
+        :style="{ width: `${layoutStore.layoutExt.subSiderWidth}px` }"
+        data-testid="admin-sider"
+      >
+        <div v-if="cap.headerScope === 'content-only'" class="font-semibold text-base px-2 pb-3 mb-2 border-b border-[var(--nds-panel-border)]" data-testid="host-brand">
+          NDS Web Templ 3.0
+        </div>
+        <template v-for="item in sliced.sideItems" :key="item.key">
+          <div v-if="item.children?.length" class="flex flex-col gap-1 mb-2">
+            <div class="text-xs px-2 py-1 text-[var(--td-text-color-secondary)] font-medium">{{ item.label }}</div>
+            <t-button
+              v-for="child in item.children"
+              :key="child.key"
+              block
+              size="small"
+              :theme="sliced.activeLeafKey === child.key ? 'primary' : 'default'"
+              :variant="sliced.activeLeafKey === child.key ? 'base' : 'text'"
+              class="justify-start"
+              @click="navigateTo(child.path)"
+            >
+              {{ child.label }}
+            </t-button>
+          </div>
+          <t-button
+            v-else
+            block
+            size="small"
+            :theme="sliced.activeLeafKey === item.key ? 'primary' : 'default'"
+            :variant="sliced.activeLeafKey === item.key ? 'base' : 'text'"
+            class="justify-start"
+            @click="navigateTo(item.path)"
+          >
+            {{ item.label }}
+          </t-button>
+        </template>
       </aside>
-      <main class="flex-1 p-5 overflow-auto">
-        <slot />
-      </main>
+
+      <!-- Right content column -->
+      <div class="flex-1 flex flex-col min-w-0 min-h-0">
+        <!-- Content-only Header (side / dual-column / mix-vertical) -->
+        <header
+          v-if="cap.headerScope === 'content-only'"
+          class="h-[var(--nds-header-height)] px-4 bg-[var(--td-bg-color-container)] border-b border-[var(--nds-panel-border)] flex items-center justify-between gap-3 shrink-0"
+          data-testid="admin-header-content"
+        >
+          <div class="flex items-center gap-2 min-w-0">
+            <nav v-if="sliced.topItems.length" class="flex items-center gap-1" data-testid="admin-top-nav">
+              <t-button
+                v-for="item in sliced.topItems"
+                :key="item.key"
+                size="small"
+                :theme="sliced.activeRootKey === item.key ? 'primary' : 'default'"
+                :variant="sliced.activeRootKey === item.key ? 'base' : 'text'"
+                @click="navigateTo(item.path)"
+              >
+                {{ item.label }}
+              </t-button>
+            </nav>
+            <span v-else class="text-sm text-[var(--td-text-color-secondary)]" data-testid="admin-breadcrumb">
+              {{ route.meta.title || '工作台' }}
+            </span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <t-select
+              :value="layoutStore.layout"
+              size="small"
+              class="w-32"
+              data-testid="layout-mode-select"
+              @change="(val: unknown) => layoutStore.setLayout(val as AdminLayoutMode)"
+            >
+              <t-option v-for="opt in ADMIN_LAYOUT_LIST" :key="opt.mode" :value="opt.mode" :label="opt.label" />
+            </t-select>
+            <t-button size="small" variant="outline" data-testid="goto-screen-btn" @click="router.push('/screen/command')">
+              大屏壳
+            </t-button>
+            <t-button size="small" variant="text" data-testid="toggle-theme-btn" @click="toggleTheme">
+              {{ layoutStore.themeMode === 'dark' ? '亮色' : '暗色' }}
+            </t-button>
+            <t-button size="small" theme="primary" data-testid="open-copilot-btn" @click="openAiAssistant()">
+              AI 助手
+            </t-button>
+          </div>
+        </header>
+
+        <!-- Multi-tab bar -->
+        <div
+          class="px-4 py-1.5 bg-[var(--td-bg-color-container)] border-b border-[var(--nds-panel-border)] flex items-center gap-1.5 overflow-x-auto"
+          data-testid="admin-tab-bar"
+        >
+          <t-tag
+            v-for="tab in layoutStore.openTabs"
+            :key="tab.path"
+            size="small"
+            :theme="route.path === tab.path ? 'primary' : 'default'"
+            :variant="route.path === tab.path ? 'light' : 'outline'"
+            :closable="tab.path !== '/'"
+            class="cursor-pointer"
+            @click="router.push(tab.path)"
+            @close="layoutStore.closeTab(tab.path)"
+          >
+            {{ tab.title }}
+          </t-tag>
+        </div>
+
+        <main class="flex-1 p-5 overflow-auto">
+          <slot />
+        </main>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { useRouter } from 'vue-router';
+import { computed, inject, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { openAiAssistant } from '../../ai/entry';
+import type { PluginHost } from '../../plugins/host/plugin-host';
+import { useLayoutStore } from '../../stores/layout';
+import { ADMIN_LAYOUT_LIST, LAYOUT_REGISTRY, type AdminLayoutMode } from './layout-registry';
+import { sliceMenuTree, type NavMenuItem } from './use-menu-slicer';
 
+const route = useRoute();
 const router = useRouter();
+const layoutStore = useLayoutStore();
+const host = inject<PluginHost>('nds-plugin-host');
+
+const navTree = computed<NavMenuItem[]>(() => {
+  const pluginItems: NavMenuItem[] = [];
+  for (const inst of host?.activeMap.values() ?? []) {
+    for (const p of inst.routePaths) {
+      pluginItems.push({
+        key: `plugin:${inst.pluginId}:${p}`,
+        label: inst.plugin.routes?.[0]?.meta?.title || inst.pluginId,
+        path: p
+      });
+    }
+  }
+  return [
+    {
+      key: 'workspace',
+      label: '工作台',
+      shortLabel: '工作',
+      children: [
+        { key: 'workspace-home', label: '宿主首页', path: '/' },
+        { key: 'workspace-detail', label: '深链接 #42', path: '/workspace/detail/42' }
+      ]
+    },
+    {
+      key: 'plugins',
+      label: '业务插件',
+      shortLabel: '插件',
+      children: pluginItems.length
+        ? pluginItems
+        : [{ key: 'plugins-empty', label: '暂无插件路由', path: '/' }]
+    }
+  ];
+});
+
+const cap = computed(() => LAYOUT_REGISTRY[layoutStore.layout]);
+const sliced = computed(() =>
+  sliceMenuTree(navTree.value, layoutStore.layout, route.path, layoutStore.layoutExt.hideSubWhenEmpty)
+);
+
+watch(
+  () => route.path,
+  path => {
+    if (route.meta.shell !== 'screen' && route.meta.shell !== 'blank') {
+      layoutStore.ensureTab(path, route.meta.title || path);
+    }
+  },
+  { immediate: true }
+);
+
+function navigateTo(path?: string) {
+  if (path) void router.push(path);
+}
+
+function toggleTheme() {
+  layoutStore.setThemeMode(layoutStore.themeMode === 'dark' ? 'light' : 'dark');
+}
 </script>

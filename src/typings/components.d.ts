@@ -15,8 +15,13 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     TButton: typeof import('tdesign-vue-next')['Button']
+    TConfigProvider: typeof import('tdesign-vue-next')['ConfigProvider']
+    TDialog: typeof import('tdesign-vue-next')['Dialog']
     TDrawer: typeof import('tdesign-vue-next')['Drawer']
+    TOption: typeof import('tdesign-vue-next')['Option']
+    TSelect: typeof import('tdesign-vue-next')['Select']
     TTag: typeof import('tdesign-vue-next')['Tag']
+    TTooltip: typeof import('tdesign-vue-next')['Tooltip']
   }
 }
 
@@ -25,6 +30,11 @@ declare global {
   const RouterLink: typeof import('vue-router')['RouterLink']
   const RouterView: typeof import('vue-router')['RouterView']
   const TButton: typeof import('tdesign-vue-next')['Button']
+  const TConfigProvider: typeof import('tdesign-vue-next')['ConfigProvider']
+  const TDialog: typeof import('tdesign-vue-next')['Dialog']
   const TDrawer: typeof import('tdesign-vue-next')['Drawer']
+  const TOption: typeof import('tdesign-vue-next')['Option']
+  const TSelect: typeof import('tdesign-vue-next')['Select']
   const TTag: typeof import('tdesign-vue-next')['Tag']
+  const TTooltip: typeof import('tdesign-vue-next')['Tooltip']
 }

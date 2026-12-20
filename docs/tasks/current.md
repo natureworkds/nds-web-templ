@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 3.0 升级 · M3 多 Shell 与 6 种布局实测完成（2026-12-20）
+
+已在分支 `feat/v3-rebuild` 一次性交付 `AdminShell` 全部 6 种导航布局（`LAYOUT_REGISTRY` + `useMenuSlicer`，零 `:deep(.t-*)` 覆写）、`ScreenShell` 双模式（`scale` / `fluid-hud`）与暗色弹层挂载容器，以及 `PluginHost` 活跃页面卸载安全重定向与离开守卫中止防护（R18）。9 项门禁（`typecheck:sdk`、`typecheck`、`test:unit` 10/10、`build`、`build:plugin`、`test:m1:e2e`、`test:m2:e2e`、`test:m3:e2e` 含 1080p/4K 弹层矩阵、`check:governance`）全绿通过；M4–M5 待后续展开。详见 [M3 实测报告](../verification/v3-m3-multi-shell-and-layouts-20261220.md)。
+
 ## 3.0 升级 · M2 App-as-a-Plugin 与事务装卸实测完成（2026-12-20）
 
 已在分支 `feat/v3-rebuild` 完成 `PluginHost` Shadow Staging 事务升级（依赖拓扑排序与防环、跨插件冲突预检、升级失败 LIFO 回滚保旧实例）、双构建命令 `pnpm build:plugin`（`src/plugin-export.ts`）以及无壳示例域 `demo-map` / `demo-dispatch` 三种运行方式实测。8 项门禁（`typecheck:sdk`、`typecheck`、`test:unit` 7/7、`build`、`build:plugin`、`test:m1:e2e`、`test:m2:e2e`、`check:governance`）全绿通过；M3–M5 待后续展开。详见 [M2 实测报告](../verification/v3-m2-app-as-a-plugin-20261220.md)。

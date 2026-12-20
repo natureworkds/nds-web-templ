@@ -7,11 +7,23 @@
     <div class="text-sm" data-testid="demo-map-coords">
       当前坐标：{{ state.lng }}, {{ state.lat }}（Zoom {{ state.zoom }} / Caller: {{ state.lastCaller }}）
     </div>
+    <div>
+      <t-button size="small" theme="danger" variant="outline" data-testid="unload-demo-map-btn" @click="unloadSelf">
+        安全卸载当前插件 (R18)
+      </t-button>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { inject } from 'vue';
+import type { PluginHost } from '../../../plugins/host/plugin-host';
 import { demoMapState } from '../state';
 
 const state = demoMapState;
+const host = inject<PluginHost>('nds-plugin-host');
+
+function unloadSelf() {
+  void host?.unloadPlugin('demo-map');
+}
 </script>

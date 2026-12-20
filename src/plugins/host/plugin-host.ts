@@ -1,6 +1,6 @@
 import { computed, markRaw, reactive, ref, shallowReactive, type App, type Component } from 'vue';
 import type { Pinia } from 'pinia';
-import type { Router, RouteRecordRaw } from 'vue-router';
+import { isNavigationFailure, NavigationFailureType, type Router, type RouteRecordRaw } from 'vue-router';
 import type { AiContextProvider, NdsPlugin, NdsPluginContext, RemotePluginManifest, ShellType } from '@nds/plugin-sdk';
 import { createActionDispatcher } from '../../ai/action-dispatcher';
 import { createBlockRegistry } from '../../ai/block-registry';
@@ -298,11 +298,35 @@ export function createPluginHost(deps: PluginHostDeps) {
     }
   }
 
-  async function unloadPlugin(pluginId: string) {
+  async function unloadPlugin(
+    pluginId: string,
+    fallbackPath = '/'
+  ): Promise<{ unloaded: boolean; reason?: string }> {
     const prev = activeMap.get(pluginId);
-    if (!prev) return;
+    if (!prev) return { unloaded: false, reason: 'not_found' };
+
+    // R18: 活跃页面卸载安全防护 — 先安全导航至兜底路由，若 beforeRouteLeave 取消则中止卸载
+    const currentRoute = deps.router.currentRoute.value;
+    const currentName = currentRoute?.name ? String(currentRoute.name) : '';
+    const isActiveOnPlugin =
+      (currentName && prev.routeNames.includes(currentName)) ||
+      prev.routePaths.some(p => currentRoute?.path === p || currentRoute?.path?.startsWith(`${p}/`));
+
+    if (isActiveOnPlugin) {
+      const navFailure = await deps.router.push(fallbackPath);
+      const afterRoute = deps.router.currentRoute.value;
+      const afterName = afterRoute?.name ? String(afterRoute.name) : '';
+      const stillOnPlugin =
+        (afterName && prev.routeNames.includes(afterName)) ||
+        prev.routePaths.some(p => afterRoute?.path === p || afterRoute?.path?.startsWith(`${p}/`));
+      if (isNavigationFailure(navFailure, NavigationFailureType.aborted) || stillOnPlugin) {
+        return { unloaded: false, reason: 'navigation_cancelled' };
+      }
+    }
+
     activeMap.delete(pluginId);
     await cleanupInstance(prev, false);
+    return { unloaded: true };
   }
 
   async function disposeAll() {
