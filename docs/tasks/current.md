@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 3.0 升级 · Windows 11 原生验证交接回填（2026-12-20）
+
+已在本机 Windows 11（`26H2` Build `26300.10251`、Node `v22.22.2`、pnpm `10.29.2`、Chrome `159.0.8154.108`）对 `feat/v3-rebuild`（`db4834208418528f10944df25b6d9cfe3a595317`）完成原生验证：根仓 12 项门禁一次全绿，包括 `pnpm install --frozen-lockfile`、`typecheck:sdk`、`typecheck`、`test:unit`（16/16）、`check:governance`（清理从旧分支切换残留的 `packages/color/node_modules` 与 `packages/materials/node_modules` 后通过）、`@quasar/app-vite@3.10.2`（含 `patches/`）+ `vite@8.3.4` + `@module-federation/vite@1.26.1` 下 `pnpm build` 与 `pnpm build:plugin` 一次通过、`test:m1:e2e`–`test:m4:e2e` 全绿且零 `pageErrors`、`test:m5:stress:release`（10 轮预热 + 100 轮装卸，`warmupHeapMiB=6.8`、`finalHeapMiB=7.51`、`deltaMiB=0.71 <= 4 MiB`、零残余 `<link>`/动作句柄）。另抽测空目录脚手架 `scaffold:plugin` 与 `scaffold:app`：生成阶段均通过，但独立空目录安装/构建暴露脚手架自身缺口（未锁 `packageManager`、`scaffold:plugin` 缺 `devDependencies` 且 `@nds/plugin-sdk@^3.0.0` 未发布 404、`scaffold:app` 仅拷贝 14 文件导致 `quasar.config.ts` 报缺 `./build/config/proxy` 且未继承 `patches/`）。不修改既有 macOS 记录；脚手架独立构建修复、Edge 通道、3.0 RL30 与托管 CI 仍待补验。详见 [Windows 11 原生验证报告](../verification/v3-windows-validation-20261220.md)。
+
 ## 3.0 升级 · 三方走查评审整改复核完成（2026-12-20）
 
 已按三方架构师审核报告（5 项 P0 + 2 项发布阻断 + M0/M3 补充项）完成三波整改并同提交复测通过：修复 `PluginHost` 提交阶段路由半写回滚与旧实例 `deactivate` 隔离、落地真实 SemVer 版本校验与 fail-closed 远程前置准入、修复 `ActionDispatcher` 并发同 `callId` 双次执行、`src/plugin-export.ts` 统一导出同一个 `demoMapPlugin` 跑通三模式、插件请求接通 `nds-request-api-ae` 受管客户端、接入 `authStore` 与模拟模型服务端白名单脱敏断言、更新 `quality.yml` 与 `app-scaffold.mjs`、补测 M0 真不相交冲突 `~3.4.0` 及 M3 `router.getRoutes()` 动态派生菜单。macOS 全量 16/16 单测与 M0–M5 E2E（含 100 轮压测 `+0.50 MiB`）全绿；Windows 原生、3.0 RL30 联合压测与远端 CI 实跑仍为发布前置待验项。详见 [整改复核报告](../verification/v3-review-remediation-20261220.md)。
