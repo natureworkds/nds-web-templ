@@ -1,5 +1,11 @@
 import { getInstance, init, loadRemote, registerRemotes } from '@module-federation/runtime';
-import { normalizeRemoteContainerName, type NdsPlugin, type RemotePluginManifest } from '@nds/plugin-sdk';
+import {
+  normalizeRemoteContainerName,
+  SDK_RUNTIME_IDENTITY,
+  type NdsPlugin,
+  type RemotePluginManifest
+} from '@nds/plugin-sdk';
+import { satisfiesSemver } from './semver';
 
 async function sha256Base64(buffer: ArrayBuffer): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', buffer);
@@ -9,12 +15,41 @@ async function sha256Base64(buffer: ArrayBuffer): Promise<string> {
   return `sha256-${btoa(binary)}`;
 }
 
+/** Fail-closed 来源白名单校验：未配置任何允许来源时默认拒绝远程加载 */
 export function assertAllowedRemoteOrigin(urlStr: string, allowedOrigins: readonly string[]): URL {
-  const parsed = new URL(urlStr, window.location.origin);
-  if (allowedOrigins.length > 0 && !allowedOrigins.includes(parsed.origin)) {
+  if (!allowedOrigins || allowedOrigins.length === 0) {
+    throw new Error('Remote plugin loading blocked: allowedPluginOrigins is empty (fail-closed)');
+  }
+  const base = typeof window !== 'undefined' ? window.location.origin : undefined;
+  const parsed = new URL(urlStr, base);
+  if (!allowedOrigins.includes(parsed.origin)) {
     throw new Error(`Blocked remote origin: ${parsed.origin}`);
   }
   return parsed;
+}
+
+export function validateRemoteManifestMeta(
+  manifest: RemotePluginManifest,
+  allowedOrigins: readonly string[],
+  hostCapabilities: readonly string[]
+): void {
+  if (!manifest?.id || !manifest?.version || !manifest?.entry || !manifest?.sdkRange || !manifest?.integrity) {
+    throw new Error('Invalid remote plugin manifest: missing required fields');
+  }
+  assertAllowedRemoteOrigin(manifest.entry, allowedOrigins);
+  for (const styleUrl of manifest.styles ?? []) {
+    assertAllowedRemoteOrigin(styleUrl, allowedOrigins);
+  }
+  if (!satisfiesSemver(SDK_RUNTIME_IDENTITY.sdkVersion, manifest.sdkRange)) {
+    throw new Error(
+      `Incompatible sdkRange "${manifest.sdkRange}" for host SDK ${SDK_RUNTIME_IDENTITY.sdkVersion}`
+    );
+  }
+  for (const cap of manifest.requiredHostCapabilities ?? []) {
+    if (!hostCapabilities.includes(cap)) {
+      throw new Error(`Missing required host capability: "${cap}"`);
+    }
+  }
 }
 
 export async function verifyRemoteIntegrity(urlStr: string, expectedIntegrity: string): Promise<void> {
@@ -29,16 +64,15 @@ export async function verifyRemoteIntegrity(urlStr: string, expectedIntegrity: s
 export async function loadFederatedRemotePlugin(
   manifest: RemotePluginManifest,
   allowedOrigins: readonly string[],
-  instanceId: string
+  hostCapabilities: readonly string[]
 ): Promise<NdsPlugin> {
-  assertAllowedRemoteOrigin(manifest.entry, allowedOrigins);
+  validateRemoteManifestMeta(manifest, allowedOrigins, hostCapabilities);
   await verifyRemoteIntegrity(manifest.entry, manifest.integrity);
 
   const remoteName = manifest.remoteName || normalizeRemoteContainerName(manifest.id, manifest.version);
   const exposed = manifest.exposedModule || 'plugin';
   // 使用稳定版本化 entry URL，避免随机 query 触发浏览器 ESM Module Map 永久驻留泄漏（R11）
   const entryUrl = manifest.entry;
-  void instanceId;
 
   const mf = getInstance() ?? init({ name: 'nds_host_runtime', remotes: [] });
   registerRemotes([{ name: remoteName, entry: entryUrl, type: 'module' }], { force: true });
@@ -48,6 +82,11 @@ export async function loadFederatedRemotePlugin(
   const plugin = mod?.default ?? mod?.plugin;
   if (!plugin || typeof plugin.id !== 'string') {
     throw new Error(`Remote ${remoteName}/${exposed} did not export a valid NdsPlugin`);
+  }
+  if (plugin.id !== manifest.id || plugin.version !== manifest.version) {
+    throw new Error(
+      `Remote plugin identity mismatch: manifest=${manifest.id}@${manifest.version}, exported=${plugin.id}@${plugin.version}`
+    );
   }
   return plugin;
 }

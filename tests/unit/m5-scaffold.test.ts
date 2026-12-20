@@ -47,8 +47,17 @@ test('M5 Scaffold: creates 3.0 app scaffold for both root path and subpath witho
 
     const subApp = await createAppScaffold({ targetDir: tmpSub, name: 'portal-sub', basePath: '/admin-v3' });
     assert.equal(subApp.basePath, '/admin-v3/');
+    assert.ok(subApp.copiedFiles >= 14, 'Expected full runnable app entry & plugin build scripts to be generated');
     const envSub = await readFile(path.join(tmpSub, '.env'), 'utf8');
     assert.match(envSub, /VITE_BASE_URL=\/admin-v3\/\n/);
+
+    // Verify real app entry & plugin build scripts exist in generated app
+    const quasarCfg = await readFile(path.join(tmpSub, 'quasar.config.ts'), 'utf8');
+    const pluginBuildCfg = await readFile(path.join(tmpSub, 'build/vite.plugin.config.ts'), 'utf8');
+    const manifestEmitter = await readFile(path.join(tmpSub, 'build/scripts/emit-plugin-manifest.mjs'), 'utf8');
+    assert.match(quasarCfg, /defineConfig/);
+    assert.match(pluginBuildCfg, /plugin-export\.ts/);
+    assert.match(manifestEmitter, /manifest\.json/);
 
     const readme = await readFile(path.join(tmpSub, 'README.md'), 'utf8');
     assert.ok(!readme.includes('docs/verification/'), 'Generated app README must not leak template verification links');

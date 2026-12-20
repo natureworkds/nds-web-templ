@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 3.0 升级 · 三方走查评审整改复核完成（2026-12-20）
+
+已按三方架构师审核报告（5 项 P0 + 2 项发布阻断 + M0/M3 补充项）完成三波整改并同提交复测通过：修复 `PluginHost` 提交阶段路由半写回滚与旧实例 `deactivate` 隔离、落地真实 SemVer 版本校验与 fail-closed 远程前置准入、修复 `ActionDispatcher` 并发同 `callId` 双次执行、`src/plugin-export.ts` 统一导出同一个 `demoMapPlugin` 跑通三模式、插件请求接通 `nds-request-api-ae` 受管客户端、接入 `authStore` 与模拟模型服务端白名单脱敏断言、更新 `quality.yml` 与 `app-scaffold.mjs`、补测 M0 真不相交冲突 `~3.4.0` 及 M3 `router.getRoutes()` 动态派生菜单。macOS 全量 16/16 单测与 M0–M5 E2E（含 100 轮压测 `+0.50 MiB`）全绿；Windows 原生、3.0 RL30 联合压测与远端 CI 实跑仍为发布前置待验项。详见 [整改复核报告](../verification/v3-review-remediation-20261220.md)。
+
 ## 3.0 升级 · M5 规范固化、脚手架与 100 轮压测基线完成（2026-12-20）
 
 已在分支 `feat/v3-rebuild` 完成 M0–M5 全阶段实施与 macOS 端全量 11 项门禁验收：交付 3.0 插件/应用脚手架（`tools/create/plugin-scaffold.mjs`、`app-scaffold.mjs`），在 100 轮动态装卸压测中定位并根治了 `remote-loader.ts` 随机 query 导致的 ESM Module Map 线性泄漏（100 轮堆内存净增从 `12.23 MiB` 降至 `0.46 MiB`，零残余 `<link>` 与动作句柄），更新 3.0 `README.md`。Windows 原生跨平台构建/浏览器回归、托管 CI 与公开发布门禁尚未验证，已列入交接清单。详见 [M5 发布基线报告](../verification/v3-m5-release-baseline-20261220.md)。

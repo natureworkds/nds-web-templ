@@ -59,6 +59,7 @@ export const demoMapPlugin = defineNdsPlugin({
       name: 'demo-map.resetAll',
       description: '高危操作：重置地图状态至初始坐标',
       risk: 'dangerous',
+      permissions: ['map:admin'],
       allowedCallers: ['user', 'ai'],
       idempotent: true,
       inputSchema: resetInputSchema,
@@ -70,6 +71,19 @@ export const demoMapPlugin = defineNdsPlugin({
         demoMapState.zoom = 10;
         demoMapState.lastCaller = `reset:${callCtx.caller}`;
         return { reset: true, callId: callCtx.callId };
+      }
+    },
+    {
+      name: 'demo-map.probeApi',
+      description: '通过 AE 受管请求客户端探测逻辑服务源',
+      risk: 'read',
+      allowedCallers: ['user', 'plugin', 'ai'],
+      inputSchema: z.object({ service: z.string(), path: z.string() }),
+      outputSchema: z.unknown(),
+      async handler(rawInput, ctx) {
+        const input = rawInput as { service: string; path: string };
+        const client = ctx.getRequestClient(input.service) as { get: (p: string) => Promise<unknown> };
+        return client.get(input.path);
       }
     }
   ],

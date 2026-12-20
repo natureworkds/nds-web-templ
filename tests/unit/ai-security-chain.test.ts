@@ -122,3 +122,43 @@ test('M4 Security Chain: dangerous AI action requires confirmation ticket and re
     /Missing permissions/
   );
 });
+
+test('Review P0-3: concurrent idempotent calls with same callId execute handler ONCE and reject different params', async () => {
+  const mock = createMockPluginContext({ instanceId: 'p#1' });
+  const dispatcher = createActionDispatcher({ getCurrentUserId: () => 'alice' });
+  let count = 0;
+
+  dispatcher.registerAction(
+    {
+      name: 'echo.slow',
+      description: 'Slow idempotent echo',
+      risk: 'read',
+      idempotent: true,
+      inputSchema: z.string(),
+      outputSchema: z.string(),
+      async handler(raw) {
+        count += 1;
+        await new Promise(r => setTimeout(r, 15));
+        return String(raw);
+      }
+    },
+    'p',
+    'p#1',
+    mock.ctx
+  );
+
+  // Concurrent identical callId + identical input -> handler runs ONCE
+  const [r1, r2] = await Promise.all([
+    dispatcher.dispatchDynamic('echo.slow', 'hello', z.string(), { caller: 'user', callId: 'same' }),
+    dispatcher.dispatchDynamic('echo.slow', 'hello', z.string(), { caller: 'user', callId: 'same' })
+  ]);
+  assert.equal(r1, 'hello');
+  assert.equal(r2, 'hello');
+  assert.equal(count, 1, 'Handler must execute exactly once for concurrent identical callId');
+
+  // Reusing same callId with DIFFERENT params -> rejected
+  await assert.rejects(
+    () => dispatcher.dispatchDynamic('echo.slow', 'world', z.string(), { caller: 'user', callId: 'same' }),
+    /Idempotency conflict/
+  );
+});

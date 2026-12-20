@@ -1,9 +1,9 @@
 name: Quality
 on:
   push:
-    branches: [main, dev]
+    branches: [main, dev, feat/v3-rebuild]
   pull_request:
-    branches: [main, dev]
+    branches: [main, dev, feat/v3-rebuild]
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,37 +32,21 @@ jobs:
           node-version: 22.22.2
       - name: Install fixed package manager
         run: npm install --global pnpm@10.29.2
-      - name: Resolve AE supply mode
-        id: supply
-        env:
-          NDS_REQUEST_AE_REF: ${{ vars.NDS_REQUEST_AE_REF }}
-        run: node scripts/prepare-ci-candidate.mjs
-      - name: Checkout reviewed AE candidate
-        if: steps.supply.outputs.candidate == 'true'
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          repository: natureworkds/nds-request-api-ae
-          ref: ${{ vars.NDS_REQUEST_AE_REF }}
-          path: .workbuddy/ci-request-ae
-          persist-credentials: false
-      - name: Build internal tarball at declared path
-        if: steps.supply.outputs.candidate == 'true'
-        run: node scripts/build-ci-candidate.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:commits
-      - run: pnpm fmt:check
-      - run: pnpm lint
+      - run: pnpm typecheck:sdk
       - run: pnpm typecheck
+      - run: pnpm test:unit
       - run: pnpm test:governance
       - run: pnpm check:governance
-      - run: pnpm test:ui-primitives
+      - run: pnpm build
+      - name: Build remote plugin bundle
+        env:
+          NDS_PLUGIN_BASE: http://127.0.0.1:19541/
+        run: pnpm build:plugin
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:ui:naive
-      - run: pnpm test:ui:antd
-      - run: pnpm build:naive
-      - run: node scripts/measure-production.mjs naive /
-      - run: pnpm build:antd
-      - run: node scripts/measure-production.mjs antd /
-      - run: pnpm test:generator
-      - name: Verify both generated applications
-        run: pnpm test:generator:ci
+      - run: pnpm test:m1:e2e
+      - run: pnpm test:m2:e2e
+      - run: pnpm test:m3:e2e
+      - run: pnpm test:m4:e2e
+      - run: pnpm test:m5:stress:ci

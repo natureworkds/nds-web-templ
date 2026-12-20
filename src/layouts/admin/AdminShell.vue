@@ -203,35 +203,47 @@ const layoutStore = useLayoutStore();
 const host = inject<PluginHost>('nds-plugin-host');
 
 const navTree = computed<NavMenuItem[]>(() => {
-  const pluginItems: NavMenuItem[] = [];
+  // Touch activeMap.size so computed re-evaluates reactively when plugins mount/unload
+  void host?.activeMap.size;
+  const allRoutes = router
+    .getRoutes()
+    .filter(r => !r.meta?.hidden && r.meta?.shell !== 'screen' && r.meta?.shell !== 'blank');
+
+  const hostChildren: NavMenuItem[] = [];
+  const pluginChildren: NavMenuItem[] = [];
+  const pluginPaths = new Set<string>();
   for (const inst of host?.activeMap.values() ?? []) {
-    for (const p of inst.routePaths) {
-      pluginItems.push({
-        key: `plugin:${inst.pluginId}:${p}`,
-        label: inst.plugin.routes?.[0]?.meta?.title || inst.pluginId,
-        path: p
-      });
-    }
+    inst.routePaths.forEach(p => pluginPaths.add(p));
   }
-  return [
+
+  for (const r of allRoutes) {
+    const resolvedPath = r.path.includes(':id') ? r.path.replace(':id', '42') : r.path;
+    const item: NavMenuItem = {
+      key: String(r.name || r.path),
+      label: r.meta?.title || String(r.name || r.path),
+      path: resolvedPath
+    };
+    if (pluginPaths.has(r.path)) pluginChildren.push(item);
+    else hostChildren.push(item);
+  }
+
+  const groups: NavMenuItem[] = [
     {
       key: 'workspace',
       label: '工作台',
       shortLabel: '工作',
-      children: [
-        { key: 'workspace-home', label: '宿主首页', path: '/' },
-        { key: 'workspace-detail', label: '深链接 #42', path: '/workspace/detail/42' }
-      ]
-    },
-    {
+      children: hostChildren
+    }
+  ];
+  if (pluginChildren.length > 0) {
+    groups.push({
       key: 'plugins',
       label: '业务插件',
       shortLabel: '插件',
-      children: pluginItems.length
-        ? pluginItems
-        : [{ key: 'plugins-empty', label: '暂无插件路由', path: '/' }]
-    }
-  ];
+      children: pluginChildren
+    });
+  }
+  return groups;
 });
 
 const cap = computed(() => LAYOUT_REGISTRY[layoutStore.layout]);

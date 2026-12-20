@@ -9,7 +9,7 @@ import { SHARED_SINGLETONS } from './plugins/federation';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
-const pluginId = process.env.NDS_PLUGIN_ID || 'nds-demo-bundle';
+const pluginId = process.env.NDS_PLUGIN_ID || 'demo-map';
 const pluginVersion = process.env.NDS_PLUGIN_VERSION || '3.0.0';
 const assetsBase = process.env.NDS_PLUGIN_BASE || './';
 const remoteName = normalizeRemoteContainerName(pluginId, pluginVersion);

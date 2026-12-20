@@ -1,7 +1,15 @@
 import { aiEngineInitialized } from './entry';
 
+export interface AiToolCallEvent {
+  type: 'spawn_block' | 'request_action';
+  blockType?: string;
+  action?: string;
+  input?: Record<string, unknown>;
+}
+
 export interface AiStreamCallbacks {
   onChunk: (delta: string) => void;
+  onToolCall?: (toolCall: AiToolCallEvent) => void;
   onDone: () => void;
   onError: (message: string) => void;
 }
@@ -24,13 +32,19 @@ export async function ensureChatEngineLoaded() {
 export function createChatTransportAdapter(endpoint: string) {
   let controller: AbortController | null = null;
 
-  async function send(prompt: string, cb: AiStreamCallbacks) {
+  async function send(
+    payload: { prompt: string; mode?: string; context?: Record<string, unknown> },
+    cb: AiStreamCallbacks
+  ) {
     controller?.abort();
     const current = new AbortController();
     controller = current;
     try {
       await ensureChatEngineLoaded();
-      const res = await fetch(`${endpoint}?prompt=${encodeURIComponent(prompt)}`, {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
         signal: current.signal
       });
       if (!res.ok || !res.body) {
@@ -48,13 +62,14 @@ export function createChatTransportAdapter(endpoint: string) {
         buffer = lines.pop() ?? '';
         for (const line of lines) {
           if (!line.startsWith('data: ')) continue;
-          const payload = line.slice(6).trim();
-          if (payload === '[DONE]') {
+          const raw = line.slice(6).trim();
+          if (raw === '[DONE]') {
             cb.onDone();
             return;
           }
-          const parsed = JSON.parse(payload) as { delta?: string };
+          const parsed = JSON.parse(raw) as { delta?: string; toolCall?: AiToolCallEvent };
           if (parsed.delta) cb.onChunk(parsed.delta);
+          if (parsed.toolCall) cb.onToolCall?.(parsed.toolCall);
         }
       }
       cb.onDone();

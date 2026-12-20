@@ -1,24 +1,31 @@
 import { defineBoot } from '#q-app';
 import { getActivePinia } from 'pinia';
+import { createHttp, getNdsRequest } from 'quasar-app-extension-nds-request-api';
 import { getRuntimeConfig } from '../config/runtime';
 import { createPluginHost } from '../plugins/host/plugin-host';
 import { staticPlugins } from '../plugins/registry';
+import { useAuthStore } from '../stores/auth';
 
-function createOriginServiceClient(serviceName: string) {
+/**
+ * 通过 nds-request-api-ae 受管运行时创建逻辑服务客户端（R07），
+ * 统一复用 AE 的同域 SSO 认证、独立域隔离、超时与错误模型。
+ */
+function createAeManagedServiceClient(serviceName: string) {
   const deployment = getRuntimeConfig();
   const origin = deployment.origins.find(o => o.tag === serviceName);
   if (!origin) throw new Error(`Unknown logical service origin: "${serviceName}"`);
+  const authOption = origin.allowAnonymous ? { auth: 'none' as const } : {};
   return {
     origin,
-    async get<T = unknown>(path: string, init?: RequestInit): Promise<T> {
-      const headers = new Headers(init?.headers);
-      if (origin.authDomain === 'host-sso') {
-        const token = sessionStorage.getItem('nds-access-token')?.trim();
-        if (token) headers.set('Authorization', `Bearer ${token}`);
-      }
-      const res = await fetch(new URL(path, origin.baseURL).toString(), { ...init, headers });
-      if (!res.ok) throw new Error(`HTTP ${res.status} on service "${serviceName}"`);
-      return (await res.json()) as T;
+    get<T = unknown>(path: string): Promise<T> {
+      const normalized = path.startsWith('/') ? path : `/${path}`;
+      const client = createHttp(getNdsRequest());
+      return client.get<T>(normalized, { origin: serviceName, ...authOption });
+    },
+    post<T = unknown>(path: string, body?: unknown): Promise<T> {
+      const normalized = path.startsWith('/') ? path : `/${path}`;
+      const client = createHttp(getNdsRequest());
+      return client.post<T>(normalized, { origin: serviceName, json: body, ...authOption });
     }
   };
 }
@@ -27,6 +34,7 @@ export default defineBoot(async ({ app, router }) => {
   const cfg = getRuntimeConfig();
   const pinia = getActivePinia();
   if (!pinia) throw new Error('Pinia instance must be initialized before plugins boot');
+  const authStore = useAuthStore(pinia);
 
   const host = createPluginHost({
     app,
@@ -34,12 +42,18 @@ export default defineBoot(async ({ app, router }) => {
     pinia,
     allowedOrigins: cfg.allowedPluginOrigins,
     hostCapabilities: cfg.hostCapabilities,
-    getServiceClient: createOriginServiceClient
+    getServiceClient: createAeManagedServiceClient,
+    getPermissions: () => authStore.permissions,
+    getCurrentUserId: () => authStore.userId
   });
   app.provide('nds-plugin-host', host);
   (window as unknown as Record<string, unknown>).__NDS_PLUGIN_HOST__ = host;
+  (window as unknown as Record<string, unknown>).__NDS_AUTH_STORE__ = authStore;
 
-  if (staticPlugins.length > 0) {
+  const remoteOnly =
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('mode') === 'remote-only';
+
+  if (!remoteOnly && staticPlugins.length > 0) {
     await host.installBatch(staticPlugins);
   }
 

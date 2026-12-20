@@ -9,7 +9,8 @@ const outName =
 const remoteName = `nds_plugin_map__v${version.replace(/[^a-zA-Z0-9]/g, '_')}`;
 
 const shared = {
-  vue: { singleton: true, requiredVersion: variant === 'conflict' ? '^3.4.0' : '^3.5.0' },
+  // ~3.4.0 is genuinely disjoint from host vue 3.5.34 (semver.satisfies('3.5.34', '~3.4.0') === false)
+  vue: { singleton: true, requiredVersion: variant === 'conflict' ? '~3.4.0' : '^3.5.0' },
   pinia: { singleton: true, requiredVersion: '^3.0.0' },
   'vue-router': { singleton: true, requiredVersion: '^5.0.0' },
   'tdesign-vue-next': { singleton: true, requiredVersion: '^1.21.0' },

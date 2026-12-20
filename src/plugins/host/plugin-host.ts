@@ -8,7 +8,7 @@ import { createContextHub } from '../../ai/context-hub';
 import { openAiAssistant } from '../../ai/entry';
 import { resolvePluginOrder } from './dependency-graph';
 import { runPluginPreflight } from './preflight';
-import { assertAllowedRemoteOrigin, loadFederatedRemotePlugin } from './remote-loader';
+import { assertAllowedRemoteOrigin, loadFederatedRemotePlugin, validateRemoteManifestMeta } from './remote-loader';
 import { mountPluginStyles } from './style-loader';
 
 interface ActivePluginInstance {
@@ -16,6 +16,7 @@ interface ActivePluginInstance {
   instanceId: string;
   version: string;
   plugin: NdsPlugin;
+  normalizedRoutes: RouteRecordRaw[];
   routeNames: string[];
   routePaths: string[];
   actionNames: string[];
@@ -33,6 +34,8 @@ export interface PluginHostDeps {
   getShell?: () => ShellType;
   getThemeMode?: () => 'light' | 'dark';
   getServiceClient?: (serviceName: string) => unknown;
+  getPermissions?: () => readonly string[];
+  getCurrentUserId?: () => string | undefined;
   allowedOrigins?: readonly string[];
   hostCapabilities?: readonly string[];
 }
@@ -47,6 +50,7 @@ export function createPluginHost(deps: PluginHostDeps) {
   const activeMap = reactive(new Map<string, ActivePluginInstance>());
   const slots = shallowReactive<Record<string, Component>>({});
   const degradedWarnings = ref<string[]>([]);
+  const cleanupErrors = ref<string[]>([]);
 
   const routeNameOwners = new Map<string, string>();
   const routePathOwners = new Map<string, string>();
@@ -59,19 +63,35 @@ export function createPluginHost(deps: PluginHostDeps) {
   const isInstanceActive = (ownerId: string, instanceId: string) =>
     activeMap.get(ownerId)?.instanceId === instanceId;
 
-  const actions = createActionDispatcher({ isInstanceActive });
+  const actions = createActionDispatcher({
+    isInstanceActive,
+    getPermissions: deps.getPermissions,
+    getCurrentUserId: deps.getCurrentUserId
+  });
   const blocks = createBlockRegistry();
   const contextHub = createContextHub();
+
+  function getActiveVersionMap(): Map<string, string> {
+    const map = new Map<string, string>();
+    for (const [id, inst] of activeMap.entries()) map.set(id, inst.version);
+    return map;
+  }
 
   async function cleanupInstance(inst: ActivePluginInstance, preserveSamePluginOwnership: boolean) {
     for (let i = inst.disposers.length - 1; i >= 0; i -= 1) {
       try {
         inst.disposers[i]();
-      } catch {
-        // isolate cleanup failure
+      } catch (err) {
+        cleanupErrors.value.push(`dispose(${inst.pluginId}): ${(err as Error).message}`);
       }
     }
-    if (inst.plugin.deactivate) await inst.plugin.deactivate();
+    if (inst.plugin.deactivate) {
+      try {
+        await inst.plugin.deactivate();
+      } catch (err) {
+        cleanupErrors.value.push(`deactivate(${inst.pluginId}): ${(err as Error).message}`);
+      }
+    }
     actions.unregisterByInstance(inst.instanceId);
     blocks.unregisterByInstance(inst.instanceId);
     contextHub.unregisterByInstance(inst.instanceId);
@@ -104,9 +124,7 @@ export function createPluginHost(deps: PluginHostDeps) {
   }
 
   async function installPlugin(plugin: NdsPlugin, opts: InstallOptions = {}) {
-    // 1. Dependency & preflight checks (atomic reject before touching host state)
-    const activeIds = new Set(activeMap.keys());
-    const depCheck = resolvePluginOrder([plugin], activeIds);
+    const depCheck = resolvePluginOrder([plugin], getActiveVersionMap());
     const normalizedRoutes = runPluginPreflight(
       plugin,
       deps.router,
@@ -121,7 +139,6 @@ export function createPluginHost(deps: PluginHostDeps) {
       opts.requiredCapabilities
     );
 
-    // 2. Shadow Staging: prepare candidate context & run plugin.install(ctx) without mutating active tables
     const instanceId = `${plugin.id}#${plugin.version}#${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     const disposers: Array<() => void> = [];
     const stagedProviders: AiContextProvider[] = [...(plugin.contextProviders ?? [])];
@@ -169,81 +186,121 @@ export function createPluginHost(deps: PluginHostDeps) {
     try {
       if (plugin.install) await plugin.install(ctx);
     } catch (err) {
-      // R08/R12: LIFO rollback of candidate only; existing active instance remains untouched
       for (let i = disposers.length - 1; i >= 0; i -= 1) {
-        try {
-          disposers[i]();
-        } catch {
-          // ignore rollback error
-        }
+        try { disposers[i](); } catch { /* ignore */ }
       }
       styleEls.forEach(el => el.remove());
       throw err;
     }
 
-    // 3. Atomic Commit & pointer swap
+    // Reversible Atomic Commit: if ANY step (e.g. invalid route regex) throws, rollback new & restore prev
     const prev = activeMap.get(plugin.id);
-    if (prev) {
-      for (const remove of prev.removeRoutes) remove();
-      for (const n of prev.routeNames) if (routeNameOwners.get(n) === plugin.id) routeNameOwners.delete(n);
-      for (const p of prev.routePaths) if (routePathOwners.get(p) === plugin.id) routePathOwners.delete(p);
+    const commitRollback: Array<() => void> = [];
+    const addedRemoveRoutes: Array<() => void> = [];
+
+    try {
+      if (prev) {
+        prev.removeRoutes.forEach(rm => rm());
+        prev.routeNames.forEach(n => routeNameOwners.delete(n));
+        prev.routePaths.forEach(p => routePathOwners.delete(p));
+        commitRollback.push(() => {
+          prev.removeRoutes = prev.normalizedRoutes.map(r => deps.router.addRoute(r));
+          prev.routeNames.forEach(n => routeNameOwners.set(n, prev.pluginId));
+          prev.routePaths.forEach(p => routePathOwners.set(p, prev.pluginId));
+        });
+      }
+
+      for (const route of normalizedRoutes) {
+        const rm = deps.router.addRoute(route);
+        addedRemoveRoutes.push(rm);
+        commitRollback.push(rm);
+      }
+      const { names: routeNames, paths: routePaths } = extractRouteMeta(normalizedRoutes);
+      routeNames.forEach(n => routeNameOwners.set(n, plugin.id));
+      routePaths.forEach(p => routePathOwners.set(p, plugin.id));
+      commitRollback.push(() => {
+        routeNames.forEach(n => { if (routeNameOwners.get(n) === plugin.id) routeNameOwners.delete(n); });
+        routePaths.forEach(p => { if (routePathOwners.get(p) === plugin.id) routePathOwners.delete(p); });
+      });
+
+      const actionNames: string[] = [];
+      for (const spec of plugin.actions ?? []) {
+        actions.registerAction(spec, plugin.id, instanceId, ctx);
+        actionOwners.set(spec.name, plugin.id);
+        actionNames.push(spec.name);
+      }
+      commitRollback.push(() => actions.unregisterByInstance(instanceId));
+
+      const blockTypes: string[] = [];
+      for (const spec of plugin.aiBlocks ?? []) {
+        blocks.registerBlock(spec, plugin.id, instanceId);
+        blockOwners.set(spec.type, plugin.id);
+        blockTypes.push(spec.type);
+      }
+      commitRollback.push(() => blocks.unregisterByInstance(instanceId));
+
+      for (const provider of stagedProviders) {
+        contextHub.registerProvider(provider, plugin.id, instanceId, ctx);
+      }
+      commitRollback.push(() => contextHub.unregisterByInstance(instanceId));
+
+      const slotNames: string[] = [];
+      for (const [slotName, comp] of Object.entries(plugin.slots ?? {})) {
+        const prevSlotComp = slots[slotName];
+        const prevSlotOwner = slotPluginOwners.get(slotName);
+        const prevSlotInst = slotInstanceOwners.get(slotName);
+        slots[slotName] = markRaw(comp);
+        slotPluginOwners.set(slotName, plugin.id);
+        slotInstanceOwners.set(slotName, instanceId);
+        slotNames.push(slotName);
+        commitRollback.push(() => {
+          if (prevSlotComp !== undefined && prevSlotOwner && prevSlotInst) {
+            slots[slotName] = prevSlotComp;
+            slotPluginOwners.set(slotName, prevSlotOwner);
+            slotInstanceOwners.set(slotName, prevSlotInst);
+          } else {
+            delete slots[slotName];
+            slotPluginOwners.delete(slotName);
+            slotInstanceOwners.delete(slotName);
+          }
+        });
+      }
+
+      const next: ActivePluginInstance = {
+        pluginId: plugin.id,
+        instanceId,
+        version: plugin.version,
+        plugin,
+        normalizedRoutes,
+        routeNames,
+        routePaths,
+        actionNames,
+        blockTypes,
+        slotNames,
+        removeRoutes: addedRemoveRoutes,
+        styleEls,
+        disposers
+      };
+      activeMap.set(plugin.id, next);
+      degradedWarnings.value.push(...depCheck.degradedWarnings);
+
+      // Post-commit cleanup of prev is strictly isolated: prev.deactivate() errors never roll back next
+      if (prev) await cleanupInstance(prev, true);
+      return { instance: next, degradedWarnings: depCheck.degradedWarnings };
+    } catch (err) {
+      for (let i = commitRollback.length - 1; i >= 0; i -= 1) {
+        try { commitRollback[i](); } catch { /* ignore */ }
+      }
+      for (let i = disposers.length - 1; i >= 0; i -= 1) {
+        try { disposers[i](); } catch { /* ignore */ }
+      }
+      styleEls.forEach(el => el.remove());
+      throw err;
     }
-
-    const removeRoutes = normalizedRoutes.map(r => deps.router.addRoute(r));
-    const { names: routeNames, paths: routePaths } = extractRouteMeta(normalizedRoutes);
-    routeNames.forEach(n => routeNameOwners.set(n, plugin.id));
-    routePaths.forEach(p => routePathOwners.set(p, plugin.id));
-
-    const actionNames: string[] = [];
-    for (const spec of plugin.actions ?? []) {
-      actions.registerAction(spec, plugin.id, instanceId, ctx);
-      actionOwners.set(spec.name, plugin.id);
-      actionNames.push(spec.name);
-    }
-
-    const blockTypes: string[] = [];
-    for (const spec of plugin.aiBlocks ?? []) {
-      blocks.registerBlock(spec, plugin.id, instanceId);
-      blockOwners.set(spec.type, plugin.id);
-      blockTypes.push(spec.type);
-    }
-
-    for (const provider of stagedProviders) {
-      contextHub.registerProvider(provider, plugin.id, instanceId, ctx);
-    }
-
-    const slotNames: string[] = [];
-    for (const [slotName, comp] of Object.entries(plugin.slots ?? {})) {
-      slots[slotName] = markRaw(comp);
-      slotPluginOwners.set(slotName, plugin.id);
-      slotInstanceOwners.set(slotName, instanceId);
-      slotNames.push(slotName);
-    }
-
-    degradedWarnings.value.push(...depCheck.degradedWarnings);
-    const next: ActivePluginInstance = {
-      pluginId: plugin.id,
-      instanceId,
-      version: plugin.version,
-      plugin,
-      routeNames,
-      routePaths,
-      actionNames,
-      blockTypes,
-      slotNames,
-      removeRoutes,
-      styleEls,
-      disposers
-    };
-    activeMap.set(plugin.id, next);
-
-    // 4. Async cleanup of previous instance (double-key ownership protected)
-    if (prev) await cleanupInstance(prev, true);
-    return { instance: next, degradedWarnings: depCheck.degradedWarnings };
   }
 
   async function installBatch(plugins: readonly NdsPlugin[]) {
-    const { ordered, degradedWarnings: warnings } = resolvePluginOrder(plugins, new Set(activeMap.keys()));
+    const { ordered, degradedWarnings: warnings } = resolvePluginOrder(plugins, getActiveVersionMap());
     const installed: ActivePluginInstance[] = [];
     for (const plugin of ordered) {
       const { instance } = await installPlugin(plugin);
@@ -254,40 +311,33 @@ export function createPluginHost(deps: PluginHostDeps) {
 
   async function loadRemoteManifest(manifestUrl: string) {
     const allowed = deps.allowedOrigins ?? [];
+    const caps = deps.hostCapabilities ?? [];
     assertAllowedRemoteOrigin(manifestUrl, allowed);
     const res = await fetch(manifestUrl, { cache: 'no-store' });
     if (!res.ok) throw new Error(`Failed to fetch manifest (${res.status}): ${manifestUrl}`);
     const manifest = (await res.json()) as RemotePluginManifest;
+
+    // Pre-load admission gate BEFORE executing remote script or mounting CSS
+    validateRemoteManifestMeta(manifest, allowed, caps);
+    resolvePluginOrder([manifest], getActiveVersionMap());
+
     const tempId = `${manifest.id}#${manifest.version}#${Date.now()}`;
-    const plugin = await loadFederatedRemotePlugin(manifest, allowed, tempId);
+    const plugin = await loadFederatedRemotePlugin(manifest, allowed, caps);
     const styleEls = await mountPluginStyles(manifest, tempId, allowed);
-    try {
-      return await installPlugin(
-        {
-          ...plugin,
-          requires: plugin.requires ?? manifest.requires,
-          optionalRequires: plugin.optionalRequires ?? manifest.optionalRequires
-        },
-        {
-          assetsBase: manifest.assetsBase,
-          styleEls,
-          requiredCapabilities: manifest.requiredHostCapabilities
-        }
-      );
-    } catch (err) {
-      styleEls.forEach(el => el.remove());
-      throw err;
-    }
+    return installPlugin(
+      {
+        ...plugin,
+        requires: plugin.requires ?? manifest.requires,
+        optionalRequires: plugin.optionalRequires ?? manifest.optionalRequires
+      },
+      { assetsBase: manifest.assetsBase, styleEls, requiredCapabilities: manifest.requiredHostCapabilities }
+    );
   }
 
-  async function unloadPlugin(
-    pluginId: string,
-    fallbackPath = '/'
-  ): Promise<{ unloaded: boolean; reason?: string }> {
+  async function unloadPlugin(pluginId: string, fallbackPath = '/'): Promise<{ unloaded: boolean; reason?: string }> {
     const prev = activeMap.get(pluginId);
     if (!prev) return { unloaded: false, reason: 'not_found' };
 
-    // R18: 活跃页面卸载安全防护 — 先安全导航至兜底路由，若 beforeRouteLeave 取消则中止卸载
     const currentRoute = deps.router.currentRoute.value;
     const currentName = currentRoute?.name ? String(currentRoute.name) : '';
     const isActiveOnPlugin =
@@ -319,6 +369,7 @@ export function createPluginHost(deps: PluginHostDeps) {
     activeMap,
     slots,
     degradedWarnings,
+    cleanupErrors,
     actions,
     blocks,
     contextHub,

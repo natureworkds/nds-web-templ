@@ -6,7 +6,7 @@ import type {
   NdsActionRegistry,
   NdsPluginContext
 } from '@nds/plugin-sdk';
-import { createConfirmationStore, type ConfirmationTicket } from './confirmation';
+import { computeParamsHash, createConfirmationStore, type ConfirmationTicket } from './confirmation';
 
 export interface ActionAuditRecord {
   readonly callId: string;
@@ -47,6 +47,16 @@ interface RegisteredAction {
   ctx: NdsPluginContext;
 }
 
+interface CompletedIdempotentEntry {
+  paramsHash: string;
+  output: unknown;
+}
+
+interface InFlightIdempotentEntry {
+  paramsHash: string;
+  promise: Promise<unknown>;
+}
+
 function resolveAllowedCallers(spec: AiActionSpec): ActionCaller[] {
   if (spec.allowedCallers) return spec.allowedCallers;
   return spec.risk === 'read' ? ['user', 'plugin', 'ai'] : ['user', 'plugin'];
@@ -59,7 +69,8 @@ function createCallId(): string {
 export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
   const registry = new Map<string, RegisteredAction>();
   const auditLogs: ActionAuditRecord[] = [];
-  const idempotencyCache = new Map<string, unknown>();
+  const idempotencyCache = new Map<string, CompletedIdempotentEntry>();
+  const inFlightMap = new Map<string, InFlightIdempotentEntry>();
   const confirmations = createConfirmationStore(options.confirmationTtlMs ?? 60_000, options.now);
   const maxLogs = options.maxAuditLogs ?? 200;
 
@@ -119,63 +130,90 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
     userId?: string
   ): Promise<unknown> {
     const start = performance.now();
-    if (target.spec.idempotent && idempotencyCache.has(callId)) {
-      recordAudit({
-        callId,
-        action: target.spec.name,
-        caller,
-        ownerId: target.ownerId,
-        instanceId: target.instanceId,
-        status: 'replayed',
-        durationMs: 0,
-        timestamp: new Date().toISOString()
-      });
-      return idempotencyCache.get(callId);
+    const effectiveUser = userId ?? options.getCurrentUserId?.() ?? 'anonymous';
+    const idemKey = `${effectiveUser}::${target.spec.name}::${target.instanceId}::${callId}`;
+    const paramsHash = computeParamsHash(parsedData);
+
+    if (target.spec.idempotent) {
+      const completed = idempotencyCache.get(idemKey);
+      if (completed) {
+        if (completed.paramsHash !== paramsHash) {
+          throw new Error(`Idempotency conflict: callId "${callId}" reused with different parameters`);
+        }
+        recordAudit({
+          callId,
+          action: target.spec.name,
+          caller,
+          ownerId: target.ownerId,
+          instanceId: target.instanceId,
+          status: 'replayed',
+          durationMs: 0,
+          timestamp: new Date().toISOString()
+        });
+        return completed.output;
+      }
+
+      const inFlight = inFlightMap.get(idemKey);
+      if (inFlight) {
+        if (inFlight.paramsHash !== paramsHash) {
+          throw new Error(`Idempotency conflict: concurrent callId "${callId}" with different parameters`);
+        }
+        return inFlight.promise;
+      }
     }
 
     const callCtx: ActionCallContext = {
       callId,
       caller,
       instanceId: target.instanceId,
-      userId: userId ?? options.getCurrentUserId?.()
+      userId: effectiveUser
     };
 
-    try {
-      const rawOutput = await target.spec.handler(parsedData, target.ctx, callCtx);
-      const output = target.spec.outputSchema ? target.spec.outputSchema.parse(rawOutput) : rawOutput;
-      if (target.spec.idempotent) {
-        if (idempotencyCache.size >= 200) {
-          const oldest = idempotencyCache.keys().next().value;
-          if (oldest) idempotencyCache.delete(oldest);
+    const runPromise = (async () => {
+      try {
+        const rawOutput = await target.spec.handler(parsedData, target.ctx, callCtx);
+        const output = target.spec.outputSchema ? target.spec.outputSchema.parse(rawOutput) : rawOutput;
+        if (target.spec.idempotent) {
+          if (idempotencyCache.size >= 200) {
+            const oldest = idempotencyCache.keys().next().value;
+            if (oldest) idempotencyCache.delete(oldest);
+          }
+          idempotencyCache.set(idemKey, { paramsHash, output });
         }
-        idempotencyCache.set(callId, output);
+        recordAudit({
+          callId,
+          action: target.spec.name,
+          caller,
+          ownerId: target.ownerId,
+          instanceId: target.instanceId,
+          status: 'ok',
+          durationMs: Math.round(performance.now() - start),
+          timestamp: new Date().toISOString()
+        });
+        return output;
+      } catch (err) {
+        const reason = err instanceof Error ? err.message : String(err);
+        recordAudit({
+          callId,
+          action: target.spec.name,
+          caller,
+          ownerId: target.ownerId,
+          instanceId: target.instanceId,
+          status: 'error',
+          reason,
+          durationMs: Math.round(performance.now() - start),
+          timestamp: new Date().toISOString()
+        });
+        throw err;
+      } finally {
+        if (target.spec.idempotent) inFlightMap.delete(idemKey);
       }
-      recordAudit({
-        callId,
-        action: target.spec.name,
-        caller,
-        ownerId: target.ownerId,
-        instanceId: target.instanceId,
-        status: 'ok',
-        durationMs: Math.round(performance.now() - start),
-        timestamp: new Date().toISOString()
-      });
-      return output;
-    } catch (err) {
-      const reason = err instanceof Error ? err.message : String(err);
-      recordAudit({
-        callId,
-        action: target.spec.name,
-        caller,
-        ownerId: target.ownerId,
-        instanceId: target.instanceId,
-        status: 'error',
-        reason,
-        durationMs: Math.round(performance.now() - start),
-        timestamp: new Date().toISOString()
-      });
-      throw err;
+    })();
+
+    if (target.spec.idempotent) {
+      inFlightMap.set(idemKey, { paramsHash, promise: runPromise });
     }
+    return runPromise;
   }
 
   async function executeCore(name: string, input: unknown, opts: DispatchOptions = {}): Promise<unknown> {
@@ -248,7 +286,6 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
       action: params.action,
       input: params.input
     });
-    // R06/R20: 执行前二次校验权限与 instanceId 存活状态
     const { target, parsedData } = validateTarget(ticket.action, params.input, 'ai', ticket.instanceId);
     return (await invokeValidated(target, parsedData, 'ai', ticket.callId, ticket.userId)) as T;
   }

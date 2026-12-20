@@ -1,5 +1,8 @@
+import { satisfiesSemver } from './semver';
+
 export interface DependencyNode {
   id: string;
+  version?: string;
   requires?: Record<string, string>;
   optionalRequires?: Record<string, string>;
 }
@@ -10,13 +13,13 @@ export interface DependencyResolution<T extends DependencyNode> {
 }
 
 /**
- * R22: 基于 Kahn 算法进行拓扑排序与防环校验。
- * - 缺失 requires（必需依赖）或存在循环依赖时抛出错误原子拒绝；
- * - 缺失 optionalRequires（可选依赖）记录降级提示但不阻断安装。
+ * R22: 基于 Kahn 算法进行拓扑排序、防环及真实 SemVer 版本范围校验。
+ * - 缺失 requires、版本范围不满足或存在循环依赖时抛出错误原子拒绝；
+ * - 缺失 optionalRequires 或其版本不满足时记录降级告警但不阻断安装。
  */
 export function resolvePluginOrder<T extends DependencyNode>(
   items: readonly T[],
-  alreadyActiveIds: ReadonlySet<string> = new Set()
+  activeVersions: ReadonlyMap<string, string> = new Map()
 ): DependencyResolution<T> {
   const byId = new Map<string, T>();
   for (const item of items) {
@@ -34,23 +37,50 @@ export function resolvePluginOrder<T extends DependencyNode>(
   }
 
   for (const item of items) {
-    for (const depId of Object.keys(item.requires ?? {})) {
+    for (const [depId, range] of Object.entries(item.requires ?? {})) {
       if (depId === item.id) {
         throw new Error(`Circular plugin dependency detected: "${item.id}" requires itself`);
       }
-      if (byId.has(depId)) {
+      const inBatch = byId.get(depId);
+      if (inBatch) {
+        if (inBatch.version && !satisfiesSemver(inBatch.version, range)) {
+          throw new Error(
+            `Incompatible required dependency "${depId}@${inBatch.version}" for "${item.id}" (requires ${range})`
+          );
+        }
         inDegree.set(item.id, (inDegree.get(item.id) ?? 0) + 1);
         dependents.get(depId)!.push(item.id);
-      } else if (!alreadyActiveIds.has(depId)) {
+      } else if (activeVersions.has(depId)) {
+        const activeVer = activeVersions.get(depId)!;
+        if (!satisfiesSemver(activeVer, range)) {
+          throw new Error(
+            `Incompatible required dependency "${depId}@${activeVer}" for "${item.id}" (requires ${range})`
+          );
+        }
+      } else {
         throw new Error(`Missing required plugin dependency "${depId}" for "${item.id}"`);
       }
     }
 
-    for (const optId of Object.keys(item.optionalRequires ?? {})) {
-      if (byId.has(optId)) {
-        inDegree.set(item.id, (inDegree.get(item.id) ?? 0) + 1);
-        dependents.get(optId)!.push(item.id);
-      } else if (!alreadyActiveIds.has(optId)) {
+    for (const [optId, range] of Object.entries(item.optionalRequires ?? {})) {
+      const inBatch = byId.get(optId);
+      if (inBatch) {
+        if (inBatch.version && !satisfiesSemver(inBatch.version, range)) {
+          degradedWarnings.push(
+            `Plugin "${item.id}" degraded: optional dependency "${optId}@${inBatch.version}" does not satisfy ${range}`
+          );
+        } else {
+          inDegree.set(item.id, (inDegree.get(item.id) ?? 0) + 1);
+          dependents.get(optId)!.push(item.id);
+        }
+      } else if (activeVersions.has(optId)) {
+        const activeVer = activeVersions.get(optId)!;
+        if (!satisfiesSemver(activeVer, range)) {
+          degradedWarnings.push(
+            `Plugin "${item.id}" degraded: optional dependency "${optId}@${activeVer}" does not satisfy ${range}`
+          );
+        }
+      } else {
         degradedWarnings.push(`Plugin "${item.id}" degraded: optional dependency "${optId}" not installed`);
       }
     }

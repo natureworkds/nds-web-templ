@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const pluginId = process.env.NDS_PLUGIN_ID || 'nds-demo-bundle';
+const pluginId = process.env.NDS_PLUGIN_ID || 'demo-map';
 const pluginVersion = process.env.NDS_PLUGIN_VERSION || '3.0.0';
 const rawBase = process.env.NDS_PLUGIN_BASE || 'http://127.0.0.1:19541/';
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;

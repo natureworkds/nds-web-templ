@@ -7,6 +7,8 @@ import { z } from 'zod';
 import { defineNdsPlugin } from '../../packages/plugin-sdk/src/index.ts';
 import { resolvePluginOrder } from '../../src/plugins/host/dependency-graph.ts';
 import { createPluginHost } from '../../src/plugins/host/plugin-host.ts';
+import { assertAllowedRemoteOrigin, validateRemoteManifestMeta } from '../../src/plugins/host/remote-loader.ts';
+import { satisfiesSemver } from '../../src/plugins/host/semver.ts';
 
 const Dummy = { template: '<div />' };
 
@@ -227,4 +229,99 @@ test('PluginHost: R18 active-route unload aborts on cancelled leave guard and re
   assert.equal(host.activeMap.has('active-p'), false);
   assert.equal(router.currentRoute.value.path, '/');
   removeGuard();
+});
+
+test('Review P0-1: commit-phase invalid route regex rolls back new routes and restores prev c.old; prev.deactivate error is isolated', async () => {
+  const app = createApp(Dummy);
+  const pinia = createPinia();
+  app.use(pinia);
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/', name: 'host-home', component: Dummy }]
+  });
+  const host = createPluginHost({ app, router, pinia });
+
+  await host.installPlugin(
+    defineNdsPlugin({
+      id: 'c',
+      version: '1.0.0',
+      routes: [{ path: '/c-old', name: 'c.old', component: Dummy }],
+      deactivate() {
+        throw new Error('prev deactivate boom');
+      }
+    })
+  );
+  assert.equal(router.hasRoute('c.old'), true);
+
+  // Upgrade with 2nd route having invalid regex -> commit must fail cleanly & restore c.old without leaving c.one
+  await assert.rejects(() =>
+    host.installPlugin(
+      defineNdsPlugin({
+        id: 'c',
+        version: '1.1.0',
+        routes: [
+          { path: '/c-one', name: 'c.one', component: Dummy },
+          { path: '/:broken(', name: 'c.broken', component: Dummy }
+        ]
+      })
+    )
+  );
+  assert.equal(host.activeMap.get('c')?.version, '1.0.0');
+  assert.equal(router.hasRoute('c.old'), true, 'Previous route c.old must be restored after commit rollback');
+  assert.equal(router.hasRoute('c.one'), false, 'Partially added route c.one must be rolled back');
+
+  // Upgrade to valid 1.2.0 succeeds even if prev.deactivate() throws (post-commit cleanup isolated)
+  const upgraded = await host.installPlugin(
+    defineNdsPlugin({
+      id: 'c',
+      version: '1.2.0',
+      routes: [{ path: '/c-v12', name: 'c.v12', component: Dummy }]
+    })
+  );
+  assert.equal(upgraded.instance.version, '1.2.0');
+  assert.equal(host.activeMap.get('c')?.version, '1.2.0');
+  assert.equal(router.hasRoute('c.v12'), true);
+  assert.ok(host.cleanupErrors.value.some(msg => msg.includes('prev deactivate boom')));
+});
+
+test('Review P0-2: SemVer requires rejection, optionalRequires degradation, fail-closed origin, and pre-load manifest validation', async () => {
+  assert.equal(satisfiesSemver('1.0.0', '^9.0.0'), false);
+  assert.equal(satisfiesSemver('3.5.34', '~3.4.0'), false);
+  assert.equal(satisfiesSemver('3.5.34', '^3.5.0'), true);
+
+  const host = makeHost();
+  await host.installPlugin(defineNdsPlugin({ id: 'a', version: '1.0.0' }));
+
+  // requires.a ^9.0.0 must be rejected when a@1.0.0 is installed
+  await assert.rejects(
+    () => host.installPlugin(defineNdsPlugin({ id: 'b', version: '1.0.0', requires: { a: '^9.0.0' } })),
+    /Incompatible required dependency/
+  );
+  assert.equal(host.activeMap.has('b'), false);
+
+  // optionalRequires.a ^9.0.0 succeeds with degraded warning
+  const optRes = await host.installPlugin(
+    defineNdsPlugin({ id: 'b-opt', version: '1.0.0', optionalRequires: { a: '^9.0.0' } })
+  );
+  assert.equal(optRes.degradedWarnings.length, 1);
+
+  // Fail-closed when allowedPluginOrigins is empty
+  assert.throws(() => assertAllowedRemoteOrigin('https://evil.example/entry.js', []), /fail-closed/);
+
+  // Incompatible sdkRange rejected before loading remote script
+  assert.throws(
+    () =>
+      validateRemoteManifestMeta(
+        {
+          id: 'r1',
+          version: '1.0.0',
+          sdkRange: '^9.0.0',
+          entry: 'http://127.0.0.1:19541/remoteEntry.js',
+          integrity: 'sha256-abc'
+        },
+        ['http://127.0.0.1:19541'],
+        ['canvas-webgl']
+      ),
+    /Incompatible sdkRange/
+  );
 });

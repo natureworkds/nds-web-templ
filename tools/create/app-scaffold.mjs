@@ -1,6 +1,9 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const templateRoot = path.resolve(__dirname, '../..');
 
 function normalizeBasePath(raw) {
   if (!raw || raw === '/') return '/';
@@ -13,8 +16,29 @@ export async function createAppScaffold({ targetDir, name, basePath = '/' }) {
   if (!/^[a-z0-9][a-z0-9-]*$/u.test(name)) throw new Error('App name must be lowercase kebab-case');
   const root = path.resolve(targetDir);
   const normalizedBase = normalizeBasePath(basePath);
-  const dirs = ['public', 'config', 'src/features', 'src/plugins', 'src/router/modules'];
+  const dirs = ['public', 'config', 'build/plugins', 'build/scripts', 'src/features', 'src/plugins', 'src/router/modules'];
   await Promise.all(dirs.map(d => mkdir(path.join(root, d), { recursive: true })));
+
+  // Copy real runnable 3.0 template config & plugin build scripts so generated app is self-contained
+  const filesToCopy = [
+    'index.html',
+    'quasar.config.ts',
+    'uno.config.ts',
+    'tsconfig.json',
+    'config/directory-policy.json',
+    'build/plugin-entry.html',
+    'build/vite.plugin.config.ts',
+    'build/scripts/emit-plugin-manifest.mjs',
+    'build/plugins/federation.ts',
+    'build/plugins/unplugin.ts',
+    'build/plugins/ui-audit.ts',
+    'src/App.vue',
+    'src/plugin-export.ts',
+    'src/nds-request.config.ts'
+  ];
+  for (const rel of filesToCopy) {
+    await cp(path.join(templateRoot, rel), path.join(root, rel));
+  }
 
   const pkg = {
     name,
@@ -40,6 +64,7 @@ export async function createAppScaffold({ targetDir, name, basePath = '/' }) {
     devDependencies: {
       '@module-federation/vite': '1.26.1',
       '@quasar/app-vite': '3.10.2',
+      '@tdesign-vue-next/auto-import-resolver': '0.1.8',
       less: '4.3.0',
       typescript: '6.0.3',
       unocss: '^66.6.8',
@@ -74,7 +99,7 @@ export async function createAppScaffold({ targetDir, name, basePath = '/' }) {
 `
   );
 
-  return { root, name, basePath: normalizedBase };
+  return { root, name, basePath: normalizedBase, copiedFiles: filesToCopy.length };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

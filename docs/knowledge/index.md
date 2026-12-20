@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-20：[3.0 三方审核整改复核](../verification/v3-review-remediation-20261220.md)：`PluginHost` 提交阶段须整段可撤销并隔离 `prev.deactivate()` 异常；远程准入须 fail-closed 且在拉取脚本前完成 SemVer/`sdkRange`/能力校验；幂等去重须维护在途 `inFlightMap` 防止并发双次执行；AE 受管匿名域请求须显式传 `auth: 'none'`。Windows 原生、3.0 RL30 与远端 CI 待补验。
+
 2026-12-20：[3.0 M5 发布基线与 100 轮压测实测](../verification/v3-m5-release-baseline-20261220.md)：在 100 轮远程热插拔装卸压测中发现随机 `?v=${instanceId}` 查询串会导致浏览器 ESM Module Map 永久驻留泄漏（100 轮净增 12.23 MiB），改为稳定版本化 `manifest.entry` 后净增降至 0.46 MiB（降幅 96.2%）。3.0 脚手架与 macOS 11 项门禁全绿；Windows 原生待发版前补验。
 
 2026-12-20：[3.0 M4 AI 运行时安全链实测](../verification/v3-m4-ai-runtime-security-20261220.md)：`ActionDispatcher` 接入一次性确认票据（绑定 `user`/`action`/`paramsHash`/`instanceId`/`callId`/`ttl`）与确认前二次权限/`instanceId` 校验及 `callId` 幂等去重；`App.vue` 改用 `aiDrawerMounted` 实现首次打开懒加载后保留历史会话，使插件卸载后的历史卡片可稳定降级为“组件已停用/不可用”占位。M5 待后续推进。

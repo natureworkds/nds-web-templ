@@ -83,7 +83,7 @@ try {
   const pageErrors = [];
   page.on('pageerror', err => pageErrors.push(err.message));
 
-  await page.goto('http://127.0.0.1:19544/', { waitUntil: 'networkidle' });
+  await page.goto('http://127.0.0.1:19544/?mode=remote-only', { waitUntil: 'networkidle' });
   await page.getByTestId('home-page').waitFor();
 
   const measureHeapMiB = async () => {
@@ -97,7 +97,7 @@ try {
     await page.evaluate(async () => {
       const host = window.__NDS_PLUGIN_HOST__;
       await host.loadRemoteManifest('http://127.0.0.1:19541/manifest.json');
-      await host.unloadPlugin('nds-demo-bundle');
+      await host.unloadPlugin('demo-map');
     });
   };
 
@@ -122,13 +122,13 @@ try {
     return {
       activePluginIds: [...host.activeMap.keys()],
       residualStyleLinks: document.querySelectorAll('link[data-nds-plugin-id]').length,
-      residualRemoteAction: host.actions.hasAction('nds-demo-bundle.ping')
+      residualRemoteAction: host.actions.hasAction('demo-map.flyTo')
     };
   });
 
   assert.equal(postState.residualStyleLinks, 0, 'Expected 0 residual plugin <link> tags');
   assert.equal(postState.residualRemoteAction, false, 'Expected remote action to be completely unregistered');
-  assert.deepEqual(postState.activePluginIds.sort(), ['demo-dispatch', 'demo-map']);
+  assert.deepEqual(postState.activePluginIds, []);
   assert.ok(deltaMiB <= 4, `Heap grew by ${deltaMiB} MiB (> 4 MiB threshold) over ${totalRounds} rounds`);
   assert.equal(pageErrors.length, 0, `Unexpected page errors: ${pageErrors.join(' | ')}`);
 

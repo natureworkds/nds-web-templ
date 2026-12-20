@@ -4,7 +4,7 @@ import { baseRoutes } from './modules/base';
 import { registerNdsRoutes } from './register';
 
 export default defineRouter(() => {
-  const createHistory = process.env.SERVER
+  const createHistory = import.meta.env.SSR
     ? createMemoryHistory
     : import.meta.env.VITE_ROUTER_HISTORY_MODE === 'hash'
       ? createWebHashHistory

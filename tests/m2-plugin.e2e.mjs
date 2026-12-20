@@ -38,17 +38,25 @@ async function hashDir(dir) {
 
 const spaHashesBefore = await hashDir(spaDir);
 
-// :19540 Host SPA server (config.js allows :19541 remote plugin origin)
+// :19540 Host SPA + mock SSO API (/api/probe)
 const hostServer = http.createServer(async (req, res) => {
   const url = new URL(req.url || '/', 'http://127.0.0.1');
   if (url.pathname === '/config.js') {
     res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
     res.end(`window.__NDS_CFG__ = {
       requestDemo: false,
-      origins: [{ tag: 'api', baseURL: 'http://127.0.0.1:19540/api/', authDomain: 'host-sso' }],
+      origins: [
+        { tag: 'api', baseURL: 'http://127.0.0.1:19540/api/', authDomain: 'host-sso' },
+        { tag: 'third-party', baseURL: 'http://127.0.0.1:19546/', authDomain: 'external-anon', allowAnonymous: true }
+      ],
       allowedPluginOrigins: ['http://127.0.0.1:19540', 'http://127.0.0.1:19541'],
       hostCapabilities: ['canvas-webgl', 'web-worker', 'storage-indexeddb']
     };`);
+    return;
+  }
+  if (url.pathname === '/api/probe') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ origin: 'api', auth: req.headers.authorization || null }));
     return;
   }
   const rel = url.pathname === '/' ? 'index.html' : url.pathname.replace(/^\/+/, '');
@@ -64,7 +72,7 @@ const hostServer = http.createServer(async (req, res) => {
   }
 });
 
-// :19541 Remote plugin bundle built via `pnpm build:plugin`
+// :19541 Remote plugin bundle built via `pnpm build:plugin` (SAME demoMapPlugin!)
 const pluginServer = http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   if (req.method === 'OPTIONS') return res.writeHead(204).end();
@@ -79,9 +87,19 @@ const pluginServer = http.createServer(async (req, res) => {
   }
 });
 
+// :19546 Independent third-party origin (must NOT receive host SSO Bearer token)
+const thirdPartyServer = http.createServer((req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
+  if (req.method === 'OPTIONS') return res.writeHead(204).end();
+  res.writeHead(200, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify({ origin: 'third-party', auth: req.headers.authorization || null }));
+});
+
 await Promise.all([
   new Promise(r => hostServer.listen(19540, '127.0.0.1', r)),
-  new Promise(r => pluginServer.listen(19541, '127.0.0.1', r))
+  new Promise(r => pluginServer.listen(19541, '127.0.0.1', r)),
+  new Promise(r => thirdPartyServer.listen(19546, '127.0.0.1', r))
 ]);
 
 const browser = await chromium.launch({
@@ -89,45 +107,61 @@ const browser = await chromium.launch({
   channel: process.env.NDS_TEST_CHANNEL || 'chrome'
 });
 
-try {
-  const page = await browser.newPage();
-  const pageErrors = [];
-  page.on('pageerror', err => pageErrors.push(err.message));
-
-  // Mode 1 & 2: Static assembly of demo-map + demo-dispatch (topological order resolved from reverse registry)
-  await page.goto('http://127.0.0.1:19540/', { waitUntil: 'networkidle' });
-  await page.getByTestId('home-page').waitFor();
-  const pluginTag = await page.getByTestId('plugin-count-tag').innerText();
-  assert.match(pluginTag, /Active Plugins:\s*2/);
-  assert.match(pluginTag, /demo-map/);
-  assert.match(pluginTag, /demo-dispatch/);
-
-  // Cross-module action dispatch (demo-dispatch -> demo-map.flyTo) + event echo
-  await page.getByTestId('demo-dispatch-flyto-btn').click();
-  await page.waitForFunction(() =>
-    document.querySelector('[data-testid="demo-map-coords"]')?.textContent?.includes('121.47, 31.23')
-  );
-  const eventEcho = await page.getByTestId('demo-dispatch-event').innerText();
-  assert.match(eventEcho, /121\.47/);
-
-  // Mode 3: Dynamic remote hot-plug of `pnpm build:plugin` output without rebuilding Host SPA
-  await page.getByTestId('load-remote-bundle-btn').click();
-  await page.getByTestId('remote-bundle-view').waitFor({ timeout: 10000 });
-  const remoteStatus = await page.getByTestId('remote-load-status').innerText();
-  assert.match(remoteStatus, /^LOADED:nds-demo-bundle@3\.0\.0/);
-
-  // Navigate to remote plugin's dynamically mounted route
-  await page.goto('http://127.0.0.1:19540/demo-map/view', { waitUntil: 'networkidle' });
+/** Runs IDENTICAL route, action, and AE-managed request assertions on demo-map */
+async function assertSameDemoMapBehavior(page, modeLabel) {
+  const probe = await page.evaluate(async () => {
+    const host = window.__NDS_PLUGIN_HOST__;
+    const fly = await host.actions.requestAiAction('demo-map.flyTo', { lng: 120.15, lat: 30.28, zoom: 13 });
+    const apiRes = await host.actions.requestAiAction('demo-map.probeApi', { service: 'api', path: '/probe' });
+    const extRes = await host.actions.requestAiAction('demo-map.probeApi', { service: 'third-party', path: '/weather' });
+    return { fly, apiRes, extRes };
+  });
+  assert.equal(probe.fly.output.success, true, `${modeLabel}: flyTo failed`);
+  assert.equal(probe.fly.output.lng, 120.15, `${modeLabel}: lng mismatch`);
+  assert.equal(probe.apiRes.output.auth, 'Bearer m2-ae-sso-token', `${modeLabel}: AE SSO token missing on api`);
+  assert.equal(probe.extRes.output.auth, null, `${modeLabel}: SSO token leaked to third-party origin!`);
+  await page.getByTestId('goto-demo-map').click();
   await page.getByTestId('demo-map-view').waitFor();
+  const coords = await page.getByTestId('demo-map-coords').innerText();
+  assert.match(coords, /120\.15,\s*30\.28/, `${modeLabel}: view did not reflect flyTo coords`);
+}
+
+try {
+  const pageErrors = [];
+
+  // Mode 1 & 2: Static assembly of demo-map + demo-dispatch
+  const pageStatic = await browser.newPage();
+  pageStatic.on('pageerror', err => pageErrors.push(err.message));
+  await pageStatic.addInitScript(() => sessionStorage.setItem('nds-access-token', 'm2-ae-sso-token'));
+  await pageStatic.goto('http://127.0.0.1:19540/', { waitUntil: 'networkidle' });
+  await pageStatic.getByTestId('home-page').waitFor();
+  assert.match(await pageStatic.getByTestId('plugin-count-tag').innerText(), /Active Plugins:\s*2/);
+  await assertSameDemoMapBehavior(pageStatic, 'StaticMode');
+  await pageStatic.close();
+
+  // Mode 3: Same demo-map plugin loaded REMOTELY via `pnpm build:plugin` (?mode=remote-only)
+  const pageRemote = await browser.newPage();
+  pageRemote.on('pageerror', err => pageErrors.push(err.message));
+  await pageRemote.addInitScript(() => sessionStorage.setItem('nds-access-token', 'm2-ae-sso-token'));
+  await pageRemote.goto('http://127.0.0.1:19540/?mode=remote-only', { waitUntil: 'networkidle' });
+  await pageRemote.getByTestId('home-page').waitFor();
+  assert.match(await pageRemote.getByTestId('plugin-count-tag').innerText(), /Active Plugins:\s*0/);
+
+  await pageRemote.getByTestId('load-remote-bundle-btn').click();
+  await pageRemote.waitForFunction(() =>
+    document.querySelector('[data-testid="remote-load-status"]')?.textContent?.startsWith('LOADED:demo-map@3.0.0')
+  );
+  await assertSameDemoMapBehavior(pageRemote, 'RemoteHotPlugMode');
+  await pageRemote.close();
 
   const spaHashesAfter = await hashDir(spaDir);
   assert.deepEqual(spaHashesAfter, spaHashesBefore, 'Host SPA hashes must remain unchanged');
   assert.equal(pageErrors.length, 0, `Unexpected page errors: ${pageErrors.join(' | ')}`);
 
-  console.log('ALL M2 E2E CHECKS PASSED!', {
-    pluginTag,
-    eventEcho,
-    remoteStatus,
+  console.log('ALL M2 SAME-ENTRY 3-MODE & AE REQUEST CHECKS PASSED!', {
+    samePluginId: 'demo-map@3.0.0',
+    staticAndRemoteBehaviorIdentical: true,
+    aeSsoIsolationVerified: true,
     hostSpaFileCount: Object.keys(spaHashesAfter).length,
     pageErrors
   });
@@ -135,6 +169,7 @@ try {
   await browser.close();
   await Promise.all([
     new Promise(r => hostServer.close(r)),
-    new Promise(r => pluginServer.close(r))
+    new Promise(r => pluginServer.close(r)),
+    new Promise(r => thirdPartyServer.close(r))
   ]);
 }
