@@ -2,7 +2,7 @@
   <component :is="shellComponent">
     <router-view />
   </component>
-  <LazyCopilotDrawer v-if="aiDrawerOpen" />
+  <LazyCopilotDrawer v-if="aiDrawerMounted" />
 </template>
 
 <script setup lang="ts">
@@ -11,7 +11,7 @@ import { useRoute } from 'vue-router';
 import AdminShell from './layouts/admin/AdminShell.vue';
 import BlankShell from './layouts/blank/BlankShell.vue';
 import ScreenShell from './layouts/screen/ScreenShell.vue';
-import { aiDrawerOpen } from './ai/entry';
+import { aiDrawerMounted } from './ai/entry';
 
 const route = useRoute();
 const LazyCopilotDrawer = defineAsyncComponent(() => import('./ai/components/CopilotDrawer.vue'));

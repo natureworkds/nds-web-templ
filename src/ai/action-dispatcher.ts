@@ -6,6 +6,7 @@ import type {
   NdsActionRegistry,
   NdsPluginContext
 } from '@nds/plugin-sdk';
+import { createConfirmationStore, type ConfirmationTicket } from './confirmation';
 
 export interface ActionAuditRecord {
   readonly callId: string;
@@ -13,7 +14,7 @@ export interface ActionAuditRecord {
   readonly caller: ActionCaller;
   readonly ownerId: string;
   readonly instanceId: string;
-  readonly status: 'ok' | 'rejected' | 'error';
+  readonly status: 'ok' | 'rejected' | 'error' | 'pending_confirmation' | 'replayed';
   readonly reason?: string;
   readonly durationMs: number;
   readonly timestamp: string;
@@ -24,13 +25,20 @@ export interface ActionDispatcherOptions {
   getPermissions?: () => readonly string[];
   getCurrentUserId?: () => string | undefined;
   maxAuditLogs?: number;
+  confirmationTtlMs?: number;
+  now?: () => number;
 }
 
 export interface DispatchOptions {
   caller?: ActionCaller;
   expectedInstanceId?: string;
   callId?: string;
+  userId?: string;
 }
+
+export type AiActionRequestResult<T = unknown> =
+  | { status: 'executed'; output: T; callId: string }
+  | { status: 'requires_confirmation'; ticket: ConfirmationTicket };
 
 interface RegisteredAction {
   spec: AiActionSpec;
@@ -41,7 +49,6 @@ interface RegisteredAction {
 
 function resolveAllowedCallers(spec: AiActionSpec): ActionCaller[] {
   if (spec.allowedCallers) return spec.allowedCallers;
-  // R06: write 与 dangerous 动作默认不包含 AI 调用者
   return spec.risk === 'read' ? ['user', 'plugin', 'ai'] : ['user', 'plugin'];
 }
 
@@ -52,6 +59,8 @@ function createCallId(): string {
 export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
   const registry = new Map<string, RegisteredAction>();
   const auditLogs: ActionAuditRecord[] = [];
+  const idempotencyCache = new Map<string, unknown>();
+  const confirmations = createConfirmationStore(options.confirmationTtlMs ?? 60_000, options.now);
   const maxLogs = options.maxAuditLogs ?? 200;
 
   function recordAudit(entry: ActionAuditRecord) {
@@ -73,69 +82,77 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
     }
   }
 
-  async function executeCore(name: string, input: unknown, opts: DispatchOptions = {}): Promise<unknown> {
-    const start = performance.now();
-    const callId = opts.callId ?? createCallId();
-    const caller: ActionCaller = opts.caller ?? 'user';
+  function validateTarget(name: string, input: unknown, caller: ActionCaller, expectedInstanceId?: string) {
     const target = registry.get(name);
-
-    const fail = (status: 'rejected' | 'error', reason: string): never => {
-      recordAudit({
-        callId,
-        action: name,
-        caller,
-        ownerId: target?.ownerId ?? 'unknown',
-        instanceId: target?.instanceId ?? 'unknown',
-        status,
-        reason,
-        durationMs: Math.round(performance.now() - start),
-        timestamp: new Date().toISOString()
-      });
-      throw new Error(reason);
-    };
-
-    if (!target) return fail('rejected', `Action not found: ${name}`);
+    if (!target) throw new Error(`Action not found: ${name}`);
 
     const allowed = resolveAllowedCallers(target.spec);
     if (!allowed.includes(caller)) {
-      return fail('rejected', `Caller "${caller}" is not allowed for ${target.spec.risk} action "${name}"`);
+      throw new Error(`Caller "${caller}" is not allowed for ${target.spec.risk} action "${name}"`);
     }
-
-    if (opts.expectedInstanceId && opts.expectedInstanceId !== target.instanceId) {
-      return fail('rejected', `Stale instanceId for action "${name}": expected ${target.instanceId}`);
+    if (expectedInstanceId && expectedInstanceId !== target.instanceId) {
+      throw new Error(`Stale instanceId for action "${name}": expected ${target.instanceId}`);
     }
-
     if (options.isInstanceActive && !options.isInstanceActive(target.ownerId, target.instanceId)) {
-      return fail('rejected', `Plugin instance is inactive for action "${name}"`);
+      throw new Error(`Plugin instance is inactive for action "${name}"`);
     }
-
     const requiredPerms = target.spec.permissions ?? [];
     if (requiredPerms.length > 0) {
       const owned = new Set(options.getPermissions?.() ?? []);
       const missing = requiredPerms.filter(p => !owned.has(p));
       if (missing.length > 0) {
-        return fail('rejected', `Missing permissions [${missing.join(', ')}] for action "${name}"`);
+        throw new Error(`Missing permissions [${missing.join(', ')}] for action "${name}"`);
       }
     }
-
     const parsedInput = target.spec.inputSchema.safeParse(input);
     if (!parsedInput.success) {
-      return fail('rejected', `Invalid input for action "${name}": ${parsedInput.error.message}`);
+      throw new Error(`Invalid input for action "${name}": ${parsedInput.error.message}`);
+    }
+    return { target, parsedData: parsedInput.data };
+  }
+
+  async function invokeValidated(
+    target: RegisteredAction,
+    parsedData: unknown,
+    caller: ActionCaller,
+    callId: string,
+    userId?: string
+  ): Promise<unknown> {
+    const start = performance.now();
+    if (target.spec.idempotent && idempotencyCache.has(callId)) {
+      recordAudit({
+        callId,
+        action: target.spec.name,
+        caller,
+        ownerId: target.ownerId,
+        instanceId: target.instanceId,
+        status: 'replayed',
+        durationMs: 0,
+        timestamp: new Date().toISOString()
+      });
+      return idempotencyCache.get(callId);
     }
 
     const callCtx: ActionCallContext = {
       callId,
       caller,
       instanceId: target.instanceId,
-      userId: options.getCurrentUserId?.()
+      userId: userId ?? options.getCurrentUserId?.()
     };
 
     try {
-      const rawOutput = await target.spec.handler(parsedInput.data, target.ctx, callCtx);
+      const rawOutput = await target.spec.handler(parsedData, target.ctx, callCtx);
       const output = target.spec.outputSchema ? target.spec.outputSchema.parse(rawOutput) : rawOutput;
+      if (target.spec.idempotent) {
+        if (idempotencyCache.size >= 200) {
+          const oldest = idempotencyCache.keys().next().value;
+          if (oldest) idempotencyCache.delete(oldest);
+        }
+        idempotencyCache.set(callId, output);
+      }
       recordAudit({
         callId,
-        action: name,
+        action: target.spec.name,
         caller,
         ownerId: target.ownerId,
         instanceId: target.instanceId,
@@ -145,8 +162,95 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
       });
       return output;
     } catch (err) {
-      fail('error', err instanceof Error ? err.message : String(err));
+      const reason = err instanceof Error ? err.message : String(err);
+      recordAudit({
+        callId,
+        action: target.spec.name,
+        caller,
+        ownerId: target.ownerId,
+        instanceId: target.instanceId,
+        status: 'error',
+        reason,
+        durationMs: Math.round(performance.now() - start),
+        timestamp: new Date().toISOString()
+      });
+      throw err;
     }
+  }
+
+  async function executeCore(name: string, input: unknown, opts: DispatchOptions = {}): Promise<unknown> {
+    const start = performance.now();
+    const callId = opts.callId ?? createCallId();
+    const caller: ActionCaller = opts.caller ?? 'user';
+    try {
+      const { target, parsedData } = validateTarget(name, input, caller, opts.expectedInstanceId);
+      if (target.spec.risk === 'dangerous' && caller === 'ai') {
+        throw new Error(`Dangerous action "${name}" from AI requires human confirmation via requestAiAction()`);
+      }
+      return await invokeValidated(target, parsedData, caller, callId, opts.userId);
+    } catch (err) {
+      const target = registry.get(name);
+      recordAudit({
+        callId,
+        action: name,
+        caller,
+        ownerId: target?.ownerId ?? 'unknown',
+        instanceId: target?.instanceId ?? 'unknown',
+        status: 'rejected',
+        reason: err instanceof Error ? err.message : String(err),
+        durationMs: Math.round(performance.now() - start),
+        timestamp: new Date().toISOString()
+      });
+      throw err;
+    }
+  }
+
+  async function requestAiAction<T = unknown>(
+    name: string,
+    input: unknown,
+    opts: Omit<DispatchOptions, 'caller'> = {}
+  ): Promise<AiActionRequestResult<T>> {
+    const callId = opts.callId ?? createCallId();
+    const userId = opts.userId ?? options.getCurrentUserId?.() ?? 'anonymous';
+    const { target, parsedData } = validateTarget(name, input, 'ai', opts.expectedInstanceId);
+    if (target.spec.risk === 'dangerous') {
+      const ticket = confirmations.issueTicket({
+        userId,
+        action: name,
+        input: parsedData,
+        ownerId: target.ownerId,
+        instanceId: target.instanceId,
+        callId
+      });
+      recordAudit({
+        callId,
+        action: name,
+        caller: 'ai',
+        ownerId: target.ownerId,
+        instanceId: target.instanceId,
+        status: 'pending_confirmation',
+        durationMs: 0,
+        timestamp: new Date().toISOString()
+      });
+      return { status: 'requires_confirmation', ticket };
+    }
+    const output = (await invokeValidated(target, parsedData, 'ai', callId, userId)) as T;
+    return { status: 'executed', output, callId };
+  }
+
+  async function confirmAndExecute<T = unknown>(
+    ticketId: string,
+    params: { userId?: string; action: string; input: unknown }
+  ): Promise<T> {
+    const userId = params.userId ?? options.getCurrentUserId?.() ?? 'anonymous';
+    const ticket = confirmations.consumeTicket(ticketId, {
+      userId,
+      action: params.action,
+      input: params.input
+    });
+    // R06/R20: 执行前二次校验权限与 instanceId 存活状态
+    const { target, parsedData } = validateTarget(ticket.action, params.input, 'ai', ticket.instanceId);
+    return (await invokeValidated(target, parsedData, 'ai', ticket.callId, ticket.userId)) as T;
   }
 
   return {
@@ -155,6 +259,9 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
     hasAction: (name: string) => registry.has(name),
     listActions: () => [...registry.keys()],
     getAuditLogs: (): readonly ActionAuditRecord[] => [...auditLogs],
+    requestAiAction,
+    confirmAndExecute,
+    rejectConfirmation: (ticketId: string) => confirmations.rejectTicket(ticketId),
     async dispatch<K extends keyof NdsActionRegistry>(
       name: K,
       input: NdsActionRegistry[K]['input'],

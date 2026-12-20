@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 3.0 升级 · M4 AI 运行时安全链联合验收完成（2026-12-20）
+
+已在分支 `feat/v3-rebuild` 完成高危动作人工确认票据绑定 `(user, action, paramsHash, instanceId, callId, ttl)` 与二次权限/`instanceId` 校验、`callId` 幂等重放去重、`AiBlockRenderer` 白名单卡片越权拦截与卸载后“组件已停用/不可用”占位隔离，以及 `CopilotDrawer` 端到端闭环（保持首屏零加载 `@tdesign-vue-next/chat`）。10 项门禁（`typecheck:sdk`、`typecheck`、`test:unit` 11/11、`build`、`build:plugin`、`test:m1:e2e`–`test:m4:e2e`、`check:governance`）全绿通过；剩余 M5（3.0 脚手架、100 轮装卸内存压测与跨平台发布基线）待展开。详见 [M4 实测报告](../verification/v3-m4-ai-runtime-security-20261220.md)。
+
 ## 3.0 升级 · M3 多 Shell 与 6 种布局实测完成（2026-12-20）
 
 已在分支 `feat/v3-rebuild` 一次性交付 `AdminShell` 全部 6 种导航布局（`LAYOUT_REGISTRY` + `useMenuSlicer`，零 `:deep(.t-*)` 覆写）、`ScreenShell` 双模式（`scale` / `fluid-hud`）与暗色弹层挂载容器，以及 `PluginHost` 活跃页面卸载安全重定向与离开守卫中止防护（R18）。9 项门禁（`typecheck:sdk`、`typecheck`、`test:unit` 10/10、`build`、`build:plugin`、`test:m1:e2e`、`test:m2:e2e`、`test:m3:e2e` 含 1080p/4K 弹层矩阵、`check:governance`）全绿通过；M4–M5 待后续展开。详见 [M3 实测报告](../verification/v3-m3-multi-shell-and-layouts-20261220.md)。

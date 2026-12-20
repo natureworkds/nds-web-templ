@@ -64,6 +64,7 @@
     "test:m1:e2e": "node tests/m1-host.e2e.mjs",
     "test:m2:e2e": "node tests/m2-plugin.e2e.mjs",
     "test:m3:e2e": "node tests/m3-layouts.e2e.mjs",
+    "test:m4:e2e": "node tests/m4-ai-runtime.e2e.mjs",
     "test:unit": "tsx --test tests/unit/*.test.ts",
     "typecheck": "vue-tsc --noEmit --skipLibCheck",
     "typecheck:sdk": "tsc -p packages/plugin-sdk/tsconfig.json --noEmit"

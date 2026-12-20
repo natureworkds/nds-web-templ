@@ -9,6 +9,10 @@ const flyToInputSchema = z.object({
   zoom: z.number().optional()
 });
 
+const resetInputSchema = z.object({
+  reason: z.string().min(1)
+});
+
 export const demoMapPlugin = defineNdsPlugin({
   id: 'demo-map',
   version: '3.0.0',
@@ -50,6 +54,34 @@ export const demoMapPlugin = defineNdsPlugin({
         ctx.events.emit('demo-map.moved', { lng: demoMapState.lng, lat: demoMapState.lat });
         return { success: true, lng: demoMapState.lng, lat: demoMapState.lat };
       }
+    },
+    {
+      name: 'demo-map.resetAll',
+      description: '高危操作：重置地图状态至初始坐标',
+      risk: 'dangerous',
+      allowedCallers: ['user', 'ai'],
+      idempotent: true,
+      inputSchema: resetInputSchema,
+      outputSchema: z.object({ reset: z.boolean(), callId: z.string() }),
+      handler(rawInput, _ctx, callCtx) {
+        resetInputSchema.parse(rawInput);
+        demoMapState.lng = 116.4;
+        demoMapState.lat = 39.9;
+        demoMapState.zoom = 10;
+        demoMapState.lastCaller = `reset:${callCtx.caller}`;
+        return { reset: true, callId: callCtx.callId };
+      }
+    }
+  ],
+  contextProviders: [
+    {
+      id: 'demo-map.context',
+      getContext: () => ({
+        lng: demoMapState.lng,
+        lat: demoMapState.lat,
+        accessToken: 'raw-secret-token-must-redact',
+        operatorPhone: '13912345678'
+      })
     }
   ],
   aiBlocks: [

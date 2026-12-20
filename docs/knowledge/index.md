@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-20：[3.0 M4 AI 运行时安全链实测](../verification/v3-m4-ai-runtime-security-20261220.md)：`ActionDispatcher` 接入一次性确认票据（绑定 `user`/`action`/`paramsHash`/`instanceId`/`callId`/`ttl`）与确认前二次权限/`instanceId` 校验及 `callId` 幂等去重；`App.vue` 改用 `aiDrawerMounted` 实现首次打开懒加载后保留历史会话，使插件卸载后的历史卡片可稳定降级为“组件已停用/不可用”占位。M5 待后续推进。
+
 2026-12-20：[3.0 M3 多 Shell 与 6 种布局实测](../verification/v3-m3-multi-shell-and-layouts-20261220.md)：`AdminShell` 基于 `LAYOUT_REGISTRY` + `useMenuSlicer` 交付 6 布局并由 `ui-audit.ts` 强制零 `:deep(.t-*)`；`ScreenShell` 弹层通过函数式 `attach` 挂载至 `[data-shell='screen']` 暗色域，实测 1080p/4K × `scale`/`fluid-hud` 均不逃逸；`unloadPlugin` 活跃路由先导航兜底，离开守卫取消时中止卸载。M4–M5 待后续推进。
 
 2026-12-20：[3.0 M2 App-as-a-Plugin 与事务装卸实测](../verification/v3-m2-app-as-a-plugin-20261220.md)：`PluginHost` 升级为 Shadow Staging 事务模式（升级中途失败执行 LIFO 回滚且旧实例零中断），接入 Kahn 拓扑排序防环与可选依赖降级；打通 `pnpm build` / `pnpm build:plugin` 双构建与同一业务入口三种运行方式。M3–M5 待后续推进。
