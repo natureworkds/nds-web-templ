@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-20：[3.0 M5 发布基线与 100 轮压测实测](../verification/v3-m5-release-baseline-20261220.md)：在 100 轮远程热插拔装卸压测中发现随机 `?v=${instanceId}` 查询串会导致浏览器 ESM Module Map 永久驻留泄漏（100 轮净增 12.23 MiB），改为稳定版本化 `manifest.entry` 后净增降至 0.46 MiB（降幅 96.2%）。3.0 脚手架与 macOS 11 项门禁全绿；Windows 原生待发版前补验。
+
 2026-12-20：[3.0 M4 AI 运行时安全链实测](../verification/v3-m4-ai-runtime-security-20261220.md)：`ActionDispatcher` 接入一次性确认票据（绑定 `user`/`action`/`paramsHash`/`instanceId`/`callId`/`ttl`）与确认前二次权限/`instanceId` 校验及 `callId` 幂等去重；`App.vue` 改用 `aiDrawerMounted` 实现首次打开懒加载后保留历史会话，使插件卸载后的历史卡片可稳定降级为“组件已停用/不可用”占位。M5 待后续推进。
 
 2026-12-20：[3.0 M3 多 Shell 与 6 种布局实测](../verification/v3-m3-multi-shell-and-layouts-20261220.md)：`AdminShell` 基于 `LAYOUT_REGISTRY` + `useMenuSlicer` 交付 6 布局并由 `ui-audit.ts` 强制零 `:deep(.t-*)`；`ScreenShell` 弹层通过函数式 `attach` 挂载至 `[data-shell='screen']` 暗色域，实测 1080p/4K × `scale`/`fluid-hud` 均不逃逸；`unloadPlugin` 活跃路由先导航兜底，离开守卫取消时中止卸载。M4–M5 待后续推进。

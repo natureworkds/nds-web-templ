@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { createAppScaffold } from '../../tools/create/app-scaffold.mjs';
+import { createPluginScaffold } from '../../tools/create/plugin-scaffold.mjs';
+
+test('M5 Scaffold: creates standard 3.0 plugin repo with peerDependencies, ADR-0003 container name, and plugin-skill.md', async () => {
+  const tmp = await mkdtemp(path.join(os.tmpdir(), 'nds-m5-plugin-'));
+  try {
+    const out = await createPluginScaffold({
+      targetDir: tmp,
+      id: 'map-gis',
+      version: '1.2.0',
+      title: 'GIS 地图插件'
+    });
+    assert.equal(out.remoteName, 'map_gis__v1_2_0');
+
+    const pkg = JSON.parse(await readFile(path.join(tmp, 'package.json'), 'utf8'));
+    assert.equal(pkg.name, '@nds-plugin/map-gis');
+    assert.ok(pkg.peerDependencies.vue);
+    assert.ok(pkg.peerDependencies.pinia);
+    assert.ok(pkg.peerDependencies['vue-router']);
+    assert.ok(pkg.peerDependencies['tdesign-vue-next']);
+    assert.ok(pkg.peerDependencies['@nds/plugin-sdk']);
+
+    const viteCfg = await readFile(path.join(tmp, 'vite.config.ts'), 'utf8');
+    assert.match(viteCfg, /name:\s*'map_gis__v1_2_0'/);
+    assert.match(viteCfg, /singleton:\s*true/);
+
+    const skillMd = await readFile(path.join(tmp, 'plugin-skill.md'), 'utf8');
+    assert.match(skillMd, /map-gis\.ping/);
+  } finally {
+    await rm(tmp, { recursive: true, force: true });
+  }
+});
+
+test('M5 Scaffold: creates 3.0 app scaffold for both root path and subpath without leaking template verification links', async () => {
+  const tmpRoot = await mkdtemp(path.join(os.tmpdir(), 'nds-m5-app-root-'));
+  const tmpSub = await mkdtemp(path.join(os.tmpdir(), 'nds-m5-app-sub-'));
+  try {
+    const rootApp = await createAppScaffold({ targetDir: tmpRoot, name: 'portal-root', basePath: '/' });
+    assert.equal(rootApp.basePath, '/');
+    const envRoot = await readFile(path.join(tmpRoot, '.env'), 'utf8');
+    assert.match(envRoot, /VITE_BASE_URL=\/\n/);
+
+    const subApp = await createAppScaffold({ targetDir: tmpSub, name: 'portal-sub', basePath: '/admin-v3' });
+    assert.equal(subApp.basePath, '/admin-v3/');
+    const envSub = await readFile(path.join(tmpSub, '.env'), 'utf8');
+    assert.match(envSub, /VITE_BASE_URL=\/admin-v3\/\n/);
+
+    const readme = await readFile(path.join(tmpSub, 'README.md'), 'utf8');
+    assert.ok(!readme.includes('docs/verification/'), 'Generated app README must not leak template verification links');
+    assert.match(readme, /pnpm build:plugin/);
+  } finally {
+    await rm(tmpRoot, { recursive: true, force: true });
+    await rm(tmpSub, { recursive: true, force: true });
+  }
+});

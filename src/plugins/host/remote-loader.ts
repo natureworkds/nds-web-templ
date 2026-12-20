@@ -36,7 +36,9 @@ export async function loadFederatedRemotePlugin(
 
   const remoteName = manifest.remoteName || normalizeRemoteContainerName(manifest.id, manifest.version);
   const exposed = manifest.exposedModule || 'plugin';
-  const entryUrl = `${manifest.entry}${manifest.entry.includes('?') ? '&' : '?'}v=${encodeURIComponent(instanceId)}`;
+  // 使用稳定版本化 entry URL，避免随机 query 触发浏览器 ESM Module Map 永久驻留泄漏（R11）
+  const entryUrl = manifest.entry;
+  void instanceId;
 
   const mf = getInstance() ?? init({ name: 'nds_host_runtime', remotes: [] });
   registerRemotes([{ name: remoteName, entry: entryUrl, type: 'module' }], { force: true });

@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 3.0 升级 · M5 规范固化、脚手架与 100 轮压测基线完成（2026-12-20）
+
+已在分支 `feat/v3-rebuild` 完成 M0–M5 全阶段实施与 macOS 端全量 11 项门禁验收：交付 3.0 插件/应用脚手架（`tools/create/plugin-scaffold.mjs`、`app-scaffold.mjs`），在 100 轮动态装卸压测中定位并根治了 `remote-loader.ts` 随机 query 导致的 ESM Module Map 线性泄漏（100 轮堆内存净增从 `12.23 MiB` 降至 `0.46 MiB`，零残余 `<link>` 与动作句柄），更新 3.0 `README.md`。Windows 原生跨平台构建/浏览器回归、托管 CI 与公开发布门禁尚未验证，已列入交接清单。详见 [M5 发布基线报告](../verification/v3-m5-release-baseline-20261220.md)。
+
 ## 3.0 升级 · M4 AI 运行时安全链联合验收完成（2026-12-20）
 
 已在分支 `feat/v3-rebuild` 完成高危动作人工确认票据绑定 `(user, action, paramsHash, instanceId, callId, ttl)` 与二次权限/`instanceId` 校验、`callId` 幂等重放去重、`AiBlockRenderer` 白名单卡片越权拦截与卸载后“组件已停用/不可用”占位隔离，以及 `CopilotDrawer` 端到端闭环（保持首屏零加载 `@tdesign-vue-next/chat`）。10 项门禁（`typecheck:sdk`、`typecheck`、`test:unit` 11/11、`build`、`build:plugin`、`test:m1:e2e`–`test:m4:e2e`、`check:governance`）全绿通过；剩余 M5（3.0 脚手架、100 轮装卸内存压测与跨平台发布基线）待展开。详见 [M4 实测报告](../verification/v3-m4-ai-runtime-security-20261220.md)。

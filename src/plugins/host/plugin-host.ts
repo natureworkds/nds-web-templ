@@ -9,6 +9,7 @@ import { openAiAssistant } from '../../ai/entry';
 import { resolvePluginOrder } from './dependency-graph';
 import { runPluginPreflight } from './preflight';
 import { assertAllowedRemoteOrigin, loadFederatedRemotePlugin } from './remote-loader';
+import { mountPluginStyles } from './style-loader';
 
 interface ActivePluginInstance {
   pluginId: string;
@@ -61,25 +62,6 @@ export function createPluginHost(deps: PluginHostDeps) {
   const actions = createActionDispatcher({ isInstanceActive });
   const blocks = createBlockRegistry();
   const contextHub = createContextHub();
-
-  async function mountStyles(manifest: RemotePluginManifest, instanceId: string): Promise<HTMLLinkElement[]> {
-    const created: HTMLLinkElement[] = [];
-    for (const href of manifest.styles ?? []) {
-      assertAllowedRemoteOrigin(href, deps.allowedOrigins ?? []);
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = `${href}${href.includes('?') ? '&' : '?'}v=${encodeURIComponent(instanceId)}`;
-      link.dataset.ndsPluginId = manifest.id;
-      link.dataset.ndsInstanceId = instanceId;
-      await new Promise<void>((resolve, reject) => {
-        link.onload = () => resolve();
-        link.onerror = () => reject(new Error(`Failed to load plugin style: ${href}`));
-        document.head.appendChild(link);
-      });
-      created.push(link);
-    }
-    return created;
-  }
 
   async function cleanupInstance(inst: ActivePluginInstance, preserveSamePluginOwnership: boolean) {
     for (let i = inst.disposers.length - 1; i >= 0; i -= 1) {
@@ -278,7 +260,7 @@ export function createPluginHost(deps: PluginHostDeps) {
     const manifest = (await res.json()) as RemotePluginManifest;
     const tempId = `${manifest.id}#${manifest.version}#${Date.now()}`;
     const plugin = await loadFederatedRemotePlugin(manifest, allowed, tempId);
-    const styleEls = await mountStyles(manifest, tempId);
+    const styleEls = await mountPluginStyles(manifest, tempId, allowed);
     try {
       return await installPlugin(
         {

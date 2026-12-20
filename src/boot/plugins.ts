@@ -37,6 +37,7 @@ export default defineBoot(async ({ app, router }) => {
     getServiceClient: createOriginServiceClient
   });
   app.provide('nds-plugin-host', host);
+  (window as unknown as Record<string, unknown>).__NDS_PLUGIN_HOST__ = host;
 
   if (staticPlugins.length > 0) {
     await host.installBatch(staticPlugins);
