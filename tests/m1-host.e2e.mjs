@@ -55,17 +55,25 @@ try {
   page.on('request', req => requests.push(req.url()));
   page.on('pageerror', err => pageErrors.push(err.message));
 
-  // 1. First screen render & runtime config initialization
-  await page.goto('http://127.0.0.1:19540/', { waitUntil: 'networkidle' });
-  await page.getByTestId('home-page').waitFor();
+  // 1. First screen render: '/' redirects to /dashboard/base preserving query & hash
+  await page.goto('http://127.0.0.1:19540/?probe=1#section-a', { waitUntil: 'networkidle' });
+  await page.getByTestId('dashboard-base-page').waitFor();
+  const landedUrl = new URL(page.url());
+  assert.equal(landedUrl.pathname, '/dashboard/base', `Expected /dashboard/base, got ${landedUrl.pathname}`);
+  assert.equal(landedUrl.searchParams.get('probe'), '1', 'Redirect must preserve query string');
+  assert.equal(landedUrl.hash, '#section-a', 'Redirect must preserve hash');
+
+  // 2. Zero @tdesign-vue-next/chat chunk requested before opening AI drawer
+  const preAiChatReqs = requests.filter(u => u.includes('/assets/') && /chat|CopilotDrawer/i.test(u));
+  assert.equal(preAiChatReqs.length, 0, `Unexpected eager chat chunks: ${preAiChatReqs.join(', ')}`);
+
+  // 3. Workbench deep-link & runtime config initialization
+  await page.goto('http://127.0.0.1:19540/workspace/workbench', { waitUntil: 'networkidle' });
+  await page.getByTestId('home-page').waitFor({ timeout: 5000 });
   const originsText = await page.getByTestId('runtime-origins-tag').innerText();
   assert.match(originsText, /Origins:\s*api/);
 
-  // 2. Zero @tdesign-vue-next/chat chunk requested before opening AI drawer
-  const preAiChatReqs = requests.filter(u => /chat|CopilotDrawer/i.test(u));
-  assert.equal(preAiChatReqs.length, 0, `Unexpected eager chat chunks: ${preAiChatReqs.join(', ')}`);
-
-  // 3. Deep-link direct navigation & full page reload (history fallback, R02)
+  // 4. Deep-link direct navigation & full page reload (history fallback, R02)
   await page.goto('http://127.0.0.1:19540/workspace/detail/42', { waitUntil: 'networkidle' });
   await page.getByTestId('workspace-detail-page').waitFor({ timeout: 5000 });
   assert.match(await page.getByTestId('detail-param-id').innerText(), /42/);

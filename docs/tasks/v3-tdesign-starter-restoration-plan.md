@@ -4,63 +4,101 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
-| v1.0 | 2026-12-20 | 首次落盘：明确对齐官方 `tdesign-vue-next-starter` 的在线主题配置（`tvision-color`）、`AdminShell` 官方视觉质感升级与 `/dashboard/base` 1:1 还原方案；待三方对 M0–M5 现有成果审核通过后再启动实施。 |
+| v1.3 | 2026-12-20 | 落地 [v1.2 实施准入复核](./v3-tdesign-starter-restoration-review-v1.2.md) 全部技术修正与分阶段门禁：1) 布局键统一复用 `LAYOUT_REGISTRY` 既有 6 键（`dual-column`/`mix-vertical` 等），顶栏导航按 `topNav !== 'none'` 驱动（含 `mix-vertical`）；2) `src/boot/plugins.ts` 同时按当前路由透传 `getShell` 与 `getThemeMode`（大屏恒返 `'screen'`/`'dark'`，中后台返 `'admin'`/`resolvedMode`），限定品牌变量作用域不污染大屏；3) 明确 Step 1 同步提供最小可访问 `/dashboard/base`、Step 3 补齐切号/登出/损坏配置用例、Step 4 明确独立主题稳定性测试命令及与 `stress:ci`（20 轮）/ `stress:release`（100 轮）的分开执行。 |
+| v1.2 | 2026-12-20 | 收敛为单态统一架构：移除 `uiPreset`（`official-starter` / `nds-extended`）双态开关与条件分支，消除长期维护负担；以官方 TDesign Starter `0.14.0` 为视觉与主题基准，直接融入 NDS 3.0 能力。 |
+| v1.1 | 2026-12-20 | 回应三方评审 [v3-tdesign-starter-restoration-review.md](./v3-tdesign-starter-restoration-review.md) 与用户视觉决策：大屏壳与 AI 助手统一改为 32×32 纯图标按钮 + Tooltip 放置于顶栏最右侧图标区；明确路由重定向保留 query/hash 与命名路由；补齐 `mode`/`resolvedMode` 分离、独立悬浮设置入口与偏好存储 Adapter；明确主题配置分期（本期 A / 最终 C）与 `ui-audit.ts` 扩展范围。 |
+| v1.0 | 2026-12-20 | 首次落盘：明确对齐官方 `tdesign-vue-next-starter` 的在线主题配置（`tvision-color`）、`AdminShell` 官方视觉质感升级与 `/dashboard/base` 1:1 还原方案。 |
 
 ## 状态
 
-**待审核（暂未编码实施）** — 当前仓库 `feat/v3-rebuild` 保持 M0–M5 实测基线不变，待三方审核完现有成果与本方案后再启动升级。
+**v1.3 已在 macOS 完整实施并通过全部门禁（待人工交互确认与 Windows/CI 独立验证）** — 产品范围 B 与分阶段门禁已全部落地闭环。
 
-## 1. 目标与对齐基准
+---
 
-对照官方演示站 [tdesign-vue-next-starter / dashboard/base](https://tdesign.tencent.com/starter/vue-next/dashboard/base) 与 [官方初始化指南](https://tdesign.tencent.com/starter/docs/vue-next/get-started)，在**不破坏 `nds-web-templ 3.0` 既有架构护栏**（纯 Less、零 `:deep(.t-*)`、6 种布局、多 Shell、插件热插拔、AI 懒加载）的前提下，对中后台外观、在线主题配置器与默认仪表盘进行 1:1 视觉与交互还原：
+## 1. 已拍板的核心产品与架构决策
 
-1. **官方级 UI 质感升级**：全面使用 TDesign 官方 `<t-menu>` / `<t-head-menu>` / `<t-tabs theme="card">` / `<t-breadcrumb>` / `tdesign-icons-vue-next` 图标与官方配色层次（浅灰画布 `#f3f3f3` + 纯白卡片 + 标准 16px/24px 栅格间距）。
-2. **完整在线主题配置抽屉（`SettingDrawer`）**：
-   - **主题模式**：浅色（`light`）、深色（`dark`）、跟随系统（`auto`，实时响应 `prefers-color-scheme`）；
-   - **动态主题色（`tvision-color`）**：8 种官方预设主题色 + `<t-color-picker>` 自定义任意 HEX 色，通过 `tvision-color` 实时计算 10 阶色板并动态注入 `--td-brand-color-1`～`10` 与 `--td-brand-color-*` 变量，**同步联动 ECharts 图表主题色与暗色模式实时重绘**；
-   - **6 种导航布局可视化切换**：保留官方 3 种（`side` / `top` / `mix`）+ 3.0 拓展 3 种（`dual-column` / `mix-vertical` / `mix-horizontal`），提供官方风格 SVG 布局缩略图卡片选择；
-   - **元素显隐与行为开关**：侧边栏折叠（`isSidebarCompact`）、固定顶栏（`isHeaderFixed`）、固定侧栏（`isSidebarFixed`）、显示顶栏（`showHeader`）、显示面包屑（`showBreadcrumb`）、开启多标签页（`isUseTabsRouter`）、显示页脚（`showFooter`）、菜单分割（`splitMenu`）；
-   - **配置持久化与一键复制**：自动持久化至 `localStorage`（刷新不丢失），提供「复制配置」按钮（直接复制 `src/config/style.ts` 格式 JSON）与「恢复默认」按钮。
-3. **1:1 还原 `/dashboard/base` 概览仪表盘**：
-   - 作为中后台默认首页，包含官方 4 大区块：`TopPanel`（4 张 KPI 卡片 + 首卡品牌色高亮 + 迷你 ECharts 图）、`MiddleChart`（统计数据折线图 + 销售渠道环形图）、`RankList`（销售/采购订单双排行 `t-table`）、`OutputOverview`（出入库概览柱状图 + 右侧统计汇总）；
-   - 现有 3.0 插件与热插拔演示工作台完整保留于侧栏菜单「3.0 能力工作台」（`/workspace/workbench`），并在 `AdminShell` 顶栏保留「大屏壳」「AI 助手」入口，确保既有 M1–M5 全部自动化门禁零回归。
+1. **还原策略（单态统一，无双态分支）**：
+   - 不维护 `official-starter` / `nds-extended` 双态开关，全工程仅维护**一套干净的 NDS 3.0 官方质感中后台**，避免在顶栏、侧边栏、设置抽屉、仪表盘与测试中引入死分支；
+   - **视觉与主题引擎**：以 [TDesign Starter 0.14.0 / dashboard/base](https://tdesign.tencent.com/starter/vue-next/dashboard/base) 为基准，1:1 对齐布局比例、视觉层次、卡片密度、菜单质感与在线动态主题体验；
+   - **NDS 3.0 能力自然融入**：左侧菜单直接提供「工作台」入口（`/workspace/workbench`），顶栏最右侧纯图标区提供大屏与 AI 入口，设置抽屉直接展示全部 6 套导航布局（官方 3 套 + NDS 扩展 3 套）。
+2. **顶栏扩展入口规范（用户视觉决策）**：
+   - **严禁**在顶栏放入文字按钮（如「大屏壳」「AI 助手」文字按钮）破坏官方顶栏的清爽比例；
+   - 「大屏壳」与「AI 助手」统一采用与官方完全一致的 **32×32 纯图标按钮（`<t-button variant="text" shape="square">` + `<t-tooltip>`）**，放置于顶栏**最右侧图标工具栏**（与邮件、GitHub、帮助、语言、用户下拉、设置齿轮保持同一图标密度与线条风格）。
+3. **在线主题配置分期（本期 A，最终 C）**：
+   - **本期 A（原理验证与稳定性测试）**：通过独立存储 Adapter（`src/theme/storage.ts`，按 `appId + userId/guest` 隔离键名）在浏览器 `localStorage` 持久化用户偏好，支持即时换肤、刷新恢复、恢复默认与连续操作稳定性验证；本期不依赖服务端配置与跨设备同步。
+   - **最终 C（后续阶段独立验收）**：接入服务端系统默认主题与用户账号级跨设备同步；本期代码严格分离“偏好存储读写”与“界面渲染”，确保升级至 C 零返工。
 
-## 2. 计划新增依赖说明
+---
 
-本方案实施时将在根目录 `package.json` 新增 3 个依赖（零 SCSS，兼容 Vite 8 + Module Federation）：
+## 2. 计划新增依赖（安装后实测锁定版本）
 
-- `tvision-color`：TDesign 官方动态色板算法库，用于在线计算 10 阶主题色 Token；
-- `tdesign-icons-vue-next`：TDesign 官方 Vue 3 图标库（菜单、顶栏、设置抽屉、趋势箭头）；
-- `echarts`：用于 1:1 还原 `/dashboard/base` 中的迷你趋势图、统计折线图、销售渠道环形图与出入库柱状图。
+在根目录 `package.json` 新增 3 个依赖（零 SCSS，安装后必须经 `pnpm build` / `pnpm build:plugin` 实测验证兼容 Vite 8 + Module Federation，不预设兼容已通过）：
+
+- `tvision-color`：TDesign 官方动态 10 阶色板算法库；
+- `tdesign-icons-vue-next`：TDesign 官方 Vue 3 图标库（顶栏/菜单/抽屉/大屏/AI 纯图标）；
+- `echarts`：用于 `/dashboard/base` 图表渲染（随页面异步加载，卸载时严格 `dispose`）。
+
+> 参考工程对照方式：如需对照 `tdesign-starter-cli`（`0.14.0`），仅在本地已忽略目录 `.workbuddy/starter-ref/` 按需生成，不提交进主仓，避免违反 `config/directory-policy.json`。
+
+---
 
 ## 3. 分模块实施设计
 
-### 3.1 官方风格配置与 `tvision-color` 动态换肤引擎
+### 3.1 路由、命名规范与 M1–M5 用例平滑迁移（P0）
 
-- **新增 `src/config/style.ts`**：保留官方 Starter 原始字段名（`showFooter`、`isSidebarCompact`、`showBreadcrumb`、`mode`、`layout`、`splitMenu`、`isSidebarFixed`、`isHeaderFixed`、`isUseTabsRouter`、`showHeader`、`brandTheme`），3.0 拓展字段统一收口到独立命名空间 `layoutExt`（`railWidth`、`subSiderWidth`、`showRailTitle`、`hideSubWhenEmpty`）。
-- **新增 `src/theme/color.ts`**：封装 `generateColorMap` 与 `insertThemeStylesheet`，实时计算 10 阶色板并动态注入 `:root[theme-color='...']` CSS 变量；导出 8 种官方预设主题色与 ECharts 联动色板。
-- **升级 `src/stores/layout.ts`**：支持全部 `style.ts` 字段、`auto` 系统暗色监听、`localStorage` 持久化、`exportConfigJson()` 与 `resetDefaults()`。
+- **根路径与命名路由**：
+  - `/` 重定向至命名路由 `dashboard-base`（`/dashboard/base`），**显式保留 `query` 与 `hash`**（保障 `?mode=remote-only`、`?aiEndpoint=...` 穿透不丢失）；
+  - 原 3.0 插件与热插拔工作台迁至命名路由 `workspace-workbench`（`/workspace/workbench`）；
+  - 菜单高亮、首页常驻标签、关闭标签回退、插件卸载兜底与面包屑统一引用命名路由，取消对 `/` 字符串的硬编码。
+- **M1–M5 E2E 同步对齐**：
+  - `m1-host.e2e.mjs`：验证新首页 `/dashboard/base` 加载、AI 首屏零预加载、`/workspace/workbench` 与 `/workspace/detail/42` 深链接刷新、非法 `config.js` 阻断；
+  - `m2-plugin.e2e.mjs`：在 `/workspace/workbench` 验证同一 `demo-map@3.0.0` 静态与 `?mode=remote-only` 远程热插拔及 AE 同域/独立域隔离；
+  - `m3-layouts.e2e.mjs`：验收目标首页与 6 布局、1080p/4K 弹层矩阵、活动插件卸载兜底与取消导航；
+  - `m4-ai-runtime.e2e.mjs`：验证 `?aiEndpoint=...` 穿透、顶栏纯图标触发 AI 助手及隐藏顶栏后悬浮设置可恢复；
+  - `m5-stress-memory.e2e.mjs`：保留 100 轮装卸压测，另增主题/布局/取色器/仪表盘往返稳定性测试。
 
-### 3.2 官方质感 `AdminShell` 与在线配置抽屉（`src/layouts/admin/`）
+### 3.2 在线主题引擎、状态分层与跨 Shell/插件一致性（P0）
 
-- **新增 `src/layouts/admin/components/SettingDrawer.vue`**：右侧「页面配置」抽屉（3 态主题模式、8 色预设 + 自定义取色器、6 布局缩略图、元素显隐开关、复制配置与恢复默认）。
-- **新增 `src/layouts/admin/components/AdminHeader.vue` & `AdminSider.vue`**：
-  - `AdminHeader.vue` 使用 `<t-head-menu>`、侧栏折叠按钮、搜索框、通知气泡、大屏壳入口、AI 助手入口、用户头像菜单与右上角齿轮设置入口；
-  - `AdminSider.vue` 使用官方 `<t-menu>`（Logo、折叠态、官方图标与分组），双列模式继续使用轻量语义窄轨 + `<t-tooltip>`；
-  - `AdminShell.vue` 外层继续保持纯 Flex/Grid 骨架、`<t-breadcrumb>`、`<t-tabs theme="card">` 与可选页脚，严格遵守 `build/plugins/ui-audit.ts` 零 `:deep(.t-*)` 门禁及 AR-02 单文件 200～300 行目标。
+- **新增 `src/config/style.ts`**：保留官方 Starter 核心字段（`showFooter`、`isSidebarCompact`、`showBreadcrumb`、`mode`、`layout`、`splitMenu`、`isSidebarFixed`、`isHeaderFixed`、`isUseTabsRouter`、`showHeader`、`brandTheme`），其中 `layout` 严格复用 `src/layouts/admin/layout-registry.ts` 既有 6 键（`'side' | 'top' | 'mix' | 'dual-column' | 'mix-vertical' | 'mix-horizontal'`），缩略图、存储与渲染共用同一注册表。
+- **新增 `src/theme/storage.ts`**：隔离本地偏好读写（按 `appId + userId/guest` 隔离键名），仅持久化用户偏好（不存 `openTabs`、插件实例或系统实时明暗值），内置坏 JSON / 未知枚举 / 无存储权限容错回退，并覆盖同浏览器切换账号与退出登录隔离。
+- **新增 `src/theme/color.ts`**：
+  - 复用**单个固定节点** `<style id="nds-theme-stylesheet">` 注入 CSS Variables（杜绝拖动取色器时无限追加 `<style>`），并限定品牌色变量作用域为中后台（如 `:root:not([data-shell='screen'])` 或 `[data-shell='admin']`），确保不污染大屏壳；
+  - 将「官方推荐主题（默认主题 / 腾讯云）」与「NDS 增强（8 色预设 / 自定义 HEX 取色器 / 恢复默认）」清晰分层；
+  - 连续拖动取色器与侧栏过渡合并刷新（rAF 节流），同步导出 ECharts 联动色板。
+- **升级 `src/stores/layout.ts` 与 `src/boot/plugins.ts`**：
+  - 严格区分 `mode`（`'light' | 'dark' | 'auto'`）与计算后的 `resolvedMode`（`'light' | 'dark'`）；退出 `auto` 立即解绑 `matchMedia` 监听；
+  - 首屏挂载前（`boot/app.ts`）同步应用初始主题，避免明暗闪烁（FOUC）；
+  - 在 `src/boot/plugins.ts` 向 `createPluginHost` **同时按当前路由**显式传入 `getShell` 与 `getThemeMode`：当前路由为 `screen` 壳时恒返回 `'screen'` 与 `'dark'`，中后台路由返回 `'admin'` 与 `layoutStore.resolvedMode`，确保插件 `ctx.shell.kind` / `ctx.shell.themeMode` 与实际外壳、弹层 100% 一致；
+  - 明确 `ScreenShell` 边界：大屏壳固定暗色科技风（`theme-mode="dark" data-shell="screen"`），不继承中后台自定义品牌色；联调时必须验证「浅色自定义品牌 → 进入大屏 → 返回后台」全链路插件读值、实际颜色、弹层与偏好恢复。
 
-### 3.3 `/dashboard/base` 概览仪表盘 1:1 还原（`src/pages/dashboard/base/`）
+### 3.3 官方质感 `AdminShell` 与 `SettingDrawer`（P0）
 
-- `components/TopPanel.vue`：4 列响应式 KPI 卡片（总收入品牌色高亮卡 + 总退款 + 活跃用户 + 产生订单）+ 迷你 ECharts 趋势图；
-- `components/MiddleChart.vue`：9:3 栅格（统计数据折线/面积图 + 销售渠道环形图）；
-- `components/RankList.vue`：6:6 栅格（销售订单排名 & 采购订单排名 `t-table`）；
-- `components/OutputOverview.vue`：9:3 栅格（出入库概览柱状图 + 本月统计汇总与导出按钮）；
-- 所有 ECharts 实例监听 `brandTheme`、暗色模式与 `ResizeObserver` 实时自适应重绘，并在卸载时执行 `chart.dispose()` 防内存泄漏。
+- **`AdminHeader.vue`**：左侧 Logo + 搜索框（`请输入搜索内容`）；顶栏导航严格依据 `LAYOUT_REGISTRY[mode].topNav !== 'none'` 渲染 `<t-head-menu>`（覆盖 `top`、`mix`、`mix-vertical` 一级导航与 `mix-horizontal`）；右侧统一采用 32×32 纯图标按钮工具栏（邮件通知徽标、GitHub、帮助、语言、用户头像菜单、设置齿轮），并在**最右侧图标区**以同等 32×32 纯图标 + Tooltip 形式放置「大屏壳」与「AI 助手」入口。
+- **`AdminSider.vue`**：采用官方 `<t-menu>`（Logo、折叠态 `isSidebarCompact`、`tdesign-icons-vue-next` 图标与分组），直接包含「仪表盘」与「工作台」常规菜单；双列模式继续使用轻量语义窄轨 + `<t-tooltip>`；`splitMenu` 仅在混合布局生效并保留用户偏好。
+- **`AdminShell.vue`**：纯 Flex/Grid 外层骨架 + `<t-breadcrumb>` + `<t-tabs theme="card">` + 可选页脚；当 `showHeader === false` 或组合隐藏导致设置入口不可见时，在页面右侧边缘渲染**独立悬浮设置图标按钮**确保随时可恢复。
+- **`SettingDrawer.vue`**：分组展示「官方推荐主题」「主题模式（浅色/深色/跟随系统）」「主题色（预设色块 + 自定义取色器）」「导航布局（6 套缩略图：官方 3 套 + NDS 扩展 3 套）」「元素显隐开关」「复制配置 JSON（含剪贴板失败兜底提示）与恢复默认」。
 
-## 4. 实施后验证门禁（待审核批准后执行）
+### 3.4 `/dashboard/base` 概览仪表盘还原（对齐 `0.14.0` 视觉结构）
 
-1. **实时交互验收**：在 `http://127.0.0.1:9527/` 验证 `/dashboard/base` 4 大区块渲染、浅色/深色/跟随系统切换、8 种预设色与自定义取色器联动 ECharts 实时换肤、6 种布局切换与 `localStorage` 刷新持久化、一键复制配置 JSON。
-2. **全仓门禁零回归**：
+对齐官方 `0.14.0` 实测 DOM 结构（内容区间距 `16px`，外边距 `24px`，响应式自适应不硬编码整页宽度）：
+- `components/TopPanel.vue`：4 张 KPI 指标卡（首卡品牌色高亮、同比趋势徽标、迷你 ECharts 图）；
+- `components/MiddleChart.vue`：统计数据折线/面积图（带日期范围切换）+ 销售渠道环形图；
+- `components/RankList.vue`：左右双排行 `t-table`（使用清晰业务标题：左榜「销售订单排名」、右榜「采购订单排名」，含本周/近三月切换、增长趋势与详情操作）；
+- `components/OutputOverview.vue`：**单张外卡内左右分区**（左侧出入库分组柱状图，右侧本月入库/出库总览与导出按钮），不拆成独立第四列；
+- 图表公共组合函数 `useDashboardChart`：容器尺寸非零后再初始化，监听 `brandTheme` / `resolvedMode` / `ResizeObserver`（合并刷新），卸载时严格断开监听并 `chart.dispose()`。
+
+### 3.5 `ui-audit.ts` 工程约束升级（P1）
+
+- 将 `build/plugins/ui-audit.ts` 的 `:deep(.t-*)` 拦截范围扩展至 `src/layouts/`、`src/pages/dashboard/` 与 `src/theme/`，并补充单元测试负例，确保文档宣称与实际门禁完全一致。
+
+---
+
+## 4. 分步实施与验收门禁
+
+1. **Step 1（依赖与路由迁移）**：安装 `tvision-color`、`tdesign-icons-vue-next`、`echarts` 并验证 `pnpm build` / `pnpm build:plugin` 双构建；完成 `/` → 命名路由 `dashboard-base` 重定向（保留 `query`/`hash`）、提供最小可访问 `/dashboard/base` 占位页并将工作台迁至 `workspace-workbench`（`/workspace/workbench`）；按当前阶段更新并跑通 M1–M5 回归（不提前断言 Step 2/3 尚未交付的抽屉功能）；
+2. **Step 2（官方质感外壳与仪表盘）**：统一复用 `LAYOUT_REGISTRY` 6 键，交付官方质感 `AdminShell`、`AdminHeader`（含 `topNav !== 'none'` 顶栏导航与最右侧 32×32 纯图标大屏/AI 入口）、`AdminSider` 与 `/dashboard/base` 4 大区；逐项验证 6 套布局的选择、刷新和菜单激活，校验 1440×1080 与 1920×1080 两档 DOM 盒模型几何比例与无截断/溢出并留图签收；
+3. **Step 3（在线主题引擎与跨 Shell 一致性）**：接入 `tvision-color`、`src/theme/storage.ts`、`SettingDrawer`、路由感知的 `getShell`/`getThemeMode` 透传、大屏品牌色作用域隔离、图表联动、悬浮恢复入口与 `ui-audit.ts` 扩展；补齐同浏览器切换账号、退出登录、损坏配置、刷新恢复、重置、退出 `auto` 解绑与「浅色自定义品牌 → 大屏 → 返回后台」联调验证；
+4. **Step 4（专项稳定性与全量门禁）**：新增可执行主题稳定性测试脚本 `pnpm test:theme:stability`（连续 20 轮切换明暗/拖色/换布局/往返仪表盘，断言 `<style id="nds-theme-stylesheet">` 恒为 1、离开页面后该页图表与监听器释放、宿主常驻监听器回到基线）；分别执行 `pnpm test:m5:stress:ci`（20 轮）与 `pnpm test:m5:stress:release`（100 轮）及全套门禁：
    ```sh
    pnpm typecheck:sdk
    pnpm typecheck
@@ -71,7 +109,8 @@
    pnpm test:m2:e2e
    pnpm test:m3:e2e
    pnpm test:m4:e2e
+   pnpm test:theme:stability
    pnpm test:m5:stress:ci
+   pnpm test:m5:stress:release
    pnpm check:governance
    ```
-   确保全量门禁 100% 通过且零 `:deep(.t-*)` 覆写。

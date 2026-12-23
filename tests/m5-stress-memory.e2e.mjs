@@ -84,7 +84,7 @@ try {
   page.on('pageerror', err => pageErrors.push(err.message));
 
   await page.goto('http://127.0.0.1:19544/?mode=remote-only', { waitUntil: 'networkidle' });
-  await page.getByTestId('home-page').waitFor();
+  await page.getByTestId('dashboard-base-page').waitFor();
 
   const measureHeapMiB = async () => {
     await cdp.send('HeapProfiler.collectGarbage');

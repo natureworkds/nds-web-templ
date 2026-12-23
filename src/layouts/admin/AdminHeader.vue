@@ -1,0 +1,280 @@
+<template>
+  <header
+    class="h-[var(--nds-header-height)] px-4 bg-[var(--td-bg-color-container)] border-b border-[var(--td-component-stroke)] flex items-center justify-between gap-4 shrink-0 z-20"
+    :class="layoutStore.isHeaderFixed ? 'sticky top-0' : ''"
+    :data-testid="headerScope === 'full-width' ? 'admin-header-full' : 'admin-header-content'"
+  >
+    <div class="flex items-center gap-3 min-w-0 flex-1">
+      <div
+        v-if="headerScope === 'full-width'"
+        class="flex items-center gap-2 shrink-0 cursor-pointer select-none pr-2"
+        data-testid="host-brand"
+        @click="router.push({ name: DEFAULT_HOME_ROUTE_NAME })"
+      >
+        <span class="w-6 h-6 rounded bg-[var(--td-brand-color)] text-white text-xs font-bold flex items-center justify-center">
+          T
+        </span>
+        <span class="font-semibold text-base tracking-tight text-[var(--td-text-color-primary)]">
+          TDesign Starter
+        </span>
+      </div>
+
+      <t-tooltip v-if="showCollapseBtn" :content="layoutStore.isSidebarCompact ? '展开菜单' : '收起菜单'">
+        <t-button
+          variant="text"
+          shape="square"
+          class="w-8 h-8 shrink-0"
+          data-testid="toggle-sidebar-btn"
+          @click="layoutStore.toggleSidebarCompact()"
+        >
+          <template #icon>
+            <ViewListIcon />
+          </template>
+        </t-button>
+      </t-tooltip>
+
+      <div v-if="hasTopNav && topItems.length" class="min-w-0 flex-1" data-testid="admin-top-nav">
+        <t-head-menu
+          :theme="layoutStore.resolvedMode"
+          :value="topNavMode === 'full' ? activeLeafKey : activeRootKey"
+          expand-type="popup"
+          height="55px"
+          @change="onTopMenuChange"
+        >
+          <template v-for="item in topItems" :key="item.key">
+            <t-submenu
+              v-if="item.children?.length"
+              :value="item.key"
+              :title="item.label"
+              :data-testid="`top-submenu-${item.key}`"
+            >
+              <t-menu-item
+                v-for="child in item.children"
+                :key="child.key"
+                :value="child.key"
+                :data-testid="`top-nav-item-${child.key}`"
+              >
+                {{ child.label }}
+              </t-menu-item>
+            </t-submenu>
+            <t-menu-item v-else :value="item.key" :data-testid="`top-nav-item-${item.key}`">
+              {{ item.label }}
+            </t-menu-item>
+          </template>
+        </t-head-menu>
+      </div>
+
+      <div v-else class="w-60 max-w-full">
+        <t-input
+          v-model="searchKeyword"
+          size="medium"
+          clearable
+          placeholder="请输入搜索内容"
+          data-testid="header-search-input"
+        >
+          <template #prefix-icon>
+            <SearchIcon />
+          </template>
+        </t-input>
+      </div>
+    </div>
+
+    <!-- Official 32x32 icon-only right toolbar + far-right NDS ScreenShell & AI Assistant icon buttons -->
+    <div class="flex items-center gap-1 shrink-0" data-testid="admin-header-actions">
+      <t-tooltip content="消息通知（演示）">
+        <t-badge count="4" size="small" :offset="[4, 4]">
+          <t-button
+            variant="text"
+            shape="square"
+            class="w-8 h-8"
+            aria-label="消息通知"
+            @click="notifyDemo('消息通知中心：当前 4 条未读演示消息')"
+          >
+            <template #icon>
+              <MailIcon />
+            </template>
+          </t-button>
+        </t-badge>
+      </t-tooltip>
+
+      <t-tooltip content="代码仓库（演示）">
+        <t-button
+          variant="text"
+          shape="square"
+          class="w-8 h-8"
+          aria-label="代码仓库"
+          @click="notifyDemo('代码仓库：nds-web-templ v3.0（演示入口）')"
+        >
+          <template #icon>
+            <LogoGithubIcon />
+          </template>
+        </t-button>
+      </t-tooltip>
+
+      <t-tooltip content="帮助文档（演示）">
+        <t-button
+          variant="text"
+          shape="square"
+          class="w-8 h-8"
+          aria-label="帮助文档"
+          @click="notifyDemo('帮助文档：详见仓库 README 与 docs/development/')"
+        >
+          <template #icon>
+            <HelpCircleIcon />
+          </template>
+        </t-button>
+      </t-tooltip>
+
+      <t-tooltip content="切换语言（演示）">
+        <t-button
+          variant="text"
+          shape="square"
+          class="w-8 h-8"
+          aria-label="切换语言"
+          @click="notifyDemo('多语言切换：当前为简体中文（zh-CN）')"
+        >
+          <template #icon>
+            <TranslateIcon />
+          </template>
+        </t-button>
+      </t-tooltip>
+
+      <t-dropdown :options="userMenuOptions" trigger="click" @click="onUserMenuClick">
+        <t-button variant="text" class="px-2 h-8 gap-1.5" data-testid="header-user-btn">
+          <template #icon>
+            <UserCircleIcon />
+          </template>
+          <span class="text-sm font-normal">{{ displayUserName }}</span>
+          <template #suffix>
+            <ChevronDownIcon />
+          </template>
+        </t-button>
+      </t-dropdown>
+
+      <t-tooltip content="页面配置">
+        <t-button
+          variant="text"
+          shape="square"
+          class="w-8 h-8"
+          aria-label="页面配置"
+          data-testid="open-settings-btn"
+          @click="layoutStore.setSettingDrawerVisible(true)"
+        >
+          <template #icon>
+            <SettingIcon />
+          </template>
+        </t-button>
+      </t-tooltip>
+
+      <span class="w-px h-4 bg-[var(--td-component-stroke)] mx-1" aria-hidden="true" />
+
+      <t-tooltip content="大屏壳">
+        <t-button
+          variant="text"
+          shape="square"
+          class="w-8 h-8"
+          aria-label="大屏壳"
+          data-testid="goto-screen-btn"
+          @click="router.push({ name: 'screen-command' })"
+        >
+          <template #icon>
+            <FullscreenIcon />
+          </template>
+        </t-button>
+      </t-tooltip>
+
+      <t-tooltip content="AI 助手">
+        <t-button
+          variant="text"
+          shape="square"
+          class="w-8 h-8"
+          aria-label="AI 助手"
+          data-testid="open-copilot-btn"
+          @click="openAiAssistant()"
+        >
+          <template #icon>
+            <ChatBubbleSmileIcon />
+          </template>
+        </t-button>
+      </t-tooltip>
+    </div>
+  </header>
+</template>
+
+<script setup lang="ts">
+import {
+  ChatBubbleSmileIcon,
+  ChevronDownIcon,
+  FullscreenIcon,
+  HelpCircleIcon,
+  LogoGithubIcon,
+  MailIcon,
+  SearchIcon,
+  SettingIcon,
+  TranslateIcon,
+  UserCircleIcon,
+  ViewListIcon
+} from 'tdesign-icons-vue-next';
+import { MessagePlugin } from 'tdesign-vue-next';
+import { computed, ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { openAiAssistant } from '../../ai/entry';
+import { DEFAULT_HOME_ROUTE_NAME } from '../../router/modules/base';
+import { useAuthStore } from '../../stores/auth';
+import { useLayoutStore } from '../../stores/layout';
+import type { NavMenuItem } from './use-menu-slicer';
+
+const props = defineProps<{
+  headerScope: 'full-width' | 'content-only';
+  topItems: NavMenuItem[];
+  activeRootKey: string;
+  activeLeafKey: string;
+  topNavMode: 'none' | 'full' | 'first-level';
+  showCollapseBtn: boolean;
+  hasTopNav: boolean;
+}>();
+
+const router = useRouter();
+const layoutStore = useLayoutStore();
+const authStore = useAuthStore();
+const searchKeyword = ref('');
+
+const displayUserName = computed(() => authStore.userId || 'Tencent');
+
+const userMenuOptions = [
+  { content: '切换为 operator-alice', value: 'switch-alice' },
+  { content: '切换为 operator-bob', value: 'switch-bob' },
+  { content: '退出登录（guest）', value: 'logout' }
+];
+
+function notifyDemo(text: string) {
+  void MessagePlugin.info(text);
+}
+
+const topPathMap = computed(() => {
+  const map = new Map<string, string>();
+  for (const item of props.topItems) {
+    if (item.path) map.set(item.key, item.path);
+    for (const child of item.children ?? []) {
+      if (child.path) map.set(child.key, child.path);
+    }
+  }
+  return map;
+});
+
+function onTopMenuChange(value: string | number) {
+  const targetPath = topPathMap.value.get(String(value));
+  if (targetPath) void router.push(targetPath);
+}
+
+function onUserMenuClick(data: { value?: unknown }) {
+  const action = String(data.value ?? '');
+  if (action === 'switch-alice') {
+    authStore.setSession('operator-alice', ['map:read', 'map:admin']);
+  } else if (action === 'switch-bob') {
+    authStore.setSession('operator-bob', ['map:read']);
+  } else if (action === 'logout') {
+    authStore.setSession('', []);
+  }
+}
+</script>

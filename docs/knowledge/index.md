@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-23 · [NDS 3.0 导航回归](../../tests/admin-navigation.mjs)以路由名识别参数页，菜单默认路径只负责点击。隐藏顶栏时依赖顶部菜单的布局临时使用侧栏，不改写个人偏好。布局注册表或菜单分组变更后，在仓库根目录依次运行 `pnpm build` 和 `pnpm test:theme:stability`，核对六条 Navigation passed。
+
 2026-12-20：[3.0 Windows 11 原生验证](../verification/v3-windows-validation-20261220.md)：在 Windows 11（Node `22.22.2`、pnpm `10.29.2`、Chrome `159.0.8154.108`）验证 `feat/v3-rebuild@db483420`，根仓 12 项门禁（含 `pnpm build`、`pnpm build:plugin`、16/16 单测、M1–M4 E2E 与 M5 100 轮压测 `+0.71 MiB`）一次全绿；空目录脚手架 `scaffold:plugin` / `scaffold:app` 生成通过但独立安装与构建暴露未锁 `packageManager`、缺少 `devDependencies`/源文件拷贝及 `@nds/plugin-sdk` 未发布 404 缺口，待后续修复复验。
 
 2026-12-20：[3.0 三方审核整改复核](../verification/v3-review-remediation-20261220.md)：`PluginHost` 提交阶段须整段可撤销并隔离 `prev.deactivate()` 异常；远程准入须 fail-closed 且在拉取脚本前完成 SemVer/`sdkRange`/能力校验；幂等去重须维护在途 `inFlightMap` 防止并发双次执行；AE 受管匿名域请求须显式传 `auth: 'none'`。Windows 原生、3.0 RL30 与远端 CI 待补验。

@@ -1,5 +1,11 @@
 <template>
-  <t-drawer v-model:visible="aiDrawerOpen" header="NDS 3.0 AI 助手" size="480px">
+  <t-drawer
+    :key="isScreenShell ? 'copilot-screen' : 'copilot-admin'"
+    v-model:visible="aiDrawerOpen"
+    :attach="drawerAttach"
+    header="NDS 3.0 AI 助手"
+    size="480px"
+  >
     <div class="flex flex-col gap-3" data-testid="copilot-drawer">
       <div class="flex items-center justify-between">
         <t-tag theme="primary" variant="light" data-testid="copilot-status">
@@ -83,7 +89,8 @@
 </template>
 
 <script setup lang="ts">
-import { inject, onMounted, ref } from 'vue';
+import { computed, inject, onMounted, ref } from 'vue';
+import { useRoute } from 'vue-router';
 import type { PluginHost } from '../../plugins/host/plugin-host';
 import { useAuthStore } from '../../stores/auth';
 import type { ConfirmationTicket } from '../confirmation';
@@ -102,7 +109,11 @@ interface HistoryCardItem {
 const CONTEXT_WHITELIST = ['lng', 'lat', 'accessToken', 'operatorPhone'] as const;
 
 const host = inject<PluginHost>('nds-plugin-host');
+const route = useRoute();
 const authStore = useAuthStore();
+const isScreenShell = computed(() => route.meta.shell === 'screen');
+const drawerAttach = () =>
+  isScreenShell.value ? document.querySelector("[data-shell='screen']") || document.body : document.body;
 const ready = ref(false);
 const contextPreview = ref('尚未采集');
 const streamOutput = ref('');

@@ -25,6 +25,7 @@ interface ActivePluginInstance {
   removeRoutes: Array<() => void>;
   styleEls: HTMLLinkElement[];
   disposers: Array<() => void>;
+  readShell: () => { current: 'admin' | 'screen' | 'blank'; themeMode: 'light' | 'dark' };
 }
 
 export interface PluginHostDeps {
@@ -279,7 +280,8 @@ export function createPluginHost(deps: PluginHostDeps) {
         slotNames,
         removeRoutes: addedRemoveRoutes,
         styleEls,
-        disposers
+        disposers,
+        readShell: () => ({ current: ctx.shell.current.value, themeMode: ctx.shell.themeMode.value })
       };
       activeMap.set(plugin.id, next);
       degradedWarnings.value.push(...depCheck.degradedWarnings);
@@ -334,7 +336,7 @@ export function createPluginHost(deps: PluginHostDeps) {
     );
   }
 
-  async function unloadPlugin(pluginId: string, fallbackPath = '/'): Promise<{ unloaded: boolean; reason?: string }> {
+  async function unloadPlugin(pluginId: string, fallbackPath?: string): Promise<{ unloaded: boolean; reason?: string }> {
     const prev = activeMap.get(pluginId);
     if (!prev) return { unloaded: false, reason: 'not_found' };
 
@@ -345,7 +347,9 @@ export function createPluginHost(deps: PluginHostDeps) {
       prev.routePaths.some(p => currentRoute?.path === p || currentRoute?.path?.startsWith(`${p}/`));
 
     if (isActiveOnPlugin) {
-      const navFailure = await deps.router.push(fallbackPath);
+      const target =
+        fallbackPath ?? (deps.router.hasRoute('dashboard-base') ? { name: 'dashboard-base' } : '/');
+      const navFailure = await deps.router.push(target);
       const afterRoute = deps.router.currentRoute.value;
       const afterName = afterRoute?.name ? String(afterRoute.name) : '';
       const stillOnPlugin =

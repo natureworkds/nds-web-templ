@@ -17,7 +17,16 @@ export interface SlicedMenuState {
   showSubSider: boolean;
 }
 
-function findMatchingRoot(items: readonly NavMenuItem[], activePath: string): { rootKey: string; leafKey: string } {
+function findMatchingRoot(items: readonly NavMenuItem[], activePath: string, routeName?: string) {
+  // Dynamic routes share a menu key across all parameter values.
+  if (routeName) {
+    for (const root of items) {
+      if (root.children?.some(child => child.key === routeName)) {
+        return { rootKey: root.key, leafKey: routeName };
+      }
+      if (root.path && root.key === routeName) return { rootKey: root.key, leafKey: routeName };
+    }
+  }
   for (const root of items) {
     if (root.path && (activePath === root.path || activePath.startsWith(`${root.path}/`))) {
       return { rootKey: root.key, leafKey: root.key };
@@ -42,17 +51,21 @@ export function sliceMenuTree(
   items: readonly NavMenuItem[],
   mode: AdminLayoutMode,
   activePath: string,
-  hideSubWhenEmpty = true
+  hideSubWhenEmpty = true,
+  splitMenu = true,
+  routeName?: string
 ): SlicedMenuState {
   const cap = LAYOUT_REGISTRY[mode];
-  const { rootKey, leafKey } = findMatchingRoot(items, activePath);
+  const { rootKey, leafKey } = findMatchingRoot(items, activePath, routeName);
   const activeRoot = items.find(i => i.key === rootKey);
   const activeChildren = activeRoot?.children ?? [];
+  const effectiveMenuSplit = cap.menuSplit === 'top-to-side' && !splitMenu ? 'none' : cap.menuSplit;
+  const effectiveTopNav = cap.menuSplit === 'top-to-side' && !splitMenu ? 'none' : cap.topNav;
 
   const topItems =
-    cap.topNav === 'none'
+    effectiveTopNav === 'none'
       ? []
-      : cap.topNav === 'first-level'
+      : effectiveTopNav === 'first-level'
         ? items.map(i => ({ key: i.key, label: i.label, path: i.path ?? i.children?.[0]?.path }))
         : [...items];
 
@@ -68,11 +81,11 @@ export function sliceMenuTree(
 
   let sideItems: NavMenuItem[] = [];
   if (cap.sideNav !== 'none') {
-    sideItems = cap.menuSplit === 'none' ? [...items] : [...activeChildren];
+    sideItems = effectiveMenuSplit === 'none' ? [...items] : [...activeChildren];
   }
 
   const showSubSider =
-    cap.sideNav !== 'none' && (cap.menuSplit === 'none' || !hideSubWhenEmpty || sideItems.length > 0);
+    cap.sideNav !== 'none' && (effectiveMenuSplit === 'none' || !hideSubWhenEmpty || sideItems.length > 0);
 
   return {
     topItems,

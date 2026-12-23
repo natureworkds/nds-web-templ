@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 2026-12-23 · NDS 3.0 六布局导航整改
+
+本期在 macOS 独立副本通过六种布局菜单、动态详情、隐藏顶栏、插件装卸及主题稳定性回归。运行步骤与平台边界见[导航复验报告](./v3-tdesign-starter-restoration-navigation-review.md)。Windows 和托管 CI 需按交付提交独立验证。
+
 ## 3.0 升级 · Windows 11 原生验证交接回填（2026-12-20）
 
 已在本机 Windows 11（`26H2` Build `26300.10251`、Node `v22.22.2`、pnpm `10.29.2`、Chrome `159.0.8154.108`）对 `feat/v3-rebuild`（`db4834208418528f10944df25b6d9cfe3a595317`）完成原生验证：根仓 12 项门禁一次全绿，包括 `pnpm install --frozen-lockfile`、`typecheck:sdk`、`typecheck`、`test:unit`（16/16）、`check:governance`（清理从旧分支切换残留的 `packages/color/node_modules` 与 `packages/materials/node_modules` 后通过）、`@quasar/app-vite@3.10.2`（含 `patches/`）+ `vite@8.3.4` + `@module-federation/vite@1.26.1` 下 `pnpm build` 与 `pnpm build:plugin` 一次通过、`test:m1:e2e`–`test:m4:e2e` 全绿且零 `pageErrors`、`test:m5:stress:release`（10 轮预热 + 100 轮装卸，`warmupHeapMiB=6.8`、`finalHeapMiB=7.51`、`deltaMiB=0.71 <= 4 MiB`、零残余 `<link>`/动作句柄）。另抽测空目录脚手架 `scaffold:plugin` 与 `scaffold:app`：生成阶段均通过，但独立空目录安装/构建暴露脚手架自身缺口（未锁 `packageManager`、`scaffold:plugin` 缺 `devDependencies` 且 `@nds/plugin-sdk@^3.0.0` 未发布 404、`scaffold:app` 仅拷贝 14 文件导致 `quasar.config.ts` 报缺 `./build/config/proxy` 且未继承 `patches/`）。不修改既有 macOS 记录；脚手架独立构建修复、Edge 通道、3.0 RL30 与托管 CI 仍待补验。详见 [Windows 11 原生验证报告](../verification/v3-windows-validation-20261220.md)。

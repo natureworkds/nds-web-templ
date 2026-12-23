@@ -3,7 +3,7 @@
     <h2 class="m-0 text-xl font-semibold">404</h2>
     <p class="m-0 text-sm text-[var(--td-text-color-secondary)]">未找到对应页面</p>
     <div>
-      <t-button theme="primary" size="small" @click="router.push('/')">返回工作台</t-button>
+      <t-button theme="primary" size="small" @click="router.push({ name: 'dashboard-base' })">返回首页</t-button>
     </div>
   </div>
 </template>

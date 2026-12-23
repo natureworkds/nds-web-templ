@@ -1,15 +1,46 @@
 import type { RouteRecordRaw } from 'vue-router';
 
+export const DEFAULT_HOME_ROUTE_NAME = 'dashboard-base';
+export const DEFAULT_HOME_PATH = '/dashboard/base';
+export const WORKBENCH_ROUTE_NAME = 'workspace-workbench';
+
 export const baseRoutes: RouteRecordRaw[] = [
   {
     path: '/',
-    name: 'host-home',
-    component: () => import('../../pages/home/index.vue'),
+    redirect: to => ({
+      name: DEFAULT_HOME_ROUTE_NAME,
+      query: to.query,
+      hash: to.hash
+    }),
     meta: {
-      title: '工作台',
+      hidden: true
+    }
+  },
+  {
+    path: DEFAULT_HOME_PATH,
+    name: DEFAULT_HOME_ROUTE_NAME,
+    component: () => import('../../pages/dashboard/base/index.vue'),
+    meta: {
+      title: '概览仪表盘',
+      group: 'dashboard',
+      groupTitle: '仪表盘',
       shell: 'admin',
       ai: {
-        summary: 'NDS 3.0 宿主首页，展示请求运行时状态与插件扩展概览'
+        summary: 'NDS 3.0 默认概览仪表盘，展示核心 KPI、趋势统计、订单排名与出入库概览'
+      }
+    }
+  },
+  {
+    path: '/workspace/workbench',
+    name: WORKBENCH_ROUTE_NAME,
+    component: () => import('../../pages/home/index.vue'),
+    meta: {
+      title: '插件工作台',
+      group: 'workspace',
+      groupTitle: '工作台',
+      shell: 'admin',
+      ai: {
+        summary: 'NDS 3.0 宿主插件与热插拔工作台，展示请求运行时状态与插件扩展概览'
       }
     }
   },
@@ -19,6 +50,8 @@ export const baseRoutes: RouteRecordRaw[] = [
     component: () => import('../../pages/workspace/detail.vue'),
     meta: {
       title: '深链接详情页',
+      group: 'workspace',
+      groupTitle: '工作台',
       shell: 'admin',
       ai: {
         summary: '用于验证显式路由参数与直接刷新恢复的详情页'

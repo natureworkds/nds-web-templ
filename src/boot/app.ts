@@ -1,9 +1,23 @@
 import { defineBoot } from '#q-app';
+import { getActivePinia } from 'pinia';
 import TDesign from 'tdesign-vue-next';
 import '../styles/index.less';
 import { setupCorePlugins } from '../plugins/core';
+import { useAuthStore } from '../stores/auth';
+import { useLayoutStore } from '../stores/layout';
 
 export default defineBoot(({ app }) => {
   setupCorePlugins();
   app.use(TDesign);
+
+  const pinia = getActivePinia();
+  if (pinia) {
+    const authStore = useAuthStore(pinia);
+    const layoutStore = useLayoutStore(pinia);
+    // 挂载前同步应用初始主题，避免首屏明暗闪烁（FOUC）
+    layoutStore.hydrateForUser(authStore.userId);
+    if (typeof window !== 'undefined') {
+      (window as unknown as Record<string, unknown>).__NDS_LAYOUT_STORE__ = layoutStore;
+    }
+  }
 });

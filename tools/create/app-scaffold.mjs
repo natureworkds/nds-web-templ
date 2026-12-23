@@ -1,4 +1,4 @@
-import { cp, mkdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,53 +11,106 @@ function normalizeBasePath(raw) {
   return `/${trimmed}/`;
 }
 
+async function copyTreeCounting(src, dest, skipNames = new Set(['node_modules', 'dist', '.quasar'])) {
+  let count = 0;
+  await mkdir(dest, { recursive: true });
+  const entries = await readdir(src, { withFileTypes: true });
+  for (const entry of entries) {
+    if (skipNames.has(entry.name)) continue;
+    const srcPath = path.join(src, entry.name);
+    const destPath = path.join(dest, entry.name);
+    if (entry.isDirectory()) {
+      count += await copyTreeCounting(srcPath, destPath, skipNames);
+    } else {
+      await cp(srcPath, destPath);
+      count += 1;
+    }
+  }
+  return count;
+}
+
 export async function createAppScaffold({ targetDir, name, basePath = '/' }) {
   if (!targetDir || !name) throw new Error('targetDir and name are required');
   if (!/^[a-z0-9][a-z0-9-]*$/u.test(name)) throw new Error('App name must be lowercase kebab-case');
   const root = path.resolve(targetDir);
   const normalizedBase = normalizeBasePath(basePath);
-  const dirs = ['public', 'config', 'build/plugins', 'build/scripts', 'src/features', 'src/plugins', 'src/router/modules'];
+  const dirs = ['public', 'config', 'patches', 'vendor'];
   await Promise.all(dirs.map(d => mkdir(path.join(root, d), { recursive: true })));
 
-  // Copy real runnable 3.0 template config & plugin build scripts so generated app is self-contained
-  const filesToCopy = [
+  // Copy complete self-contained 3.0 template config, build scripts, host/feature src, SDK, patch & AE tarball
+  const rootFilesToCopy = [
     'index.html',
     'quasar.config.ts',
     'uno.config.ts',
     'tsconfig.json',
     'config/directory-policy.json',
-    'build/plugin-entry.html',
-    'build/vite.plugin.config.ts',
-    'build/scripts/emit-plugin-manifest.mjs',
-    'build/plugins/federation.ts',
-    'build/plugins/unplugin.ts',
-    'build/plugins/ui-audit.ts',
-    'src/App.vue',
-    'src/plugin-export.ts',
-    'src/nds-request.config.ts'
+    'patches/@quasar__app-vite@3.10.2.patch',
+    'vendor/nds-request-api-3.0.0-rc.1.tgz'
   ];
-  for (const rel of filesToCopy) {
+  let copiedFiles = 0;
+  for (const rel of rootFilesToCopy) {
     await cp(path.join(templateRoot, rel), path.join(root, rel));
+    copiedFiles += 1;
   }
+  copiedFiles += await copyTreeCounting(path.join(templateRoot, 'build'), path.join(root, 'build'));
+  copiedFiles += await copyTreeCounting(path.join(templateRoot, 'src'), path.join(root, 'src'));
+  copiedFiles += await copyTreeCounting(
+    path.join(templateRoot, 'packages/plugin-sdk'),
+    path.join(root, 'packages/plugin-sdk')
+  );
+
+  await writeFile(
+    path.join(root, 'pnpm-workspace.yaml'),
+    `packages:
+  - 'packages/*'
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - esbuild
+  - lightningcss
+  - rolldown
+shamefullyHoist: true
+linkWorkspacePackages: true
+
+patchedDependencies:
+  '@quasar/app-vite@3.10.2': patches/@quasar__app-vite@3.10.2.patch
+`
+  );
 
   const pkg = {
     name,
     version: '1.0.0',
     private: true,
     type: 'module',
+    packageManager: 'pnpm@10.29.2',
+    engines: {
+      node: '^22.22.0',
+      pnpm: '>=10.29.2'
+    },
     scripts: {
       dev: 'quasar dev',
       build: 'quasar build',
       'build:plugin': 'vite build -c build/vite.plugin.config.ts && node build/scripts/emit-plugin-manifest.mjs',
+      preview: 'vite preview --outDir dist/spa --host 127.0.0.1',
+      postinstall: 'quasar prepare --silent',
       typecheck: 'vue-tsc --noEmit --skipLibCheck'
     },
     dependencies: {
+      '@iconify/vue': '5.0.1',
       '@module-federation/runtime': '2.9.7',
+      '@nds/plugin-sdk': 'workspace:*',
       '@tdesign-vue-next/chat': '0.7.0',
+      '@vueuse/core': '14.3.0',
+      dayjs: '1.11.20',
+      echarts: '^6.1.0',
+      nprogress: '0.2.0',
       pinia: '3.0.4',
       quasar: '2.35.0',
+      'quasar-app-extension-nds-request-api': 'file:vendor/nds-request-api-3.0.0-rc.1.tgz',
+      'tdesign-icons-vue-next': '^0.4.12',
       'tdesign-vue-next': '1.21.1',
+      'tvision-color': '^1.6.0',
       vue: '3.5.34',
+      'vue-i18n': '11.4.2',
       'vue-router': '5.0.7',
       zod: '3.24.4'
     },
@@ -65,10 +118,16 @@ export async function createAppScaffold({ targetDir, name, basePath = '/' }) {
       '@module-federation/vite': '1.26.1',
       '@quasar/app-vite': '3.10.2',
       '@tdesign-vue-next/auto-import-resolver': '0.1.8',
+      '@types/node': '25.7.0',
+      '@types/nprogress': '0.2.3',
+      '@vitejs/plugin-vue': '6.0.6',
       less: '4.3.0',
       typescript: '6.0.3',
       unocss: '^66.6.8',
-      vite: '8.3.4'
+      'unplugin-icons': '23.0.1',
+      'unplugin-vue-components': '32.0.0',
+      vite: '8.3.4',
+      'vue-tsc': '3.2.8'
     }
   };
 
@@ -99,7 +158,7 @@ export async function createAppScaffold({ targetDir, name, basePath = '/' }) {
 `
   );
 
-  return { root, name, basePath: normalizedBase, copiedFiles: filesToCopy.length };
+  return { root, name, basePath: normalizedBase, copiedFiles };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

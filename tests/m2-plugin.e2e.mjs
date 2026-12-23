@@ -133,7 +133,7 @@ try {
   const pageStatic = await browser.newPage();
   pageStatic.on('pageerror', err => pageErrors.push(err.message));
   await pageStatic.addInitScript(() => sessionStorage.setItem('nds-access-token', 'm2-ae-sso-token'));
-  await pageStatic.goto('http://127.0.0.1:19540/', { waitUntil: 'networkidle' });
+  await pageStatic.goto('http://127.0.0.1:19540/workspace/workbench', { waitUntil: 'networkidle' });
   await pageStatic.getByTestId('home-page').waitFor();
   assert.match(await pageStatic.getByTestId('plugin-count-tag').innerText(), /Active Plugins:\s*2/);
   await assertSameDemoMapBehavior(pageStatic, 'StaticMode');
@@ -144,6 +144,9 @@ try {
   pageRemote.on('pageerror', err => pageErrors.push(err.message));
   await pageRemote.addInitScript(() => sessionStorage.setItem('nds-access-token', 'm2-ae-sso-token'));
   await pageRemote.goto('http://127.0.0.1:19540/?mode=remote-only', { waitUntil: 'networkidle' });
+  await pageRemote.getByTestId('dashboard-base-page').waitFor();
+  assert.equal(new URL(pageRemote.url()).searchParams.get('mode'), 'remote-only');
+  await pageRemote.getByTestId('nav-item-workspace-workbench').click();
   await pageRemote.getByTestId('home-page').waitFor();
   assert.match(await pageRemote.getByTestId('plugin-count-tag').innerText(), /Active Plugins:\s*0/);
 

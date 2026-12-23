@@ -51,11 +51,26 @@ test('M5 Scaffold: creates 3.0 app scaffold for both root path and subpath witho
     const envSub = await readFile(path.join(tmpSub, '.env'), 'utf8');
     assert.match(envSub, /VITE_BASE_URL=\/admin-v3\/\n/);
 
-    // Verify real app entry & plugin build scripts exist in generated app
+    // Verify real app entry, host runtime, features, patch, workspace & plugin build scripts exist in generated app
+    const pkgSub = JSON.parse(await readFile(path.join(tmpSub, 'package.json'), 'utf8'));
+    assert.equal(pkgSub.packageManager, 'pnpm@10.29.2');
+    assert.equal(pkgSub.dependencies['@nds/plugin-sdk'], 'workspace:*');
+    assert.equal(pkgSub.dependencies['quasar-app-extension-nds-request-api'], 'file:vendor/nds-request-api-3.0.0-rc.1.tgz');
+
     const quasarCfg = await readFile(path.join(tmpSub, 'quasar.config.ts'), 'utf8');
+    const proxyCfg = await readFile(path.join(tmpSub, 'build/config/proxy.ts'), 'utf8');
+    const pluginsBoot = await readFile(path.join(tmpSub, 'src/boot/plugins.ts'), 'utf8');
+    const routerIdx = await readFile(path.join(tmpSub, 'src/router/index.ts'), 'utf8');
+    const mapFeature = await readFile(path.join(tmpSub, 'src/features/demo-map/index.ts'), 'utf8');
+    const workspaceYaml = await readFile(path.join(tmpSub, 'pnpm-workspace.yaml'), 'utf8');
     const pluginBuildCfg = await readFile(path.join(tmpSub, 'build/vite.plugin.config.ts'), 'utf8');
     const manifestEmitter = await readFile(path.join(tmpSub, 'build/scripts/emit-plugin-manifest.mjs'), 'utf8');
     assert.match(quasarCfg, /defineConfig/);
+    assert.match(proxyCfg, /createViteProxy/);
+    assert.match(pluginsBoot, /createPluginHost/);
+    assert.match(routerIdx, /createRouter/);
+    assert.match(mapFeature, /demoMapPlugin/);
+    assert.match(workspaceYaml, /@quasar\/app-vite@3\.10\.2/);
     assert.match(pluginBuildCfg, /plugin-export\.ts/);
     assert.match(manifestEmitter, /manifest\.json/);
 

@@ -99,7 +99,8 @@ try {
   page.on('pageerror', err => pageErrors.push(err.message));
 
   await page.goto('http://127.0.0.1:19543/?aiEndpoint=http://127.0.0.1:19545/chat', { waitUntil: 'networkidle' });
-  await page.getByTestId('home-page').waitFor();
+  await page.getByTestId('dashboard-base-page').waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('aiEndpoint'), 'http://127.0.0.1:19545/chat');
 
   // 1. Zero chat chunk requested on initial load (R10)
   const preChatReqs = requests.filter(u => u.includes('/assets/') && /chat|CopilotDrawer/i.test(u));
@@ -164,6 +165,8 @@ try {
 
   // 6. Unload demo-map -> historical card degrades to unavailable placeholder
   await page.keyboard.press('Escape');
+  await page.getByTestId('nav-item-workspace-workbench').click();
+  await page.getByTestId('home-page').waitFor();
   await page.getByTestId('unload-demo-map-btn').first().click();
   await page.waitForFunction(() =>
     !document.querySelector('[data-testid="plugin-count-tag"]')?.textContent?.includes('demo-map')

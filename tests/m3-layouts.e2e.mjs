@@ -52,7 +52,7 @@ try {
   await page.goto('http://127.0.0.1:19542/', { waitUntil: 'networkidle' });
   await page.getByTestId('admin-shell').waitFor();
 
-  // 1. Verify all 6 AdminShell layouts switch cleanly
+  // 1. Verify all 6 AdminShell layouts switch cleanly via SettingDrawer
   const layouts = [
     { label: '顶部菜单', mode: 'top', expectRail: false, expectSider: false, expectTop: true },
     { label: '经典混合', mode: 'mix', expectRail: false, expectSider: true, expectTop: true },
@@ -62,9 +62,10 @@ try {
     { label: '左侧菜单', mode: 'side', expectRail: false, expectSider: true, expectTop: false }
   ];
 
+  await page.getByTestId('open-settings-btn').click();
+  await page.getByTestId('setting-drawer').waitFor();
   for (const item of layouts) {
-    await page.getByTestId('layout-mode-select').click();
-    await page.locator('.t-select-option', { hasText: item.label }).first().click();
+    await page.getByTestId(`layout-option-${item.mode}`).click();
     await page.waitForFunction(
       m => document.querySelector('[data-testid="admin-shell"]')?.getAttribute('data-layout-mode') === m,
       item.mode
@@ -73,6 +74,8 @@ try {
     assert.equal(await page.getByTestId('admin-sider').isVisible(), item.expectSider, `Sider mismatch in ${item.mode}`);
     assert.equal(await page.getByTestId('admin-top-nav').isVisible(), item.expectTop, `TopNav mismatch in ${item.mode}`);
   }
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(150);
 
   // 2. Cross-Shell jump (AdminShell -> ScreenShell -> AdminShell) preserves Pinia & auth token
   await page.getByTestId('goto-screen-btn').click();
@@ -138,17 +141,20 @@ try {
   // Return to AdminShell -> verify Pinia counter === 2 & SSO token intact
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.getByTestId('screen-back-admin').click();
+  await page.getByTestId('dashboard-base-page').waitFor();
+  assert.equal(new URL(page.url()).pathname, '/dashboard/base');
+  await page.getByTestId('nav-item-workspace-workbench').click();
   await page.getByTestId('home-page').waitFor();
   assert.match(await page.getByTestId('home-session-counter').innerText(), /Session Counter:\s*2/);
   const token = await page.evaluate(() => sessionStorage.getItem('nds-access-token'));
   assert.equal(token, 'm3-cross-shell-sso-token');
 
-  // 4. R18 Active-route safe unload: visit /demo-map/view -> click unload -> safely redirects to '/'
+  // 4. R18 Active-route safe unload: visit /demo-map/view -> click unload -> safely redirects to '/dashboard/base'
   await page.getByTestId('goto-demo-map').click();
   await page.getByTestId('demo-map-view').waitFor();
   await page.getByTestId('unload-demo-map-btn').click();
-  await page.getByTestId('home-page').waitFor({ timeout: 5000 });
-  assert.equal(new URL(page.url()).pathname, '/');
+  await page.getByTestId('dashboard-base-page').waitFor({ timeout: 5000 });
+  assert.equal(new URL(page.url()).pathname, '/dashboard/base');
 
   assert.equal(pageErrors.length, 0, `Unexpected page errors: ${pageErrors.join(' | ')}`);
   console.log('ALL M3 E2E CHECKS PASSED!', {

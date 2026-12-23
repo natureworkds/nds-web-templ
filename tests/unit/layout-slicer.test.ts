@@ -62,4 +62,20 @@ test('sliceMenuTree: slices top/rail/side menus accurately across all 6 modes an
   assert.equal(mixH.topItems.length, 2);
   assert.equal(mixH.railItems.length, 2);
   assert.equal(mixH.sideItems.length, 2);
+
+  // splitMenu=false on mix-vertical keeps full menu tree in sider and clears top split nav
+  const mixVNoSplit = sliceMenuTree(sampleTree, 'mix-vertical', '/workspace/detail/42', true, false);
+  assert.equal(mixVNoSplit.topItems.length, 0);
+  assert.equal(mixVNoSplit.sideItems.length, 2);
+  assert.equal(mixVNoSplit.sideItems[0].key, 'workspace');
+});
+
+test('named routes win over path prefixes without rewriting the default click target', () => {
+  const items = [{ key: 'parent', label: '父级', path: '/workspace' }, ...sampleTree];
+  for (const { mode } of ADMIN_LAYOUT_LIST) {
+    const state = sliceMenuTree(items, mode, '/workspace/detail/73', true, true, 'detail');
+    assert.equal(state.activeRootKey, 'workspace');
+    assert.equal(state.activeLeafKey, 'detail');
+  }
+  assert.equal(sampleTree[0]?.children?.[1]?.path, '/workspace/detail/42');
 });

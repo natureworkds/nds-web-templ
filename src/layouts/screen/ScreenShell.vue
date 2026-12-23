@@ -27,7 +27,7 @@
         <t-button size="small" theme="primary" data-testid="screen-open-ai" @click="openAiAssistant('大屏态势分析')">
           AI 指令条
         </t-button>
-        <t-button size="small" variant="text" data-testid="screen-back-admin" @click="router.push('/')">
+        <t-button size="small" variant="text" data-testid="screen-back-admin" @click="router.push({ name: 'dashboard-base' })">
           返回 AdminShell
         </t-button>
       </div>
@@ -68,6 +68,7 @@ function updateScale() {
 let observer: ResizeObserver | null = null;
 
 onMounted(() => {
+  document.documentElement.setAttribute('data-active-shell', 'screen');
   updateScale();
   if (viewportRef.value && typeof ResizeObserver !== 'undefined') {
     observer = new ResizeObserver(updateScale);
@@ -77,6 +78,9 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   observer?.disconnect();
+  if (document.documentElement.getAttribute('data-active-shell') === 'screen') {
+    document.documentElement.setAttribute('data-active-shell', 'admin');
+  }
 });
 
 const stageStyle = computed(() => {
