@@ -1,7 +1,7 @@
 <template>
   <div
     class="flex shrink-0 admin-sider-theme"
-    :data-sidebar-theme="layoutStore.sideMode"
+    :data-sidebar-theme="layoutStore.resolvedSideMode"
     :class="layoutStore.isSidebarFixed ? 'sticky self-start' : ''"
     :style="
       layoutStore.isSidebarFixed
@@ -57,10 +57,10 @@
       v-if="showSubSider"
       class="bg-[var(--td-bg-color-container)] border-r border-[var(--td-component-stroke)] flex flex-col shrink-0"
       data-testid="admin-sider"
-      :data-side-mode="layoutStore.sideMode"
+      :data-side-mode="layoutStore.resolvedSideMode"
     >
       <t-menu
-        :theme="layoutStore.sideMode"
+        :theme="layoutStore.resolvedSideMode"
         :collapsed="layoutStore.resolvedSidebarCompact"
         :value="activeLeafKey"
         :expanded="expandedKeys"
@@ -77,7 +77,11 @@
           >
             <img
               :src="
-                layoutStore.resolvedSidebarCompact ? logoIcon : layoutStore.sideMode === 'dark' ? logoDark : logoLight
+                layoutStore.resolvedSidebarCompact
+                  ? logoIcon
+                  : layoutStore.resolvedSideMode === 'dark'
+                    ? logoDark
+                    : logoLight
               "
               :class="layoutStore.resolvedSidebarCompact ? 'w-6 h-6' : 'w-[164px] h-6'"
               alt="TDesign Starter"

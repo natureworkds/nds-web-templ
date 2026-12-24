@@ -121,9 +121,15 @@
       <section class="settings-elements">
         <h3>页面元素</h3>
         <div class="setting-row">
-          <span>侧边栏主题</span>
+          <span>
+            侧边栏主题
+            <t-tooltip content="全局深色时侧栏随主题变暗，回到浅色后恢复独立侧栏偏好" placement="left">
+              <span aria-label="侧边栏主题说明">ⓘ</span>
+            </t-tooltip>
+          </span>
           <t-radio-group
-            :value="layoutStore.sideMode"
+            :value="layoutStore.resolvedSideMode"
+            :disabled="layoutStore.resolvedMode === 'dark'"
             size="small"
             @change="v => layoutStore.applyStyleConfig({ sideMode: v === 'dark' ? 'dark' : 'light' })"
           >

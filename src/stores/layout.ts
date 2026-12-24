@@ -102,6 +102,8 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   });
 
   const resolvedMode = computed<ResolvedThemeMode>(() => (mode.value === 'auto' ? systemMode.value : mode.value));
+  // Global dark is authoritative; retain the independent sidebar preference for light mode.
+  const resolvedSideMode = computed<ResolvedThemeMode>(() => (resolvedMode.value === 'dark' ? 'dark' : sideMode.value));
   // Alias for compatibility with existing callers
   const themeMode = resolvedMode;
 
@@ -139,7 +141,7 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   function applyDomTheme(immediate = false) {
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('theme-mode', resolvedMode.value);
-      document.documentElement.setAttribute('side-mode', sideMode.value);
+      document.documentElement.setAttribute('side-mode', resolvedSideMode.value);
     }
     if (immediate) {
       applyThemeVariablesNow(brandTheme.value, resolvedMode.value);
@@ -268,6 +270,7 @@ export const useLayoutStore = defineStore('nds-layout', () => {
     showBreadcrumb,
     menuAutoCollapsed,
     sideMode,
+    resolvedSideMode,
     isFooterAside,
     splitMenu,
     isSidebarFixed,

@@ -1,0 +1,409 @@
+{
+  "browser": "158.0.8127.0",
+  "states": [
+    {
+      "name": "admin-before",
+      "state": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "side",
+        "splitMenu": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#E34D59"
+      },
+      "theme": "light",
+      "shell": "admin",
+      "root": {
+        "--td-brand-color": "#d74753",
+        "--td-brand-color-7": "#f6666e",
+        "--td-bg-color-page": "#eee",
+        "--td-bg-color-container": "#fff",
+        "--td-success-color": "#2ba471",
+        "--td-error-color": "#d54941",
+        "--td-radius-medium": "6px",
+        "--td-font-size-body-medium": "14px",
+        "--td-font-body-medium": "14px / 22px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", Arial, sans-serif",
+        "--td-comp-size-m": "32px",
+        "--td-shadow-1": "0 1px 10px #0000000d, 0 4px 5px #00000014, 0 2px 4px -1px #0000001f"
+      },
+      "screen": null,
+      "kpi": "rgb(215, 71, 83)",
+      "styles": [
+        {
+          "id": "nds-theme-stylesheet",
+          "chars": 664
+        }
+      ],
+      "storageKeys": [
+        "nds:theme:NDS Web Template:__root__:operator-alice"
+      ]
+    },
+    {
+      "name": "screen-before",
+      "state": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "side",
+        "splitMenu": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#E34D59"
+      },
+      "theme": "light",
+      "shell": "screen",
+      "root": {
+        "--td-brand-color": "#0052d9",
+        "--td-brand-color-7": "#0052d9",
+        "--td-bg-color-page": "#eee",
+        "--td-bg-color-container": "#fff",
+        "--td-success-color": "#2ba471",
+        "--td-error-color": "#d54941",
+        "--td-radius-medium": "6px",
+        "--td-font-size-body-medium": "14px",
+        "--td-font-body-medium": "14px / 22px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", Arial, sans-serif",
+        "--td-comp-size-m": "32px",
+        "--td-shadow-1": "0 1px 10px #0000000d, 0 4px 5px #00000014, 0 2px 4px -1px #0000001f"
+      },
+      "screen": {
+        "--td-brand-color": "#38bdf8",
+        "--td-brand-color-7": "#0052d9",
+        "--td-bg-color-page": "#060d1f",
+        "--td-bg-color-container": "#0f172ae0",
+        "--td-success-color": "#2ba471",
+        "--td-error-color": "#d54941",
+        "--td-radius-medium": "6px",
+        "--td-font-size-body-medium": "14px",
+        "--td-font-body-medium": "14px / 22px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", Arial, sans-serif",
+        "--td-comp-size-m": "32px",
+        "--td-shadow-1": "0 1px 10px #0000000d, 0 4px 5px #00000014, 0 2px 4px -1px #0000001f"
+      },
+      "kpi": null,
+      "styles": [
+        {
+          "id": "nds-theme-stylesheet",
+          "chars": 664
+        }
+      ],
+      "storageKeys": [
+        "nds:theme:NDS Web Template:__root__:operator-alice"
+      ]
+    },
+    {
+      "name": "direct-mount",
+      "state": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "side",
+        "splitMenu": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#E34D59"
+      },
+      "theme": "light",
+      "shell": "admin",
+      "root": {
+        "--td-brand-color": "#d74753",
+        "--td-brand-color-7": "#f6666e",
+        "--td-bg-color-page": "#eee",
+        "--td-bg-color-container": "#fff",
+        "--td-success-color": "#2ba471",
+        "--td-error-color": "#d54941",
+        "--td-radius-medium": "6px",
+        "--td-font-size-body-medium": "14px",
+        "--td-font-body-medium": "14px / 22px pingfang sc, microsoft yahei, arial regular",
+        "--td-comp-size-m": "32px",
+        "--td-shadow-1": "0 1px 10px rgba(0, 0, 0, .05), 0 4px 5px rgba(0, 0, 0, .08), 0 2px 4px -1px rgba(0, 0, 0, .12)"
+      },
+      "screen": null,
+      "kpi": "rgb(215, 71, 83)",
+      "styles": [
+        {
+          "id": "nds-theme-stylesheet",
+          "chars": 664
+        },
+        {
+          "id": "custom-theme",
+          "chars": 5760
+        },
+        {
+          "id": "custom-theme-dark",
+          "chars": 6073
+        },
+        {
+          "id": "custom-theme-extra",
+          "chars": 5767
+        }
+      ],
+      "storageKeys": [
+        "nds:theme:NDS Web Template:__root__:operator-alice"
+      ]
+    },
+    {
+      "name": "TCloud-preset",
+      "state": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "side",
+        "splitMenu": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#E34D59"
+      },
+      "theme": "light",
+      "shell": "admin",
+      "root": {
+        "--td-brand-color": "#d74753",
+        "--td-brand-color-7": "#f6666e",
+        "--td-bg-color-page": "#ebeef2",
+        "--td-bg-color-container": "#fff",
+        "--td-success-color": "#0abf5b",
+        "--td-error-color": "#e54545",
+        "--td-radius-medium": "0px",
+        "--td-font-size-body-medium": "12px",
+        "--td-font-body-medium": "400 12px / 20px PingFang SC, Microsoft YaHei, Arial Regular",
+        "--td-comp-size-m": "30px",
+        "--td-shadow-1": "0 1px 10px rgba(0, 0, 0, .05), 0 4px 5px rgba(0, 0, 0, .08), 0 2px 4px -1px rgba(0, 0, 0, .12)"
+      },
+      "screen": null,
+      "kpi": "rgb(215, 71, 83)",
+      "styles": [
+        {
+          "id": "nds-theme-stylesheet",
+          "chars": 664
+        },
+        {
+          "id": "custom-theme",
+          "chars": 5520
+        },
+        {
+          "id": "custom-theme-dark",
+          "chars": 6084
+        },
+        {
+          "id": "custom-theme-extra",
+          "chars": 27116
+        }
+      ],
+      "storageKeys": [
+        "nds:theme:NDS Web Template:__root__:operator-alice",
+        "custom-theme-options"
+      ]
+    },
+    {
+      "name": "radius-adjust",
+      "state": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "side",
+        "splitMenu": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#E34D59"
+      },
+      "theme": "light",
+      "shell": "admin",
+      "root": {
+        "--td-brand-color": "#d74753",
+        "--td-brand-color-7": "#f6666e",
+        "--td-bg-color-page": "#ebeef2",
+        "--td-bg-color-container": "#fff",
+        "--td-success-color": "#0abf5b",
+        "--td-error-color": "#e54545",
+        "--td-radius-medium": "12px",
+        "--td-font-size-body-medium": "12px",
+        "--td-font-body-medium": "400 12px / 20px PingFang SC, Microsoft YaHei, Arial Regular",
+        "--td-comp-size-m": "30px",
+        "--td-shadow-1": "0 1px 10px rgba(0, 0, 0, .05), 0 4px 5px rgba(0, 0, 0, .08), 0 2px 4px -1px rgba(0, 0, 0, .12)"
+      },
+      "screen": null,
+      "kpi": "rgb(215, 71, 83)",
+      "styles": [
+        {
+          "id": "nds-theme-stylesheet",
+          "chars": 664
+        },
+        {
+          "id": "custom-theme",
+          "chars": 5520
+        },
+        {
+          "id": "custom-theme-dark",
+          "chars": 6084
+        },
+        {
+          "id": "custom-theme-extra",
+          "chars": 27118
+        }
+      ],
+      "storageKeys": [
+        "nds:theme:NDS Web Template:__root__:operator-alice",
+        "custom-theme-options"
+      ]
+    },
+    {
+      "name": "removed-component",
+      "state": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "side",
+        "splitMenu": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#E34D59"
+      },
+      "theme": "light",
+      "shell": "admin",
+      "root": {
+        "--td-brand-color": "#d74753",
+        "--td-brand-color-7": "#f6666e",
+        "--td-bg-color-page": "#ebeef2",
+        "--td-bg-color-container": "#fff",
+        "--td-success-color": "#0abf5b",
+        "--td-error-color": "#e54545",
+        "--td-radius-medium": "12px",
+        "--td-font-size-body-medium": "12px",
+        "--td-font-body-medium": "400 12px / 20px PingFang SC, Microsoft YaHei, Arial Regular",
+        "--td-comp-size-m": "30px",
+        "--td-shadow-1": "0 1px 10px rgba(0, 0, 0, .05), 0 4px 5px rgba(0, 0, 0, .08), 0 2px 4px -1px rgba(0, 0, 0, .12)"
+      },
+      "screen": null,
+      "kpi": "rgb(215, 71, 83)",
+      "styles": [
+        {
+          "id": "nds-theme-stylesheet",
+          "chars": 664
+        },
+        {
+          "id": "custom-theme",
+          "chars": 5520
+        },
+        {
+          "id": "custom-theme-dark",
+          "chars": 6084
+        },
+        {
+          "id": "custom-theme-extra",
+          "chars": 27118
+        }
+      ],
+      "storageKeys": [
+        "nds:theme:NDS Web Template:__root__:operator-alice",
+        "custom-theme-options"
+      ]
+    },
+    {
+      "name": "screen-after",
+      "state": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "side",
+        "splitMenu": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#E34D59"
+      },
+      "theme": "light",
+      "shell": "screen",
+      "root": {
+        "--td-brand-color": "#006eff",
+        "--td-brand-color-7": "#0058df",
+        "--td-bg-color-page": "#ebeef2",
+        "--td-bg-color-container": "#fff",
+        "--td-success-color": "#0abf5b",
+        "--td-error-color": "#e54545",
+        "--td-radius-medium": "12px",
+        "--td-font-size-body-medium": "12px",
+        "--td-font-body-medium": "400 12px / 20px PingFang SC, Microsoft YaHei, Arial Regular",
+        "--td-comp-size-m": "30px",
+        "--td-shadow-1": "0 1px 10px rgba(0, 0, 0, .05), 0 4px 5px rgba(0, 0, 0, .08), 0 2px 4px -1px rgba(0, 0, 0, .12)"
+      },
+      "screen": {
+        "--td-brand-color": "#38bdf8",
+        "--td-brand-color-7": "#0058df",
+        "--td-bg-color-page": "#060d1f",
+        "--td-bg-color-container": "#0f172ae0",
+        "--td-success-color": "#0abf5b",
+        "--td-error-color": "#e54545",
+        "--td-radius-medium": "12px",
+        "--td-font-size-body-medium": "12px",
+        "--td-font-body-medium": "400 12px / 20px PingFang SC, Microsoft YaHei, Arial Regular",
+        "--td-comp-size-m": "30px",
+        "--td-shadow-1": "0 1px 10px rgba(0, 0, 0, .05), 0 4px 5px rgba(0, 0, 0, .08), 0 2px 4px -1px rgba(0, 0, 0, .12)"
+      },
+      "kpi": null,
+      "styles": [
+        {
+          "id": "nds-theme-stylesheet",
+          "chars": 664
+        },
+        {
+          "id": "custom-theme",
+          "chars": 5520
+        },
+        {
+          "id": "custom-theme-dark",
+          "chars": 6084
+        },
+        {
+          "id": "custom-theme-extra",
+          "chars": 27118
+        }
+      ],
+      "storageKeys": [
+        "nds:theme:NDS Web Template:__root__:operator-alice",
+        "custom-theme-options"
+      ]
+    }
+  ],
+  "pageErrors": []
+}

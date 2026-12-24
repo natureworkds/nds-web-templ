@@ -1,6 +1,6 @@
 # NDS 3.0 中后台 Starter 对齐复核与实现
 
-版本：v1.0，2026-12-24；基于 `feat/v3-rebuild@41c4d156ad9b58e2c9def6c01039b5c8e825ba94`。参考官方 [TDesign Vue Next Starter 0.14.0](https://github.com/Tencent/tdesign-vue-next-starter/tree/22589d1b8726586e09f911ea8fa778cbc54b7aba) 与 [在线演示](https://tdesign.tencent.com/starter/vue-next)，沿用[已定实施方案 v1.3](./v3-tdesign-starter-restoration-plan.md) 的单态 NDS 架构、六布局和本期 A 边界。不维护双套 UI，不将 Starter 的 Axios、Mock、登录和权限代码移入 NDS。
+版本：v1.1，2026-12-24（复核修正：全局深色侧栏联动，删除顶栏重复折叠按钮）；基于 `feat/v3-rebuild@41c4d156ad9b58e2c9def6c01039b5c8e825ba94`。参考官方 [TDesign Vue Next Starter 0.14.0](https://github.com/Tencent/tdesign-vue-next-starter/tree/22589d1b8726586e09f911ea8fa778cbc54b7aba) 与 [在线演示](https://tdesign.tencent.com/starter/vue-next)，沿用[已定实施方案 v1.3](./v3-tdesign-starter-restoration-plan.md) 的单态 NDS 架构、六布局和本期 A 边界。不维护双套 UI，不将 Starter 的 Axios、Mock、登录和权限代码移入 NDS。
 
 ## 一、设计对照
 
@@ -39,3 +39,13 @@
 前置反例保留：初次误将远端分支记为 v3-rebuild（实际为 feat/v3-rebuild），本地未安装 Chrome 和 Playwright 下载返回 403，改用隔离的实际 Chromium npm 发行二进制；初版几何测试定位 1440 图表行偏高以及容器尺寸在视口增大后的行高缓存，改为父容器宽度驱动 grid 行高；初版菜单配置回归发现抽屉关闭后外层 DOM 仍存在、Quasar hidden 样式覆盖响应式搜索，分别校验真实 open 状态与使用局部 CSS 媒体查询，最终专项通过。首轮无锁生成应用离线缺 registry metadata，联网安装后重新生成并冻结离线安装通过。
 
 云端静态预览已打开，默认仅演示数据；本地生产测试通过历史路由刷新，真实部署仍需 Nginx / Web Server 提供 SPA history fallback。尚未在用户 Mac、Windows 和托管 CI 验收，正式模板发布不能直接等同于本候选云端通过。
+
+## 四、用户复核反馈修正（2026-12-24，v1.1）
+
+官方固定版本的 Header.vue 没有伸缩入口，SideNav.vue 仅在 operations 插槽底部提供一个。删除 NDS 顶栏重复按钮及其透传参数，保留侧栏底部和窄屏自动收起。
+
+全局深色或跟随系统解析为深色时，侧栏和双列窄轨均渲染深色；全局浅色时仍支持独立浅/深侧栏。保留存储的 sideMode 偏好，切回全局浅色后恢复；配置抽屉在全局深色时显示实际深色并锁定侧栏选项，避免显示值与实际行为冲突。官方源码本身将 mode 与 sideMode 分开，联动规则是本次用户确认的 NDS 行为，未改 14 项持久化字段和默认值。
+
+复验命令：仓库根目录 pnpm build && pnpm test:theme:stability；新增用例覆盖六布局、全局浅/深、侧栏及窄轨真实背景色、系统主题变化、刷新、独立偏好和单折叠入口。
+
+**v1.1 实测：** Linux x64 / Node 22.22.2 / pnpm 10.29.2 / Chromium 158.0.8127.0。冻结安装、SDK/宿主类型、21 项单测、治理、SPA/插件双构建、六布局真实浅深切换及折叠按钮计数、跟随系统、独立侧栏恢复、刷新、原主题专项六布局导航及 20 轮主题往返均通过。最终 1 个主题 style、0 个活动图表、0 个观察器、0 个系统主题监听、0 个页面错误。保留原始 14 项配置及 AE rc.1 包。只对本次修改重跑上述门禁，未重新执行 M1–M5 全套或原生平台测试。

@@ -18,20 +18,6 @@
         />
       </div>
 
-      <t-tooltip v-if="showCollapseBtn" :content="layoutStore.resolvedSidebarCompact ? '展开菜单' : '收起菜单'">
-        <t-button
-          variant="text"
-          shape="square"
-          class="w-8 h-8 shrink-0"
-          data-testid="toggle-sidebar-btn"
-          @click="layoutStore.toggleSidebarCompact()"
-        >
-          <template #icon>
-            <component :is="layoutStore.resolvedSidebarCompact ? MenuUnfoldIcon : MenuFoldIcon" />
-          </template>
-        </t-button>
-      </t-tooltip>
-
       <div v-if="hasTopNav && topItems.length" class="min-w-0 flex-1" data-testid="admin-top-nav">
         <t-head-menu
           :theme="layoutStore.resolvedMode"
@@ -211,9 +197,7 @@ import {
   SearchIcon,
   SettingIcon,
   TranslateIcon,
-  UserCircleIcon,
-  MenuFoldIcon,
-  MenuUnfoldIcon
+  UserCircleIcon
 } from 'tdesign-icons-vue-next';
 import logoDark from '../../assets/imgs/starter-logo-dark.svg';
 import logoLight from '../../assets/imgs/starter-logo-light.svg';
@@ -233,7 +217,6 @@ const props = defineProps<{
   activeRootKey: string;
   activeLeafKey: string;
   topNavMode: 'none' | 'full' | 'first-level';
-  showCollapseBtn: boolean;
   hasTopNav: boolean;
 }>();
 

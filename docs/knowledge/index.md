@@ -1,5 +1,9 @@
 # 项目知识
 
+- [中后台与大屏主题体系调研](v3-theme-generator-study-20261224.md)：官方生成器的实际嵌入污染、作用域隔离试验及五类主题工作室方案。
+
+2026-12-24 · [深色侧栏与折叠入口复核](../tasks/v3-tdesign-starter-parity-20261224.md)：区分存储的 sideMode 与实际 resolvedSideMode；全局深色优先，浅色恢复原侧栏偏好。折叠入口仅留侧栏底部，验证六布局真实背景色和按钮计数。
+
 2026-12-24 · [Starter 参数及视觉对齐](../tasks/v3-tdesign-starter-parity-20261224.md)：用户输入的品牌 HEX 与 tvision-color 校正后的主色不同；暗色使用反转后第六阶并生成半透明第一阶。图表类别色与品牌色需避免同色，配置偏好与运行期窄屏收起分别管理；复验单 style、账号隔离及六布局。
 
 2026-12-23 · [NDS 3.0 导航回归](../../tests/admin-navigation.mjs)以路由名识别参数页，菜单默认路径只负责点击。隐藏顶栏时依赖顶部菜单的布局临时使用侧栏，不改写个人偏好。布局注册表或菜单分组变更后，在仓库根目录依次运行 `pnpm build` 和 `pnpm test:theme:stability`，核对六条 Navigation passed。

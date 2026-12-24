@@ -2,7 +2,84 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
+async function verifyDarkModeAndCollapse(page, screenshotDir) {
+  const layouts = ['side', 'top', 'mix', 'dual-column', 'mix-vertical', 'mix-horizontal'];
+  const readMode = () =>
+    page.evaluate(() => ({
+      global: document.documentElement.getAttribute('theme-mode'),
+      side: document.documentElement.getAttribute('side-mode'),
+      saved: window.__NDS_LAYOUT_STORE__.sideMode,
+      backgrounds: [...document.querySelectorAll('[data-testid=admin-sider], [data-testid=admin-dual-rail]')].map(
+        el => getComputedStyle(el).backgroundColor
+      )
+    }));
+  await page.getByTestId('open-settings-btn').click();
+  for (const layout of layouts) {
+    await page.getByTestId(`layout-option-${layout}`).click();
+    await page.getByTestId('theme-mode-dark').click();
+    const dark = await readMode();
+    assert.deepEqual(
+      { global: dark.global, side: dark.side, saved: dark.saved },
+      { global: 'dark', side: 'dark', saved: 'light' }
+    );
+    assert.equal(dark.backgrounds.length > 0, layout !== 'top', layout);
+    assert.ok(
+      dark.backgrounds.every(x => x === 'rgb(36, 36, 36)'),
+      JSON.stringify({ layout, dark })
+    );
+    assert.equal(
+      await page.locator('[data-testid=admin-sider] .t-menu--dark').count(),
+      layout === 'top' ? 0 : 1,
+      layout
+    );
+    assert.equal(await page.getByTestId('toggle-sidebar-btn').count(), 0, layout);
+    assert.equal(await page.getByTestId('sider-collapse-btn').count(), layout === 'top' ? 0 : 1, layout);
+    await page.getByTestId('theme-mode-light').click();
+    const light = await readMode();
+    assert.equal(light.side, 'light', layout);
+    assert.equal(
+      await page.locator('[data-testid=admin-sider] .t-menu--light').count(),
+      layout === 'top' ? 0 : 1,
+      layout
+    );
+    assert.ok(
+      light.backgrounds.every(x => x === 'rgb(255, 255, 255)'),
+      JSON.stringify({ layout, light })
+    );
+  }
+  await page.getByTestId('layout-option-side').click();
+  await page.getByTestId('theme-mode-dark').click();
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('[data-testid=setting-drawer].t-drawer--open'));
+  await page.screenshot({ path: path.join(screenshotDir, 'dashboard-dark-sidebar.png') });
+  await page.reload({ waitUntil: 'networkidle' });
+  assert.equal((await readMode()).side, 'dark');
+  // A single sidebar footer control must still fold and expand in desktop and narrow layouts.
+  await page.getByTestId('sider-collapse-btn').click();
+  assert.equal(await page.evaluate(() => window.__NDS_LAYOUT_STORE__.resolvedSidebarCompact), true);
+  await page.getByTestId('sider-collapse-btn').click();
+  assert.equal(await page.evaluate(() => window.__NDS_LAYOUT_STORE__.resolvedSidebarCompact), false);
+  await page.getByTestId('open-settings-btn').click();
+  await page.getByTestId('theme-mode-auto').click();
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.waitForFunction(() => document.documentElement.getAttribute('side-mode') === 'light');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.waitForFunction(() => document.documentElement.getAttribute('side-mode') === 'dark');
+  await page.getByTestId('theme-mode-light').click();
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByTestId('side-mode-dark').click();
+  await page.getByTestId('theme-mode-dark').click();
+  await page.getByTestId('theme-mode-light').click();
+  assert.equal((await readMode()).side, 'dark');
+  assert.equal((await readMode()).saved, 'dark');
+  await page.getByTestId('reset-theme-btn').click();
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('[data-testid=setting-drawer].t-drawer--open'));
+  console.log('Global dark sidebar, system theme, six layouts and single collapse control passed');
+}
+
 export async function verifyAdminConfiguration(page, screenshotDir) {
+  await verifyDarkModeAndCollapse(page, screenshotDir);
   // Official defaults and individual global controls must change the actual UI, not just JSON.
   assert.equal(await page.getByTestId('admin-tab-bar').count(), 0);
   assert.equal(await page.getByTestId('admin-breadcrumb').count(), 0);
@@ -92,7 +169,7 @@ export async function verifyAdminConfiguration(page, screenshotDir) {
   assert.match(csv, /12-31,/);
   await page.getByTestId('open-settings-btn').click();
   await page.getByTestId('theme-mode-dark').click();
-  await page.getByTestId('side-mode-dark').click();
+  assert.equal(await page.getByTestId('admin-sider').getAttribute('data-side-mode'), 'dark');
   await page.getByTestId('brand-preset-2').click();
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => !document.querySelector('[data-testid=setting-drawer].t-drawer--open'));

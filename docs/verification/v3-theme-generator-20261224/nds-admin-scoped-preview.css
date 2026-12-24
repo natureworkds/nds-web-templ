@@ -1,0 +1,16 @@
+:root[data-active-shell="admin"][theme-mode="light"]{
+  --td-bg-color-page: #ebeef2;
+  --td-success-color: #0abf5b;
+  --td-radius-medium: 12px;
+  --td-font-size-body-medium: 12px;
+  --td-comp-size-m: 30px;
+  --td-shadow-1: 0 1px 10px rgba(0, 0, 0, .05), 0 4px 5px rgba(0, 0, 0, .08), 0 2px 4px -1px rgba(0, 0, 0, .12);
+}
+:root[data-active-shell="admin"][theme-mode="dark"]{
+  --td-bg-color-page: #090a0f;
+  --td-success-color: #34ad6c;
+  --td-radius-medium: 12px;
+  --td-font-size-body-medium: 12px;
+  --td-comp-size-m: 30px;
+  --td-shadow-1: 0 4px 6px rgba(0, 0, 0, .06), 0 1px 10px rgba(0, 0, 0, .08), 0 2px 4px rgba(0, 0, 0, .12);
+}

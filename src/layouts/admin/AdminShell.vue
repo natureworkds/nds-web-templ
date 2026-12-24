@@ -14,7 +14,6 @@
       :active-root-key="sliced.activeRootKey"
       :active-leaf-key="sliced.activeLeafKey"
       :top-nav-mode="cap.topNav"
-      :show-collapse-btn="cap.sideNav === 'single'"
       :has-top-nav="cap.topNav !== 'none'"
     />
 
@@ -41,7 +40,6 @@
           :active-root-key="sliced.activeRootKey"
           :active-leaf-key="sliced.activeLeafKey"
           :top-nav-mode="cap.topNav"
-          :show-collapse-btn="cap.sideNav === 'single'"
           :has-top-nav="cap.topNav !== 'none'"
         />
 
