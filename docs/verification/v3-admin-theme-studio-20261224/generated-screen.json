@@ -1,0 +1,12 @@
+{
+  "browser": "158.0.8127.0",
+  "basePath": "/portal/",
+  "route": "/portal/screen/command",
+  "screenOnly": true,
+  "studioAssets": 0,
+  "deepLinkRefresh": true,
+  "pageErrors": [],
+  "configRequestObserved": true,
+  "generatedLockSha256": "be088d73c39d7f965c43bc52d8ee416388af3d11376f0f91a7f8dddea65635fe",
+  "frozenAeSha256": "749340345183c628eaae487d152138157f81645819248641a555e92408c54fbe"
+}

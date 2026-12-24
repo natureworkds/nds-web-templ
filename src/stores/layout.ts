@@ -10,6 +10,7 @@ import {
 } from '../config/style';
 import { LAYOUT_REGISTRY, type AdminLayoutMode } from '../layouts/admin/layout-registry';
 import { DEFAULT_HOME_PATH, DEFAULT_HOME_ROUTE_NAME } from '../router/modules/base';
+import { createAdminThemeState } from '../theme/admin-state';
 import { applyThemeVariablesNow, scheduleThemeVariablesApply } from '../theme/color';
 import { createLocalThemeStorage, sanitizeStyleConfig, type ThemeStorageAdapter } from '../theme/storage';
 
@@ -68,6 +69,8 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   const mode = ref<ThemeModePreference>(DEFAULT_STYLE_CONFIG.mode);
   const systemMode = ref<ResolvedThemeMode>(resolveSystemMode());
   const brandTheme = ref<string>(DEFAULT_STYLE_CONFIG.brandTheme);
+  const adminTheme = createAdminThemeState(brandTheme);
+  const activeShell = ref<'admin' | 'screen' | 'blank'>('blank');
   const showFooter = ref<boolean>(DEFAULT_STYLE_CONFIG.showFooter);
   const isSidebarCompact = ref<boolean>(DEFAULT_STYLE_CONFIG.isSidebarCompact);
   const narrowViewport = useMediaQuery('(max-width: 991px)');
@@ -140,14 +143,39 @@ export const useLayoutStore = defineStore('nds-layout', () => {
 
   function applyDomTheme(immediate = false) {
     if (typeof document !== 'undefined') {
-      document.documentElement.setAttribute('theme-mode', resolvedMode.value);
+      document.documentElement.setAttribute('theme-mode', activeShell.value === 'screen' ? 'dark' : resolvedMode.value);
+      document.documentElement.setAttribute('data-active-shell', activeShell.value);
       document.documentElement.setAttribute('side-mode', resolvedSideMode.value);
     }
     if (immediate) {
-      applyThemeVariablesNow(brandTheme.value, resolvedMode.value);
+      applyThemeVariablesNow(adminTheme.effective.value.brandInput, resolvedMode.value, adminTheme.effective.value);
     } else {
-      scheduleThemeVariablesApply(brandTheme.value, resolvedMode.value);
+      scheduleThemeVariablesApply(
+        adminTheme.effective.value.brandInput,
+        resolvedMode.value,
+        adminTheme.effective.value
+      );
     }
+  }
+
+  watch(adminTheme.effective, () => applyDomTheme(), { flush: 'sync' });
+
+  function setActiveShell(shell: 'admin' | 'screen' | 'blank') {
+    if (shell !== activeShell.value) {
+      adminTheme.cancel();
+      settingDrawerVisible.value = false;
+    }
+    activeShell.value = shell;
+    applyDomTheme(true);
+  }
+
+  function saveAdminTheme() {
+    const profile = adminTheme.draft.value;
+    if (!profile) return;
+    const ok = storage.save({ ...snapshotStyleConfig(), brandTheme: profile.brandInput }, activeUserId.value, profile);
+    if (!ok) throw new Error('Theme storage unavailable');
+    adminTheme.commit(profile);
+    applyStyleConfig({ brandTheme: profile.brandInput }, { immediate: true, persist: false });
   }
 
   function snapshotStyleConfig(): StyleConfig {
@@ -170,7 +198,7 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   }
 
   function persist() {
-    storage.save(snapshotStyleConfig(), activeUserId.value);
+    storage.save(snapshotStyleConfig(), activeUserId.value, adminTheme.savedProfile.value);
   }
 
   function applyStyleConfig(partial: Partial<StyleConfig>, options?: { persist?: boolean; immediate?: boolean }) {
@@ -200,12 +228,14 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   function hydrateForUser(userId?: string | null) {
     activeUserId.value = userId && userId.trim() ? userId.trim() : 'guest';
     const loaded = storage.load(activeUserId.value);
-    applyStyleConfig(loaded, { persist: false, immediate: true });
+    adminTheme.load(loaded.adminTheme);
+    applyStyleConfig(loaded.style, { persist: false, immediate: true });
     narrowOverride.value = null;
   }
 
   function resetStyleConfig() {
     storage.clear(activeUserId.value);
+    adminTheme.reset();
     applyStyleConfig({ ...DEFAULT_STYLE_CONFIG }, { persist: false, immediate: true });
     narrowOverride.value = null;
   }
@@ -231,6 +261,7 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   }
 
   function setSettingDrawerVisible(visible: boolean) {
+    if (visible) adminTheme.cancel();
     settingDrawerVisible.value = visible;
   }
 
@@ -259,6 +290,10 @@ export const useLayoutStore = defineStore('nds-layout', () => {
 
   return {
     activeUserId,
+    activeShell,
+    setActiveShell,
+    adminTheme,
+    saveAdminTheme,
     layout,
     mode,
     resolvedMode,

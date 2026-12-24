@@ -1,63 +1,10 @@
-import { Color } from 'tvision-color';
-import { DEFAULT_STYLE_CONFIG, HEX_COLOR_RE, type ResolvedThemeMode } from '../config/style';
+import { DEFAULT_STYLE_CONFIG, type ResolvedThemeMode } from '../config/style';
+import { generateBrandColorTokens } from './palette';
+import { resolveAdminThemeTokens, exportAdminThemeCss, type TokenMap, resolveToken } from './admin-compiler';
+import type { AdminThemeProfile } from './admin-profile';
 
+export { generateBrandColorTokens } from './palette';
 export const THEME_STYLESHEET_ID = 'nds-theme-stylesheet';
-
-export interface BrandTokenMap {
-  readonly brandColor: string;
-  readonly tokens: Record<string, string>;
-}
-
-/**
- * 基于 tvision-color 计算 TDesign 10 阶动态品牌色板。
- */
-export function generateBrandColorTokens(brandTheme: string, resolvedMode: ResolvedThemeMode): BrandTokenMap {
-  const normalized = HEX_COLOR_RE.test(brandTheme.trim())
-    ? brandTheme.trim().toUpperCase()
-    : DEFAULT_STYLE_CONFIG.brandTheme;
-
-  const isDark = resolvedMode === 'dark';
-  const first = Color.getColorGradations({
-    colors: [normalized],
-    step: 10,
-    remainInput: false
-  })[0];
-  // Starter 0.14.0 uses the algorithm's primary index rather than the raw input.
-  // Dark mode uses the sixth step and a translucent first step, not reversed light aliases.
-  const gradations = first?.colors;
-  const palette =
-    Array.isArray(gradations) && gradations.length >= 10 ? [...gradations] : Array<string>(10).fill(normalized);
-  let primaryIndex = typeof first?.primary === 'number' ? first.primary : 7;
-  if (isDark) {
-    palette.reverse();
-    primaryIndex = 5;
-    palette[0] = `${palette[primaryIndex]}20`;
-  }
-  const brandColor = palette[primaryIndex] ?? normalized;
-  const tokens: Record<string, string> = {
-    '--td-brand-color': brandColor,
-    '--td-brand-color-1': palette[0]!,
-    '--td-brand-color-2': palette[1]!,
-    '--td-brand-color-3': palette[2]!,
-    '--td-brand-color-4': palette[3]!,
-    '--td-brand-color-5': palette[4]!,
-    '--td-brand-color-6': palette[5]!,
-    '--td-brand-color-7': palette[primaryIndex - 1] ?? normalized,
-    '--td-brand-color-8': brandColor,
-    '--td-brand-color-9': palette[primaryIndex + 1] ?? normalized,
-    '--td-brand-color-10': palette[9]!
-  };
-  // TDesign's semantic aliases depend on the actual palette, never on arbitrary indices.
-  Object.assign(tokens, {
-    '--td-brand-color-hover': tokens['--td-brand-color-7'],
-    '--td-brand-color-focus': tokens['--td-brand-color-2'],
-    '--td-brand-color-active': tokens['--td-brand-color-9'],
-    '--td-brand-color-disabled': tokens['--td-brand-color-3'],
-    '--td-brand-color-light': tokens['--td-brand-color-1'],
-    '--td-brand-color-light-hover': tokens['--td-brand-color-2']
-  });
-  return { brandColor, tokens };
-}
 
 export function buildThemeCssText(brandTheme: string, resolvedMode: ResolvedThemeMode): string {
   const { tokens } = generateBrandColorTokens(brandTheme, resolvedMode);
@@ -76,17 +23,26 @@ export function buildThemeCssText(brandTheme: string, resolvedMode: ResolvedThem
 let pendingRafId: number | null = null;
 let latestBrand = DEFAULT_STYLE_CONFIG.brandTheme;
 let latestMode: ResolvedThemeMode = 'light';
+let latestProfile: AdminThemeProfile | undefined;
 
-export function applyThemeVariablesNow(brandTheme: string, resolvedMode: ResolvedThemeMode): void {
+export function applyThemeVariablesNow(
+  brandTheme: string,
+  resolvedMode: ResolvedThemeMode,
+  profile?: AdminThemeProfile
+): void {
   if (pendingRafId !== null && typeof window !== 'undefined' && typeof window.cancelAnimationFrame === 'function') {
     window.cancelAnimationFrame(pendingRafId);
     pendingRafId = null;
   }
   latestBrand = brandTheme;
   latestMode = resolvedMode;
+  latestProfile = profile;
   if (typeof document === 'undefined') return;
-  document.documentElement.setAttribute('theme-color', brandTheme);
-  const cssText = buildThemeCssText(brandTheme, resolvedMode);
+  document.documentElement.setAttribute(
+    'theme-color',
+    document.documentElement.getAttribute('data-active-shell') === 'screen' ? '#38BDF8' : brandTheme
+  );
+  const cssText = profile ? exportAdminThemeCss(profile) : buildThemeCssText(brandTheme, resolvedMode);
   let styleEl = document.getElementById(THEME_STYLESHEET_ID) as HTMLStyleElement | null;
   if (!styleEl) {
     styleEl = document.createElement('style');
@@ -98,17 +54,22 @@ export function applyThemeVariablesNow(brandTheme: string, resolvedMode: Resolve
   }
 }
 
-export function scheduleThemeVariablesApply(brandTheme: string, resolvedMode: ResolvedThemeMode): void {
+export function scheduleThemeVariablesApply(
+  brandTheme: string,
+  resolvedMode: ResolvedThemeMode,
+  profile?: AdminThemeProfile
+): void {
   latestBrand = brandTheme;
   latestMode = resolvedMode;
+  latestProfile = profile;
   if (typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function') {
-    applyThemeVariablesNow(latestBrand, latestMode);
+    applyThemeVariablesNow(latestBrand, latestMode, latestProfile);
     return;
   }
   if (pendingRafId !== null) return;
   pendingRafId = window.requestAnimationFrame(() => {
     pendingRafId = null;
-    applyThemeVariablesNow(latestBrand, latestMode);
+    applyThemeVariablesNow(latestBrand, latestMode, latestProfile);
   });
 }
 
@@ -121,6 +82,8 @@ export interface DashboardChartPalette {
   splitLine: string;
   tooltipBg: string;
   tooltipBorder: string;
+  fontSize: number;
+  fontFamily: string;
 }
 
 /** Stable categorical colours; omit hues visually too close to the selected brand. */
@@ -132,17 +95,29 @@ function categoricalColors(brand: string): string[] {
   return [brand, ...candidates.filter(color => distance(color) >= 85)].slice(0, 6);
 }
 
-export function getDashboardChartPalette(brandTheme: string, resolvedMode: ResolvedThemeMode): DashboardChartPalette {
-  const { brandColor, tokens } = generateBrandColorTokens(brandTheme, resolvedMode);
+export function getDashboardChartPalette(
+  brandTheme: string,
+  resolvedMode: ResolvedThemeMode,
+  profile?: AdminThemeProfile
+): DashboardChartPalette {
+  const tokens: TokenMap = profile
+    ? resolveAdminThemeTokens(profile, resolvedMode)
+    : generateBrandColorTokens(brandTheme, resolvedMode).tokens;
+  const brandColor = resolveToken(tokens, '--td-brand-color') || brandTheme;
   const isDark = resolvedMode === 'dark';
   return {
+    fontSize: Number.parseFloat(resolveToken(tokens, '--td-font-size-body-medium') ?? '14') || 14,
+    fontFamily: resolveToken(tokens, '--td-font-family') ?? 'sans-serif',
     primary: brandColor,
-    primaryLight: tokens['--td-brand-color-3'] ?? brandColor,
+    primaryLight: resolveToken(tokens, '--td-brand-color-3') || brandColor,
     series: categoricalColors(brandColor),
-    textPrimary: isDark ? 'rgba(255, 255, 255, 0.9)' : 'rgba(0, 0, 0, 0.9)',
-    textSecondary: isDark ? 'rgba(255, 255, 255, 0.55)' : 'rgba(0, 0, 0, 0.45)',
+    textPrimary:
+      resolveToken(tokens, '--td-text-color-primary') || (isDark ? 'rgba(255, 255, 255, 0.9)' : 'rgba(0, 0, 0, 0.9)'),
+    textSecondary:
+      resolveToken(tokens, '--td-text-color-secondary') ||
+      (isDark ? 'rgba(255, 255, 255, 0.55)' : 'rgba(0, 0, 0, 0.45)'),
     splitLine: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.08)',
-    tooltipBg: isDark ? '#242424' : '#FFFFFF',
-    tooltipBorder: isDark ? '#383838' : '#E7E7E7'
+    tooltipBg: resolveToken(tokens, '--td-bg-color-container') || (isDark ? '#242424' : '#FFFFFF'),
+    tooltipBorder: resolveToken(tokens, '--td-component-border') || (isDark ? '#383838' : '#E7E7E7')
   };
 }

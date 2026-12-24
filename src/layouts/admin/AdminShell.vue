@@ -92,13 +92,24 @@
       </t-button>
     </t-tooltip>
 
+    <t-button
+      v-if="ThemeStudio && !studioOpen"
+      class="fixed z-40 bottom-4 left-1/2 -translate-x-1/2 shadow-lg"
+      shape="round"
+      variant="outline"
+      data-testid="theme-studio-open"
+      @click="studioOpen = true"
+    >
+      主题设计
+    </t-button>
+    <component :is="ThemeStudio" v-if="ThemeStudio && studioOpen" @close="studioOpen = false" />
     <SettingDrawer />
   </div>
 </template>
 
 <script setup lang="ts">
 import { SettingIcon } from 'tdesign-icons-vue-next';
-import { computed, inject, onMounted, watch } from 'vue';
+import { computed, inject, defineAsyncComponent, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { PluginHost } from '../../plugins/host/plugin-host';
 import { useLayoutStore } from '../../stores/layout';
@@ -114,9 +125,21 @@ const router = useRouter();
 const layoutStore = useLayoutStore();
 const host = inject<PluginHost>('nds-plugin-host');
 
-onMounted(() => {
-  document.documentElement.setAttribute('data-active-shell', 'admin');
-});
+const studioOpen = ref(false);
+const ThemeStudio =
+  import.meta.env.VITE_NDS_PRODUCT_KIND === 'screen' ? null : defineAsyncComponent(() => import('./ThemeStudio.vue'));
+watch(
+  () => layoutStore.settingDrawerVisible,
+  visible => {
+    if (visible) studioOpen.value = false;
+  }
+);
+watch(
+  () => layoutStore.activeUserId,
+  () => {
+    studioOpen.value = false;
+  }
+);
 
 const navTree = computed<NavMenuItem[]>(() => {
   void host?.activeMap.size;

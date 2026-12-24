@@ -1,0 +1,20 @@
+{
+  "browser": "158.0.8127.0",
+  "result": {
+    "screen": {
+      "studioAssets": [],
+      "studioLoaded": false,
+      "finalUrl": "/screen/command",
+      "pageErrors": []
+    },
+    "admin": {
+      "studioAssets": [
+        "ThemeStudio-Ba7KIu6P.js",
+        "ThemeStudio-ChpsZ6K4.css"
+      ],
+      "studioLoaded": true,
+      "finalUrl": "/dashboard/base",
+      "pageErrors": []
+    }
+  }
+}

@@ -4,6 +4,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v3.1 | 2026-12-24 | 增加 Admin 主题工作室与大屏主题边界。 |
 | v3.0 | 2026-12-20 | 全新升级至 3.0.0：全面收敛至 TDesign + 纯 Less + 显式模块化路由 + Vite Module Federation 热插拔 + AI 原生运行时；同步 M0–M5 macOS 实测基线与 Windows 待验交接边界。 |
 
 ## 1. 项目定位与前提
@@ -24,11 +25,15 @@ pnpm install --frozen-lockfile
 pnpm dev                 # 启动开发服务 (http://127.0.0.1:9527)
 pnpm typecheck:sdk       # 校验 @nds/plugin-sdk --strict 正反例
 pnpm typecheck           # 全仓 vue-tsc 类型检查
-pnpm test:unit           # 运行单元测试 (13/13)
+pnpm test:unit           # 运行单元测试
 pnpm build               # 构建独立部署 SPA (dist/spa)
 pnpm build:plugin        # 构建远程热插拔插件包与 manifest.json (dist/plugin)
 pnpm check:governance    # 仓库目录政策、文件行数与文档链接硬门禁
 ```
+
+### 中后台主题设计
+
+底部「主题设计」支持五类参数实时预览、撤销、保存和导出 JSON / CSS；大屏不继承 Admin 自定义主题。构建时通过 VITE_NDS_PRODUCT_KIND=hybrid|admin|screen 选择产品形态（默认 hybrid）。生成新应用时使用 scaffold:app 的 --product-kind admin|screen|hybrid 参数。使用与验收见 [主题工作室说明](docs/tasks/v3-admin-theme-studio-20261224.md)。
 
 ## 3. 自动化验收与 3.0 脚手架
 

@@ -1,5 +1,7 @@
 # 项目知识
 
+- [Admin 主题工作室与大屏隔离](../tasks/v3-admin-theme-studio-20261224.md)：版本化配置、官方根 Token、主题单写入器和三产品形态。
+
 - [中后台与大屏主题体系调研](v3-theme-generator-study-20261224.md)：官方生成器的实际嵌入污染、作用域隔离试验及五类主题工作室方案。
 
 2026-12-24 · [深色侧栏与折叠入口复核](../tasks/v3-tdesign-starter-parity-20261224.md)：区分存储的 sideMode 与实际 resolvedSideMode；全局深色优先，浅色恢复原侧栏偏好。折叠入口仅留侧栏底部，验证六布局真实背景色和按钮计数。

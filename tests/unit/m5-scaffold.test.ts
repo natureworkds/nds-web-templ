@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -42,20 +42,32 @@ test('M5 Scaffold: creates 3.0 app scaffold for both root path and subpath witho
   try {
     const rootApp = await createAppScaffold({ targetDir: tmpRoot, name: 'portal-root', basePath: '/' });
     assert.equal(rootApp.basePath, '/');
+    assert.equal(rootApp.productKind, 'hybrid');
     const envRoot = await readFile(path.join(tmpRoot, '.env'), 'utf8');
     assert.match(envRoot, /VITE_BASE_URL=\/\n/);
+    assert.match(envRoot, /VITE_NDS_PRODUCT_KIND=hybrid/);
 
-    const subApp = await createAppScaffold({ targetDir: tmpSub, name: 'portal-sub', basePath: '/admin-v3' });
+    const subApp = await createAppScaffold({
+      targetDir: tmpSub,
+      name: 'portal-sub',
+      basePath: '/admin-v3',
+      productKind: 'admin'
+    });
     assert.equal(subApp.basePath, '/admin-v3/');
+    assert.equal(subApp.productKind, 'admin');
     assert.ok(subApp.copiedFiles >= 14, 'Expected full runnable app entry & plugin build scripts to be generated');
     const envSub = await readFile(path.join(tmpSub, '.env'), 'utf8');
     assert.match(envSub, /VITE_BASE_URL=\/admin-v3\/\n/);
+    assert.match(envSub, /VITE_NDS_PRODUCT_KIND=admin/);
 
     // Verify real app entry, host runtime, features, patch, workspace & plugin build scripts exist in generated app
     const pkgSub = JSON.parse(await readFile(path.join(tmpSub, 'package.json'), 'utf8'));
     assert.equal(pkgSub.packageManager, 'pnpm@10.29.2');
     assert.equal(pkgSub.dependencies['@nds/plugin-sdk'], 'workspace:*');
-    assert.equal(pkgSub.dependencies['quasar-app-extension-nds-request-api'], 'file:vendor/nds-request-api-3.0.0-rc.1.tgz');
+    assert.equal(
+      pkgSub.dependencies['quasar-app-extension-nds-request-api'],
+      'file:vendor/nds-request-api-3.0.0-rc.1.tgz'
+    );
 
     const quasarCfg = await readFile(path.join(tmpSub, 'quasar.config.ts'), 'utf8');
     const proxyCfg = await readFile(path.join(tmpSub, 'build/config/proxy.ts'), 'utf8');
@@ -80,5 +92,22 @@ test('M5 Scaffold: creates 3.0 app scaffold for both root path and subpath witho
   } finally {
     await rm(tmpRoot, { recursive: true, force: true });
     await rm(tmpSub, { recursive: true, force: true });
+  }
+});
+
+test('M5 Scaffold: explicit screen product and invalid product rejected before writes', async () => {
+  const tmp = await mkdtemp(path.join(os.tmpdir(), 'nds-m5-product-'));
+  try {
+    await assert.rejects(
+      createAppScaffold({ targetDir: tmp, name: 'screen-app', productKind: 'invalid' }),
+      /Product kind/
+    );
+    assert.deepEqual(await readdir(tmp), []);
+    const result = await createAppScaffold({ targetDir: tmp, name: 'screen-app', productKind: 'screen' });
+    assert.equal(result.productKind, 'screen');
+    assert.match(await readFile(path.join(tmp, '.env'), 'utf8'), /VITE_NDS_PRODUCT_KIND=screen/);
+    assert.ok(await readFile(path.join(tmp, 'src/theme/admin-preset-tokens.json'), 'utf8'));
+  } finally {
+    await rm(tmp, { recursive: true, force: true });
   }
 });

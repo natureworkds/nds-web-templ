@@ -5,3 +5,5 @@
 - [ADR-0001 保留迁移前类型严格度](ADR-0001-typescript-migration-baseline.md)
 - [ADR-0002 UI 契约和抽象职责](ADR-0002-ui-contract-boundary.md)
 - [ADR-0003 3.0 远程插件热插拔运行时标准与容器命名规范](ADR-0003-v3-m0-remote-plugin-runtime.md)
+
+- [ADR-0004 中后台与大屏主题域](ADR-0004-v3-admin-screen-theme-domain.md)

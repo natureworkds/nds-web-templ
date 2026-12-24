@@ -8,11 +8,7 @@
     data-testid="screen-shell"
   >
     <t-config-provider :global-config="providerConfig">
-      <div
-        class="w-full h-full relative"
-        :style="stageStyle"
-        data-testid="screen-stage"
-      >
+      <div class="w-full h-full relative" :style="stageStyle" data-testid="screen-stage">
         <slot />
       </div>
 
@@ -27,7 +23,13 @@
         <t-button size="small" theme="primary" data-testid="screen-open-ai" @click="openAiAssistant('大屏态势分析')">
           AI 指令条
         </t-button>
-        <t-button size="small" variant="text" data-testid="screen-back-admin" @click="router.push({ name: 'dashboard-base' })">
+        <t-button
+          v-if="supportsAdmin"
+          size="small"
+          variant="text"
+          data-testid="screen-back-admin"
+          @click="router.push({ name: 'dashboard-base' })"
+        >
           返回 AdminShell
         </t-button>
       </div>
@@ -42,6 +44,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { openAiAssistant } from '../../ai/entry';
+import { supportsAdmin } from '../../config/product';
 import { useLayoutStore } from '../../stores/layout';
 
 const DESIGN_WIDTH = 1920;
@@ -68,7 +71,6 @@ function updateScale() {
 let observer: ResizeObserver | null = null;
 
 onMounted(() => {
-  document.documentElement.setAttribute('data-active-shell', 'screen');
   updateScale();
   if (viewportRef.value && typeof ResizeObserver !== 'undefined') {
     observer = new ResizeObserver(updateScale);
@@ -78,9 +80,6 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   observer?.disconnect();
-  if (document.documentElement.getAttribute('data-active-shell') === 'screen') {
-    document.documentElement.setAttribute('data-active-shell', 'admin');
-  }
 });
 
 const stageStyle = computed(() => {

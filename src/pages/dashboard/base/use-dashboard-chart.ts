@@ -61,8 +61,24 @@ export function useDashboardChart(
     }
     if (disposed || !chart) return;
     // 在 setOption 前读取最新主题色板，避免异步初始化期间换肤被跳过
-    const latestPalette = getDashboardChartPalette(layoutStore.brandTheme, layoutStore.resolvedMode);
-    chart.setOption(buildOption(latestPalette), true);
+    const latestPalette = getDashboardChartPalette(
+      layoutStore.adminTheme.effective.brandInput,
+      layoutStore.resolvedMode,
+      layoutStore.adminTheme.effective
+    );
+    const option = buildOption(latestPalette);
+
+    chart.setOption(
+      {
+        ...option,
+        textStyle: {
+          ...option.textStyle,
+          fontSize: latestPalette.fontSize,
+          fontFamily: latestPalette.fontFamily
+        }
+      },
+      true
+    );
     if (dirty && !disposed) {
       dirty = false;
       void renderOrUpdate();
@@ -93,12 +109,9 @@ export function useDashboardChart(
     void renderOrUpdate();
   });
 
-  watch(
-    [() => layoutStore.brandTheme, () => layoutStore.resolvedMode, ...extraSources],
-    () => {
-      void renderOrUpdate();
-    }
-  );
+  watch([() => layoutStore.adminTheme.effective, () => layoutStore.resolvedMode, ...extraSources], () => {
+    void renderOrUpdate();
+  });
 
   onBeforeUnmount(() => {
     disposed = true;

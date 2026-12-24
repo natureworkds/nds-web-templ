@@ -29,9 +29,11 @@ async function copyTreeCounting(src, dest, skipNames = new Set(['node_modules', 
   return count;
 }
 
-export async function createAppScaffold({ targetDir, name, basePath = '/' }) {
+export async function createAppScaffold({ targetDir, name, basePath = '/', productKind = 'hybrid' }) {
   if (!targetDir || !name) throw new Error('targetDir and name are required');
   if (!/^[a-z0-9][a-z0-9-]*$/u.test(name)) throw new Error('App name must be lowercase kebab-case');
+  if (!['admin', 'screen', 'hybrid'].includes(productKind))
+    throw new Error('Product kind must be admin, screen or hybrid');
   const root = path.resolve(targetDir);
   const normalizedBase = normalizeBasePath(basePath);
   const dirs = ['public', 'config', 'patches', 'vendor'];
@@ -134,7 +136,7 @@ patchedDependencies:
   await writeFile(path.join(root, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');
   await writeFile(
     path.join(root, '.env'),
-    `VITE_BASE_URL=${normalizedBase}\nVITE_APP_TITLE=${name}\nVITE_ROUTER_HISTORY_MODE=history\n`
+    `VITE_BASE_URL=${normalizedBase}\nVITE_APP_TITLE=${name}\nVITE_ROUTER_HISTORY_MODE=history\nVITE_NDS_PRODUCT_KIND=${productKind}\n`
   );
   await writeFile(
     path.join(root, 'public/config.js'),
@@ -153,12 +155,13 @@ patchedDependencies:
 基于 \`nds-web-templ 3.0\` 生成的 TDesign + AI 原生应用工程。
 
 - 部署路径：\`${normalizedBase}\`
+- 产品形态：${productKind}（通过 VITE_NDS_PRODUCT_KIND 配置）
 - 独立应用构建：\`pnpm build\`
 - 插件导出构建：\`pnpm build:plugin\`
 `
   );
 
-  return { root, name, basePath: normalizedBase, copiedFiles };
+  return { root, name, basePath: normalizedBase, productKind, copiedFiles };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -170,7 +173,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const result = await createAppScaffold({
     targetDir: opt('--dir', ''),
     name: opt('--name', ''),
-    basePath: opt('--base-path', '/')
+    basePath: opt('--base-path', '/'),
+    productKind: opt('--product-kind', 'hybrid')
   });
   console.log('Created 3.0 app scaffold:', result);
 }

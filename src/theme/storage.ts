@@ -1,9 +1,10 @@
 import { DEFAULT_STYLE_CONFIG, HEX_COLOR_RE, type StyleConfig, type ThemeModePreference } from '../config/style';
+import { adminThemeSchema, type AdminThemeProfile } from './admin-profile';
 import { LAYOUT_REGISTRY, type AdminLayoutMode } from '../layouts/admin/layout-registry';
 
 export interface ThemeStorageAdapter {
-  load(userId?: string | null): StyleConfig;
-  save(config: StyleConfig, userId?: string | null): void;
+  load(userId?: string | null): { style: StyleConfig; adminTheme: AdminThemeProfile | null };
+  save(config: StyleConfig, userId?: string | null, adminTheme?: AdminThemeProfile | null): boolean;
   clear(userId?: string | null): void;
 }
 
@@ -64,23 +65,38 @@ export function buildThemeStorageKey(appId: string, userId?: string | null, base
 
 export function createLocalThemeStorage(appId = 'nds-web-templ', basePath = '/'): ThemeStorageAdapter {
   return {
-    load(userId?: string | null): StyleConfig {
-      if (typeof window === 'undefined') return { ...DEFAULT_STYLE_CONFIG };
+    load(userId?: string | null) {
+      const fallback = { style: { ...DEFAULT_STYLE_CONFIG }, adminTheme: null };
+      if (typeof window === 'undefined') return fallback;
       try {
         const raw = window.localStorage.getItem(buildThemeStorageKey(appId, userId, basePath));
-        if (!raw) return { ...DEFAULT_STYLE_CONFIG };
-        return sanitizeStyleConfig(JSON.parse(raw));
+        if (!raw) return fallback;
+        const parsed: unknown = JSON.parse(raw);
+        const style = sanitizeStyleConfig(parsed);
+        const result = adminThemeSchema.safeParse(
+          parsed && typeof parsed === 'object' && 'adminThemeProfile' in parsed ? parsed.adminThemeProfile : null
+        );
+        return { style, adminTheme: result.success ? { ...result.data, brandInput: style.brandTheme } : null };
       } catch {
-        return { ...DEFAULT_STYLE_CONFIG };
+        return fallback;
       }
     },
-    save(config: StyleConfig, userId?: string | null): void {
-      if (typeof window === 'undefined') return;
+    save(config: StyleConfig, userId?: string | null, adminTheme?: AdminThemeProfile | null): boolean {
+      if (typeof window === 'undefined') return false;
       try {
         const clean = sanitizeStyleConfig(config);
-        window.localStorage.setItem(buildThemeStorageKey(appId, userId, basePath), JSON.stringify(clean));
+        const profile = adminTheme ? adminThemeSchema.parse({ ...adminTheme, brandInput: clean.brandTheme }) : null;
+        // One atomic storage write: compatible flat StyleConfig plus an optional versioned profile.
+        window.localStorage.setItem(
+          buildThemeStorageKey(appId, userId, basePath),
+          JSON.stringify({
+            ...clean,
+            ...(profile ? { adminThemeProfile: profile } : {})
+          })
+        );
+        return true;
       } catch {
-        // Ignore quota or private-mode storage failures gracefully
+        return false;
       }
     },
     clear(userId?: string | null): void {

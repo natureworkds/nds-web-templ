@@ -153,7 +153,7 @@
 
       <span class="w-px h-4 bg-[var(--td-component-stroke)] mx-1" aria-hidden="true" />
 
-      <t-tooltip content="大屏壳">
+      <t-tooltip v-if="supportsScreen" content="大屏壳">
         <t-button
           variant="text"
           shape="square"
@@ -207,6 +207,7 @@ import { useRouter } from 'vue-router';
 import { openAiAssistant } from '../../ai/entry';
 import { DEFAULT_HOME_ROUTE_NAME } from '../../router/modules/base';
 import { useAuthStore } from '../../stores/auth';
+import { supportsScreen } from '../../config/product';
 import { useLayoutStore } from '../../stores/layout';
 import type { NavMenuItem } from './use-menu-slicer';
 

@@ -76,7 +76,7 @@
           />
         </div>
         <div class="flex items-center gap-2 mt-2">
-          <span class="text-xs text-[var(--td-text-color-secondary)]">推荐主题</span>
+          <span class="text-xs text-[var(--td-text-color-secondary)]">推荐主题色</span>
           <t-button
             v-for="preset in OFFICIAL_RECOMMENDED_THEMES"
             :key="preset.id"
