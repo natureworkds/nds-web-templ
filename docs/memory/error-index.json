@@ -382,6 +382,75 @@
           "evidence": "默认候选升alpha.8后真实overlay首次5/6，测试仍要求指南包含alpha.7。改为检查指南精确版本与options.aeVersion一致后6/6，归档名称/版本/入口负例保留。初始与重跑日志摘要见verification/request-api-alpha8-20261115.md.json；非SDK或生成模型错误。"
         }
       ]
+    },
+    {
+      "id": "MEM-0026",
+      "fingerprint": "theme-editor:preset-slider:controlled-custom-feedback",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-24",
+          "evidence": "字号阶梯14→15时TDesign Slider受控值切换为custom显示末档，change回调反向写入第5档，实际17px。独立最小复现确认fill阶段覆盖其他字号；对custom/重复受控值阻断，按实际字号组/单Token复验。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0027",
+      "fingerprint": "theme-editor:recommend-popup:intercept-navigation",
+      "causeStatus": "confirmed",
+      "occurrences": 2,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-24",
+          "evidence": "15个官方颜色实际点击全部通过后，推荐弹层继续悬浮遮挡色彩标签；显式在选色时关闭受控弹层。保留首次超时和重试，非业务页面故障。"
+        },
+        {
+          "date": "2026-12-24",
+          "evidence": "独立阴影层RGBA编辑时，原生调色板跨到左侧导航拦截点击。为颜色/尺寸编辑弹层补显式完成与Esc关闭；所有动作回归使用真实关闭控件，不强制点击被遮挡元素。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0028",
+      "fingerprint": "verification:concurrent-build:generated-components-types",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-24",
+          "evidence": "同时执行quasar build与vue-tsc时组件自动声明正在生成，4个原组件事件参数出现隐式any。串行构建再typecheck，额外发现新增PresetSelector label类型不匹配并按公开API修正。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0029",
+      "fingerprint": "verification:tsx:sandbox-ipc-pipe",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-24",
+          "evidence": "云端tsx CLI创建/tmp/tsx-1000管道被EPERM拒绝；使用node --import tsx --test执行同一测试集合，保留原入口与失败，不修改工程CI脚本。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0030",
+      "fingerprint": "verification:browser-fixture:tvision-color-esm-extensionless",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-24",
+          "evidence": "普通node浏览器测试直接import tvision-color触发其material-color-utilities无扩展名ESM模块无法解析；由项目tsx loader生成固定纯色板oracle JSON，浏览器测试只读JSON而非改依赖/放宽断言。"
+        }
+      ]
     }
   ]
 }

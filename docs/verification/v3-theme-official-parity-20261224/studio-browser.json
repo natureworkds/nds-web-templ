@@ -1,0 +1,187 @@
+{
+  "browser": "158.0.8127.0",
+  "snapshots": {
+    "adminBaseline": {
+      "card": {
+        "background": "rgb(0, 82, 217)",
+        "radius": "6px"
+      },
+      "values": {
+        "brand-color": "#0052d9",
+        "bg-color-page": "#eee",
+        "success-color": "#2ba471",
+        "warning-color": "#e37318",
+        "error-color": "#d54941",
+        "gray-color-1": "#f3f3f3",
+        "font-family": "pingfang sc, microsoft yahei, arial regular",
+        "font-size-body-medium": "14px",
+        "radius-medium": "6px",
+        "shadow-1": "0 1px 10px rgba(0, 0, 0, .05), 0 4px 5px rgba(0, 0, 0, .08), 0 2px 4px -1px rgba(0, 0, 0, .12)",
+        "comp-size-m": "32px",
+        "size-10": "32px",
+        "text-color-primary": "rgba(0, 0, 0, .9)"
+      },
+      "rootMode": "light",
+      "styles": 1,
+      "externalStyles": 0
+    },
+    "screenBaseline": {
+      "card": null,
+      "values": {
+        "brand-color": "#38bdf8",
+        "bg-color-page": "#060d1f",
+        "success-color": "#059465",
+        "warning-color": "#cf6e2d",
+        "error-color": "#c64751",
+        "gray-color-1": "#f3f3f3",
+        "font-family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", Arial, sans-serif",
+        "font-size-body-medium": "14px",
+        "radius-medium": "6px",
+        "shadow-1": "0 4px 6px #0000000f, 0 1px 10px #00000014, 0 2px 4px #0000001f",
+        "comp-size-m": "32px",
+        "size-10": "32px",
+        "text-color-primary": "#f1f5f9"
+      },
+      "rootMode": "dark",
+      "styles": 1,
+      "externalStyles": 0
+    },
+    "preset": {
+      "card": {
+        "background": "rgb(0, 110, 255)",
+        "radius": "0px"
+      },
+      "values": {
+        "brand-color": "#006eff",
+        "bg-color-page": "#ebeef2",
+        "success-color": "#0abf5b",
+        "warning-color": "#ff7200",
+        "error-color": "#e54545",
+        "gray-color-1": "#f3f4f7",
+        "font-family": "PingFang SC, Microsoft YaHei, Arial Regular",
+        "font-size-body-medium": "12px",
+        "radius-medium": "0px",
+        "shadow-1": "0 1px 10px rgba(0, 0, 0, .05), 0 4px 5px rgba(0, 0, 0, .08), 0 2px 4px -1px rgba(0, 0, 0, .12)",
+        "comp-size-m": "30px",
+        "size-10": "30px",
+        "text-color-primary": "rgba(0, 0, 0, .9)"
+      },
+      "rootMode": "light",
+      "styles": 1,
+      "externalStyles": 0
+    },
+    "draft": {
+      "card": {
+        "background": "rgb(15, 149, 251)",
+        "radius": "12px"
+      },
+      "values": {
+        "brand-color": "#0f95fb",
+        "bg-color-page": "#ebeef2",
+        "success-color": "#008a28",
+        "warning-color": "#ff7200",
+        "error-color": "#e54545",
+        "gray-color-1": "#f2f3f4",
+        "font-family": "\"SFMono-Regular\", Consolas, monospace",
+        "font-size-body-medium": "14px",
+        "radius-medium": "12px",
+        "shadow-1": "0 5px 20px rgba(0, 0, 0, 0.08), 0 5px 8px rgba(0, 0, 0, 0.12), 0 5px 10px -1px rgba(0, 0, 0, 0.18)",
+        "comp-size-m": "36px",
+        "size-10": "36px",
+        "text-color-primary": "rgba(0, 0, 0, .9)"
+      },
+      "rootMode": "light",
+      "styles": 1,
+      "externalStyles": 0
+    },
+    "dark": {
+      "card": {
+        "background": "rgb(15, 149, 251)",
+        "radius": "12px"
+      },
+      "values": {
+        "brand-color": "#0f95fb",
+        "bg-color-page": "#15181b",
+        "success-color": "#40a449",
+        "warning-color": "#d9ae36",
+        "error-color": "#c65c5d",
+        "gray-color-1": "#f2f3f4",
+        "font-family": "\"SFMono-Regular\", Consolas, monospace",
+        "font-size-body-medium": "14px",
+        "radius-medium": "12px",
+        "shadow-1": "0 5px 20px rgba(0, 0, 0, 0.08), 0 5px 8px rgba(0, 0, 0, 0.12), 0 5px 10px -1px rgba(0, 0, 0, 0.18)",
+        "comp-size-m": "36px",
+        "size-10": "36px",
+        "text-color-primary": "rgba(255, 255, 255, .9)"
+      },
+      "rootMode": "dark",
+      "styles": 1,
+      "externalStyles": 0
+    },
+    "screenAfter": {
+      "card": null,
+      "values": {
+        "brand-color": "#38bdf8",
+        "bg-color-page": "#060d1f",
+        "success-color": "#059465",
+        "warning-color": "#cf6e2d",
+        "error-color": "#c64751",
+        "gray-color-1": "#f3f3f3",
+        "font-family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", Arial, sans-serif",
+        "font-size-body-medium": "14px",
+        "radius-medium": "6px",
+        "shadow-1": "0 4px 6px #0000000f, 0 1px 10px #00000014, 0 2px 4px #0000001f",
+        "comp-size-m": "32px",
+        "size-10": "32px",
+        "text-color-primary": "#f1f5f9"
+      },
+      "rootMode": "dark",
+      "styles": 1,
+      "externalStyles": 0
+    }
+  },
+  "parity": [
+    {
+      "preset": "tdesign-default",
+      "mode": "light",
+      "count": 243,
+      "diff": []
+    },
+    {
+      "preset": "tdesign-default",
+      "mode": "dark",
+      "count": 243,
+      "diff": []
+    },
+    {
+      "preset": "tencent-cloud",
+      "mode": "light",
+      "count": 237,
+      "diff": []
+    },
+    {
+      "preset": "tencent-cloud",
+      "mode": "dark",
+      "count": 241,
+      "diff": []
+    }
+  ],
+  "actionChecks": [
+    "neutral 14 grades, 12 aliases, edit/recover/link/unlink",
+    "15 presets, recommendation and retain strategy, single brand grade and recover",
+    "success/error/warning: all 10 grades, 6 semantic rows and base editor",
+    "font grouped/token edits, plus/multiplier line height, seven text colors and alpha",
+    "shadow layers add, edit axis, remove",
+    "16 size grades, 39 semantics, cross-group shared alias",
+    "dock reset confirmation: cancel preserves draft, confirm restores preset"
+  ],
+  "extraRuleProof": {
+    "officialRules": 226,
+    "officialKeyframes": 3,
+    "scopedRules": 214
+  },
+  "dockDrag": true,
+  "screenTokens": 243,
+  "rounds": 20,
+  "pageErrors": []
+}

@@ -9,7 +9,9 @@ test('Admin profile: strict versioned JSON rejects arbitrary CSS, wrong version 
   const profile = defaultAdminTheme('#E34D59');
   assert.deepEqual(parseAdminThemeJson(JSON.stringify(profile)), profile);
   for (const bad of [
-    { ...profile, schemaVersion: 2 },
+    { ...profile, schemaVersion: 3 },
+    { ...profile, overrides: { '--td-gray-color-1': 'red; } body { display:none' } },
+    { ...profile, overrides: { '--unknown': '12px' } },
     { ...profile, brandInput: 'red; } body { display:none' },
     { ...profile, density: 1000 },
     { ...profile, fontFamily: 'url(https://example.com)' },
@@ -18,7 +20,7 @@ test('Admin profile: strict versioned JSON rejects arbitrary CSS, wrong version 
     { ...profile, extraCss: '.screen { color:red }' }
   ])
     assert.throws(() => parseAdminThemeJson(JSON.stringify(bad)));
-  assert.throws(() => parseAdminThemeJson(' '.repeat(8193)));
+  assert.throws(() => parseAdminThemeJson(' '.repeat(65537)));
 });
 
 test('Admin compiler: official presets and two mode values; custom categories and charts share tokens', () => {
@@ -61,9 +63,10 @@ test('Admin compiler: official presets and two mode values; custom categories an
     '#d74753'
   );
   const css = exportAdminThemeCss(custom);
-  assert.equal((css.match(/data-active-shell='admin'/g) ?? []).length, 2);
+  assert.equal((css.match(/:root\[data-active-shell='admin'\]\[theme-mode='/g) ?? []).length, 2);
   assert.ok(css.includes("theme-mode='light'") && css.includes("theme-mode='dark'"));
-  assert.doesNotMatch(css, /@import|url\(|!important|\.t-/i);
+  assert.doesNotMatch(css, /@import|url\(/i);
+  assert.ok(css.includes("[data-active-shell='admin'] .t-button"));
   assert.equal(resolveToken({ '--td-x': 'var(--td-y)', '--td-y': 'var(--td-x)' }, '--td-x'), undefined);
 });
 

@@ -218,6 +218,7 @@ export const useLayoutStore = defineStore('nds-layout', () => {
     isHeaderFixed.value = merged.isHeaderFixed;
     isUseTabsRouter.value = merged.isUseTabsRouter;
     showHeader.value = merged.showHeader;
+    if (options?.persist !== false && partial.brandTheme !== undefined) adminTheme.updateSavedBrand(merged.brandTheme);
     brandTheme.value = merged.brandTheme;
 
     syncAutoMediaListener();

@@ -1,11 +1,12 @@
 import { z } from 'zod';
+import { adminOverridesSchema } from './admin-overrides';
 
 const hex = z
   .string()
   .regex(/^#[0-9a-fA-F]{6}$/)
   .transform(v => v.toUpperCase());
 const optionalHex = hex.nullable();
-export const adminThemeSchema = z
+const legacyAdminThemeSchema = z
   .object({
     schemaVersion: z.literal(1),
     presetId: z.enum(['tdesign-default', 'tencent-cloud']),
@@ -23,11 +24,42 @@ export const adminThemeSchema = z
   })
   .strict();
 
-export type AdminThemeProfile = z.infer<typeof adminThemeSchema>;
+const v2Schema = legacyAdminThemeSchema
+  .extend({
+    schemaVersion: z.literal(2),
+    neutralBase: optionalHex,
+    brandRegenerated: z.boolean(),
+    overrides: adminOverridesSchema,
+    lineHeight: z
+      .object({ type: z.enum(['plus', 'time']), value: z.number().min(1).max(99) })
+      .strict()
+      .refine(v => (v.type === 'plus' ? Number.isInteger(v.value) : v.value <= 5 && Number.isInteger(v.value * 2)))
+      .nullable()
+  })
+  .strict();
+
+export const adminThemeSchema = z.union([
+  v2Schema,
+  legacyAdminThemeSchema.transform(old => ({
+    ...old,
+    schemaVersion: 2 as const,
+    neutralBase: null,
+    brandRegenerated: false,
+    overrides: {},
+    lineHeight: null
+  }))
+]);
+
+export type AdminThemeProfile = z.output<typeof adminThemeSchema>;
+export const ADMIN_THEME_JSON_LIMIT = 64 * 1024;
 
 export function defaultAdminTheme(brandInput = '#0052D9'): AdminThemeProfile {
   return adminThemeSchema.parse({
-    schemaVersion: 1,
+    schemaVersion: 2,
+    neutralBase: null,
+    brandRegenerated: false,
+    overrides: {},
+    lineHeight: null,
     presetId: 'tdesign-default',
     brandInput,
     brandStrategy: 'recommended',
@@ -48,6 +80,6 @@ export function presetAdminTheme(presetId: AdminThemeProfile['presetId']): Admin
 }
 
 export function parseAdminThemeJson(text: string): AdminThemeProfile {
-  if (text.length > 8192) throw new Error('主题配置文件超过 8 KiB');
+  if (text.length > ADMIN_THEME_JSON_LIMIT) throw new Error('主题配置文件超过 64 KiB');
   return adminThemeSchema.parse(JSON.parse(text));
 }

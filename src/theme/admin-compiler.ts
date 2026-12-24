@@ -1,7 +1,14 @@
 import type { ResolvedThemeMode } from '../config/style';
 import { adminThemeSchema, type AdminThemeProfile } from './admin-profile';
 import presetTokens from './admin-preset-tokens.json';
-import { generateBrandColorTokens } from './palette';
+import {
+  brandAliases,
+  generateBrandPalette,
+  generateFunctionalPalette,
+  generateNeutralPalette
+} from './official/palette';
+import { FONT_SIZE_TOKEN_LIST } from './official/font-map';
+import { extraRules, officialCss } from './admin-css';
 
 export type TokenMap = Record<string, string>;
 const SANS =
@@ -25,11 +32,10 @@ export function resolveToken(tokens: TokenMap, key: string): string | undefined 
   return undefined;
 }
 
-function functionalPalette(tokens: TokenMap, name: string, hex: string, mode: ResolvedThemeMode) {
-  const palette = generateBrandColorTokens(hex, mode, true).tokens;
-  for (const [key, value] of Object.entries(palette)) {
-    tokens[key.replace('--td-brand-color', `--td-${name}-color`)] = value;
-  }
+function setPalette(tokens: TokenMap, name: string, values: string[]) {
+  values.forEach((color, index) => {
+    tokens[`--td-${name}-color-${index + 1}`] = color;
+  });
 }
 
 function adjustPx(tokens: TokenMap, base: TokenMap, prefix: string, change: (value: number) => number) {
@@ -44,36 +50,30 @@ function adjustPx(tokens: TokenMap, base: TokenMap, prefix: string, change: (val
 export function compileAdminTokens(raw: AdminThemeProfile, mode: ResolvedThemeMode): TokenMap {
   const profile = adminThemeSchema.parse(raw);
   const base: TokenMap = presetTokens[profile.presetId][mode];
-  const tokens: TokenMap = profile.presetId === 'tencent-cloud' ? { ...base } : {};
-  // Default NDS/Starter brand semantics are preserved, while the exact Tencent preset
-  // uses the official semantic aliases until the user chooses a custom brand/strategy.
-  if (
-    !(
-      profile.presetId === 'tencent-cloud' &&
-      profile.brandInput === '#006EFF' &&
-      profile.brandStrategy === 'recommended'
-    )
-  ) {
-    Object.assign(
-      tokens,
-      generateBrandColorTokens(profile.brandInput, mode, profile.brandStrategy === 'retain-input').tokens
-    );
-    tokens['--td-text-color-brand'] = 'var(--td-brand-color)';
-    tokens['--td-text-color-link'] = 'var(--td-brand-color)';
+  const tokens: TokenMap = { ...base };
+  const presetBrand = profile.presetId === 'tencent-cloud' ? '#006EFF' : '#0052D9';
+  if (profile.brandRegenerated || profile.brandInput !== presetBrand) {
+    const palette = generateBrandPalette(profile.brandInput, profile.brandStrategy === 'retain-input');
+    setPalette(tokens, 'brand', mode === 'light' ? palette.lightPalette : palette.darkPalette);
+    Object.assign(tokens, brandAliases(mode === 'light' ? palette.lightBrandIdx : palette.darkBrandIdx));
   }
   for (const name of ['success', 'warning', 'error'] as const) {
-    if (profile[name]) functionalPalette(tokens, name, profile[name], mode);
-  }
-  if (profile.neutralLinked) {
-    const rgb = [1, 3, 5].map(i => parseInt(profile.brandInput.slice(i, i + 2), 16));
-    for (let i = 1; i <= 14; i++) {
-      const original = resolveToken(base, `--td-gray-color-${i}`);
-      if (!original || !/^#[0-9a-f]{6}$/i.test(original)) continue;
-      const values = [1, 3, 5].map((pos, n) =>
-        Math.round(parseInt(original.slice(pos, pos + 2), 16) * 0.94 + rgb[n]! * 0.06)
-      );
-      tokens[`--td-gray-color-${i}`] = '#' + values.map(n => n.toString(16).padStart(2, '0')).join('');
+    if (profile[name]) {
+      const palette = generateFunctionalPalette(profile[name]);
+      setPalette(tokens, name, mode === 'light' ? palette.lightPalette : palette.darkPalette);
     }
+  }
+  if (profile.neutralLinked || profile.neutralBase) {
+    const brand = generateBrandPalette(profile.brandInput, profile.brandStrategy === 'retain-input');
+    const linkedBase =
+      profile.brandRegenerated || profile.brandInput !== presetBrand
+        ? brand.lightPalette[brand.lightBrandIdx - 1]!
+        : presetBrand;
+    setPalette(
+      tokens,
+      'gray',
+      generateNeutralPalette(profile.neutralLinked ? linkedBase : profile.neutralBase!, profile.neutralLinked)
+    );
   }
   if (profile.fontFamily !== 'preset') {
     tokens['--td-font-family'] = FONTS[profile.fontFamily];
@@ -107,12 +107,30 @@ export function compileAdminTokens(raw: AdminThemeProfile, mode: ResolvedThemeMo
   if (profile.density !== 100) {
     adjustPx(tokens, base, '--td-size-', n => (n * profile.density) / 100);
   }
+  Object.assign(tokens, profile.overrides);
+  if (
+    profile.presetId === 'tencent-cloud' &&
+    (profile.lineHeight || Object.keys(profile.overrides).some(key => key.startsWith('--td-font-size-')))
+  ) {
+    // The upstream Tencent preset points medium body shorthand at the small token.
+    tokens['--td-font-body-medium'] =
+      '400 var(--td-font-size-body-medium) / var(--td-line-height-body-medium) var(--td-font-family)';
+  }
+  if (profile.lineHeight) {
+    for (const { label } of FONT_SIZE_TOKEN_LIST) {
+      const size = parseFloat(tokens[label] ?? '');
+      if (Number.isFinite(size)) {
+        const { type, value } = profile.lineHeight;
+        tokens[label.replace('font-size', 'line-height')] = `${type === 'plus' ? size + value : size * value}px`;
+      }
+    }
+  }
   return tokens;
 }
 
 /** Resolve the preset baseline plus overrides, for non-CSS consumers (e.g. charts). */
 export function resolveAdminThemeTokens(profile: AdminThemeProfile, mode: ResolvedThemeMode): TokenMap {
-  return { ...presetTokens[profile.presetId][mode], ...compileAdminTokens(profile, mode) };
+  return compileAdminTokens(profile, mode);
 }
 
 export function exportAdminThemeCss(profile: AdminThemeProfile): string {
@@ -120,10 +138,17 @@ export function exportAdminThemeCss(profile: AdminThemeProfile): string {
     (['light', 'dark'] as const)
       .map(mode => {
         const tokens = compileAdminTokens(profile, mode);
+        if (profile.presetId === 'tencent-cloud') tokens['--ripple-color'] = 'var(--td-gray-color-12)';
         return `:root[data-active-shell='admin'][theme-mode='${mode}'] {\n${Object.entries(tokens)
           .map(([key, value]) => `  ${key}: ${value};`)
           .join('\n')}\n}`;
       })
-      .join('\n\n') + '\n'
+      .join('\n\n') +
+    '\n' +
+    extraRules(profile, true)
   );
+}
+
+export function exportOfficialThemeCss(profile: AdminThemeProfile) {
+  return officialCss(profile, compileAdminTokens(profile, 'light'), compileAdminTokens(profile, 'dark'));
 }

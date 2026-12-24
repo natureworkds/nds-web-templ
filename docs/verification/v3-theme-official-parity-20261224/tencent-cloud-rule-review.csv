@@ -1,0 +1,242 @@
+﻿rule_id,original_selector,selector_branches,disposition,NDS_scope,reason
+1,.t-button .t-icon,1,component,admin root + editor exclusion,TDesign component selector
+2,.t-button .t-loading,1,component,admin root + editor exclusion,TDesign component selector
+3,.t-button .t-icon+.t-button__text:not(:empty),1,component,admin root + editor exclusion,TDesign component selector
+4,.t-button .t-loading+.t-button__text:not(:empty),1,component,admin root + editor exclusion,TDesign component selector
+5,.t-button .t-button__suffix:not(:empty),1,component,admin root + editor exclusion,TDesign component selector
+6,".t-button--variant-dashed .t-icon,
+.t-button--variant-dashed .t-loading",2,component,admin root + editor exclusion,TDesign component selector
+7,".t-button--variant-outline .t-icon,
+.t-button--variant-outline .t-loading",2,component,admin root + editor exclusion,TDesign component selector
+8,".t-button--variant-base .t-icon,
+.t-button--variant-base .t-loading",2,component,admin root + editor exclusion,TDesign component selector
+9,.t-button--shape-circle .t-icon,1,component,admin root + editor exclusion,TDesign component selector
+10,.t-button--shape-circle .t-loading,1,component,admin root + editor exclusion,TDesign component selector
+11,.t-link .t-link__prefix-icon,1,component,admin root + editor exclusion,TDesign component selector
+12,.t-link .t-link__suffix-icon,1,component,admin root + editor exclusion,TDesign component selector
+13,.t-link.t-size-l .t-link__prefix-icon,1,component,admin root + editor exclusion,TDesign component selector
+14,.t-link.t-size-l .t-link__suffix-icon,1,component,admin root + editor exclusion,TDesign component selector
+15,".t-popup[data-popper-placement^=""top""] .t-popup__arrow",1,component,admin root + editor exclusion,TDesign component selector
+16,.t-tooltip .t-popup__arrow,1,component,admin root + editor exclusion,TDesign component selector
+17,".t-popup[data-popper-placement^=""top""].t-tooltip .t-popup__arrow",1,component,admin root + editor exclusion,TDesign component selector
+18,".t-popup[data-popper-placement^=""left""].t-tooltip .t-popup__arrow",1,component,admin root + editor exclusion,TDesign component selector
+19,".t-popup[data-popper-placement^=""right""].t-tooltip .t-popup__arrow",1,component,admin root + editor exclusion,TDesign component selector
+20,.t-dropdown__menu,1,component,admin root + editor exclusion,TDesign component selector
+21,.t-dropdown__menu .t-divider,1,component,admin root + editor exclusion,TDesign component selector
+22,.t-dropdown__submenu ul,1,component,admin root + editor exclusion,TDesign component selector
+23,.t-dropdown__item,1,component,admin root + editor exclusion,TDesign component selector
+24,.t-dropdown__item--theme-default.t-dropdown__item--active,1,component,admin root + editor exclusion,TDesign component selector
+25,.t-dropdown__item--theme-default.t-dropdown__item--suffix:hover,1,component,admin root + editor exclusion,TDesign component selector
+26,.t-tabs__header .t-icon,1,component,admin root + editor exclusion,TDesign component selector
+27,.t-tabs__btn.t-size-m,1,component,admin root + editor exclusion,TDesign component selector
+28,.t-tabs__btn.t-size-l,1,component,admin root + editor exclusion,TDesign component selector
+29,.t-tabs__scroll-btn.t-size-m,1,component,admin root + editor exclusion,TDesign component selector
+30,.t-tabs__scroll-btn.t-size-l,1,component,admin root + editor exclusion,TDesign component selector
+31,.t-tabs__nav-item,1,component,admin root + editor exclusion,TDesign component selector
+32,.t-tabs__nav-item-wrapper,1,component,admin root + editor exclusion,TDesign component selector
+33,.t-tabs__nav-item.t-size-m,1,component,admin root + editor exclusion,TDesign component selector
+34,.t-tabs__nav-item.t-size-l,1,component,admin root + editor exclusion,TDesign component selector
+35,.t-tabs__nav--card.t-tabs__nav-item,1,component,admin root + editor exclusion,TDesign component selector
+36,.t-tabs__nav--card.t-tabs__nav-item.t-size-l,1,component,admin root + editor exclusion,TDesign component selector
+37,.t-layout__header,1,component,admin root + editor exclusion,TDesign component selector
+38,.t-head-menu,1,component,admin root + editor exclusion,TDesign component selector
+39,.t-head-menu .t-tabs,1,component,admin root + editor exclusion,TDesign component selector
+40,.t-head-menu .t-tabs .t-tabs__nav-item,1,component,admin root + editor exclusion,TDesign component selector
+41,.t-head-menu__inner,1,component,admin root + editor exclusion,TDesign component selector
+42,.t-head-menu__inner li+li,1,component,admin root + editor exclusion,TDesign component selector
+43,.t-head-menu .t-menu__logo:not(:empty),1,component,admin root + editor exclusion,TDesign component selector
+44,.t-head-menu .t-menu__operations:not(:empty),1,component,admin root + editor exclusion,TDesign component selector
+45,.t-head-menu .t-menu__operations-icon,1,component,admin root + editor exclusion,TDesign component selector
+46,.t-head-menu .t-menu__item,1,component,admin root + editor exclusion,TDesign component selector
+47,.t-head-menu .t-menu__popup,1,component,admin root + editor exclusion,TDesign component selector
+48,.t-head-menu .t-menu__popup .t-menu__item.t-is-active,1,component,admin root + editor exclusion,TDesign component selector
+49,.t-head-menu .t-menu__popup .t-menu__item.t-is-active .t-icon,1,component,admin root + editor exclusion,TDesign component selector
+50,.t-head-menu .t-menu__popup li+li,1,component,admin root + editor exclusion,TDesign component selector
+51,.t-default-menu,1,component,admin root + editor exclusion,TDesign component selector
+52,.t-default-menu.t-is-collapsed,1,component,admin root + editor exclusion,TDesign component selector
+53,.t-default-menu.t-is-collapsed .t-menu__item.t-is-active.t-is-opened,1,component,admin root + editor exclusion,TDesign component selector
+54,.t-default-menu.t-is-collapsed .t-menu__item.t-is-active.t-is-opened .t-icon,1,component,admin root + editor exclusion,TDesign component selector
+55,.t-default-menu__inner .t-menu__logo:not(:empty),1,component,admin root + editor exclusion,TDesign component selector
+56,.t-default-menu__inner .t-menu,1,component,admin root + editor exclusion,TDesign component selector
+57,.t-default-menu .t-menu__operations:not(:empty),1,component,admin root + editor exclusion,TDesign component selector
+58,.t-default-menu .t-submenu,1,component,admin root + editor exclusion,TDesign component selector
+59,.t-default-menu .t-submenu.t-is-opened,1,component,admin root + editor exclusion,TDesign component selector
+60,.t-default-menu .t-menu__operations:not(:empty),1,component,admin root + editor exclusion,TDesign component selector
+61,.t-default-menu .t-menu__sub.t-is-opened,1,component,admin root + editor exclusion,TDesign component selector
+62,.t-default-menu .t-menu__item,1,component,admin root + editor exclusion,TDesign component selector
+63,.t-default-menu .t-menu__item .t-icon,1,component,admin root + editor exclusion,TDesign component selector
+64,.t-default-menu .t-menu__item.t-is-active:not(.t-is-opened),1,component,admin root + editor exclusion,TDesign component selector
+65,.t-default-menu .t-menu__item.t-is-active:not(.t-is-opened) .t-icon,1,component,admin root + editor exclusion,TDesign component selector
+66,.t-default-menu.t-menu--dark .t-menu__logo:not(:empty),1,component,admin root + editor exclusion,TDesign component selector
+67,.t-default-menu.t-menu--dark .t-menu__operations:not(:empty),1,component,admin root + editor exclusion,TDesign component selector
+68,".t-default-menu.t-menu--dark .t-menu__item:hover:not(.t-is-active, .t-is-disabled)",1,component,admin root + editor exclusion,TDesign component selector
+69,.t-default-menu.t-menu--dark .t-submenu.t-is-opened,1,component,admin root + editor exclusion,TDesign component selector
+70,.t-default-menu.t-menu--dark.t-is-collapsed .t-menu-group__title::after,1,component,admin root + editor exclusion,TDesign component selector
+71,.t-menu,1,component,admin root + editor exclusion,TDesign component selector
+72,.t-menu__item.t-is-active,1,component,admin root + editor exclusion,TDesign component selector
+73,.t-menu__item.t-is-opened,1,component,admin root + editor exclusion,TDesign component selector
+74,.t-menu--dark.t-head-menu .t-menu__popup,1,component,admin root + editor exclusion,TDesign component selector
+75,.t-menu--dark .t-menu__item,1,component,admin root + editor exclusion,TDesign component selector
+76,.t-menu--dark .t-menu__item.t-is-active,1,component,admin root + editor exclusion,TDesign component selector
+77,".t-menu--dark .t-menu__item:hover:not(.t-is-active, .t-is-opened, .t-is-disabled)",1,component,admin root + editor exclusion,TDesign component selector
+78,.t-menu--dark .t-menu__popup .t-menu__item:hover:not(.t-is-active),1,component,admin root + editor exclusion,TDesign component selector
+79,.t-menu__popup-wrapper,1,component,admin root + editor exclusion,TDesign component selector
+80,.t-menu__popup.t-is-horizontal li+li,1,component,admin root + editor exclusion,TDesign component selector
+81,.t-menu__popup.t-is-opened,1,component,admin root + editor exclusion,TDesign component selector
+82,.t-menu__popup .t-menu__item,1,component,admin root + editor exclusion,TDesign component selector
+83,.t-menu__operations-icon:hover,1,component,admin root + editor exclusion,TDesign component selector
+84,".t-menu__popup .t-menu__item,
+.t-menu__popup .t-submenu",2,component,admin root + editor exclusion,TDesign component selector
+85,.t-input.t-size-l,1,component,admin root + editor exclusion,TDesign component selector
+86,.t-input.t-size-s,1,component,admin root + editor exclusion,TDesign component selector
+87,".t-input .t-input__prefix>.t-icon,
+.t-input .t-input__suffix>.t-icon",2,component,admin root + editor exclusion,TDesign component selector
+88,.t-input-number:not(.t-input-number--column)>.t-input-number__decrease+.t-input__wrap,1,component,admin root + editor exclusion,TDesign component selector
+89,.t-input-number:not(.t-input-number--column)>.t-input-number__decrease+.t-input__wrap :hover,1,component,admin root + editor exclusion,TDesign component selector
+90,.t-input-number:not(.t-input-number--column)>.t-input-number__decrease+.t-input__wrap .t-is-focused,1,component,admin root + editor exclusion,TDesign component selector
+91,.t-input-number:not(.t-input-number--column)>.t-input-number__decrease+.t-input__wrap .t-is-error,1,component,admin root + editor exclusion,TDesign component selector
+92,.t-input-number:not(.t-input-number--column)>.t-input-number__decrease+.t-input__wrap .t-is-warning,1,component,admin root + editor exclusion,TDesign component selector
+93,.t-input-number:not(.t-input-number--column)>.t-input-number__decrease+.t-input__wrap .t-is-success,1,component,admin root + editor exclusion,TDesign component selector
+94,.t-input-number.t-input-number--auto-width:not(.t-input-number--column) .t-input-number__increase,1,component,admin root + editor exclusion,TDesign component selector
+95,".t-input-number .t-input-number__decrease .t-icon,
+.t-input-number .t-input-number__increase .t-icon",2,component,admin root + editor exclusion,TDesign component selector
+96,.t-input-number--row .t-input__wrap,1,component,admin root + editor exclusion,TDesign component selector
+97,.t-tag,1,component,admin root + editor exclusion,TDesign component selector
+98,.t-tag-input .t-input,1,component,admin root + editor exclusion,TDesign component selector
+99,.t-tag .t-icon,1,component,admin root + editor exclusion,TDesign component selector
+100,"ul.t-select-option-group__header,
+.t-select-option-group__header",2,component,admin root + editor exclusion,TDesign component selector
+101,.t-select-option-group__header.t-size-l,1,component,admin root + editor exclusion,TDesign component selector
+102,.t-select-option-group__header.t-size-s,1,component,admin root + editor exclusion,TDesign component selector
+103,.t-select-option,1,component,admin root + editor exclusion,TDesign component selector
+104,.t-select-option.t-size-l,1,component,admin root + editor exclusion,TDesign component selector
+105,.t-select-option.t-size-s,1,component,admin root + editor exclusion,TDesign component selector
+106,.t-select-option.t-is-selected,1,component,admin root + editor exclusion,TDesign component selector
+107,.t-select-option.t-is-selected .t-checkbox__label,1,component,admin root + editor exclusion,TDesign component selector
+108,.t-select-option.t-is-selected:hover,1,component,admin root + editor exclusion,TDesign component selector
+109,.t-select-option+.t-select-option,1,component,admin root + editor exclusion,TDesign component selector
+110,.t-pagination__pager li:not(:last-child),1,component,admin root + editor exclusion,TDesign component selector
+111,.t-pagination__number,1,component,admin root + editor exclusion,TDesign component selector
+112,.t-pagination__number:hover,1,component,admin root + editor exclusion,TDesign component selector
+113,.t-pagination__number.t-is-current,1,component,admin root + editor exclusion,TDesign component selector
+114,.t-pagination__number--more,1,component,admin root + editor exclusion,TDesign component selector
+115,.t-pagination__jump,1,component,admin root + editor exclusion,TDesign component selector
+116,.t-pagination .t-input-adornment__append,1,component,admin root + editor exclusion,TDesign component selector
+117,.t-pagination .t-input-number .t-input,1,component,admin root + editor exclusion,TDesign component selector
+118,.t-pagination.t-size-s .t-pagination__jump,1,component,admin root + editor exclusion,TDesign component selector
+119,.t-pagination.t-size-s .t-input-adornment__append,1,component,admin root + editor exclusion,TDesign component selector
+120,.t-pagination.t-size-s .t-input-number .t-input,1,component,admin root + editor exclusion,TDesign component selector
+121,.default-step-icon,1,example-only,official export only,Starter example selectors absent from NDS src (rg audit)
+122,.t-steps .t-steps-item--finish .t-steps-item__icon .t-icon,1,component,admin root + editor exclusion,TDesign component selector
+123,.t-steps .t-steps-item--finish .t-steps-item__icon--number,1,component,admin root + editor exclusion,TDesign component selector
+124,.t-steps .t-steps-item__icon,1,component,admin root + editor exclusion,TDesign component selector
+125,.t-steps .t-steps-item__icon--number,1,component,admin root + editor exclusion,TDesign component selector
+126,.t-steps .t-steps-item__icon--finish,1,component,admin root + editor exclusion,TDesign component selector
+127,.t-steps .t-steps-item__icon--error,1,component,admin root + editor exclusion,TDesign component selector
+128,.t-steps .t-steps-item__icon>.t-icon,1,component,admin root + editor exclusion,TDesign component selector
+129,.t-steps--horizontal.t-steps--default-anchor .t-steps-item__icon>.t-icon,1,component,admin root + editor exclusion,TDesign component selector
+130,.t-cascader__panel--empty,1,component,admin root + editor exclusion,TDesign component selector
+131,.t-cascader__item,1,component,admin root + editor exclusion,TDesign component selector
+132,.t-cascader__item.t-size-l,1,component,admin root + editor exclusion,TDesign component selector
+133,.t-cascader__item-icon.t-loading,1,component,admin root + editor exclusion,TDesign component selector
+134,.t-cascader__item.t-is-expanded,1,component,admin root + editor exclusion,TDesign component selector
+135,.t-cascader__item.t-is-expanded .t-icon-chevron-right,1,component,admin root + editor exclusion,TDesign component selector
+136,.t-cascader__item .t-checkbox .t-checkbox__label .t-cascader__item__label--filter,1,component,admin root + editor exclusion,TDesign component selector
+137,.t-cascader__item-label--filter,1,component,admin root + editor exclusion,TDesign component selector
+138,.t-cascader__item.t-is-selected,1,component,admin root + editor exclusion,TDesign component selector
+139,.t-cascader__item.t-is-selected .t-checkbox__label,1,component,admin root + editor exclusion,TDesign component selector
+140,.t-form__item,1,component,admin root + editor exclusion,TDesign component selector
+141,.t-form__item.t-form__item-with-extra,1,component,admin root + editor exclusion,TDesign component selector
+142,.t-radio-group .t-radio-button,1,component,admin root + editor exclusion,TDesign component selector
+143,.t-radio-group .t-radio-button:hover,1,component,admin root + editor exclusion,TDesign component selector
+144,.t-radio-group .t-radio-button.t-is-checked:hover,1,component,admin root + editor exclusion,TDesign component selector
+145,".t-transfer__list-source,
+.t-transfer__list-target",2,component,admin root + editor exclusion,TDesign component selector
+146,.t-transfer__list-header,1,component,admin root + editor exclusion,TDesign component selector
+147,.t-transfer__list-header+ :not(.t-transfer__list--with-search),1,component,admin root + editor exclusion,TDesign component selector
+148,.t-transfer__list-content .t-checkbox-group,1,component,admin root + editor exclusion,TDesign component selector
+149,.t-transfer__list-content .t-checkbox-group .t-checkbox,1,component,admin root + editor exclusion,TDesign component selector
+150,.t-transfer__list-content .t-checkbox-group .t-checkbox+.t-checkbox,1,component,admin root + editor exclusion,TDesign component selector
+151,.t-transfer__list .t-transfer__list-item,1,component,admin root + editor exclusion,TDesign component selector
+152,.t-transfer__list-item.t-is-checked,1,component,admin root + editor exclusion,TDesign component selector
+153,.t-transfer__list-footer,1,component,admin root + editor exclusion,TDesign component selector
+154,.t-transfer__search-wrapper,1,component,admin root + editor exclusion,TDesign component selector
+155,.t-time-picker__panel-body,1,component,admin root + editor exclusion,TDesign component selector
+156,.t-time-picker__panel-body-active-mask,1,component,admin root + editor exclusion,TDesign component selector
+157,.t-time-picker__panel-body-active-mask>div,1,component,admin root + editor exclusion,TDesign component selector
+158,.t-time-picker__panel-body-scroll-item,1,component,admin root + editor exclusion,TDesign component selector
+159,.t-time-picker__panel-body-scroll-item.t-is-current,1,component,admin root + editor exclusion,TDesign component selector
+160,.t-time-picker__panel-section-body,1,component,admin root + editor exclusion,TDesign component selector
+161,".t-tree__item .t-icon,
+.t-tree__item .t-loading",2,component,admin root + editor exclusion,TDesign component selector
+162,.t-tree__item::before,1,component,admin root + editor exclusion,TDesign component selector
+163,.t-tree__line,1,component,admin root + editor exclusion,TDesign component selector
+164,.t-tree__line::before,1,component,admin root + editor exclusion,TDesign component selector
+165,.t-tree__icon,1,component,admin root + editor exclusion,TDesign component selector
+166,.t-tree__icon::after,1,component,admin root + editor exclusion,TDesign component selector
+167,.t-tree__label.t-is-checked,1,component,admin root + editor exclusion,TDesign component selector
+168,.t-tree--transition .t-tree__item--visible,1,component,admin root + editor exclusion,TDesign component selector
+169,0%,1,keyframe,namespaced keyframe + enter/leave selector,avoid replacing global TDesign animation
+170,50%,1,keyframe,namespaced keyframe + enter/leave selector,avoid replacing global TDesign animation
+171,100%,1,keyframe,namespaced keyframe + enter/leave selector,avoid replacing global TDesign animation
+172,.t-card,1,component,admin root + editor exclusion,TDesign component selector
+173,.t-card__body,1,component,admin root + editor exclusion,TDesign component selector
+174,.t-card__header,1,component,admin root + editor exclusion,TDesign component selector
+175,.t-card__footer,1,component,admin root + editor exclusion,TDesign component selector
+176,.dashboard-overview-card.overview-panel,1,example-only,official export only,Starter example selectors absent from NDS src (rg audit)
+177,.dashboard-overview-card.export-panel,1,example-only,official export only,Starter example selectors absent from NDS src (rg audit)
+178,.inner-card,1,example-only,official export only,Starter example selectors absent from NDS src (rg audit)
+179,.dashboard-list-card,1,example-only,official export only,Starter example selectors absent from NDS src (rg audit)
+180,.content-container .card-padding-no,1,example-only,official export only,Starter example selectors absent from NDS src (rg audit)
+181,.user-left-greeting,1,example-only,official export only,Starter example selectors absent from NDS src (rg audit)
+182,.t-dialog__header,1,component,admin root + editor exclusion,TDesign component selector
+183,.t-dialog__header--fullscreen,1,component,admin root + editor exclusion,TDesign component selector
+184,.t-dialog__body,1,component,admin root + editor exclusion,TDesign component selector
+185,.t-dialog__body--fullscreen,1,component,admin root + editor exclusion,TDesign component selector
+186,.t-dialog__footer--fullscreen,1,component,admin root + editor exclusion,TDesign component selector
+187,.t-dialog--default,1,component,admin root + editor exclusion,TDesign component selector
+188,.t-image-viewer__utils .t-image-viewer__utils-content,1,component,admin root + editor exclusion,TDesign component selector
+189,.t-image-viewer__utils .t-image-viewer__utils-content .t-image-viewer__modal-icon,1,component,admin root + editor exclusion,TDesign component selector
+190,.t-list-item,1,component,admin root + editor exclusion,TDesign component selector
+191,.t-list.t-size-s .t-list-item,1,component,admin root + editor exclusion,TDesign component selector
+192,.t-list.t-size-l .t-list-item,1,component,admin root + editor exclusion,TDesign component selector
+193,".t-popup[data-popper-placement^=""top""] .t-popup__arrow",1,component,admin root + editor exclusion,TDesign component selector
+194,.t-progress__inner,1,component,admin root + editor exclusion,TDesign component selector
+195,.t-progress__icon,1,component,admin root + editor exclusion,TDesign component selector
+196,.t-progress__bar,1,component,admin root + editor exclusion,TDesign component selector
+197,.t-progress--plump,1,component,admin root + editor exclusion,TDesign component selector
+198,.t-table__pagination,1,component,admin root + editor exclusion,TDesign component selector
+199,".t-table th,
+.t-table td",2,component,admin root + editor exclusion,TDesign component selector
+200,".t-table td[key=""row-select""]",1,component,admin root + editor exclusion,TDesign component selector
+201,".t-table.t-size-s th,
+.t-table.t-size-s td",2,component,admin root + editor exclusion,TDesign component selector
+202,".t-table.t-size-l th,
+.t-table.t-size-l td",2,component,admin root + editor exclusion,TDesign component selector
+203,.t-table--bordered .t-table__pagination,1,component,admin root + editor exclusion,TDesign component selector
+204,.t-table__filter-pop-content-inner>.t-date-range-picker__panel,1,component,admin root + editor exclusion,TDesign component selector
+205,.t-table__filter--bottom-buttons,1,component,admin root + editor exclusion,TDesign component selector
+206,.t-table__row-full-element,1,component,admin root + editor exclusion,TDesign component selector
+207,.t-timeline-item__wrapper,1,component,admin root + editor exclusion,TDesign component selector
+208,.t-timeline-item__wrapper .t-timeline-item__dot,1,component,admin root + editor exclusion,TDesign component selector
+209,.t-timeline-item__wrapper .t-timeline-item__tail,1,component,admin root + editor exclusion,TDesign component selector
+210,.t-timeline-alternate .t-timeline-item-left,1,component,admin root + editor exclusion,TDesign component selector
+211,.t-timeline-alternate .t-timeline-item-right,1,component,admin root + editor exclusion,TDesign component selector
+212,.t-alert,1,component,admin root + editor exclusion,TDesign component selector
+213,.t-alert--info,1,component,admin root + editor exclusion,TDesign component selector
+214,.t-alert--success,1,component,admin root + editor exclusion,TDesign component selector
+215,.t-alert--success .t-alert__swiper-trigger-wrap,1,component,admin root + editor exclusion,TDesign component selector
+216,.t-alert--warning .t-alert__swiper-trigger-wrap,1,component,admin root + editor exclusion,TDesign component selector
+217,.t-alert--error,1,component,admin root + editor exclusion,TDesign component selector
+218,.t-alert--error .t-alert__swiper-trigger-wrap,1,component,admin root + editor exclusion,TDesign component selector
+219,.t-message.t-is-closable .t-message__close .t-icon-close,1,component,admin root + editor exclusion,TDesign component selector
+220,.t-popconfirm__body>.t-icon,1,component,admin root + editor exclusion,TDesign component selector
+221,.list-common-table,1,example-only,official export only,Starter example selectors absent from NDS src (rg audit)
+222,.table-tree-container,1,example-only,official export only,Starter example selectors absent from NDS src (rg audit)
+223,.form-basic-container,1,example-only,official export only,Starter example selectors absent from NDS src (rg audit)
+224,.form-step-container,1,example-only,official export only,Starter example selectors absent from NDS src (rg audit)
+225,.secondary-notification,1,example-only,official export only,Starter example selectors absent from NDS src (rg audit)
+226,.t-avatar,1,component,admin root + editor exclusion,TDesign component selector
+227,.dashboard-item-top>span,1,example-only,official export only,Starter example selectors absent from NDS src (rg audit)
+228,.inner-card__content-title,1,example-only,official export only,Starter example selectors absent from NDS src (rg audit)
+229,.dashboard-list-card__number,1,example-only,official export only,Starter example selectors absent from NDS src (rg audit)

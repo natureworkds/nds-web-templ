@@ -48,9 +48,30 @@ export function createAdminThemeState(brand: Ref<string>) {
     cancel();
   }
 
+  function updateSavedBrand(next: string) {
+    if (!saved.value || next === brand.value) return;
+    const overrides = Object.fromEntries(
+      Object.entries(saved.value.overrides).filter(([key]) => !key.startsWith('--td-brand-color-'))
+    );
+    saved.value = { ...saved.value, brandInput: next, brandRegenerated: false, overrides };
+  }
+
   function reset() {
     load(null);
   }
 
-  return { effective, draft, savedProfile, history, load, begin, change, undo, cancel, commit, reset };
+  return {
+    effective,
+    draft,
+    savedProfile,
+    history,
+    load,
+    begin,
+    change,
+    undo,
+    cancel,
+    commit,
+    reset,
+    updateSavedBrand
+  };
 }

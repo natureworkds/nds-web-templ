@@ -69,6 +69,7 @@
     "test:m4:e2e": "node tests/m4-ai-runtime.e2e.mjs",
     "test:m5:stress:ci": "node tests/m5-stress-memory.e2e.mjs --rounds 20",
     "test:m5:stress:release": "node tests/m5-stress-memory.e2e.mjs --rounds 100",
+    "test:theme:generated-screen": "node tests/e2e/generated-screen-parity.mjs",
     "test:theme:products": "node tests/theme-products.e2e.mjs",
     "test:theme:stability": "node tests/theme-stability.e2e.mjs",
     "test:theme:studio": "node tests/theme-studio.e2e.mjs",

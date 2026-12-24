@@ -42,7 +42,12 @@ export function applyThemeVariablesNow(
     'theme-color',
     document.documentElement.getAttribute('data-active-shell') === 'screen' ? '#38BDF8' : brandTheme
   );
-  const cssText = profile ? exportAdminThemeCss(profile) : buildThemeCssText(brandTheme, resolvedMode);
+  const cssText =
+    document.documentElement.getAttribute('data-active-shell') === 'screen'
+      ? ''
+      : profile
+        ? exportAdminThemeCss(profile)
+        : buildThemeCssText(brandTheme, resolvedMode);
   let styleEl = document.getElementById(THEME_STYLESHEET_ID) as HTMLStyleElement | null;
   if (!styleEl) {
     styleEl = document.createElement('style');

@@ -14,7 +14,7 @@ try {
   ]) {
     const root = path.resolve(matrix, 'matrix-' + kind);
     const assets = await readdir(path.join(root, 'assets'));
-    const studioAssets = assets.filter(name => /ThemeStudio/i.test(name));
+    const studioAssets = assets.filter(name => /ThemeStudio|ThemeDock/i.test(name));
     assert.equal(studioAssets.length > 0, kind === 'admin');
     const mime = {
       '.html': 'text/html',
@@ -53,7 +53,7 @@ try {
         await page.getByTestId('screen-shell').waitFor();
         assert.match(page.url(), /\/screen\/command$/);
         assert.equal(
-          requests.some(url => /ThemeStudio/i.test(url)),
+          requests.some(url => /ThemeStudio|ThemeDock/i.test(url)),
           false
         );
       } else {

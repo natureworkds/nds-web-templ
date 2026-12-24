@@ -1,0 +1,13 @@
+﻿语义Token,tdesign-default-light 官方原始声明,tdesign-default-light 色阶,tdesign-default-light 实测显示值,tdesign-default-light 是否展示,tdesign-default-dark 官方原始声明,tdesign-default-dark 色阶,tdesign-default-dark 实测显示值,tdesign-default-dark 是否展示,tencent-cloud-light 官方原始声明,tencent-cloud-light 色阶,tencent-cloud-light 实测显示值,tencent-cloud-light 是否展示,tencent-cloud-dark 官方原始声明,tencent-cloud-dark 色阶,tencent-cloud-dark 实测显示值,tencent-cloud-dark 是否展示
+--td-bg-color-container-hover,var(--td-gray-color-1),gray1,#f3f3f3,是,var(--td-gray-color-12),gray12,#2c2c2c,是,var(--td-gray-color-2),gray2,#e7eaef,是,var(--td-gray-color-12),gray12,#1e222d,是
+--td-bg-color-secondarycontainer,var(--td-gray-color-1),gray1,#f3f3f3,是,var(--td-gray-color-12),gray12,#2c2c2c,是,var(--td-gray-color-1),gray1,#f3f4f7,是,var(--td-gray-color-12),gray12,#1e222d,是
+--td-bg-color-secondarycontainer-hover,var(--td-gray-color-2),gray2,#eee,是,var(--td-gray-color-11),gray11,#393939,是,var(--td-gray-color-2),gray2,#e7eaef,是,var(--td-gray-color-11),gray11,#262f3e,是
+--td-bg-color-component-disabled,var(--td-gray-color-2),gray2,#eee,是,var(--td-gray-color-12),gray12,#2c2c2c,是,var(--td-gray-color-2),gray2,#e7eaef,是,var(--td-gray-color-12),gray12,#1e222d,是
+--td-bg-color-page,var(--td-gray-color-2),gray2,#eee,是,var(--td-gray-color-14),gray14,#181818,是,#ebeef2,固定值/无色阶,#ebeef2,否（官方过滤）,var(--td-gray-color-14),gray14,#090a0f,是
+--td-bg-color-container-active,var(--td-gray-color-3),gray3,#e8e8e8,是,var(--td-gray-color-10),gray10,#4b4b4b,是,var(--td-gray-color-3),gray3,#cfd5de,是,var(--td-gray-color-10),gray10,#344158,是
+--td-bg-color-component,var(--td-gray-color-3),gray3,#e8e8e8,是,var(--td-gray-color-11),gray11,#393939,是,var(--td-gray-color-2),gray2,#e7eaef,是,var(--td-gray-color-11),gray11,#262f3e,是
+--td-component-stroke,var(--td-gray-color-3),gray3,#e8e8e8,是,var(--td-gray-color-11),gray11,#393939,是,var(--td-gray-color-2),gray2,#e7eaef,是,var(--td-gray-color-11),gray11,#262f3e,是
+--td-bg-color-secondarycontainer-active,var(--td-gray-color-4),gray4,#ddd,是,var(--td-gray-color-9),gray9,#5e5e5e,是,var(--td-gray-color-3),gray3,#cfd5de,是,var(--td-gray-color-9),gray9,#425472,是
+--td-bg-color-component-hover,var(--td-gray-color-4),gray4,#ddd,是,var(--td-gray-color-10),gray10,#4b4b4b,是,var(--td-gray-color-3),gray3,#cfd5de,是,var(--td-gray-color-10),gray10,#344158,是
+--td-component-border,var(--td-gray-color-4),gray4,#ddd,是,var(--td-gray-color-9),gray9,#5e5e5e,是,var(--td-gray-color-3),gray3,#cfd5de,是,var(--td-gray-color-10),gray10,#344158,是
+--td-bg-color-component-active,var(--td-gray-color-6),gray6,#a6a6a6,是,var(--td-gray-color-9),gray9,#5e5e5e,是,var(--td-gray-color-4),gray4,#b7c1ce,是,var(--td-gray-color-9),gray9,#425472,是

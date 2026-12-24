@@ -1,0 +1,51 @@
+﻿编号,模块,官方功能,整改前,实际实现位置,核验依据,整改状态
+F01,工具条,官方预设入口、推荐卡 TDesign Original / 腾讯云,部分,ThemeDock.vue,实际预设卡切换与当前态，四状态oracle,通过（按所列纯逻辑、实际交互或规则审计范围）
+F02,工具条,主参数调节、五纵向图标、348px抽屉、268px内容,部分,ThemeStudio.vue / theme-studio.less / studio SVG,五面板实际截图，348px抽屉与纵向五类；NDS底部保存区,通过（按所列纯逻辑、实际交互或规则审计范围）
+F03,工具条,dock拖动与居中距底24px,缺失,ThemeDock.vue,实际拖动及窗口缩放边界,通过（按所列纯逻辑、实际交互或规则审计范围）
+F04,工具条,可选页面配置设置入口,部分,ThemeDock.vue / SettingDrawer.vue,工具条打开既有页面配置，使用同一 layout store,通过（按所列纯逻辑、实际交互或规则审计范围）
+F05,工具条,下载官方theme.css,部分,admin-css.ts / ThemeStudio.vue,实际下载 theme.css，CSSOM对照,通过（按所列纯逻辑、实际交互或规则审计范围）
+F06,工具条,恢复默认确认、清除预设自定义,部分,ThemeDock.vue / ThemeStudio.vue,实际恢复确认取消/确认，清空自定义草稿,通过（按所列纯逻辑、实际交互或规则审计范围）
+F07,工具条,<=960px官方隐藏挂件,差异,ThemeDock.vue / ThemeStudio.vue,960px隐藏并取消未保存草稿,通过（按所列纯逻辑、实际交互或规则审计范围）
+F08,预设,默认与腾讯云整套浅/暗/extra根Token,部分,admin-compiler.ts / admin-preset-tokens.json,独立官方导出CSS四态964个条件Token计算值零差异,通过（按所列纯逻辑、实际交互或规则审计范围）
+F09,预设,腾讯云组件额外229条规则,缺失,admin-css.ts / official/preset-extras.json,229条逐条处置清单，211组件+3帧+15示例；实际导出CSSOM对照；并非每个上游组件逐视觉截图,通过（按所列纯逻辑、实际交互或规则审计范围）
+F10,色彩,默认3色、推荐8色、场景4色,缺失,ColorPanel.vue / official/color-preset.ts,真实点击15个官方推荐与场景色,通过（按所列纯逻辑、实际交互或规则审计范围）
+F11,色彩,自定义品牌色卡HSV/RGB/HEX与复制/颜色选择,部分,ColorPanel.vue / ColorEditor.vue,TDesign原生调色面板、HSV/RGB/HEX、剪贴板,通过（按所列纯逻辑、实际交互或规则审计范围）
+F12,色彩,保留输入和智能推荐,部分,official/palette.ts / ColorPanel.vue,15×2策略×2模式加3自定义边界的纯算法比较，实际策略切换,通过（按所列纯逻辑、实际交互或规则审计范围）
+F13,色彩,品牌10阶真实数组,不一致,official/palette.ts / admin-compiler.ts,全部十阶数据及主色索引，纯逻辑和实际根Token,通过（按所列纯逻辑、实际交互或规则审计范围）
+F14,色彩,品牌6语义/索引/色值,部分,GradePalette.vue,按实际alias生成6语义行；不复现上游显示错误,通过（按所列纯逻辑、实际交互或规则审计范围）
+F15,色彩,品牌单阶自定义、断开/恢复,缺失,GradePalette.vue / admin-overrides.ts,品牌单阶调整与恢复；支持色阶点选,通过（按所列纯逻辑、实际交互或规则审计范围）
+F16,色彩,中性色自定义灰基色及编辑选择器,缺失,ColorPanel.vue / admin-profile.ts,独立灰基色、关联切回保留独立值,通过（按所列纯逻辑、实际交互或规则审计范围）
+F17,色彩,中性色关联主题色,不一致,official/palette.ts,直接移植 Color.getNeutralColor，14阶实际及纯逻辑对照,通过（按所列纯逻辑、实际交互或规则审计范围）
+F18,色彩,中性色14阶展示和定位,缺失,GradePalette.vue,真实14阶色板,通过（按所列纯逻辑、实际交互或规则审计范围）
+F19,色彩,中性色12候选语义、排序与动态过滤,缺失,official/color-map.ts / GradePalette.vue,实际12/12/11/12语义过滤，对照映射逐项,通过（按所列纯逻辑、实际交互或规则审计范围）
+F20,色彩,中性色语义色块编辑/同阶共享及恢复,缺失,GradePalette.vue / admin-state.ts,灰阶编辑多语义同步、恢复实际验证,通过（按所列纯逻辑、实际交互或规则审计范围）
+F21,色彩,成功色主色/10阶/6语义/复制/改阶/恢复,部分,ColorPanel.vue / GradePalette.vue,成功色10阶/6行、基础色和改阶恢复实际操作,通过（按所列纯逻辑、实际交互或规则审计范围）
+F22,色彩,错误色主色/10阶/6语义/复制/改阶/恢复,部分,ColorPanel.vue / GradePalette.vue,错误色10阶/6行、基础色和改阶恢复实际操作,通过（按所列纯逻辑、实际交互或规则审计范围）
+F23,色彩,警告色主色/10阶/6语义/复制/改阶/恢复,部分,ColorPanel.vue / GradePalette.vue,警告色10阶/6行、基础色和改阶恢复实际操作,通过（按所列纯逻辑、实际交互或规则审计范围）
+F24,字体,五档官方字号预设+自定义状态,缺失,FontPanel.vue / official/font-map.ts / PresetSelector.vue,五档16值纯逻辑、实际预设与自定义切换,通过（按所列纯逻辑、实际交互或规则审计范围）
+F25,字体,阶梯模式按相同字号组调整,缺失,FontPanel.vue / PresetSelector.vue,真实阶梯模式同值组调整；控制滑块反馈修复复验,通过（按所列纯逻辑、实际交互或规则审计范围）
+F26,字体,Token模式16项直接编辑,缺失,FontPanel.vue,实际16 Token模式独立字号与同组不联动,通过（按所列纯逻辑、实际交互或规则审计范围）
+F27,字体,固定行高规则5档+自定义,缺失,FontPanel.vue / admin-profile.ts / admin-compiler.ts,固定行高五档及1–99边界，实际+12、纯逻辑,通过（按所列纯逻辑、实际交互或规则审计范围）
+F28,字体,递增倍数行高规则,缺失,FontPanel.vue / admin-compiler.ts,1–5倍0.5步长、实际1.5和16行高纯逻辑,通过（按所列纯逻辑、实际交互或规则审计范围）
+F29,字体,7个text-color及透明度,缺失,FontPanel.vue / ColorEditor.vue,7项文字色显示、实际RGBA透明度；纯逻辑7项,通过（按所列纯逻辑、实际交互或规则审计范围）
+F30,字体,字体族,NDS扩展,FontPanel.vue / admin-profile.ts,NDS扩展独立折叠区域，实际等宽字体,通过（按所列纯逻辑、实际交互或规则审计范围）
+F31,圆角,5档及自定义,部分,RadiusPanel.vue / official/radius-map.ts,五档6项纯逻辑，实际超大/自定义,通过（按所列纯逻辑、实际交互或规则审计范围）
+F32,圆角,5个可编辑圆角Token、场景及图示,缺失,RadiusPanel.vue,5可编辑项、用途/图例，实际圆角及单重大调整,通过（按所列纯逻辑、实际交互或规则审计范围）
+F33,圆角,circle 50%只读,基线,RadiusPanel.vue / admin-overrides.ts,circle 50%只读，五档逻辑与实测面板,通过（按所列纯逻辑、实际交互或规则审计范围）
+F34,阴影,五档标准与自定义、三等级,部分,ShadowPanel.vue / official/shadow-map.ts,五档×三多层值纯逻辑、实际默认/超深,通过（按所列纯逻辑、实际交互或规则审计范围）
+F35,阴影,shadow-1/2/3场景及可视预览,部分,ShadowPanel.vue,3个场景影子可视化、截图,通过（按所列纯逻辑、实际交互或规则审计范围）
+F36,阴影,多层增删和x/y/blur/spread/RGBA,缺失,ShadowPanel.vue / ColorEditor.vue,实际增层、改X偏移、RGBA、删层；其余轴共享控件,通过（按所列纯逻辑、实际交互或规则审计范围）
+F37,尺寸,16基础尺寸显示及图示,缺失,SizePanel.vue / official/size-map.ts,实际16基础尺寸行,通过（按所列纯逻辑、实际交互或规则审计范围）
+F38,尺寸,组件大小11项,缺失,SizePanel.vue / SizeTokenPopup.vue,11语义行及实际组件中尺寸,通过（按所列纯逻辑、实际交互或规则审计范围）
+F39,尺寸,组件上下边距7项,缺失,SizePanel.vue / official/size-map.ts,7语义行及基础映射,通过（按所列纯逻辑、实际交互或规则审计范围）
+F40,尺寸,组件左右边距7项,缺失,SizePanel.vue / official/size-map.ts,7语义行及基础映射,通过（按所列纯逻辑、实际交互或规则审计范围）
+F41,尺寸,popup边距5项,缺失,SizePanel.vue / official/size-map.ts,5语义行；腾讯云固定值按真实声明编辑，不伪装alias,通过（按所列纯逻辑、实际交互或规则审计范围）
+F42,尺寸,组件间距9项,缺失,SizePanel.vue / official/size-map.ts,9语义行及实际共享尺寸,通过（按所列纯逻辑、实际交互或规则审计范围）
+F43,尺寸,不同组共享size-N并联动刷新,缺失,SizeTokenPopup.vue / admin-compiler.ts,size-10/comp-size-m/comp-margin-xxxl实际共同变化,通过（按所列纯逻辑、实际交互或规则审计范围）
+F44,模式,随宿主light/dark读取真实调色与映射,部分,admin-compiler.ts / layout.ts,四状态计算值、模式切换和灰映射,通过（按所列纯逻辑、实际交互或规则审计范围）
+F45,存储,预设/参数/独立token持久化及恢复,NDS扩展需迁移,admin-profile.ts / storage.ts / admin-state.ts,v1迁移、v2保留、真实刷新/切号/配额失败,通过（按所列纯逻辑、实际交互或规则审计范围）
+F46,导出,明暗和共用root、已审查extra,部分,admin-css.ts,官方Web三root规则+extra；NDS独立作用域导出,通过（按所列纯逻辑、实际交互或规则审计范围）
+F47,导出,JSON可编辑配置与显式保存/撤销/取消,保留,ThemeStudio.vue / admin-state.ts,JSON导入/导出/失败/存储/20次撤销,通过（按所列纯逻辑、实际交互或规则审计范围）
+F48,集成,官方挂件Shadow DOM、全局DOM和iframe同步,不直接复用,color.ts / admin-css.ts / ThemeStudio.vue,一个宿主样式节点；无官方全局挂件/第二套运行时；稳定编辑器Token,通过（按所列纯逻辑、实际交互或规则审计范围）
+F49,集成,Admin/Screen/Hybrid业务域,保留,AdminShell.vue / color.ts / config/product.ts,243并集大屏值、三产品实际构建、生成应用/portal及生命周期,通过（按所列纯逻辑、实际交互或规则审计范围）
+F50,范围,Mobile/MiniProgram/UniApp专属导出与嵌套iframe,当前不适用,ADR-0004,Mobile/MiniProgram/UniApp与外部iframe不在NDS Web范围,不适用（范围排除）

@@ -92,16 +92,7 @@
       </t-button>
     </t-tooltip>
 
-    <t-button
-      v-if="ThemeStudio && !studioOpen"
-      class="fixed z-40 bottom-4 left-1/2 -translate-x-1/2 shadow-lg"
-      shape="round"
-      variant="outline"
-      data-testid="theme-studio-open"
-      @click="studioOpen = true"
-    >
-      主题设计
-    </t-button>
+    <component :is="ThemeDock" v-if="ThemeDock" @open="studioOpen = !studioOpen" @preset="previewPreset" />
     <component :is="ThemeStudio" v-if="ThemeStudio && studioOpen" @close="studioOpen = false" />
     <SettingDrawer />
   </div>
@@ -113,6 +104,7 @@ import { computed, inject, defineAsyncComponent, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { PluginHost } from '../../plugins/host/plugin-host';
 import { useLayoutStore } from '../../stores/layout';
+import { presetAdminTheme, type AdminThemeProfile } from '../../theme/admin-profile';
 import AdminHeader from './AdminHeader.vue';
 import AdminSider from './AdminSider.vue';
 import AdminTabs from './AdminTabs.vue';
@@ -126,6 +118,12 @@ const layoutStore = useLayoutStore();
 const host = inject<PluginHost>('nds-plugin-host');
 
 const studioOpen = ref(false);
+const ThemeDock = import.meta.env.VITE_NDS_PRODUCT_KIND === 'screen' ? null : defineAsyncComponent(() => import('./ThemeDock.vue'));
+function previewPreset(id: AdminThemeProfile['presetId']) {
+  layoutStore.adminTheme.begin();
+  layoutStore.adminTheme.change(presetAdminTheme(id));
+  studioOpen.value = true;
+}
 const ThemeStudio =
   import.meta.env.VITE_NDS_PRODUCT_KIND === 'screen' ? null : defineAsyncComponent(() => import('./ThemeStudio.vue'));
 watch(
