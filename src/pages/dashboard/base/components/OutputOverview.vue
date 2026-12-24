@@ -1,7 +1,7 @@
 <template>
   <!-- Official 0.14.0 single outer card with left chart & right summary split -->
   <t-card :bordered="false" data-testid="dashboard-output-overview">
-    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch pt-4 pb-8">
       <!-- Left 9/12: In/Out grouped bar chart -->
       <div class="xl:col-span-9 flex flex-col gap-3">
         <div class="flex items-center justify-between flex-wrap gap-2">
@@ -11,12 +11,15 @@
               {{ periodLabel }}
             </div>
           </div>
-          <t-radio-group v-model="granularity" variant="default-filled" size="small">
-            <t-radio-button value="week">按周</t-radio-button>
-            <t-radio-button value="month">按月</t-radio-button>
-          </t-radio-group>
+          <t-date-range-picker
+            v-model="range"
+            size="medium"
+            :presets="DEMO_PRESETS"
+            :disable-date="DEMO_DATE_LIMIT"
+            data-testid="dashboard-stock-range"
+          />
         </div>
-        <div ref="overviewChartRef" class="w-full h-[280px]" />
+        <div ref="overviewChartRef" class="w-full h-[351px]" />
       </div>
 
       <!-- Right 3/12: Monthly summary metrics & export action -->
@@ -26,7 +29,13 @@
       >
         <div class="flex items-center justify-between">
           <span class="text-sm font-medium text-[var(--td-text-color-primary)]">月度总览</span>
-          <t-button theme="primary" size="small" variant="outline" data-testid="export-overview-btn" @click="exportOverviewCsv">
+          <t-button
+            theme="primary"
+            size="small"
+            variant="outline"
+            data-testid="export-overview-btn"
+            @click="exportOverviewCsv"
+          >
             导出数据
           </t-button>
         </div>
@@ -34,16 +43,16 @@
         <div class="flex flex-col gap-5">
           <div class="flex flex-col gap-1">
             <span class="text-xs text-[var(--td-text-color-secondary)]">本月入库总计（件）</span>
-            <span class="text-2xl font-semibold text-[var(--td-text-color-primary)]">1,726</span>
-            <span class="text-xs text-[#2BA471]">自从上周以来 ↑ 20.3%</span>
+            <span class="text-2xl font-semibold text-[var(--td-text-color-primary)]">{{ monthlyInbound }}</span>
+            <span class="text-xs text-[var(--td-success-color)]">12 月模拟样本</span>
           </div>
 
           <div class="h-px bg-[var(--td-component-stroke)]" />
 
           <div class="flex flex-col gap-1">
             <span class="text-xs text-[var(--td-text-color-secondary)]">本月出库总计（件）</span>
-            <span class="text-2xl font-semibold text-[var(--td-text-color-primary)]">226</span>
-            <span class="text-xs text-[#D54941]">自从上周以来 ↓ 11.2%</span>
+            <span class="text-2xl font-semibold text-[var(--td-text-color-primary)]">{{ monthlyOutbound }}</span>
+            <span class="text-xs text-[var(--td-error-color)]">12 月模拟样本</span>
           </div>
         </div>
 
@@ -55,26 +64,28 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import type { DateRangeValue } from 'tdesign-vue-next';
+import { DEMO_DATE_LIMIT, DEMO_PRESETS, DEMO_WEEK, DEMO_MONTH, demoDays, demoValue } from '../demo-date-range';
 import { useDashboardChart } from '../use-dashboard-chart';
 
-const granularity = ref<'week' | 'month'>('week');
+const range = ref<DateRangeValue>([...DEMO_WEEK]);
 const exportNotice = ref('');
 const overviewChartRef = ref<HTMLElement | null>(null);
 
 const periodLabel = computed(() =>
-  granularity.value === 'week' ? '2026-12-14 至 2026-12-20（近 7 天）' : '2026-07 至 2026-12（近 6 个月）'
+  range.value.length === 2 ? `${range.value[0]} 至 ${range.value[1]}（示例）` : '请选择日期范围'
 );
-
-function getSeriesDataset() {
-  const isWeek = granularity.value === 'week';
+function getSeriesDataset(dates = range.value) {
+  const labels = demoDays(dates);
   return {
-    labels: isWeek
-      ? ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
-      : ['7 月', '8 月', '9 月', '10 月', '11 月', '12 月'],
-    inbound: isWeek ? [260, 310, 290, 340, 380, 210, 196] : [1120, 1340, 1280, 1510, 1620, 1726],
-    outbound: isWeek ? [42, 38, 51, 46, 55, 29, 25] : [180, 210, 195, 240, 218, 226]
+    labels,
+    inbound: labels.map(day => demoValue(day, 190, 200)),
+    outbound: labels.map(day => demoValue(day, 20, 40))
   };
 }
+const monthly = getSeriesDataset(DEMO_MONTH);
+const monthlyInbound = monthly.inbound.reduce((sum, v) => sum + v, 0).toLocaleString('zh-CN');
+const monthlyOutbound = monthly.outbound.reduce((sum, v) => sum + v, 0).toLocaleString('zh-CN');
 
 function exportOverviewCsv() {
   const { labels, inbound, outbound } = getSeriesDataset();
@@ -86,7 +97,7 @@ function exportOverviewCsv() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `nds-output-overview-${granularity.value}.csv`;
+  link.download = `nds-output-overview-${String(range.value[0] ?? 'empty')}.csv`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -100,7 +111,7 @@ useDashboardChart(
     const { labels, inbound, outbound } = getSeriesDataset();
 
     return {
-      color: [palette.primary, '#2BA471'],
+      color: palette.series.slice(0, 2),
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'shadow' },
@@ -124,11 +135,11 @@ useDashboardChart(
         splitLine: { lineStyle: { color: palette.splitLine, type: 'dashed' } }
       },
       series: [
-        { name: '本月入库', type: 'bar', barMaxWidth: 20, data: inbound, itemStyle: { borderRadius: [3, 3, 0, 0] } },
-        { name: '本月出库', type: 'bar', barMaxWidth: 20, data: outbound, itemStyle: { borderRadius: [3, 3, 0, 0] } }
+        { name: '区间入库', type: 'bar', barMaxWidth: 20, data: inbound, itemStyle: { borderRadius: [3, 3, 0, 0] } },
+        { name: '区间出库', type: 'bar', barMaxWidth: 20, data: outbound, itemStyle: { borderRadius: [3, 3, 0, 0] } }
       ]
     };
   },
-  [() => granularity.value]
+  [() => range.value.join('|')]
 );
 </script>

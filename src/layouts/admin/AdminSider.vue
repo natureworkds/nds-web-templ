@@ -1,5 +1,23 @@
 <template>
-  <div class="flex shrink-0" :class="layoutStore.isSidebarFixed ? 'sticky top-0 h-screen' : ''">
+  <div
+    class="flex shrink-0 admin-sider-theme"
+    :data-sidebar-theme="layoutStore.sideMode"
+    :class="layoutStore.isSidebarFixed ? 'sticky self-start' : ''"
+    :style="
+      layoutStore.isSidebarFixed
+        ? {
+            top:
+              headerScope === 'full-width' && layoutStore.showHeader && layoutStore.isHeaderFixed
+                ? 'var(--nds-header-height)'
+                : '0',
+            height:
+              headerScope === 'full-width' && layoutStore.showHeader
+                ? 'calc(100vh - var(--nds-header-height))'
+                : '100vh'
+          }
+        : undefined
+    "
+  >
     <!-- Dual-column narrow rail (semantic list + t-tooltip) -->
     <nav
       v-if="showDualRail"
@@ -7,13 +25,16 @@
       :style="{ width: `${layoutStore.layoutExt.railWidth}px` }"
       data-testid="admin-dual-rail"
     >
-      <div
+      <t-button
         v-if="headerScope === 'content-only'"
-        class="w-8 h-8 mb-2 rounded bg-[var(--td-brand-color)] text-white text-xs font-bold flex items-center justify-center cursor-pointer"
+        variant="text"
+        shape="square"
+        aria-label="首页"
+        class="w-8 h-8 mb-2"
         @click="router.push({ name: DEFAULT_HOME_ROUTE_NAME })"
       >
-        T
-      </div>
+        <img :src="logoIcon" alt="" class="w-6 h-6" />
+      </t-button>
       <t-tooltip v-for="item in railItems" :key="item.key" :content="item.label" placement="right">
         <button
           type="button"
@@ -36,12 +57,14 @@
       v-if="showSubSider"
       class="bg-[var(--td-bg-color-container)] border-r border-[var(--td-component-stroke)] flex flex-col shrink-0"
       data-testid="admin-sider"
+      :data-side-mode="layoutStore.sideMode"
     >
       <t-menu
-        :theme="layoutStore.resolvedMode"
-        :collapsed="layoutStore.isSidebarCompact"
+        :theme="layoutStore.sideMode"
+        :collapsed="layoutStore.resolvedSidebarCompact"
         :value="activeLeafKey"
         :expanded="expandedKeys"
+        :expand-mutex="layoutStore.menuAutoCollapsed"
         :width="`${layoutStore.layoutExt.subSiderWidth}px`"
         @expand="(val: Array<string | number>) => (expandedKeys = val.map(String))"
         @change="onMenuSelect"
@@ -52,15 +75,13 @@
             data-testid="host-brand"
             @click="router.push({ name: DEFAULT_HOME_ROUTE_NAME })"
           >
-            <span class="w-6 h-6 rounded bg-[var(--td-brand-color)] text-white text-xs font-bold flex items-center justify-center shrink-0">
-              T
-            </span>
-            <span
-              v-if="!layoutStore.isSidebarCompact"
-              class="font-semibold text-base tracking-tight text-[var(--td-text-color-primary)] whitespace-nowrap"
-            >
-              TDesign Starter
-            </span>
+            <img
+              :src="
+                layoutStore.resolvedSidebarCompact ? logoIcon : layoutStore.sideMode === 'dark' ? logoDark : logoLight
+              "
+              :class="layoutStore.resolvedSidebarCompact ? 'w-6 h-6' : 'w-[164px] h-6'"
+              alt="TDesign Starter"
+            />
           </div>
         </template>
 
@@ -87,8 +108,19 @@
         </template>
 
         <template #operations>
-          <div class="flex items-center justify-between w-full px-1 text-xs text-[var(--td-text-color-placeholder)]">
-            <span v-if="!layoutStore.isSidebarCompact">NDS Starter v3.0</span>
+          <div class="flex items-center justify-between w-full px-1 text-xs">
+            <t-button
+              variant="text"
+              shape="square"
+              aria-label="折叠或展开侧栏"
+              data-testid="sider-collapse-btn"
+              @click="layoutStore.toggleSidebarCompact()"
+            >
+              <template #icon>
+                <component :is="layoutStore.resolvedSidebarCompact ? MenuUnfoldIcon : MenuFoldIcon" />
+              </template>
+            </t-button>
+            <span v-if="!layoutStore.resolvedSidebarCompact">NDS Starter v3.0</span>
           </div>
         </template>
       </t-menu>
@@ -97,7 +129,10 @@
 </template>
 
 <script setup lang="ts">
-import { AppIcon, DashboardIcon, ExtensionIcon } from 'tdesign-icons-vue-next';
+import logoDark from '../../assets/imgs/starter-logo-dark.svg';
+import logoLight from '../../assets/imgs/starter-logo-light.svg';
+import logoIcon from '../../assets/imgs/starter-t-logo.svg';
+import { AppIcon, DashboardIcon, ExtensionIcon, MenuFoldIcon, MenuUnfoldIcon } from 'tdesign-icons-vue-next';
 import { computed, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { DEFAULT_HOME_ROUTE_NAME } from '../../router/modules/base';
@@ -120,11 +155,12 @@ const layoutStore = useLayoutStore();
 const expandedKeys = ref<string[]>([]);
 
 watch(
-  () => props.sideItems.filter(i => i.children?.length).map(i => i.key),
-  keys => {
-    const merged = new Set(expandedKeys.value);
-    for (const k of keys) merged.add(k);
-    expandedKeys.value = [...merged];
+  () => [props.activeRootKey, layoutStore.menuAutoCollapsed, props.sideItems] as const,
+  ([active, mutex, items]) => {
+    const keys = items.filter(i => i.children?.length).map(i => i.key);
+    expandedKeys.value = mutex
+      ? keys.filter(k => k === active)
+      : [...new Set([...expandedKeys.value.filter(k => keys.includes(k)), ...keys])];
   },
   { immediate: true }
 );
@@ -155,3 +191,29 @@ function onMenuSelect(value: string | number) {
   if (path) void router.push(path);
 }
 </script>
+
+<style scoped lang="less">
+/* Independent sidebar neutral domain, shared by the native menu and NDS dual rail.
+ * Variables are TDesign semantic tokens, no component-internal selectors. */
+.admin-sider-theme[data-sidebar-theme='light'] {
+  --td-bg-color-container: #fff;
+  --td-bg-color-container-hover: #f3f3f3;
+  --td-bg-color-secondarycontainer-hover: #eee;
+  --td-component-stroke: #e7e7e7;
+  --td-component-border: #ddd;
+  --td-text-color-primary: rgba(0, 0, 0, 0.9);
+  --td-text-color-secondary: rgba(0, 0, 0, 0.6);
+  --td-text-color-placeholder: rgba(0, 0, 0, 0.4);
+}
+.admin-sider-theme[data-sidebar-theme='dark'] {
+  --td-bg-color-container: #242424;
+  --td-bg-color-container-hover: #393939;
+  --td-bg-color-secondarycontainer-hover: #393939;
+  --td-component-stroke: #4b4b4b;
+  --td-component-border: #5e5e5e;
+  --td-text-color-primary: rgba(255, 255, 255, 0.9);
+  --td-text-color-secondary: rgba(255, 255, 255, 0.55);
+  --td-text-color-placeholder: rgba(255, 255, 255, 0.35);
+  --td-text-color-anti: #fff;
+}
+</style>

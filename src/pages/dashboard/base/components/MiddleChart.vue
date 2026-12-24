@@ -1,50 +1,42 @@
 <template>
-  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4" data-testid="dashboard-middle-chart">
+  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4 chart-row" data-testid="dashboard-middle-chart">
     <!-- Left 9/12: Statistical line/area chart -->
-    <t-card
-      class="xl:col-span-9"
-      title="统计数据"
-      subtitle="（万元）"
-      :bordered="false"
-    >
+    <t-card class="xl:col-span-9 chart-card" title="统计数据" subtitle="（万元）" :bordered="false">
       <template #actions>
-        <t-radio-group v-model="range" variant="default-filled" size="small">
-          <t-radio-button value="week">近 7 天</t-radio-button>
-          <t-radio-button value="month">近 30 天</t-radio-button>
-        </t-radio-group>
+        <t-date-range-picker
+          v-model="range"
+          size="medium"
+          :presets="DEMO_PRESETS"
+          :disable-date="DEMO_DATE_LIMIT"
+          data-testid="dashboard-stat-range"
+        />
       </template>
-      <div ref="trendChartRef" class="w-full h-[260px]" />
+      <div ref="trendChartRef" class="w-full chart-container" />
     </t-card>
 
     <!-- Right 3/12: Sales channel donut chart -->
-    <t-card
-      class="xl:col-span-3"
-      title="销售渠道"
-      subtitle="2026-12"
-      :bordered="false"
-    >
-      <div ref="channelChartRef" class="w-full h-[260px]" />
+    <t-card class="xl:col-span-3 chart-card" title="销售渠道" subtitle="2026-12" :bordered="false">
+      <div ref="channelChartRef" class="w-full chart-container" />
     </t-card>
   </section>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue';
+import type { DateRangeValue } from 'tdesign-vue-next';
+import { DEMO_DATE_LIMIT, DEMO_PRESETS, DEMO_WEEK, demoDays, demoValue } from '../demo-date-range';
 import { useDashboardChart } from '../use-dashboard-chart';
 
-const range = ref<'week' | 'month'>('week');
+const range = ref<DateRangeValue>([...DEMO_WEEK]);
 const trendChartRef = ref<HTMLElement | null>(null);
 const channelChartRef = ref<HTMLElement | null>(null);
 
 useDashboardChart(
   trendChartRef,
   palette => {
-    const isWeek = range.value === 'week';
-    const labels = isWeek
-      ? ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
-      : ['第 1 周', '第 2 周', '第 3 周', '第 4 周'];
-    const currentData = isWeek ? [120, 182, 191, 234, 290, 330, 310] : [680, 790, 920, 1080];
-    const prevData = isWeek ? [90, 142, 165, 198, 240, 270, 260] : [540, 620, 710, 840];
+    const labels = demoDays(range.value);
+    const currentData = labels.map(day => demoValue(day, 120, 220));
+    const prevData = labels.map(day => demoValue(day, 90, 180));
 
     return {
       color: palette.series,
@@ -72,14 +64,14 @@ useDashboardChart(
       },
       series: [
         {
-          name: '本月',
+          name: '当前时段',
           type: 'line',
           smooth: true,
           data: currentData,
           areaStyle: { opacity: 0.14 }
         },
         {
-          name: '上月',
+          name: '上一时段',
           type: 'line',
           smooth: true,
           data: prevData,
@@ -119,3 +111,12 @@ useDashboardChart(channelChartRef, palette => ({
   ]
 }));
 </script>
+
+<style scoped lang="less">
+.chart-row {
+  grid-auto-rows: clamp(363px, calc(21cqw + 119px), 464px);
+}
+.chart-container {
+  height: clamp(253px, calc(21cqw + 9px), 354px);
+}
+</style>

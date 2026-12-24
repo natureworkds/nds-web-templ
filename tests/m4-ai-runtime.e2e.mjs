@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { chromium } from '@playwright/test';
+import { launchBrowser } from './browser-launch.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
@@ -86,10 +86,7 @@ await Promise.all([
   new Promise(r => llmServer.listen(19545, '127.0.0.1', r))
 ]);
 
-const browser = await chromium.launch({
-  headless: true,
-  channel: process.env.NDS_TEST_CHANNEL || 'chrome'
-});
+const browser = await launchBrowser();
 
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
@@ -168,8 +165,8 @@ try {
   await page.getByTestId('nav-item-workspace-workbench').click();
   await page.getByTestId('home-page').waitFor();
   await page.getByTestId('unload-demo-map-btn').first().click();
-  await page.waitForFunction(() =>
-    !document.querySelector('[data-testid="plugin-count-tag"]')?.textContent?.includes('demo-map')
+  await page.waitForFunction(
+    () => !document.querySelector('[data-testid="plugin-count-tag"]')?.textContent?.includes('demo-map')
   );
   await page.getByTestId('open-copilot-btn').click();
   await page.getByTestId('ai-block-unavailable').waitFor({ timeout: 5000 });
@@ -185,8 +182,5 @@ try {
   });
 } finally {
   await browser.close();
-  await Promise.all([
-    new Promise(r => spaServer.close(r)),
-    new Promise(r => llmServer.close(r))
-  ]);
+  await Promise.all([new Promise(r => spaServer.close(r)), new Promise(r => llmServer.close(r))]);
 }

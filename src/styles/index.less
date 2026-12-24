@@ -2,6 +2,12 @@
 @import '../theme/tokens.less';
 @import '../theme/screen.less';
 
+:root {
+  // Starter typography with a real cross-platform sans-serif fallback.
+  --td-font-family:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif;
+}
+
 html,
 body,
 #q-app {
@@ -11,4 +17,8 @@ body,
   background-color: var(--td-bg-color-page);
   color: var(--td-text-color-primary);
   font-family: var(--td-font-family);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
 }

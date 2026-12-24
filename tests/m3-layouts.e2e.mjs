@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { chromium } from '@playwright/test';
+import { launchBrowser } from './browser-launch.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
@@ -35,10 +35,7 @@ const server = http.createServer(async (req, res) => {
 
 await new Promise(resolve => server.listen(19542, '127.0.0.1', resolve));
 
-const browser = await chromium.launch({
-  headless: true,
-  channel: process.env.NDS_TEST_CHANNEL || 'chrome'
-});
+const browser = await launchBrowser();
 
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
@@ -52,6 +49,7 @@ try {
   await page.goto('http://127.0.0.1:19542/', { waitUntil: 'networkidle' });
   await page.getByTestId('admin-shell').waitFor();
 
+  await page.evaluate(() => window.__NDS_LAYOUT_STORE__.applyStyleConfig({ splitMenu: true }));
   // 1. Verify all 6 AdminShell layouts switch cleanly via SettingDrawer
   const layouts = [
     { label: '顶部菜单', mode: 'top', expectRail: false, expectSider: false, expectTop: true },
@@ -70,9 +68,17 @@ try {
       m => document.querySelector('[data-testid="admin-shell"]')?.getAttribute('data-layout-mode') === m,
       item.mode
     );
-    assert.equal(await page.getByTestId('admin-dual-rail').isVisible(), item.expectRail, `Rail mismatch in ${item.mode}`);
+    assert.equal(
+      await page.getByTestId('admin-dual-rail').isVisible(),
+      item.expectRail,
+      `Rail mismatch in ${item.mode}`
+    );
     assert.equal(await page.getByTestId('admin-sider').isVisible(), item.expectSider, `Sider mismatch in ${item.mode}`);
-    assert.equal(await page.getByTestId('admin-top-nav').isVisible(), item.expectTop, `TopNav mismatch in ${item.mode}`);
+    assert.equal(
+      await page.getByTestId('admin-top-nav').isVisible(),
+      item.expectTop,
+      `TopNav mismatch in ${item.mode}`
+    );
   }
   await page.keyboard.press('Escape');
   await page.waitForTimeout(150);
@@ -111,7 +117,11 @@ try {
           insideScreen: true,
           width: rect.width,
           height: rect.height,
-          inViewport: rect.left >= 0 && rect.top >= 0 && rect.right <= window.innerWidth + 1 && rect.bottom <= window.innerHeight + 1
+          inViewport:
+            rect.left >= 0 &&
+            rect.top >= 0 &&
+            rect.right <= window.innerWidth + 1 &&
+            rect.bottom <= window.innerHeight + 1
         };
       });
       assert.equal(selectCheck.insideScreen, true, `Select popup escaped screen shell in ${vp.name}/${mode}`);
@@ -127,7 +137,11 @@ try {
         const rect = dlg.getBoundingClientRect();
         return {
           insideScreen: true,
-          inViewport: rect.left >= 0 && rect.top >= 0 && rect.right <= window.innerWidth + 1 && rect.bottom <= window.innerHeight + 1
+          inViewport:
+            rect.left >= 0 &&
+            rect.top >= 0 &&
+            rect.right <= window.innerWidth + 1 &&
+            rect.bottom <= window.innerHeight + 1
         };
       });
       assert.equal(dialogCheck.insideScreen, true, `Dialog escaped screen shell in ${vp.name}/${mode}`);

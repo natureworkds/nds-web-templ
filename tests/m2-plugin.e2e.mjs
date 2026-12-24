@@ -4,7 +4,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { chromium } from '@playwright/test';
+import { launchBrowser } from './browser-launch.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
@@ -29,7 +29,10 @@ async function hashDir(dir) {
       const full = path.join(cur, e.name);
       const rel = prefix ? `${prefix}/${e.name}` : e.name;
       if (e.isDirectory()) await walk(full, rel);
-      else if (e.isFile()) out[rel] = createHash('sha256').update(await readFile(full)).digest('hex');
+      else if (e.isFile())
+        out[rel] = createHash('sha256')
+          .update(await readFile(full))
+          .digest('hex');
     }
   }
   await walk(dir);
@@ -102,10 +105,7 @@ await Promise.all([
   new Promise(r => thirdPartyServer.listen(19546, '127.0.0.1', r))
 ]);
 
-const browser = await chromium.launch({
-  headless: true,
-  channel: process.env.NDS_TEST_CHANNEL || 'chrome'
-});
+const browser = await launchBrowser();
 
 /** Runs IDENTICAL route, action, and AE-managed request assertions on demo-map */
 async function assertSameDemoMapBehavior(page, modeLabel) {
@@ -113,7 +113,10 @@ async function assertSameDemoMapBehavior(page, modeLabel) {
     const host = window.__NDS_PLUGIN_HOST__;
     const fly = await host.actions.requestAiAction('demo-map.flyTo', { lng: 120.15, lat: 30.28, zoom: 13 });
     const apiRes = await host.actions.requestAiAction('demo-map.probeApi', { service: 'api', path: '/probe' });
-    const extRes = await host.actions.requestAiAction('demo-map.probeApi', { service: 'third-party', path: '/weather' });
+    const extRes = await host.actions.requestAiAction('demo-map.probeApi', {
+      service: 'third-party',
+      path: '/weather'
+    });
     return { fly, apiRes, extRes };
   });
   assert.equal(probe.fly.output.success, true, `${modeLabel}: flyTo failed`);

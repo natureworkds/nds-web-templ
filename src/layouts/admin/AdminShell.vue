@@ -1,7 +1,6 @@
 <template>
   <div
-    class="min-h-screen flex bg-[var(--td-bg-color-page)] text-[var(--td-text-color-primary)]"
-    :class="cap.headerScope === 'full-width' ? 'flex-col' : 'flex-row'"
+    class="min-h-screen flex flex-col bg-[var(--td-bg-color-page)] text-[var(--td-text-color-primary)]"
     data-shell="admin"
     :data-layout-mode="layoutStore.layout"
     data-testid="admin-shell"
@@ -11,6 +10,7 @@
       v-if="layoutStore.showHeader && cap.headerScope === 'full-width'"
       header-scope="full-width"
       :top-items="sliced.topItems"
+      :search-items="navTree"
       :active-root-key="sliced.activeRootKey"
       :active-leaf-key="sliced.activeLeafKey"
       :top-nav-mode="cap.topNav"
@@ -37,6 +37,7 @@
           v-if="layoutStore.showHeader && cap.headerScope === 'content-only'"
           header-scope="content-only"
           :top-items="sliced.topItems"
+          :search-items="navTree"
           :active-root-key="sliced.activeRootKey"
           :active-leaf-key="sliced.activeLeafKey"
           :top-nav-mode="cap.topNav"
@@ -44,30 +45,10 @@
           :has-top-nav="cap.topNav !== 'none'"
         />
 
-        <!-- Official Card Multi-Tab Bar -->
-        <div
-          v-if="layoutStore.isUseTabsRouter"
-          class="bg-[var(--td-bg-color-container)] border-b border-[var(--td-component-stroke)] px-4 pt-1 shrink-0"
-          data-testid="admin-tab-bar"
-        >
-          <t-tabs
-            theme="card"
-            :value="route.path"
-            @change="(val: string | number) => router.push(String(val))"
-            @remove="({ value }: { value: string | number }) => handleCloseTab(String(value))"
-          >
-            <t-tab-panel
-              v-for="tab in layoutStore.openTabs"
-              :key="tab.path"
-              :value="tab.path"
-              :label="tab.title"
-              :removable="tab.path !== DEFAULT_HOME_PATH"
-            />
-          </t-tabs>
-        </div>
+        <AdminTabs v-if="layoutStore.isUseTabsRouter" />
 
         <!-- Main content container with official 24px padding & optional breadcrumb/footer -->
-        <main class="flex-1 p-6 overflow-auto flex flex-col gap-4">
+        <main class="flex-1 px-6 pt-6 pb-0 overflow-auto flex flex-col gap-4">
           <t-breadcrumb v-if="layoutStore.showBreadcrumb" data-testid="admin-breadcrumb">
             <t-breadcrumb-item v-for="crumb in breadcrumbs" :key="crumb">
               {{ crumb }}
@@ -79,8 +60,8 @@
           </div>
 
           <footer
-            v-if="layoutStore.showFooter"
-            class="pt-4 text-center text-xs text-[var(--td-text-color-placeholder)]"
+            v-if="layoutStore.showFooter && !layoutStore.isFooterAside"
+            class="py-6 text-center text-xs text-[var(--td-text-color-placeholder)]"
             data-testid="admin-footer"
           >
             Copyright © 2021-2026 NDS Web Templ. All Rights Reserved
@@ -88,6 +69,14 @@
         </main>
       </div>
     </div>
+
+    <footer
+      v-if="layoutStore.showFooter && layoutStore.isFooterAside"
+      class="w-full py-6 text-center text-xs text-[var(--td-text-color-placeholder)]"
+      data-testid="admin-footer"
+    >
+      Copyright © 2021-2026 NDS Web Templ. All Rights Reserved
+    </footer>
 
     <!-- Floating Settings trigger when header is hidden -->
     <t-tooltip v-if="!layoutStore.showHeader" content="打开页面配置" placement="left">
@@ -114,10 +103,10 @@ import { SettingIcon } from 'tdesign-icons-vue-next';
 import { computed, inject, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { PluginHost } from '../../plugins/host/plugin-host';
-import { DEFAULT_HOME_PATH, DEFAULT_HOME_ROUTE_NAME } from '../../router/modules/base';
 import { useLayoutStore } from '../../stores/layout';
 import AdminHeader from './AdminHeader.vue';
 import AdminSider from './AdminSider.vue';
+import AdminTabs from './AdminTabs.vue';
 import SettingDrawer from './SettingDrawer.vue';
 import { LAYOUT_REGISTRY } from './layout-registry';
 import { sliceMenuTree, type NavMenuItem } from './use-menu-slicer';
@@ -196,24 +185,13 @@ const breadcrumbs = computed<string[]>(() => {
 });
 
 watch(
-  () => route.path,
-  path => {
-    if (
-      path !== '/' &&
-      !route.meta.hidden &&
-      route.meta.shell !== 'screen' &&
-      route.meta.shell !== 'blank'
-    ) {
-      layoutStore.ensureTab(path, route.meta.title || path, route.name ? String(route.name) : undefined);
+  () => route.fullPath,
+  fullPath => {
+    const path = route.path;
+    if (path !== '/' && !route.meta.hidden && route.meta.shell !== 'screen' && route.meta.shell !== 'blank') {
+      layoutStore.ensureTab(path, route.meta.title || path, route.name ? String(route.name) : undefined, fullPath);
     }
   },
   { immediate: true }
 );
-
-function handleCloseTab(path: string) {
-  layoutStore.closeTab(path);
-  if (route.path === path) {
-    void router.push({ name: DEFAULT_HOME_ROUTE_NAME });
-  }
-}
 </script>

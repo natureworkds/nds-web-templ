@@ -1,10 +1,11 @@
+import { verifyAdminConfiguration } from './admin-configuration.mjs';
 import { verifyAdminNavigation } from './admin-navigation.mjs';
 import http from 'node:http';
 import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { chromium } from '@playwright/test';
+import { launchBrowser } from './browser-launch.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
@@ -38,10 +39,7 @@ const server = http.createServer(async (req, res) => {
 await mkdir(screenshotDir, { recursive: true });
 await new Promise(resolve => server.listen(19547, '127.0.0.1', resolve));
 
-const browser = await chromium.launch({
-  headless: true,
-  channel: process.env.NDS_TEST_CHANNEL || 'chrome'
-});
+const browser = await launchBrowser();
 
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1080 } });
@@ -74,7 +72,9 @@ try {
           Boolean(document.querySelector('[data-testid="dashboard-rank-list"]')) &&
           Boolean(document.querySelector('[data-testid="dashboard-output-overview"]')),
         salesTitle: document.querySelector('[data-testid="rank-card-sales"]')?.textContent?.includes('销售订单排名'),
-        purchaseTitle: document.querySelector('[data-testid="rank-card-purchase"]')?.textContent?.includes('采购订单排名'),
+        purchaseTitle: document
+          .querySelector('[data-testid="rank-card-purchase"]')
+          ?.textContent?.includes('采购订单排名'),
         screenBtnStrict32: Boolean(
           sRect && Math.round(sRect.width) === 32 && Math.round(sRect.height) === 32 && !screenBtn?.textContent?.trim()
         ),
@@ -90,20 +90,22 @@ try {
     assert.equal(geom.overflowX, false, `Horizontal overflow at ${vp.name}`);
     assert.equal(geom.hasAll4Sections, true);
     assert.equal(geom.salesTitle && geom.purchaseTitle, true);
-    assert.equal(geom.screenBtnStrict32 && geom.aiBtnStrict32, true, 'Screen/AI buttons must be strictly 32x32 icon-only');
+    assert.equal(
+      geom.screenBtnStrict32 && geom.aiBtnStrict32,
+      true,
+      'Screen/AI buttons must be strictly 32x32 icon-only'
+    );
     assert.ok(geom.kpiHeight >= 155 && geom.kpiHeight <= 170, `Unexpected KPI height ${geom.kpiHeight}`);
-    assert.ok(geom.midHeight >= 340 && geom.midHeight <= 390, `Unexpected middle chart height ${geom.midHeight}`);
+    assert.ok(
+      geom.midHeight >= (vp.width === 1440 ? 340 : 430) && geom.midHeight <= (vp.width === 1440 ? 390 : 490),
+      `Unexpected middle chart height ${geom.midHeight}`
+    );
     assert.equal(geom.tabCount, 1);
     assert.ok(geom.chartsActive >= 5);
     await page.screenshot({ path: path.join(screenshotDir, `dashboard-${vp.name}.png`), fullPage: true });
   }
 
-  // 1b. Real CSV export download check (P1-4)
-  const [download] = await Promise.all([
-    page.waitForEvent('download'),
-    page.getByTestId('export-overview-btn').click()
-  ]);
-  assert.match(download.suggestedFilename(), /^nds-output-overview-.*\.csv$/);
+  await verifyAdminConfiguration(page, screenshotDir);
 
   // 2. Hidden header -> floating settings recovery + SettingDrawer screenshot
   await page.getByTestId('open-settings-btn').click();
@@ -166,7 +168,7 @@ try {
   });
   assert.deepEqual(adminBrandBefore, {
     shellAttr: 'admin',
-    brandCss: '#E34D59',
+    brandCss: '#D74753',
     pluginShell: 'admin',
     pluginThemeMode: 'light'
   });
@@ -210,8 +212,9 @@ try {
       pluginThemeMode: pluginShell?.themeMode
     };
   });
-  assert.deepEqual(adminBrandAfter, { brandCss: '#E34D59', pluginShell: 'admin', pluginThemeMode: 'light' });
+  assert.deepEqual(adminBrandAfter, { brandCss: '#D74753', pluginShell: 'admin', pluginThemeMode: 'light' });
 
+  await page.evaluate(() => window.__NDS_LAYOUT_STORE__.applyStyleConfig({ splitMenu: true }));
   await verifyAdminNavigation(page);
 
   await page.evaluate(() => {
@@ -266,7 +269,10 @@ try {
     window.__NDS_AUTH_STORE__.setSession('', []);
   });
   assert.deepEqual(
-    await page.evaluate(() => ({ mode: window.__NDS_LAYOUT_STORE__.mode, brand: window.__NDS_LAYOUT_STORE__.brandTheme })),
+    await page.evaluate(() => ({
+      mode: window.__NDS_LAYOUT_STORE__.mode,
+      brand: window.__NDS_LAYOUT_STORE__.brandTheme
+    })),
     { mode: 'light', brand: '#0052D9' }
   );
 
@@ -278,7 +284,10 @@ try {
   await page.reload({ waitUntil: 'networkidle' });
   await page.getByTestId('dashboard-base-page').waitFor();
   assert.deepEqual(
-    await page.evaluate(() => ({ mode: window.__NDS_LAYOUT_STORE__.mode, brand: window.__NDS_LAYOUT_STORE__.brandTheme })),
+    await page.evaluate(() => ({
+      mode: window.__NDS_LAYOUT_STORE__.mode,
+      brand: window.__NDS_LAYOUT_STORE__.brandTheme
+    })),
     { mode: 'light', brand: '#0052D9' }
   );
 
@@ -287,7 +296,7 @@ try {
   await page.evaluate(() => window.__NDS_LAYOUT_STORE__.setThemeMode('light'));
   assert.equal(await page.evaluate(() => window.__NDS_THEME_METRICS__.autoMediaListeners), 0);
 
-  // 7. P1-6: 20 full round-trips with REAL <input type="color"> input events
+  // 7. P1-6: 20 full round-trips with real HEX input events
   const colors = ['#0052D9', '#0594FA', '#00A870', '#EBB105', '#ED7B2F', '#E34D59', '#ED49B4', '#834EC2'];
   for (let round = 0; round < 20; round += 1) {
     const color = colors[round % colors.length];
@@ -295,7 +304,7 @@ try {
     await page.getByTestId('open-settings-btn').click();
     await page.getByTestId('setting-drawer').waitFor();
     await page.getByTestId(`theme-mode-${mode}`).click();
-    await page.getByTestId('brand-color-picker').fill(color);
+    await page.getByTestId('brand-color-picker').locator('input').fill(color);
     await page.keyboard.press('Escape');
 
     await page.getByTestId('nav-item-workspace-workbench').click();

@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-24 · [Starter 参数及视觉对齐](../tasks/v3-tdesign-starter-parity-20261224.md)：用户输入的品牌 HEX 与 tvision-color 校正后的主色不同；暗色使用反转后第六阶并生成半透明第一阶。图表类别色与品牌色需避免同色，配置偏好与运行期窄屏收起分别管理；复验单 style、账号隔离及六布局。
+
 2026-12-23 · [NDS 3.0 导航回归](../../tests/admin-navigation.mjs)以路由名识别参数页，菜单默认路径只负责点击。隐藏顶栏时依赖顶部菜单的布局临时使用侧栏，不改写个人偏好。布局注册表或菜单分组变更后，在仓库根目录依次运行 `pnpm build` 和 `pnpm test:theme:stability`，核对六条 Navigation passed。
 
 2026-12-20：[3.0 Windows 11 原生验证](../verification/v3-windows-validation-20261220.md)：在 Windows 11（Node `22.22.2`、pnpm `10.29.2`、Chrome `159.0.8154.108`）验证 `feat/v3-rebuild@db483420`，根仓 12 项门禁（含 `pnpm build`、`pnpm build:plugin`、16/16 单测、M1–M4 E2E 与 M5 100 轮压测 `+0.71 MiB`）一次全绿；空目录脚手架 `scaffold:plugin` / `scaffold:app` 生成通过但独立安装与构建暴露未锁 `packageManager`、缺少 `devDependencies`/源文件拷贝及 `@nds/plugin-sdk` 未发布 404 缺口，待后续修复复验。

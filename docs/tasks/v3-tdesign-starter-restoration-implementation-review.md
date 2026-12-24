@@ -16,7 +16,7 @@
 | 单张排行 | 572×467 → 572×374 | 812×467 → 812×374 |
 | 出入库外卡 | 1160×489 → 1160×366 | 1640×489 → 1640×366 |
 
-官方数据来自[上轮浏览器测量](./v3-tdesign-starter-restoration-review.md#L30-L41)。当前尺寸由生产页面 DOM 及两档截图核对。[1440 截图](../../test-results/dashboard-1440x1080.png)与[1920 截图](../../test-results/dashboard-1920x1080.png)为本地生成、被 Git 忽略的首屏图，不含完整页底，转交时需另附或重跑主题脚本。
+官方数据来自[上轮浏览器测量](./v3-tdesign-starter-restoration-review.md#L30-L41)。当前尺寸由生产页面 DOM 及两档截图核对。`test-results/dashboard-1440x1080.png` 与 `test-results/dashboard-1920x1080.png`为本地生成、被 Git 忽略的首屏图，不含完整页底，转交时需另附或重跑主题脚本。
 
 - **P1 · 首屏密度。** 两档统计图行均高 410，排行从 y=780 开始。默认[标签和面包屑](../../src/config/style.ts#L20-L32)增加纵向占用，[统计图容器](../../src/pages/dashboard/base/components/MiddleChart.vue#L10-L17)固定 300px。建议按 B 范围保留入口，对齐可用宽度下的图表高度，分别核对开关标签和面包屑前后的首屏。出入库与排行卡若保留紧凑高度，补充差异签收。
 - **P1 · 操作反馈不真实。** [出入库第 27 行](../../src/pages/dashboard/base/components/OutputOverview.vue#L25-L29)仅写入“已生成”提示。接入文件下载并校验内容，或标明仅演示。第 10 行固定 12 月日期，按月数据覆盖多月，时间口径应统一。[顶栏第 66–98 行](../../src/layouts/admin/AdminHeader.vue#L66-L98)通知、仓库、帮助、语言没有点击行为。未接入前应明确禁用或提示演示用途。此项不额外要求交付完整通知后端。

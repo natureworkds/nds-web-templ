@@ -7,6 +7,9 @@ export interface StyleConfig {
   showFooter: boolean;
   isSidebarCompact: boolean;
   showBreadcrumb: boolean;
+  menuAutoCollapsed: boolean;
+  sideMode: ResolvedThemeMode;
+  isFooterAside: boolean;
   mode: ThemeModePreference;
   layout: AdminLayoutMode;
   splitMenu: boolean;
@@ -20,13 +23,16 @@ export interface StyleConfig {
 export const DEFAULT_STYLE_CONFIG: Readonly<StyleConfig> = {
   showFooter: true,
   isSidebarCompact: false,
-  showBreadcrumb: true,
+  showBreadcrumb: false,
+  menuAutoCollapsed: false,
+  sideMode: 'light',
+  isFooterAside: false,
   mode: 'light',
   layout: 'side',
-  splitMenu: true,
+  splitMenu: false,
   isSidebarFixed: true,
   isHeaderFixed: true,
-  isUseTabsRouter: true,
+  isUseTabsRouter: false,
   showHeader: true,
   brandTheme: '#0052D9'
 };

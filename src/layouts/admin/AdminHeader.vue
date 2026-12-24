@@ -11,15 +11,14 @@
         data-testid="host-brand"
         @click="router.push({ name: DEFAULT_HOME_ROUTE_NAME })"
       >
-        <span class="w-6 h-6 rounded bg-[var(--td-brand-color)] text-white text-xs font-bold flex items-center justify-center">
-          T
-        </span>
-        <span class="font-semibold text-base tracking-tight text-[var(--td-text-color-primary)]">
-          TDesign Starter
-        </span>
+        <img
+          :src="layoutStore.resolvedMode === 'dark' ? logoDark : logoLight"
+          class="w-[164px] h-6 object-contain"
+          alt="TDesign Starter"
+        />
       </div>
 
-      <t-tooltip v-if="showCollapseBtn" :content="layoutStore.isSidebarCompact ? '展开菜单' : '收起菜单'">
+      <t-tooltip v-if="showCollapseBtn" :content="layoutStore.resolvedSidebarCompact ? '展开菜单' : '收起菜单'">
         <t-button
           variant="text"
           shape="square"
@@ -28,7 +27,7 @@
           @click="layoutStore.toggleSidebarCompact()"
         >
           <template #icon>
-            <ViewListIcon />
+            <component :is="layoutStore.resolvedSidebarCompact ? MenuUnfoldIcon : MenuFoldIcon" />
           </template>
         </t-button>
       </t-tooltip>
@@ -64,18 +63,18 @@
         </t-head-menu>
       </div>
 
-      <div v-else class="w-60 max-w-full">
-        <t-input
+      <div v-else class="w-60 max-w-full admin-search">
+        <t-select
           v-model="searchKeyword"
-          size="medium"
+          :options="searchOptions"
+          filterable
           clearable
           placeholder="请输入搜索内容"
           data-testid="header-search-input"
+          @change="onSearchSelect"
         >
-          <template #prefix-icon>
-            <SearchIcon />
-          </template>
-        </t-input>
+          <template #prefixIcon><SearchIcon /></template>
+        </t-select>
       </div>
     </div>
 
@@ -213,8 +212,11 @@ import {
   SettingIcon,
   TranslateIcon,
   UserCircleIcon,
-  ViewListIcon
+  MenuFoldIcon,
+  MenuUnfoldIcon
 } from 'tdesign-icons-vue-next';
+import logoDark from '../../assets/imgs/starter-logo-dark.svg';
+import logoLight from '../../assets/imgs/starter-logo-light.svg';
 import { MessagePlugin } from 'tdesign-vue-next';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
@@ -227,6 +229,7 @@ import type { NavMenuItem } from './use-menu-slicer';
 const props = defineProps<{
   headerScope: 'full-width' | 'content-only';
   topItems: NavMenuItem[];
+  searchItems: NavMenuItem[];
   activeRootKey: string;
   activeLeafKey: string;
   topNavMode: 'none' | 'full' | 'first-level';
@@ -238,6 +241,19 @@ const router = useRouter();
 const layoutStore = useLayoutStore();
 const authStore = useAuthStore();
 const searchKeyword = ref('');
+const searchOptions = computed(() =>
+  props.searchItems.flatMap(group =>
+    (group.children ?? [group])
+      .filter(item => item.path)
+      .map(item => ({ label: `${group.label} / ${item.label}`, value: item.path! }))
+  )
+);
+function onSearchSelect(value: unknown) {
+  if (typeof value === 'string' && value) {
+    void router.push(value);
+    searchKeyword.value = '';
+  }
+}
 
 const displayUserName = computed(() => authStore.userId || 'Tencent');
 
@@ -278,3 +294,11 @@ function onUserMenuClick(data: { value?: unknown }) {
   }
 }
 </script>
+
+<style scoped lang="less">
+@media (max-width: 767px) {
+  .admin-search {
+    display: none;
+  }
+}
+</style>

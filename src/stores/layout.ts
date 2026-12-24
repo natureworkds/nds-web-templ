@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
-import { computed, reactive, ref } from 'vue';
+import { useMediaQuery } from '@vueuse/core';
+import { computed, reactive, ref, watch } from 'vue';
 import {
   DEFAULT_STYLE_CONFIG,
   HEX_COLOR_RE,
@@ -24,6 +25,7 @@ export interface LayoutExtConfig {
 export interface OpenTabItem {
   name?: string;
   path: string;
+  fullPath?: string;
   title: string;
 }
 
@@ -68,7 +70,16 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   const brandTheme = ref<string>(DEFAULT_STYLE_CONFIG.brandTheme);
   const showFooter = ref<boolean>(DEFAULT_STYLE_CONFIG.showFooter);
   const isSidebarCompact = ref<boolean>(DEFAULT_STYLE_CONFIG.isSidebarCompact);
+  const narrowViewport = useMediaQuery('(max-width: 991px)');
+  const narrowOverride = ref<boolean | null>(null);
+  watch(narrowViewport, () => (narrowOverride.value = null));
+  const resolvedSidebarCompact = computed(() =>
+    narrowViewport.value ? (narrowOverride.value ?? true) : isSidebarCompact.value
+  );
   const showBreadcrumb = ref<boolean>(DEFAULT_STYLE_CONFIG.showBreadcrumb);
+  const menuAutoCollapsed = ref(DEFAULT_STYLE_CONFIG.menuAutoCollapsed);
+  const sideMode = ref<ResolvedThemeMode>(DEFAULT_STYLE_CONFIG.sideMode);
+  const isFooterAside = ref(DEFAULT_STYLE_CONFIG.isFooterAside);
   const splitMenu = ref<boolean>(DEFAULT_STYLE_CONFIG.splitMenu);
   const isSidebarFixed = ref<boolean>(DEFAULT_STYLE_CONFIG.isSidebarFixed);
   const isHeaderFixed = ref<boolean>(DEFAULT_STYLE_CONFIG.isHeaderFixed);
@@ -90,9 +101,7 @@ export const useLayoutStore = defineStore('nds-layout', () => {
     hideSubWhenEmpty: true
   });
 
-  const resolvedMode = computed<ResolvedThemeMode>(() =>
-    mode.value === 'auto' ? systemMode.value : mode.value
-  );
+  const resolvedMode = computed<ResolvedThemeMode>(() => (mode.value === 'auto' ? systemMode.value : mode.value));
   // Alias for compatibility with existing callers
   const themeMode = resolvedMode;
 
@@ -130,6 +139,7 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   function applyDomTheme(immediate = false) {
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('theme-mode', resolvedMode.value);
+      document.documentElement.setAttribute('side-mode', sideMode.value);
     }
     if (immediate) {
       applyThemeVariablesNow(brandTheme.value, resolvedMode.value);
@@ -143,6 +153,9 @@ export const useLayoutStore = defineStore('nds-layout', () => {
       showFooter: showFooter.value,
       isSidebarCompact: isSidebarCompact.value,
       showBreadcrumb: showBreadcrumb.value,
+      menuAutoCollapsed: menuAutoCollapsed.value,
+      sideMode: sideMode.value,
+      isFooterAside: isFooterAside.value,
       mode: mode.value,
       layout: layout.value,
       splitMenu: splitMenu.value,
@@ -161,8 +174,13 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   function applyStyleConfig(partial: Partial<StyleConfig>, options?: { persist?: boolean; immediate?: boolean }) {
     const merged = sanitizeStyleConfig({ ...snapshotStyleConfig(), ...partial });
     showFooter.value = merged.showFooter;
+    if (partial.isSidebarCompact !== undefined)
+      narrowOverride.value = narrowViewport.value ? merged.isSidebarCompact : null;
     isSidebarCompact.value = merged.isSidebarCompact;
     showBreadcrumb.value = merged.showBreadcrumb;
+    menuAutoCollapsed.value = merged.menuAutoCollapsed;
+    sideMode.value = merged.sideMode;
+    isFooterAside.value = merged.isFooterAside;
     mode.value = merged.mode;
     layout.value = merged.layout;
     splitMenu.value = merged.splitMenu;
@@ -181,15 +199,17 @@ export const useLayoutStore = defineStore('nds-layout', () => {
     activeUserId.value = userId && userId.trim() ? userId.trim() : 'guest';
     const loaded = storage.load(activeUserId.value);
     applyStyleConfig(loaded, { persist: false, immediate: true });
+    narrowOverride.value = null;
   }
 
   function resetStyleConfig() {
     storage.clear(activeUserId.value);
     applyStyleConfig({ ...DEFAULT_STYLE_CONFIG }, { persist: false, immediate: true });
+    narrowOverride.value = null;
   }
 
   function setLayout(nextLayout: AdminLayoutMode) {
-    if (!(nextLayout in LAYOUT_REGISTRY)) return;
+    if (!Object.hasOwn(LAYOUT_REGISTRY, nextLayout)) return;
     applyStyleConfig({ layout: nextLayout });
   }
 
@@ -204,7 +224,8 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   }
 
   function toggleSidebarCompact() {
-    applyStyleConfig({ isSidebarCompact: !isSidebarCompact.value });
+    if (narrowViewport.value) narrowOverride.value = !resolvedSidebarCompact.value;
+    else applyStyleConfig({ isSidebarCompact: !isSidebarCompact.value });
   }
 
   function setSettingDrawerVisible(visible: boolean) {
@@ -215,10 +236,10 @@ export const useLayoutStore = defineStore('nds-layout', () => {
     screenMode.value = nextScreenMode;
   }
 
-  function ensureTab(path: string, title: string, name?: string) {
-    if (!openTabs.value.some(t => t.path === path)) {
-      openTabs.value.push({ name, path, title });
-    }
+  function ensureTab(path: string, title: string, name?: string, fullPath = path) {
+    const existing = openTabs.value.find(tab => tab.path === path);
+    if (existing) Object.assign(existing, { name, title, fullPath });
+    else openTabs.value.push({ name, path, title, fullPath });
   }
 
   function closeTab(path: string) {
@@ -243,7 +264,11 @@ export const useLayoutStore = defineStore('nds-layout', () => {
     brandTheme,
     showFooter,
     isSidebarCompact,
+    resolvedSidebarCompact,
     showBreadcrumb,
+    menuAutoCollapsed,
+    sideMode,
+    isFooterAside,
     splitMenu,
     isSidebarFixed,
     isHeaderFixed,

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { chromium } from '@playwright/test';
+import { launchBrowser } from './browser-launch.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
@@ -43,10 +43,7 @@ const server = http.createServer(async (req, res) => {
 
 await new Promise(resolve => server.listen(19540, '127.0.0.1', resolve));
 
-const browser = await chromium.launch({
-  headless: true,
-  channel: process.env.NDS_TEST_CHANNEL || 'chrome'
-});
+const browser = await launchBrowser();
 
 try {
   const page = await browser.newPage();
