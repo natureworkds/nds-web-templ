@@ -148,10 +148,32 @@ test('Official typography actions preserve height on size edits and freeze expli
   assert.equal(compileAdminTokens(old, 'light')['--td-line-height-body-medium'], '26px');
   const migrated = { ...old, ...editFontSize(old, compileAdminTokens(old, 'light'), patch) };
   assert.equal(compileAdminTokens(migrated, 'light')['--td-line-height-body-medium'], '26px');
-  const legacyDelta = { ...base, fontDelta: 2 };
+  const { neutralBase, brandRegenerated, overrides, lineHeight, ...legacyV1 } = base;
+  const legacyDelta = parseAdminThemeJson(
+    JSON.stringify({ ...legacyV1, schemaVersion: 1, fontDelta: 2, brandStrategy: 'recommended' })
+  );
+  const legacyV2 = parseAdminThemeJson(
+    JSON.stringify({
+      ...base,
+      overrides: { '--td-font-size-body-medium': '16px' },
+      lineHeight: { type: 'time', value: 1.5 }
+    })
+  );
+  for (const mode of ['light', 'dark'] as const) {
+    const original = compileAdminTokens(legacyDelta, mode),
+      v2 = compileAdminTokens(legacyV2, mode);
+    assert.equal(original['--td-font-size-body-medium'], '16px');
+    assert.equal(original['--td-line-height-body-medium'], '25px');
+    assert.equal(v2['--td-font-size-body-medium'], '16px');
+    assert.equal(v2['--td-line-height-body-medium'], '24px');
+    const changed = { ...legacyV2, ...editFontSize(legacyV2, v2, patch) };
+    assert.equal(compileAdminTokens(changed, mode)['--td-line-height-body-medium'], '24px');
+  }
   const legacyTokens = compileAdminTokens(legacyDelta, 'light');
   const deltaEdited = { ...legacyDelta, ...editFontSize(legacyDelta, legacyTokens, patch) };
   const deltaTokens = compileAdminTokens(deltaEdited, 'light');
+  assert.equal(deltaTokens['--td-font-size-body-medium'], '15px');
+  assert.equal(deltaTokens['--td-line-height-body-medium'], '25px');
   assert.equal(deltaTokens['--td-font-size-title-extraLarge'], legacyTokens['--td-font-size-title-extraLarge']);
   assert.equal(deltaTokens['--td-line-height-title-extraLarge'], legacyTokens['--td-line-height-title-extraLarge']);
 });

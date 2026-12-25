@@ -37,6 +37,11 @@ export async function verifyAdminNavigation(page) {
     }
     async function verify([group, key, path, marker], nav = kind) {
       await expect(byId(marker)).toBeVisible();
+      // The visible keep-alive page marker may precede the browser history update.
+      // Still require the exact target path; wait for the observed router transition.
+      const initialPath = new URL(page.url()).pathname;
+      await expect.poll(() => new URL(page.url()).pathname, { message: mode + ' router path' }).toBe(path);
+      if (initialPath !== path) console.log('Navigation settled', mode, initialPath, '->', path);
       assert.equal(new URL(page.url()).pathname, path, mode);
       if (nav === 'full') await byId('top-submenu-' + group).hover();
       await expect(leaf(key, nav)).toHaveClass(/t-is-active/);
@@ -80,7 +85,9 @@ export async function verifyAdminNavigation(page) {
     await openGroup('plugins', kind);
     await expect(leaf(map[1], kind)).toBeVisible();
     await expect(leaf(dispatch[1], kind)).toHaveCount(0);
-    await page.evaluate(async p => { await window.__NDS_PLUGIN_HOST__.installPlugin(p); }, plugin);
+    await page.evaluate(async p => {
+      await window.__NDS_PLUGIN_HOST__.installPlugin(p);
+    }, plugin);
     await plugin.dispose();
     await navigate(dispatch);
     await navigate(dashboard);
@@ -134,6 +141,7 @@ export async function verifyNestedMenu(page, kind) {
     await expand(level);
     await get('nav-item-' + key).click();
     await expect(page.getByTestId(key + '-page')).toBeVisible();
+    await expect.poll(() => new URL(page.url()).pathname).toBe('/workspace/menu/level-' + level);
     assert.equal(new URL(page.url()).pathname, '/workspace/menu/level-' + level);
     await page.reload();
     await expect(page.getByTestId(key + '-page')).toBeVisible();

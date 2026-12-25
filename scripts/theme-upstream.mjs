@@ -38,6 +38,24 @@ const candidate = {},
   differences = [],
   ruleDifferences = [];
 const norm = value => value?.trim().replace(/\s+/g, ' ');
+function diffRootTokens(old, next) {
+  return [...new Set([...Object.keys(old), ...Object.keys(next)])]
+    .filter(key => Object.hasOwn(old, key) !== Object.hasOwn(next, key) || norm(old[key]) !== norm(next[key]))
+    .map(key => ({
+      key,
+      before: old[key] ?? null,
+      after: next[key] ?? null,
+      kind: !Object.hasOwn(old, key) ? 'added' : !Object.hasOwn(next, key) ? 'removed' : 'changed'
+    }));
+}
+// Regression: reference membership must not come from our frozen JSON alone.
+const membershipSentinel = diffRootTokens(
+  { '--td-existing': '1px' },
+  { '--td-existing': '1px', '--td-upstream-sentinel': '2px' }
+);
+assert.deepEqual(membershipSentinel, [{ key: '--td-upstream-sentinel', before: null, after: '2px', kind: 'added' }]);
+assert.throws(() => assert.deepEqual(membershipSentinel, []), { name: 'AssertionError' });
+assert.equal(diffRootTokens({ '--td-removed': '1px' }, {})[0].kind, 'removed');
 const browser = await launchBrowser();
 let context;
 try {
@@ -93,18 +111,7 @@ try {
     for (const mode of ['light', 'dark']) {
       const old = baseline[preset][mode],
         next = actual.tokens[mode];
-      for (const key of new Set([...Object.keys(old), ...Object.keys(next)])) {
-        if (norm(old[key]) !== norm(next[key])) {
-          differences.push({
-            preset,
-            mode,
-            key,
-            before: old[key] ?? null,
-            after: next[key] ?? null,
-            kind: !(key in old) ? 'added' : !(key in next) ? 'removed' : 'changed'
-          });
-        }
-      }
+      differences.push(...diffRootTokens(old, next).map(diff => ({ preset, mode, ...diff })));
     }
   }
   assert.deepEqual(official.errors, [], 'upstream widget errors');
@@ -142,6 +149,7 @@ const versionChanges = Object.keys(versions).filter(key =>
 await writeFile(path.join(output, 'candidate-tokens.json'), JSON.stringify(candidate, null, 2));
 await writeFile(path.join(output, 'candidate-extra-rules.json'), JSON.stringify(raw, null, 2));
 const report = {
+  membershipNegativeControl: true,
   versions,
   versionChanges,
   sourceHashes,
@@ -161,6 +169,7 @@ console.log(
   JSON.stringify(
     {
       counts: report.counts,
+      membershipNegativeControl: report.membershipNegativeControl,
       rootDifferences: differences.length,
       extraRuleDifferences: ruleDifferences.length,
       versionChanges,
