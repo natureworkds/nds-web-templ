@@ -82,7 +82,7 @@
         <template v-for="item in sideItems" :key="item.key">
           <t-submenu v-if="item.children?.length" :value="item.key" :title="item.label">
             <template #icon>
-              <component :is="resolveGroupIcon(item.key)" />
+              <AdminMenuIcon :menu-key="item.key" />
             </template>
             <t-menu-item
               v-for="child in item.children"
@@ -95,7 +95,7 @@
           </t-submenu>
           <t-menu-item v-else :value="item.key" :data-testid="`nav-item-${item.key}`">
             <template #icon>
-              <component :is="resolveGroupIcon(item.key)" />
+              <AdminMenuIcon :menu-key="item.key" />
             </template>
             {{ item.label }}
           </t-menu-item>
@@ -128,7 +128,8 @@
 
 <script setup lang="ts">
 import BrandMark from './BrandMark.vue';
-import { AppIcon, DashboardIcon, ExtensionIcon, MenuFoldIcon, MenuUnfoldIcon } from 'tdesign-icons-vue-next';
+import AdminMenuIcon from './AdminMenuIcon.vue';
+import { MenuFoldIcon, MenuUnfoldIcon } from 'tdesign-icons-vue-next';
 import { computed, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { DEFAULT_HOME_ROUTE_NAME } from '../../router/modules/base';
@@ -171,12 +172,6 @@ const leafPathMap = computed(() => {
   }
   return map;
 });
-
-function resolveGroupIcon(key: string) {
-  if (key.includes('dashboard')) return DashboardIcon;
-  if (key.includes('plugin')) return ExtensionIcon;
-  return AppIcon;
-}
 
 function navigateTo(path?: string) {
   if (path) void router.push(path);

@@ -1,0 +1,1596 @@
+{
+  "date": "2026-12-25",
+  "platform": "cloud Linux x64",
+  "node": "22.22.2",
+  "pnpm": "10.29.2",
+  "browser": "Chromium 156.0.8078.4",
+  "base": "4553ee71d8148e58b64872e7d3adf93ec4d45ea6",
+  "officialStarter": "22589d1b8726586e09f911ea8fa778cbc54b7aba",
+  "before": {
+    "browser": "156.0.8078.4",
+    "results": [
+      {
+        "key": "dashboard",
+        "icons": [
+          {
+            "class": "t-fake-arrow",
+            "width": 16,
+            "height": 16,
+            "color": "rgb(255, 255, 255)"
+          }
+        ]
+      },
+      {
+        "key": "workspace",
+        "icons": [
+          {
+            "class": "t-fake-arrow",
+            "width": 16,
+            "height": 16,
+            "color": "rgb(255, 255, 255)"
+          }
+        ]
+      },
+      {
+        "key": "plugins",
+        "icons": [
+          {
+            "class": "t-fake-arrow",
+            "width": 16,
+            "height": 16,
+            "color": "rgb(255, 255, 255)"
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "browser": "156.0.8078.4",
+    "results": [
+      {
+        "key": "dashboard",
+        "icons": [
+          {
+            "class": "t-icon t-icon-dashboard",
+            "width": 16,
+            "height": 16,
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "class": "t-fake-arrow",
+            "width": 16,
+            "height": 16,
+            "color": "rgb(255, 255, 255)"
+          }
+        ]
+      },
+      {
+        "key": "workspace",
+        "icons": [
+          {
+            "class": "t-icon t-icon-app",
+            "width": 16,
+            "height": 16,
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "class": "t-fake-arrow",
+            "width": 16,
+            "height": 16,
+            "color": "rgb(255, 255, 255)"
+          }
+        ]
+      },
+      {
+        "key": "plugins",
+        "icons": [
+          {
+            "class": "t-icon t-icon-extension",
+            "width": 16,
+            "height": 16,
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "class": "t-fake-arrow",
+            "width": 16,
+            "height": 16,
+            "color": "rgb(255, 255, 255)"
+          }
+        ]
+      }
+    ]
+  },
+  "geometryCases": 80,
+  "topNavCases": 50,
+  "topNavIconChecks": 150,
+  "topNavCaseEvidence": [
+    {
+      "label": "tdesign-default/top/light/normal",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/top/light/custom",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/top/light/extreme",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix/light/normal",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix/light/custom",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix/light/extreme",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix-vertical/light/normal",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix-vertical/light/custom",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix-vertical/light/extreme",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix-horizontal/light/normal",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix-horizontal/light/custom",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix-horizontal/light/extreme",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/top/dark/normal",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/top/dark/custom",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/top/dark/extreme",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix/dark/normal",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix/dark/custom",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix/dark/extreme",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix-vertical/dark/normal",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix-vertical/dark/custom",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix-vertical/dark/extreme",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix-horizontal/dark/normal",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix-horizontal/dark/custom",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tdesign-default/mix-horizontal/dark/extreme",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/top/light/normal",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/top/light/custom",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/top/light/extreme",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix/light/normal",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix/light/custom",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix/light/extreme",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix-vertical/light/normal",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix-vertical/light/custom",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix-vertical/light/extreme",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix-horizontal/light/normal",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix-horizontal/light/custom",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix-horizontal/light/extreme",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/top/dark/normal",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/top/dark/custom",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/top/dark/extreme",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix/dark/normal",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix/dark/custom",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix/dark/extreme",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix-vertical/dark/normal",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix-vertical/dark/custom",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix-vertical/dark/extreme",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix-horizontal/dark/normal",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix-horizontal/dark/custom",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "tencent-cloud/mix-horizontal/dark/extreme",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "mix-vertical/light/compact",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "label": "mix-vertical/dark/compact",
+      "icons": [
+        {
+          "width": 16,
+          "height": 16,
+          "key": "dashboard",
+          "className": "t-icon t-icon-dashboard",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "workspace",
+          "className": "t-icon t-icon-app",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "key": "plugins",
+          "className": "t-icon t-icon-extension",
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ]
+    }
+  ],
+  "checkResults": {
+    "frozenInstall": 0,
+    "productionBuild": 0,
+    "hostTypecheck": 0,
+    "unitCli": 1,
+    "unitCliReason": "tsx Unix IPC listen EPERM",
+    "unitLoader": {
+      "exit": 0,
+      "tests": 31,
+      "passed": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "formatTouchedFiles": 0,
+    "governance": 0,
+    "themeStability": {
+      "exit": 0,
+      "navigationLayouts": [
+        "top",
+        "mix",
+        "dual-column",
+        "mix-vertical",
+        "mix-horizontal",
+        "side"
+      ],
+      "roundTrips": 20,
+      "pageErrors": [],
+      "final": {
+        "styleNodes": 1,
+        "autoMediaListeners": 0,
+        "activeCharts": 0,
+        "activeObservers": 0,
+        "mode": "light",
+        "brand": "#0052D9",
+        "layout": "side"
+      }
+    }
+  }
+}

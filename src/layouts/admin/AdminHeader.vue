@@ -29,6 +29,9 @@
               :title="item.label"
               :data-testid="`top-submenu-${item.key}`"
             >
+              <template #icon>
+                <AdminMenuIcon :menu-key="item.key" />
+              </template>
               <t-menu-item
                 v-for="child in item.children"
                 :key="child.key"
@@ -39,6 +42,9 @@
               </t-menu-item>
             </t-submenu>
             <t-menu-item v-else :value="item.key" :data-testid="`top-nav-item-${item.key}`">
+              <template #icon>
+                <AdminMenuIcon :menu-key="item.key" />
+              </template>
               {{ item.label }}
             </t-menu-item>
           </template>
@@ -196,6 +202,7 @@ import {
   UserCircleIcon
 } from 'tdesign-icons-vue-next';
 import BrandMark from './BrandMark.vue';
+import AdminMenuIcon from './AdminMenuIcon.vue';
 import { MessagePlugin } from 'tdesign-vue-next';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';

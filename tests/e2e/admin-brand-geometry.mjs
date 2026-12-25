@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 const layouts = ['side', 'top', 'mix', 'dual-column', 'mix-vertical', 'mix-horizontal'];
+const topLayouts = new Set(['top', 'mix', 'mix-vertical', 'mix-horizontal']);
+const groupIcons = { dashboard: 'dashboard', workspace: 'app', plugins: 'extension' };
 const presets = [
   ['tdesign-default', '#0052D9'],
   ['tencent-cloud', '#006EFF']
@@ -36,7 +38,19 @@ async function geometry(page) {
       const r = node.getBoundingClientRect();
       return { width: r.width, height: r.height };
     };
+    const topNav = document.querySelector('[data-testid="admin-top-nav"]');
+    const readMenuIcons = root =>
+      [...(root?.querySelectorAll('svg[data-admin-menu-icon]') ?? [])].map(node => ({
+        ...rect(node),
+        key: node.dataset.adminMenuIcon,
+        className: node.getAttribute('class'),
+        visibility: getComputedStyle(node).visibility,
+        opacity: getComputedStyle(node).opacity
+      }));
     return {
+      topNav: Boolean(topNav),
+      topNavIcons: readMenuIcons(topNav),
+      sideNavIcons: readMenuIcons(sider),
       marks: marks.map(mark => ({
         ...rect(mark),
         variant: mark.dataset.brandVariant,
@@ -74,7 +88,7 @@ export async function verifyAdminBrandGeometry(page) {
   const original = await page.evaluate(() => window.__NDS_LAYOUT_STORE__.snapshotStyleConfig());
   const viewport = page.viewportSize();
   const records = [];
-  const check = async (label, variants, mode, checkDock = true) => {
+  const check = async (label, variants, mode, checkDock = true, expectedTop = false) => {
     const g = await geometry(page);
     assert.deepEqual(g.marks.map(mark => mark.variant).sort(), [...variants].sort(), label);
     for (const mark of g.marks) {
@@ -93,6 +107,23 @@ export async function verifyAdminBrandGeometry(page) {
         g.icons.every(i => i.width >= 15.9 && i.height >= 15.9 && i.width <= 20.1 && i.height <= 20.1),
       label + ' ' + JSON.stringify(g.icons)
     );
+    const assertGroupIcons = icons => {
+      for (const [key, icon] of Object.entries(groupIcons)) {
+        const matches = icons.filter(item => item.key === key);
+        assert.equal(matches.length, 1, label + ' missing or duplicated menu icon: ' + key);
+        const match = matches[0];
+        assert.ok(match.className?.split(' ').includes('t-icon-' + icon), label + ' wrong icon: ' + key);
+        assert.ok(
+          match.width >= 15.9 && match.height >= 15.9 && match.width <= 20.1 && match.height <= 20.1,
+          label + ' invalid menu icon geometry: ' + JSON.stringify(match)
+        );
+        assert.equal(match.visibility, 'visible', label);
+        assert.ok(Number(match.opacity) > 0, label);
+      }
+    };
+    assert.equal(g.topNav, expectedTop, label + ' top navigation presence');
+    if (expectedTop) assertGroupIcons(g.topNavIcons);
+    if (!expectedTop && label.includes('/side/')) assertGroupIcons(g.sideNavIcons);
     if (checkDock) {
       assert.equal(g.dock.length, 5, label);
       for (const icon of g.dock) {
@@ -106,6 +137,7 @@ export async function verifyAdminBrandGeometry(page) {
       label,
       marks: g.marks,
       smallestActionIcon: Math.min(...g.icons.map(i => i.width)),
+      topNavIcons: g.topNavIcons,
       dockContrast: checkDock ? Math.min(...g.dock.map(i => contrast(i.paintedColor, i.bg))) : null
     });
   };
@@ -132,7 +164,15 @@ export async function verifyAdminBrandGeometry(page) {
                 };
         store.adminTheme.change({ presetId, brandInput, brandRegenerated: false, overrides });
         store.applyStyleConfig(
-          { layout, mode, isSidebarCompact: compact, sideMode, showHeader: true, isUseTabsRouter: true },
+          {
+            layout,
+            mode,
+            isSidebarCompact: compact,
+            sideMode,
+            showHeader: true,
+            isUseTabsRouter: true,
+            splitMenu: true
+          },
           { persist: false, immediate: true }
         );
       },
@@ -149,7 +189,9 @@ export async function verifyAdminBrandGeometry(page) {
             await check(
               [preset, layout, mode, kind].join('/'),
               layout === 'dual-column' ? ['compact', 'wordmark'] : ['wordmark'],
-              mode
+              mode,
+              true,
+              topLayouts.has(layout)
             );
           }
     for (const mode of ['light', 'dark'])
@@ -158,7 +200,9 @@ export async function verifyAdminBrandGeometry(page) {
         await check(
           layout + '/' + mode + '/compact',
           layout === 'dual-column' ? ['compact', 'compact'] : ['compact'],
-          mode
+          mode,
+          true,
+          topLayouts.has(layout)
         );
       }
     await set(...presets[0], 'side', 'light', 'normal', false, 'dark');

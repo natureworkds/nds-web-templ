@@ -430,12 +430,16 @@
       "id": "MEM-0029",
       "fingerprint": "verification:tsx:sandbox-ipc-pipe",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "mitigated",
       "events": [
         {
           "date": "2026-12-24",
           "evidence": "云端tsx CLI创建/tmp/tsx-1000管道被EPERM拒绝；使用node --import tsx --test执行同一测试集合，保留原入口与失败，不修改工程CI脚本。"
+        },
+        {
+          "date": "2026-12-25",
+          "evidence": "云端pnpm test:unit再次因/tmp/tsx-1000/18.pipe listen EPERM退出1；node --import tsx --test tests/unit/*.test.ts同组31/31通过，无跳过，未修改CI入口。"
         }
       ]
     },
@@ -501,6 +505,19 @@
         {
           "date": "2026-12-25",
           "evidence": "云端重连后原工作区与本地未推送提交丢失，远端 Git 对象不可取；基于 ecc48de 恢复并重新验收，交付前保存持久备份。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0035",
+      "fingerprint": "admin:top-menu:missing-group-icon-slot",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-25",
+          "evidence": "远端4553ee71在Dark/Top地图页三个一级菜单仅有下拉箭头SVG；AdminHeader两个原生菜单分支缺失icon插槽。官方Starter共用菜单图标渲染；本工程抽取AdminMenuIcon并在两分支和侧栏使用，补真实SVG唯一性、语义和几何检查。"
         }
       ]
     }
