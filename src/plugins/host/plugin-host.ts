@@ -96,13 +96,17 @@ export function createPluginHost(deps: PluginHostDeps) {
     actions.unregisterByInstance(inst.instanceId);
     blocks.unregisterByInstance(inst.instanceId);
     contextHub.unregisterByInstance(inst.instanceId);
+    for (const act of inst.actionNames) {
+      if (!actions.hasAction(act) && actionOwners.get(act) === inst.pluginId) actionOwners.delete(act);
+    }
+    for (const blk of inst.blockTypes) {
+      if (!blocks.getBlock(blk) && blockOwners.get(blk) === inst.pluginId) blockOwners.delete(blk);
+    }
 
     if (!preserveSamePluginOwnership) {
       for (const remove of inst.removeRoutes) remove();
       for (const name of inst.routeNames) if (routeNameOwners.get(name) === inst.pluginId) routeNameOwners.delete(name);
       for (const p of inst.routePaths) if (routePathOwners.get(p) === inst.pluginId) routePathOwners.delete(p);
-      for (const act of inst.actionNames) if (actionOwners.get(act) === inst.pluginId) actionOwners.delete(act);
-      for (const blk of inst.blockTypes) if (blockOwners.get(blk) === inst.pluginId) blockOwners.delete(blk);
     }
     for (const slotName of inst.slotNames) {
       if (slotInstanceOwners.get(slotName) === inst.instanceId) {
@@ -226,24 +230,34 @@ export function createPluginHost(deps: PluginHostDeps) {
 
       const actionNames: string[] = [];
       for (const spec of plugin.actions ?? []) {
-        actions.registerAction(spec, plugin.id, instanceId, ctx);
+        const prevOwner = actionOwners.get(spec.name);
+        const undoAction = actions.registerAction(spec, plugin.id, instanceId, ctx);
         actionOwners.set(spec.name, plugin.id);
         actionNames.push(spec.name);
+        commitRollback.push(() => {
+          undoAction();
+          if (prevOwner !== undefined) actionOwners.set(spec.name, prevOwner);
+          else if (actionOwners.get(spec.name) === plugin.id) actionOwners.delete(spec.name);
+        });
       }
-      commitRollback.push(() => actions.unregisterByInstance(instanceId));
 
       const blockTypes: string[] = [];
       for (const spec of plugin.aiBlocks ?? []) {
-        blocks.registerBlock(spec, plugin.id, instanceId);
+        const prevOwner = blockOwners.get(spec.type);
+        const undoBlock = blocks.registerBlock(spec, plugin.id, instanceId);
         blockOwners.set(spec.type, plugin.id);
         blockTypes.push(spec.type);
+        commitRollback.push(() => {
+          undoBlock();
+          if (prevOwner !== undefined) blockOwners.set(spec.type, prevOwner);
+          else if (blockOwners.get(spec.type) === plugin.id) blockOwners.delete(spec.type);
+        });
       }
-      commitRollback.push(() => blocks.unregisterByInstance(instanceId));
 
       for (const provider of stagedProviders) {
-        contextHub.registerProvider(provider, plugin.id, instanceId, ctx);
+        const undoProvider = contextHub.registerProvider(provider, plugin.id, instanceId, ctx);
+        commitRollback.push(undoProvider);
       }
-      commitRollback.push(() => contextHub.unregisterByInstance(instanceId));
 
       const slotNames: string[] = [];
       for (const [slotName, comp] of Object.entries(plugin.slots ?? {})) {

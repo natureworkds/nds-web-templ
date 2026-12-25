@@ -325,3 +325,106 @@ test('Review P0-2: SemVer requires rejection, optionalRequires degradation, fail
     /Incompatible sdkRange/
   );
 });
+
+test('Review 88788b01-1: late commit failure restores overwritten actions, blocks, context providers, and ownership maps', async () => {
+  const app = createApp(Dummy);
+  const pinia = createPinia();
+  app.use(pinia);
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/', name: 'host-home', component: Dummy }]
+  });
+  const host = createPluginHost({ app, router, pinia });
+
+  await host.installPlugin(
+    defineNdsPlugin({
+      id: 'a',
+      version: '1.0.0',
+      routes: [{ path: '/a-v1', name: 'a.home', component: Dummy }],
+      actions: [
+        {
+          name: 'a.read',
+          description: 'v1 read',
+          risk: 'read',
+          inputSchema: z.object({}),
+          handler: () => 'v1-result'
+        }
+      ],
+      aiBlocks: [{ type: 'a.card', component: Dummy, allowedActions: ['a.read'] }],
+      contextProviders: [{ id: 'a.ctx', getContext: () => ({ ver: 1 }) }]
+    })
+  );
+
+  // Upgrade to 1.1.0: overwrites a.read, a.card, a.ctx, adds a.extra & a.extraCard, then throws on 2nd provider.id
+  const brokenProvider = {
+    get id(): string {
+      throw new Error('context provider id boom');
+    },
+    getContext: () => ({})
+  };
+  await assert.rejects(
+    () =>
+      host.installPlugin(
+        defineNdsPlugin({
+          id: 'a',
+          version: '1.1.0',
+          routes: [{ path: '/a-v2', name: 'a.home', component: Dummy }],
+          actions: [
+            {
+              name: 'a.read',
+              description: 'v2 read',
+              risk: 'read',
+              inputSchema: z.object({}),
+              handler: () => 'v2-result'
+            },
+            {
+              name: 'a.extra',
+              description: 'v2 extra',
+              risk: 'read',
+              inputSchema: z.object({}),
+              handler: () => 'extra'
+            }
+          ],
+          aiBlocks: [
+            { type: 'a.card', component: Dummy, allowedActions: [] },
+            { type: 'a.extraCard', component: Dummy, allowedActions: [] }
+          ],
+          contextProviders: [{ id: 'a.ctx', getContext: () => ({ ver: 2 }) }, brokenProvider]
+        })
+      ),
+    /context provider id boom/
+  );
+
+  // Active version stays 1.0.0 and v1 action/block/context/route are fully intact
+  assert.equal(host.activeMap.get('a')?.version, '1.0.0');
+  assert.equal(host.actions.hasAction('a.read'), true);
+  assert.equal(await host.actions.dispatchDynamic('a.read', {}, z.string()), 'v1-result');
+  assert.equal(host.actions.hasAction('a.extra'), false);
+
+  assert.equal(host.blocks.canTriggerAction('a.card', 'a.read'), true);
+  assert.equal(host.blocks.getBlock('a.extraCard'), undefined);
+
+  const collected = await host.contextHub.collectContext();
+  assert.deepEqual(collected.items['a.ctx'], { ver: 1 });
+  assert.equal(router.hasRoute('a.home'), true);
+
+  // Ownership maps must have zero residue for rolled-back a.extra / a.extraCard
+  await host.installPlugin(
+    defineNdsPlugin({
+      id: 'b',
+      version: '1.0.0',
+      actions: [
+        {
+          name: 'a.extra',
+          description: 'b claims rolled-back name',
+          risk: 'read',
+          inputSchema: z.object({}),
+          handler: () => 'b-ok'
+        }
+      ],
+      aiBlocks: [{ type: 'a.extraCard', component: Dummy }]
+    })
+  );
+  assert.equal(await host.actions.dispatchDynamic('a.extra', {}, z.string()), 'b-ok');
+  assert.ok(host.blocks.getBlock('a.extraCard'));
+});

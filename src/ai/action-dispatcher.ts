@@ -79,12 +79,17 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
     if (auditLogs.length > maxLogs) auditLogs.shift();
   }
 
-  function registerAction(spec: AiActionSpec, ownerId: string, instanceId: string, ctx: NdsPluginContext) {
+  function registerAction(spec: AiActionSpec, ownerId: string, instanceId: string, ctx: NdsPluginContext): () => void {
     const existing = registry.get(spec.name);
     if (existing && existing.ownerId !== ownerId) {
       throw new Error(`Action conflict: "${spec.name}" is already owned by "${existing.ownerId}"`);
     }
     registry.set(spec.name, { spec, ownerId, instanceId, ctx });
+    return () => {
+      if (registry.get(spec.name)?.instanceId !== instanceId) return;
+      if (existing) registry.set(spec.name, existing);
+      else registry.delete(spec.name);
+    };
   }
 
   function unregisterByInstance(instanceId: string) {
@@ -170,6 +175,9 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
     };
 
     const runPromise = (async () => {
+      // Defer handler execution until after inFlightMap.set so synchronous throws
+      // always run finally() after insertion and never leave stale rejected entries.
+      if (target.spec.idempotent) await Promise.resolve();
       try {
         const rawOutput = await target.spec.handler(parsedData, target.ctx, callCtx);
         const output = target.spec.outputSchema ? target.spec.outputSchema.parse(rawOutput) : rawOutput;
@@ -295,6 +303,7 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
     unregisterByInstance,
     hasAction: (name: string) => registry.has(name),
     listActions: () => [...registry.keys()],
+    getInFlightCount: () => inFlightMap.size,
     getAuditLogs: (): readonly ActionAuditRecord[] => [...auditLogs],
     requestAiAction,
     confirmAndExecute,

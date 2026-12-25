@@ -64,8 +64,18 @@ export function createContextHub() {
     ownerId: string,
     instanceId: string,
     ctx: NdsPluginContext
-  ) {
-    providers.set(provider.id, { provider, ownerId, instanceId, ctx });
+  ): () => void {
+    const id = provider.id;
+    const existing = providers.get(id);
+    if (existing && existing.ownerId !== ownerId) {
+      throw new Error(`AI context provider conflict: "${id}" is already owned by "${existing.ownerId}"`);
+    }
+    providers.set(id, { provider, ownerId, instanceId, ctx });
+    return () => {
+      if (providers.get(id)?.instanceId !== instanceId) return;
+      if (existing) providers.set(id, existing);
+      else providers.delete(id);
+    };
   }
 
   function unregisterByInstance(instanceId: string) {

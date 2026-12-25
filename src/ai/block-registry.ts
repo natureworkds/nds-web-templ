@@ -9,12 +9,17 @@ interface RegisteredBlock {
 export function createBlockRegistry() {
   const blocks = new Map<string, RegisteredBlock>();
 
-  function registerBlock(spec: AiBlockSpec, ownerId: string, instanceId: string) {
+  function registerBlock(spec: AiBlockSpec, ownerId: string, instanceId: string): () => void {
     const existing = blocks.get(spec.type);
     if (existing && existing.ownerId !== ownerId) {
       throw new Error(`AI block conflict: "${spec.type}" is already owned by "${existing.ownerId}"`);
     }
     blocks.set(spec.type, { spec, ownerId, instanceId });
+    return () => {
+      if (blocks.get(spec.type)?.instanceId !== instanceId) return;
+      if (existing) blocks.set(spec.type, existing);
+      else blocks.delete(spec.type);
+    };
   }
 
   function unregisterByInstance(instanceId: string) {

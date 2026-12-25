@@ -161,4 +161,82 @@ test('Review P0-3: concurrent idempotent calls with same callId execute handler 
     () => dispatcher.dispatchDynamic('echo.slow', 'world', z.string(), { caller: 'user', callId: 'same' }),
     /Idempotency conflict/
   );
+  assert.equal(dispatcher.getInFlightCount(), 0);
+});
+
+test('Review 88788b01-2: synchronous throw and async reject both clear inFlightMap and allow sequential retry with same callId', async () => {
+  const mock = createMockPluginContext({ instanceId: 'p#2' });
+  const dispatcher = createActionDispatcher({ getCurrentUserId: () => 'alice' });
+
+  let syncCalls = 0;
+  dispatcher.registerAction(
+    {
+      name: 'probe.syncThrow',
+      description: 'Throws synchronously on first attempt',
+      risk: 'read',
+      idempotent: true,
+      inputSchema: z.string(),
+      outputSchema: z.string(),
+      handler(raw) {
+        syncCalls += 1;
+        if (syncCalls === 1) throw new Error('sync boom');
+        return `ok:${String(raw)}`;
+      }
+    },
+    'p',
+    'p#2',
+    mock.ctx
+  );
+
+  let asyncCalls = 0;
+  dispatcher.registerAction(
+    {
+      name: 'probe.asyncReject',
+      description: 'Rejects asynchronously on first attempt',
+      risk: 'read',
+      idempotent: true,
+      inputSchema: z.string(),
+      outputSchema: z.string(),
+      async handler(raw) {
+        asyncCalls += 1;
+        await Promise.resolve();
+        if (asyncCalls === 1) throw new Error('async boom');
+        return `ok:${String(raw)}`;
+      }
+    },
+    'p',
+    'p#2',
+    mock.ctx
+  );
+
+  // Sync throw: 1st fails, inFlight cleared, 2nd retries & succeeds, 3rd replays cache
+  await assert.rejects(
+    () => dispatcher.dispatchDynamic('probe.syncThrow', 'v1', z.string(), { caller: 'user', callId: 'sync-1' }),
+    /sync boom/
+  );
+  assert.equal(dispatcher.getInFlightCount(), 0, 'inFlightMap must have no residue after synchronous throw');
+  assert.equal(
+    await dispatcher.dispatchDynamic('probe.syncThrow', 'v1', z.string(), { caller: 'user', callId: 'sync-1' }),
+    'ok:v1'
+  );
+  assert.equal(syncCalls, 2);
+  assert.equal(
+    await dispatcher.dispatchDynamic('probe.syncThrow', 'v1', z.string(), { caller: 'user', callId: 'sync-1' }),
+    'ok:v1'
+  );
+  assert.equal(syncCalls, 2, 'Successful retry result should be cached for subsequent replay');
+  assert.equal(dispatcher.getInFlightCount(), 0);
+
+  // Async reject parity: 1st fails, inFlight cleared, 2nd retries & succeeds
+  await assert.rejects(
+    () => dispatcher.dispatchDynamic('probe.asyncReject', 'v2', z.string(), { caller: 'user', callId: 'async-1' }),
+    /async boom/
+  );
+  assert.equal(dispatcher.getInFlightCount(), 0, 'inFlightMap must have no residue after async rejection');
+  assert.equal(
+    await dispatcher.dispatchDynamic('probe.asyncReject', 'v2', z.string(), { caller: 'user', callId: 'async-1' }),
+    'ok:v2'
+  );
+  assert.equal(asyncCalls, 2);
+  assert.equal(dispatcher.getInFlightCount(), 0);
 });
