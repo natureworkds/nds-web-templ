@@ -598,6 +598,19 @@
           "evidence": "官方 npm 1.3.0 原包在纯 HTML ESM 探针首轮未挂载，实际 pageerror process is not defined。隔离参考 context 添加生产环境 process.env.NODE_ENV 后实际运行，未改发行包内容，验证四态 964 Token 零差异。"
         }
       ]
+    },
+    {
+      "id": "MEM-0042",
+      "fingerprint": "theme:browser:navigation-marker-url-observation-race",
+      "causeStatus": "unknown",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-26",
+          "evidence": "同一最终生产候选的主题稳定性复跑，mix-vertical 隐藏顶栏时目标 marker 已可见但即时页 URL /workspace/workbench，预期 /demo-dispatch/view；退出1。仅改测试等待精确 pathname，不放宽路径或重试点击；独立同布局 12 轮×3 导航共36/36正确且零 pageErrors，未复现首次瞬态，不能据此断言产品缺陷或确证时序根因。原失败和复跑分列。"
+        }
+      ]
     }
   ]
 }
