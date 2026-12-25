@@ -520,6 +520,32 @@
           "evidence": "远端4553ee71在Dark/Top地图页三个一级菜单仅有下拉箭头SVG；AdminHeader两个原生菜单分支缺失icon插槽。官方Starter共用菜单图标渲染；本工程抽取AdminMenuIcon并在两分支和侧栏使用，补真实SVG唯一性、语义和几何检查。"
         }
       ]
+    },
+    {
+      "id": "MEM-0036",
+      "fingerprint": "admin:shell:fixed-dimensions-override-theme",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-25",
+          "evidence": "54c43634 的腾讯云顶栏 56px，一级选中项 48px，上下各留白 4px。折叠菜单内联宽度 64px 覆盖预设 56px。按主题绑定外壳尺寸，在两套主题、明暗和六布局下对照官方 CSS 实测通过。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0037",
+      "fingerprint": "admin:theme:scoped-active-overrides-open-submenu",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-25",
+          "evidence": "腾讯云侧栏展开时，作用域使通用选中背景覆盖组件的透明父项。实测官方父项保留激活类，展开时透明、收起后填蓝。两条通用规则排除展开的侧栏父项，增加明暗及分割回归。"
+        }
+      ]
     }
   ]
 }

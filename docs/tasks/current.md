@@ -1,5 +1,37 @@
 # 当前实施状态
 
+## 2026-12-25 · 六布局多级菜单回归
+
+在 macOS、Node 22.22.2、本机 Chrome 上，对比远端基线 `54c43634`。在仓库根目录先运行 `pnpm build`，再运行 `pnpm test:theme:stability`。日志应包含六条 Navigation passed 和腾讯云浅色、深色两条 four-level menu passed。
+
+- [导航测试](../../tests/admin-navigation.mjs)在六种布局下逐级点击三级和四级页面，检查地址、刷新恢复和菜单选中状态。[外壳测试](../../tests/e2e/admin-shell-parity.mjs)用官方导出样式作为对照，验证腾讯云明暗模式下四级直链的顶栏、侧栏和双栏填色。另在本地开发服务验证了隐藏顶栏、混合布局关闭分割及折叠侧栏的多级导航。
+- [3.0 持续集成](../../.github/workflows/quality.yml)的类型、34 项单元测试、10 项治理测试、治理检查、主应用和插件构建、M1 至 M4、主题工作室、主题稳定性及 M5 20 轮压力测试通过。另通过 M5 100 轮、独立中后台与大屏矩阵、生成大屏 /portal 深链验证。生成工程复用本地依赖，未验证全新安装。首次并行构建时类型检查出现 4 条隐式 any，构建后独立复跑通过。
+- 范围外的存量问题仍可在基线复现。全仓 `pnpm lint` 的 170 条 Oxlint 诊断按文件、规则与消息比对无新增。额外运行 `node --import tsx --test tests/*.test.mjs tests/ui-primitives.test.ts`，基线和当前均为 15 通过、2 失败，分别为旧目录覆盖测试的 src/ui-libs 未登记和旧水印模块缺失。未恢复旧版 UI 依赖。
+
+### 工作台多级菜单测试入口
+
+- 工作台 → 多级菜单 → [三级页面](../../src/pages/workspace/menu-demo.vue)（`/workspace/menu/level-3`），或继续展开「三级菜单」进入四级页面（`/workspace/menu/level-4`）。
+- 本地 Chrome 在 1121 × 908 下验证六种布局的两级入口、刷新和选中状态。腾讯云浅色侧栏开启手风琴时，四级页面填色为 #006EFF，三个展开的祖先标题均透明。回归入口见 [verifyNestedMenu](../../tests/admin-navigation.mjs)。
+
+## 2026-12-25 · 腾讯云菜单父子选中状态
+
+在 [Starter 0.14.0 官方演示](https://tdesign.tencent.com/starter/vue-next/dashboard/base)选择腾讯云预设，切换布局后读取浏览器计算样式。按[官方菜单结构](https://github.com/Tencent/tdesign-vue-next-starter/blob/22589d1b8726586e09f911ea8fa778cbc54b7aba/src/layouts/components/MenuContent.vue)区分分组与子项。上一轮只检查侧栏子项，未检查父项的填充。
+
+| 官方模式 | 实测结果 | 本工程对应处理 |
+| --- | --- | --- |
+| 左侧、混合不分割 | 展开时父项透明，显示分组底色。浅色下为 #F3F4F7，子项为 #006EFF。深色侧栏同样只有子项填蓝 | side、未分割的 mix 和 mix-vertical，以及隐藏顶栏后的完整侧栏 |
+| 收起当前分组或折叠侧栏 | 仍可见的一级入口填蓝 | 保留父级路由激活状态 |
+| 顶部弹层 | 一级入口和弹层当前子项都填蓝 | top 及 mix-horizontal 顶栏 |
+| 混合分割 | 顶部一级与侧栏子项都填蓝 | 分割的 mix 和 mix-vertical。双列窄轨是本工程扩展，也保留独立的分组高亮 |
+
+[主题样式编译](../../src/theme/admin-css.ts)仅在后台运行时对两条通用选中规则排除未折叠侧栏里的展开项。保留原始预设、官方导出和路由状态。全局深色仍沿用本工程的强制深色侧栏策略。仓库根目录依次运行 `pnpm build` 和 `pnpm test:theme:stability`，由[父子状态断言](../../tests/e2e/admin-shell-parity.mjs)核对父项背景、子项激活、切换分组、折叠、分割和隐藏顶栏。
+
+## 2026-12-25 · 腾讯云一级菜单填充与自定义外壳
+
+以 54c43634 为基线，保留混合布局搜索框对齐。macOS Chrome 下，[新增回归](../../tests/e2e/admin-shell-parity.mjs)独立加载安装版本的 TDesign 样式和[官方导出](../../tests/e2e/theme-oracle/README.md)，覆盖两套主题、两种明暗模式、六种布局。默认主题的顶栏、顶部选中项和侧栏折叠宽度分别为 56、32、64px，腾讯云为 48、48、56px。顶部选中区域上下均无空隙。自定义高度 52px 时已验证固定、半滚出、完全滚出和隐藏顶栏的侧栏边界。双列窄轨属于 NDS 扩展，按相邻菜单的选中行对齐。
+
+复测时首次读取对照页动画中的旧高度，仅关闭对照页过渡，再跑 `pnpm test:theme:stability` 通过。主题工作室另有一次缩放后的工具条边界断言失败，保留原边界断言并等待浏览器更新布局，复跑通过。M1–M4、M5 的 20 轮和 100 轮、独立产品和生成大屏子路径检查通过。上述对照范围限于菜单和外壳，不代表整页像素比对。
+
 ## 2026-12-25 · 插件回滚、动作重试与脚手架联合复测
 
 基线为 feat/v3-rebuild 的 a3fbf889 加本轮运行时和脚手架改动。macOS、Node 22.22.2、pnpm 10.29.2、Chrome 159.0.8154.113。下方 12 月 20 日的记录和仓库根目录的三份方案、审核文档保留当时的结论。

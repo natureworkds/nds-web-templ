@@ -1,3 +1,4 @@
+import { verifyShellParity } from './e2e/admin-shell-parity.mjs';
 import { verifyAdminBrandGeometry } from './e2e/admin-brand-geometry.mjs';
 import { verifyAdminConfiguration } from './admin-configuration.mjs';
 import { verifyAdminNavigation } from './admin-navigation.mjs';
@@ -43,6 +44,7 @@ await new Promise(resolve => server.listen(19547, '127.0.0.1', resolve));
 const browser = await launchBrowser();
 
 try {
+  await verifyShellParity(browser, 'http://127.0.0.1:19547/');
   const page = await browser.newPage({ viewport: { width: 1440, height: 1080 } });
   const pageErrors = [];
   page.on('pageerror', err => pageErrors.push(err.message));

@@ -1,5 +1,11 @@
 # 项目知识
 
+[工作台多级菜单](../../src/router/modules/base.ts)通过路由元数据 `menuGroups` 从外到内声明中间分组。同一分组复用相同的 key。顶栏和侧栏共用 [递归菜单](../../src/layouts/admin/AdminMenuItems.vue)，搜索与展开路径使用 [menuEntries](../../src/layouts/admin/use-menu-slicer.ts) 保留祖先链。
+
+2026-12-25 · [菜单父子选中规则](../tasks/current.md)。同一棵展开的侧栏树中，父项的路由激活标记与填色不是同一概念。检查父子项最终背景，另测折叠和分割布局，避免主题作用域提高通用规则优先级。
+
+2026-12-25 · [六布局主题尺寸对照](../../tests/e2e/admin-shell-parity.mjs)。顶栏、品牌区和固定侧栏偏移需共享主题高度，默认主题取 xxxl，腾讯云取 xxl。TDesign 菜单只传展开宽度时会内联折叠宽度 64px，需要显式传入第二个宽度。更新组件库或预设后，在仓库根目录运行 `pnpm build` 与 `pnpm test:theme:stability`，对照两个 Shell parity 结果。
+
 - [顶栏与侧栏菜单图标](../tasks/v3-top-menu-icons-20261225.md)：官方两类菜单项均走公开 icon 插槽；菜单几何验收应显式开启混合布局的 splitMenu，区分下拉箭头和真实分组图标。
 
 - [主题工作室反馈与验收](../tasks/v3-theme-feedback-recovery-20261225.md)：区分弹层可见性与可交互性、草稿主题与稳定编辑器、品牌容器与图形固有比例；云端临时工作区恢复必须重新验证。
