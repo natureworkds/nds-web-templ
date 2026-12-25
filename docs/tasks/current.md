@@ -1,5 +1,14 @@
 # 当前实施状态
 
+## 2026-12-25 · 插件回滚、动作重试与脚手架联合复测
+
+基线为 feat/v3-rebuild 的 a3fbf889 加本轮运行时和脚手架改动。macOS、Node 22.22.2、pnpm 10.29.2、Chrome 159.0.8154.113。下方 12 月 20 日的记录和仓库根目录的三份方案、审核文档保留当时的结论。
+
+- 在独立副本按锁文件安装依赖，执行 [README](../../README.md) 中的类型检查、单测、治理检查、双构建及 M1–M5。单测 33/33，治理测试 10/10，M1–M4 通过。M5 的 20 轮和 100 轮堆净增分别为 0.22 和 0.55 MiB，均低于 4 MiB 门槛。
+- 主题工作室和稳定性测试通过，覆盖 80 组图标与品牌几何、六布局导航及 20 轮主题往返。按[产品隔离说明](./v3-admin-theme-studio-20261224.md)分别验证 admin、screen 及仓库外生成的 /portal 大屏应用，全部通过。首次搬移构建产物时临时日志和目录同名，分开存放后通过。
+- 从仓库根目录运行 `pnpm scaffold:plugin --dir /tmp/audit-gis --id audit-gis`，目标需为空目录。在生成目录执行 `pnpm install`、`pnpm typecheck`、`NDS_PLUGIN_BASE=http://127.0.0.1:19541/ pnpm build`。本轮使用仓库外临时目录，核对了 manifest.json 与 remoteEntry.js 的完整性摘要。另用临时浏览器脚本连接生产构建的宿主，成功加载 audit-gis@1.0.0，调用 audit-gis.ping 返回 health-check，进入 /audit-gis/view，卸载后回到仪表盘，菜单及动作清除，宿主产物校验值不变。
+- 以上为本机回归。Windows、托管 CI 和真实后端联调未在本轮验证。
+
 ## 2026-12-25 · 顶部菜单分组图标
 
 [官方对照与整改](./v3-top-menu-icons-20261225.md)：根据官方公开菜单 icon 插槽统一顶栏和侧栏图标；不改变 NDS 动态插件路由、布局语义及大屏主题边界。
@@ -31,6 +40,21 @@
 ## 2026-12-23 · NDS 3.0 六布局导航整改
 
 本期在 macOS 独立副本通过六种布局菜单、动态详情、隐藏顶栏、插件装卸及主题稳定性回归。运行步骤与平台边界见[导航复验报告](./v3-tdesign-starter-restoration-navigation-review.md)。Windows 和托管 CI 需按交付提交独立验证。
+
+## 3.0 升级 · 复核反例（88788b01）与脚手架独立构建整改完成（2026-12-20）
+
+对照复核报告 `nds-web-templ-3.0整改复核-88788b01.md` 完成独立研判并修复 3 项代码侧高优缺陷：
+1. **插件升级后段回滚完整化**：`ActionDispatcher.registerAction`、`BlockRegistry.registerBlock`、`ContextHub.registerProvider` 均改为返回逐项撤销闭包（精准恢复被覆盖的旧实例条目或删除新增条目），`ContextHub` 补齐跨插件冲突校验；`PluginHost` 逐条压入 `commitRollback` 并同步恢复/清理 `actionOwners`/`blockOwners`（含成功升级后已移除旧动作的所有权清理）。
+2. **同步异常重试一致性**：`ActionDispatcher.invokeValidated` 在幂等调用时先挂入 `inFlightMap` 再通过微任务启动 `handler`，根治同步抛错导致 `finally` 早于 `inFlightMap.set` 执行的永久在途残留问题，同步抛错与异步拒绝重试语义一致。
+3. **脚手架仓库外独立构建闭环**：修复 `tools/create/plugin-scaffold.mjs`（锁 `packageManager: pnpm@10.29.2`、补齐 `devDependencies`、内置 vendored `vendor/plugin-sdk`、配置 `playground/index.html` 入口与 `NDS_PLUGIN_BASE`）与 `tools/create/app-scaffold.mjs`（完整拷贝 `build/`、`src/`、`packages/plugin-sdk`、`patches/@quasar__app-vite@3.10.2.patch`、`vendor/nds-request-api-3.0.0-rc.1.tgz` 与 `pnpm-workspace.yaml` 并补全真实依赖）。
+
+**本轮已验证（macOS arm64 · Node 22.22.2 · pnpm 10.29.2 · Chrome）**：
+- 根仓：`typecheck:sdk`、`typecheck`、`test:unit`（18/18，含 2 条新增复核回归用例）、`check:governance`、`build`、`build:plugin`、`test:m1:e2e`–`test:m4:e2e`、`test:m5:stress:ci`（20 轮净增 `+0.18 MiB`，零 `pageErrors`）全部通过。
+- 仓库外空目录（`/tmp/nds-scaffold-verify`）：`scaffold:plugin` 与 `scaffold:app` 均完成独立 `pnpm install`（零借用仓内 `node_modules`）、`pnpm typecheck`、`pnpm build`（应用含 `pnpm build:plugin`），并在 Chrome 预览外部应用宿主时成功远程热装载外部插件、执行 `ext-gis.ping`、渲染 `/ext-gis/view` 并干净卸载（零 `pageErrors`）。
+
+**尚未验证 / 发布前置门禁（维持独立边界，未宣称通过）**：
+- `src/ai/engine.ts` 接入真实 AE SSE 传输、真实 SSO 身份/刷新与后端业务重放校验（通过前维持生产 AI 写入限制）；
+- Windows 11 原生空目录脚手架复跑与 Edge 通道回归、3.0 HTTP/SSE/WS 联合 RL30 压测、托管 GitHub Actions CI 实跑。
 
 ## 3.0 升级 · Windows 11 原生验证交接回填（2026-12-20）
 
