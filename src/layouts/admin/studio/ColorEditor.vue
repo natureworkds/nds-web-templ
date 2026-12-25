@@ -8,7 +8,12 @@
       :title="value"
     />
     <template #content>
-      <div @keydown.esc.stop="visible = false">
+      <div
+        :inert="!visible"
+        data-testid="studio-color-popup"
+        :data-color-label="label"
+        @keydown.esc.stop="visible = false"
+      >
         <TColorPickerPanel
           :value="value"
           :format="alpha ? 'RGBA' : 'HEX'"

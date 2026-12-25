@@ -26,10 +26,9 @@
         <component :is="activePanel" />
       </div>
     </div>
-    <footer class="studio-footer">
-      <t-space size="small" break-line>
+    <footer class="studio-footer" data-testid="studio-footer" :style="tokens">
+      <div class="studio-actions studio-actions-main">
         <t-button
-          size="small"
           variant="outline"
           data-testid="studio-undo"
           :disabled="!layout.adminTheme.history.length"
@@ -38,10 +37,12 @@
           撤销
         </t-button>
         <t-popconfirm content="恢复默认主题并清除当前自定义参数？" @confirm="change(defaultAdminTheme())">
-          <t-button size="small" variant="outline" data-testid="studio-reset">恢复默认</t-button>
+          <t-button variant="outline" data-testid="studio-reset">恢复默认</t-button>
         </t-popconfirm>
+        <t-button class="studio-save" theme="primary" data-testid="studio-save" @click="save">保存</t-button>
+      </div>
+      <div class="studio-actions studio-actions-export">
         <t-button
-          size="small"
           variant="outline"
           data-testid="studio-export-official-css"
           @click="download('theme.css', exportOfficialThemeCss(profile), 'text/css')"
@@ -49,7 +50,6 @@
           官方 CSS
         </t-button>
         <t-button
-          size="small"
           variant="outline"
           data-testid="studio-export-css"
           @click="download('admin.theme.css', exportAdminThemeCss(profile), 'text/css')"
@@ -57,19 +57,24 @@
           NDS CSS
         </t-button>
         <t-button
-          size="small"
           variant="outline"
           data-testid="studio-export-json"
           @click="download('theme-profile.json', JSON.stringify(profile, null, 2), 'application/json')"
         >
           导出 JSON
         </t-button>
-        <label class="studio-import">
+        <t-button variant="outline" data-testid="studio-import-trigger" @click="importInput?.click()">
           导入 JSON
-          <input type="file" accept=".json,application/json" data-testid="studio-import" @change="importProfile" />
-        </label>
-        <t-button size="small" theme="primary" data-testid="studio-save" @click="save">保存</t-button>
-      </t-space>
+        </t-button>
+        <input
+          ref="importInput"
+          type="file"
+          accept=".json,application/json"
+          data-testid="studio-import"
+          hidden
+          @change="importProfile"
+        />
+      </div>
       <small>仅中后台预览，保存后生效；退出或切号取消草稿。</small>
       <p v-if="feedback" role="status">{{ feedback }}</p>
     </footer>
@@ -93,7 +98,7 @@ import shadowIcon from './studio/boxshadow.svg';
 import sizeIcon from './studio/size-tab.svg';
 
 const emit = defineEmits<{ close: [] }>();
-const { layout, profile, value, change } = useStudio();
+const { layout, profile, tokens, value, change } = useStudio();
 layout.adminTheme.begin();
 const editorTokens = computed(() => compileAdminTokens(defaultAdminTheme(), layout.resolvedMode));
 const tabs = [
@@ -106,6 +111,7 @@ const tabs = [
 const category = ref('color');
 const activePanel = computed(() => tabs.find(tab => tab.key === category.value)?.panel ?? ColorPanel);
 const feedback = ref('');
+const importInput = ref<HTMLInputElement>();
 let disposed = false;
 function close() {
   layout.adminTheme.cancel();

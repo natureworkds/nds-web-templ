@@ -1,5 +1,7 @@
 # 项目知识
 
+- [主题工作室反馈与验收](../tasks/v3-theme-feedback-recovery-20261225.md)：区分弹层可见性与可交互性、草稿主题与稳定编辑器、品牌容器与图形固有比例；云端临时工作区恢复必须重新验证。
+
 - [官方主题生成器完整复核与实施计划](v3-theme-generator-official-audit-20261224.md)：官方 1.3.0 四状态根 Token、50 项功能、229 条额外规则和 NDS 域隔离方案。
 
 - [Admin 主题工作室与大屏隔离](../tasks/v3-admin-theme-studio-20261224.md)：版本化配置、官方根 Token、主题单写入器和三产品形态。

@@ -9,13 +9,22 @@ const setInput = async (input, value) => {
   await input.press('Enter');
   await input.blur();
 };
-const setColor = async (page, label, value) => {
+export const setColor = async (page, label, value) => {
   await page.getByRole('button', { name: label, exact: true }).click();
-  const entry = page.getByTestId('studio-color-value').filter({ visible: true });
+  const editor = page.locator('[data-testid="studio-color-popup"][data-color-label=' + JSON.stringify(label) + ']');
+  await editor.waitFor({ state: 'visible' });
+  const entry = editor.getByTestId('studio-color-value');
   await entry.fill(value);
   await entry.press('Tab');
-  await page.getByTestId('studio-color-close').filter({ visible: true }).click();
-  await page.waitForTimeout(140);
+  await editor.getByTestId('studio-color-close').click();
+  await page.waitForFunction(label => {
+    const el = [...document.querySelectorAll('[data-testid="studio-color-popup"]')].find(
+      x => x.dataset.colorLabel === label
+    );
+    return !el || el.inert;
+  }, label);
+  await editor.waitFor({ state: 'hidden' });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 };
 const colors = [
   ['腾讯蓝', '#0052D9'],
@@ -150,8 +159,21 @@ export async function verifyOfficialActions(page, { preset, tab, select }) {
     assert.deepEqual(actual, oracle.functional[hex]);
     const alias = '--td-' + type + '-color-light';
     const before = await get(page, alias);
+    const baseBefore = await page.evaluate(type => window.__NDS_LAYOUT_STORE__.adminTheme.effective[type], type);
     await setColor(page, alias, '#abcdef');
     assert.equal(await get(page, alias), '#abcdef');
+    const changed = await page.evaluate(
+      type =>
+        Array.from({ length: 10 }, (_, i) =>
+          getComputedStyle(document.documentElement)
+            .getPropertyValue('--td-' + type + '-color-' + (i + 1))
+            .trim()
+        ),
+      type
+    );
+    assert.equal(changed[0], '#abcdef');
+    assert.deepEqual(changed.slice(1), actual.slice(1));
+    assert.equal(await page.evaluate(type => window.__NDS_LAYOUT_STORE__.adminTheme.effective[type], type), baseBefore);
     await palette.getByText('恢复色阶', { exact: true }).click();
     await page.waitForTimeout(120);
     assert.equal(await get(page, alias), before);
@@ -191,12 +213,7 @@ export async function verifyOfficialActions(page, { preset, tab, select }) {
   await page.waitForTimeout(120);
   assert.equal(await get(page, '--td-line-height-body-medium'), '24px');
   assert.equal(await page.locator('.studio-content [aria-label^="--td-text-color-"]').count(), 7);
-  await page.getByRole('button', { name: '--td-text-color-primary', exact: true }).click();
-  const alpha = page.getByTestId('studio-color-value').filter({ visible: true });
-  await alpha.fill('rgba(1, 2, 3, 0.5)');
-  await alpha.press('Tab');
-  await page.getByTestId('studio-color-close').filter({ visible: true }).click();
-  await page.waitForTimeout(120);
+  await setColor(page, '--td-text-color-primary', 'rgba(1, 2, 3, 0.5)');
   assert.equal(await get(page, '--td-text-color-primary'), 'rgba(1, 2, 3, 0.5)');
   checks.push('font grouped/token edits, plus/multiplier line height, seven text colors and alpha');
 

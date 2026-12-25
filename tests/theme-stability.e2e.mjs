@@ -1,3 +1,4 @@
+import { verifyAdminBrandGeometry } from './e2e/admin-brand-geometry.mjs';
 import { verifyAdminConfiguration } from './admin-configuration.mjs';
 import { verifyAdminNavigation } from './admin-navigation.mjs';
 import http from 'node:http';
@@ -105,6 +106,8 @@ try {
     await page.screenshot({ path: path.join(screenshotDir, `dashboard-${vp.name}.png`), fullPage: true });
   }
 
+  const brandGeometry = await verifyAdminBrandGeometry(page);
+  console.log('Admin brand and navigation icon geometry passed', JSON.stringify(brandGeometry));
   await verifyAdminConfiguration(page, screenshotDir);
 
   // 2. Hidden header -> floating settings recovery + SettingDrawer screenshot
@@ -348,6 +351,7 @@ try {
   console.log('ALL THEME STABILITY, RAF RACE & SCREEN DRAWER CHECKS PASSED!', {
     viewportsVerified: ['1440x1080', '1920x1080'],
     rafRaceVerified: true,
+    brandGeometryCases: brandGeometry.cases,
     screenAiDrawerDarkVerified: true,
     realCsvExportVerified: true,
     fullRoundTrips: 20,

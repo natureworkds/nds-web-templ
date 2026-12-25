@@ -48,7 +48,7 @@ export function extraRules(profile: AdminThemeProfile, scoped: boolean) {
           .map(s => {
             // Avoid changing the editor itself; preserve pseudo-element grammar.
             const pseudo = s.indexOf('::');
-            const exclusion = ':not(:where(.theme-studio, .theme-studio *))';
+            const exclusion = ':not(:where(.theme-studio, .theme-studio *):not(.studio-footer, .studio-footer *))';
             return ADMIN_ROOT + ' ' + (pseudo < 0 ? s + exclusion : s.slice(0, pseudo) + exclusion + s.slice(pseudo));
           })
           .join(',\n')

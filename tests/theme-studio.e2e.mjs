@@ -3,7 +3,8 @@ import http from 'node:http';
 import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { launchBrowser } from './browser-launch.mjs';
-import { verifyOfficialActions } from './e2e/theme-studio-actions.mjs';
+import { setColor, verifyOfficialActions } from './e2e/theme-studio-actions.mjs';
+import { verifyFooterTheme } from './e2e/theme-studio-footer.mjs';
 import { sampleTheme, verifyOracle, verifyExtraRules } from './e2e/theme-studio-oracle.mjs';
 
 const root = path.resolve('dist/spa');
@@ -51,6 +52,7 @@ const number = async (id, val) => {
 const preset = async id => {
   await page.getByTestId('studio-preset-open').click();
   await page.getByTestId('studio-preset-' + id).click();
+  await page.getByTestId('studio-preset-' + id).waitFor({ state: 'detached' });
 };
 const open = () => page.getByTestId('theme-studio-open').click();
 const tab = name => page.getByTestId('studio-tab-' + name).click();
@@ -68,6 +70,7 @@ const screenTokens = () =>
     unionKeys
   );
 const snapshots = {};
+const footerThemeProof = [];
 try {
   await page.goto('http://127.0.0.1:19548/', { waitUntil: 'networkidle' });
   await page.getByTestId('dashboard-base-page').waitFor();
@@ -104,7 +107,9 @@ try {
   await page.getByTestId('dashboard-base-page').waitFor();
 
   await open();
+  footerThemeProof.push(await verifyFooterTheme(page, 'default light'));
   await preset('tencent-cloud');
+  footerThemeProof.push(await verifyFooterTheme(page, 'Tencent light'));
   snapshots.preset = await sample();
   assert.equal(snapshots.preset.values['radius-medium'], '0px');
   assert.equal(snapshots.preset.values['font-size-body-medium'], '12px');
@@ -142,11 +147,11 @@ try {
   await page.getByTestId('color-gray').locator('summary').click();
   await page.getByTestId('studio-neutral').click();
   await page.getByTestId('color-success').locator('summary').click();
-  await page.getByRole('button', { name: '成功色基色', exact: true }).click();
-  const customColor = page.getByTestId('studio-color-value').filter({ visible: true });
-  await customColor.fill('#33aa44');
-  await customColor.press('Tab');
-  await page.getByTestId('studio-color-close').filter({ visible: true }).click();
+  await setColor(page, '成功色基色', '#33aa44');
+  footerThemeProof.push(await verifyFooterTheme(page, 'custom light'));
+  await page.setViewportSize({ width: 1024, height: 768 });
+  footerThemeProof.push(await verifyFooterTheme(page, 'custom narrow'));
+  await page.setViewportSize({ width: 1920, height: 1080 });
   snapshots.draft = await sample();
   assert.equal(snapshots.draft.values['font-size-body-medium'], '14px');
   assert.equal(snapshots.draft.values['radius-medium'], '12px');
@@ -214,7 +219,10 @@ try {
   await page.getByTestId('studio-cancel').click();
   assert.deepEqual(await sample(), snapshots.adminBaseline);
   await open();
-  await page.getByTestId('studio-import').setInputFiles({
+  const chooserPromise = page.waitForEvent('filechooser');
+  await page.getByTestId('studio-import-trigger').click();
+  const chooser = await chooserPromise;
+  await chooser.setFiles({
     name: 'bad.json',
     mimeType: 'application/json',
     buffer: Buffer.from('{"schemaVersion":1,"extraCss":"body{}"}')
@@ -222,13 +230,11 @@ try {
   await page.getByRole('status').filter({ hasText: '配置不合法' }).waitFor();
   assert.deepEqual(await sample(), snapshots.adminBaseline);
   const { neutralBase, brandRegenerated, overrides, lineHeight, ...legacy } = JSON.parse(json);
-  await page
-    .getByTestId('studio-import')
-    .setInputFiles({
-      name: 'legacy-theme.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify({ ...legacy, schemaVersion: 1, radius: 8 }))
-    });
+  await page.getByTestId('studio-import').setInputFiles({
+    name: 'legacy-theme.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ ...legacy, schemaVersion: 1, radius: 8 }))
+  });
   assert.equal((await sample()).values['radius-medium'], '8px');
   await page
     .getByTestId('studio-import')
@@ -250,6 +256,7 @@ try {
   assert.equal(snapshots.dark.values['radius-medium'], '12px');
   assert.notEqual(snapshots.dark.values['bg-color-page'], snapshots.draft.values['bg-color-page']);
   await open();
+  footerThemeProof.push(await verifyFooterTheme(page, 'custom dark'));
   await tab('radius');
   await number('studio-radius-medium', 2);
   assert.equal((await sample()).values['radius-medium'], '2px');
@@ -291,6 +298,7 @@ try {
         snapshots,
         parity,
         actionChecks,
+        footerThemeProof,
         extraRuleProof,
         dockDrag: true,
         screenTokens: unionKeys.length,

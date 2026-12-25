@@ -1,0 +1,2065 @@
+{
+  "date": "2026-12-25",
+  "baseline": "ecc48de1097334569bea9367b5a5c11afc5266c5",
+  "provenance": "recreated after loss of unpushed 985f154 cloud checkout; newly executed evidence, not historical result",
+  "environment": {
+    "os": "cloud Linux x64",
+    "node": "22.22.2",
+    "pnpm": "10.29.2",
+    "browser": "156.0.8078.4"
+  },
+  "initialChecks": {
+    "frozenLockfile": true,
+    "spaBuild": true,
+    "hostTypecheck": true,
+    "sdkTypecheck": true,
+    "unit": {
+      "pass": 31,
+      "fail": 0,
+      "invocation": "node --import tsx --test tests/unit/*.test.ts"
+    },
+    "governanceTests": {
+      "pass": 10,
+      "fail": 0
+    },
+    "governanceHardGate": true
+  },
+  "studio": {
+    "browser": "156.0.8078.4",
+    "snapshots": {
+      "adminBaseline": {
+        "card": {
+          "background": "rgb(0, 82, 217)",
+          "radius": "6px"
+        },
+        "values": {
+          "brand-color": "#0052d9",
+          "bg-color-page": "#eee",
+          "success-color": "#2ba471",
+          "warning-color": "#e37318",
+          "error-color": "#d54941",
+          "gray-color-1": "#f3f3f3",
+          "font-family": "pingfang sc, microsoft yahei, arial regular",
+          "font-size-body-medium": "14px",
+          "radius-medium": "6px",
+          "shadow-1": "0 1px 10px rgba(0, 0, 0, .05), 0 4px 5px rgba(0, 0, 0, .08), 0 2px 4px -1px rgba(0, 0, 0, .12)",
+          "comp-size-m": "32px",
+          "size-10": "32px",
+          "text-color-primary": "rgba(0, 0, 0, .9)"
+        },
+        "rootMode": "light",
+        "styles": 1,
+        "externalStyles": 0
+      },
+      "screenBaseline": {
+        "card": null,
+        "values": {
+          "brand-color": "#38bdf8",
+          "bg-color-page": "#060d1f",
+          "success-color": "#059465",
+          "warning-color": "#cf6e2d",
+          "error-color": "#c64751",
+          "gray-color-1": "#f3f3f3",
+          "font-family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", Arial, sans-serif",
+          "font-size-body-medium": "14px",
+          "radius-medium": "6px",
+          "shadow-1": "0 4px 6px #0000000f, 0 1px 10px #00000014, 0 2px 4px #0000001f",
+          "comp-size-m": "32px",
+          "size-10": "32px",
+          "text-color-primary": "#f1f5f9"
+        },
+        "rootMode": "dark",
+        "styles": 1,
+        "externalStyles": 0
+      },
+      "preset": {
+        "card": {
+          "background": "rgb(0, 110, 255)",
+          "radius": "0px"
+        },
+        "values": {
+          "brand-color": "#006eff",
+          "bg-color-page": "#ebeef2",
+          "success-color": "#0abf5b",
+          "warning-color": "#ff7200",
+          "error-color": "#e54545",
+          "gray-color-1": "#f3f4f7",
+          "font-family": "PingFang SC, Microsoft YaHei, Arial Regular",
+          "font-size-body-medium": "12px",
+          "radius-medium": "0px",
+          "shadow-1": "0 1px 10px rgba(0, 0, 0, .05), 0 4px 5px rgba(0, 0, 0, .08), 0 2px 4px -1px rgba(0, 0, 0, .12)",
+          "comp-size-m": "30px",
+          "size-10": "30px",
+          "text-color-primary": "rgba(0, 0, 0, .9)"
+        },
+        "rootMode": "light",
+        "styles": 1,
+        "externalStyles": 0
+      },
+      "draft": {
+        "card": {
+          "background": "rgb(15, 149, 251)",
+          "radius": "12px"
+        },
+        "values": {
+          "brand-color": "#0f95fb",
+          "bg-color-page": "#ebeef2",
+          "success-color": "#008a28",
+          "warning-color": "#ff7200",
+          "error-color": "#e54545",
+          "gray-color-1": "#f2f3f4",
+          "font-family": "\"SFMono-Regular\", Consolas, monospace",
+          "font-size-body-medium": "14px",
+          "radius-medium": "12px",
+          "shadow-1": "0 5px 20px rgba(0, 0, 0, 0.08), 0 5px 8px rgba(0, 0, 0, 0.12), 0 5px 10px -1px rgba(0, 0, 0, 0.18)",
+          "comp-size-m": "36px",
+          "size-10": "36px",
+          "text-color-primary": "rgba(0, 0, 0, .9)"
+        },
+        "rootMode": "light",
+        "styles": 1,
+        "externalStyles": 0
+      },
+      "dark": {
+        "card": {
+          "background": "rgb(15, 149, 251)",
+          "radius": "12px"
+        },
+        "values": {
+          "brand-color": "#0f95fb",
+          "bg-color-page": "#15181b",
+          "success-color": "#40a449",
+          "warning-color": "#d9ae36",
+          "error-color": "#c65c5d",
+          "gray-color-1": "#f2f3f4",
+          "font-family": "\"SFMono-Regular\", Consolas, monospace",
+          "font-size-body-medium": "14px",
+          "radius-medium": "12px",
+          "shadow-1": "0 5px 20px rgba(0, 0, 0, 0.08), 0 5px 8px rgba(0, 0, 0, 0.12), 0 5px 10px -1px rgba(0, 0, 0, 0.18)",
+          "comp-size-m": "36px",
+          "size-10": "36px",
+          "text-color-primary": "rgba(255, 255, 255, .9)"
+        },
+        "rootMode": "dark",
+        "styles": 1,
+        "externalStyles": 0
+      },
+      "screenAfter": {
+        "card": null,
+        "values": {
+          "brand-color": "#38bdf8",
+          "bg-color-page": "#060d1f",
+          "success-color": "#059465",
+          "warning-color": "#cf6e2d",
+          "error-color": "#c64751",
+          "gray-color-1": "#f3f3f3",
+          "font-family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", Arial, sans-serif",
+          "font-size-body-medium": "14px",
+          "radius-medium": "6px",
+          "shadow-1": "0 4px 6px #0000000f, 0 1px 10px #00000014, 0 2px 4px #0000001f",
+          "comp-size-m": "32px",
+          "size-10": "32px",
+          "text-color-primary": "#f1f5f9"
+        },
+        "rootMode": "dark",
+        "styles": 1,
+        "externalStyles": 0
+      }
+    },
+    "parity": [
+      {
+        "preset": "tdesign-default",
+        "mode": "light",
+        "count": 243,
+        "diff": []
+      },
+      {
+        "preset": "tdesign-default",
+        "mode": "dark",
+        "count": 243,
+        "diff": []
+      },
+      {
+        "preset": "tencent-cloud",
+        "mode": "light",
+        "count": 237,
+        "diff": []
+      },
+      {
+        "preset": "tencent-cloud",
+        "mode": "dark",
+        "count": 241,
+        "diff": []
+      }
+    ],
+    "actionChecks": [
+      "neutral 14 grades, 12 aliases, edit/recover/link/unlink",
+      "15 presets, recommendation and retain strategy, single brand grade and recover",
+      "success/error/warning: all 10 grades, 6 semantic rows and base editor",
+      "font grouped/token edits, plus/multiplier line height, seven text colors and alpha",
+      "shadow layers add, edit axis, remove",
+      "16 size grades, 39 semantics, cross-group shared alias",
+      "dock reset confirmation: cancel preserves draft, confirm restores preset"
+    ],
+    "footerThemeProof": [
+      {
+        "state": "default light",
+        "actual": {
+          "brand": "rgb(0, 82, 217)",
+          "buttonRadius": "3px",
+          "buttonHeight": "32px",
+          "font": [
+            "\"pingfang sc\", \"microsoft yahei\", \"arial regular\"",
+            "14px",
+            "22px"
+          ],
+          "footerBg": "rgb(255, 255, 255)",
+          "footerRadius": "6px",
+          "footerShadow": "rgba(0, 0, 0, 0.05) 0px 1px 10px 0px, rgba(0, 0, 0, 0.08) 0px 4px 5px 0px, rgba(0, 0, 0, 0.12) 0px 2px 4px -1px",
+          "gap": "4px",
+          "padding": "8px",
+          "outlineBorder": "rgb(221, 221, 221)",
+          "outlineHeight": "32px",
+          "outlineRadius": "3px"
+        },
+        "expected": {
+          "brand": "rgb(0, 82, 217)",
+          "buttonRadius": "3px",
+          "buttonHeight": "32px",
+          "font": [
+            "\"pingfang sc\", \"microsoft yahei\", \"arial regular\"",
+            "14px",
+            "22px"
+          ],
+          "footerBg": "rgb(255, 255, 255)",
+          "footerRadius": "6px",
+          "footerShadow": "rgba(0, 0, 0, 0.05) 0px 1px 10px 0px, rgba(0, 0, 0, 0.08) 0px 4px 5px 0px, rgba(0, 0, 0, 0.12) 0px 2px 4px -1px",
+          "gap": "4px",
+          "padding": "8px",
+          "outlineBorder": "rgb(221, 221, 221)",
+          "outlineHeight": "32px",
+          "outlineRadius": "3px"
+        },
+        "stableEditorBrand": "#0052d9",
+        "activeBrand": "#0052d9",
+        "allNativeButtons": true,
+        "importIsButton": true,
+        "footerWithinViewport": true,
+        "parameterAreaHeight": 830.203125
+      },
+      {
+        "state": "Tencent light",
+        "actual": {
+          "brand": "rgb(0, 110, 255)",
+          "buttonRadius": "0px",
+          "buttonHeight": "30px",
+          "font": [
+            "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+            "12px",
+            "20px"
+          ],
+          "footerBg": "rgb(255, 255, 255)",
+          "footerRadius": "0px",
+          "footerShadow": "rgba(0, 0, 0, 0.05) 0px 1px 10px 0px, rgba(0, 0, 0, 0.08) 0px 4px 5px 0px, rgba(0, 0, 0, 0.12) 0px 2px 4px -1px",
+          "gap": "3px",
+          "padding": "10px",
+          "outlineBorder": "rgb(207, 213, 222)",
+          "outlineHeight": "30px",
+          "outlineRadius": "0px"
+        },
+        "expected": {
+          "brand": "rgb(0, 110, 255)",
+          "buttonRadius": "0px",
+          "buttonHeight": "30px",
+          "font": [
+            "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+            "12px",
+            "20px"
+          ],
+          "footerBg": "rgb(255, 255, 255)",
+          "footerRadius": "0px",
+          "footerShadow": "rgba(0, 0, 0, 0.05) 0px 1px 10px 0px, rgba(0, 0, 0, 0.08) 0px 4px 5px 0px, rgba(0, 0, 0, 0.12) 0px 2px 4px -1px",
+          "gap": "3px",
+          "padding": "10px",
+          "outlineBorder": "rgb(207, 213, 222)",
+          "outlineHeight": "30px",
+          "outlineRadius": "0px"
+        },
+        "stableEditorBrand": "#0052d9",
+        "activeBrand": "#006eff",
+        "allNativeButtons": true,
+        "importIsButton": true,
+        "footerWithinViewport": true,
+        "parameterAreaHeight": 835.203125
+      },
+      {
+        "state": "custom light",
+        "actual": {
+          "brand": "rgb(15, 149, 251)",
+          "buttonRadius": "6px",
+          "buttonHeight": "36px",
+          "font": [
+            "SFMono-Regular, Consolas, monospace",
+            "14px",
+            "21px"
+          ],
+          "footerBg": "rgb(255, 255, 255)",
+          "footerRadius": "12px",
+          "footerShadow": "rgba(0, 0, 0, 0.08) 0px 5px 20px 0px, rgba(0, 0, 0, 0.12) 0px 5px 8px 0px, rgba(0, 0, 0, 0.18) 0px 5px 10px -1px",
+          "gap": "3px",
+          "padding": "10px",
+          "outlineBorder": "rgb(230, 232, 235)",
+          "outlineHeight": "36px",
+          "outlineRadius": "6px"
+        },
+        "expected": {
+          "brand": "rgb(15, 149, 251)",
+          "buttonRadius": "6px",
+          "buttonHeight": "36px",
+          "font": [
+            "SFMono-Regular, Consolas, monospace",
+            "14px",
+            "21px"
+          ],
+          "footerBg": "rgb(255, 255, 255)",
+          "footerRadius": "12px",
+          "footerShadow": "rgba(0, 0, 0, 0.08) 0px 5px 20px 0px, rgba(0, 0, 0, 0.12) 0px 5px 8px 0px, rgba(0, 0, 0, 0.18) 0px 5px 10px -1px",
+          "gap": "3px",
+          "padding": "10px",
+          "outlineBorder": "rgb(230, 232, 235)",
+          "outlineHeight": "36px",
+          "outlineRadius": "6px"
+        },
+        "stableEditorBrand": "#0052d9",
+        "activeBrand": "#0f95fb",
+        "allNativeButtons": true,
+        "importIsButton": true,
+        "footerWithinViewport": true,
+        "parameterAreaHeight": 819.203125
+      },
+      {
+        "state": "custom narrow",
+        "actual": {
+          "brand": "rgb(15, 149, 251)",
+          "buttonRadius": "6px",
+          "buttonHeight": "36px",
+          "font": [
+            "SFMono-Regular, Consolas, monospace",
+            "14px",
+            "21px"
+          ],
+          "footerBg": "rgb(255, 255, 255)",
+          "footerRadius": "12px",
+          "footerShadow": "rgba(0, 0, 0, 0.08) 0px 5px 20px 0px, rgba(0, 0, 0, 0.12) 0px 5px 8px 0px, rgba(0, 0, 0, 0.18) 0px 5px 10px -1px",
+          "gap": "3px",
+          "padding": "10px",
+          "outlineBorder": "rgb(230, 232, 235)",
+          "outlineHeight": "36px",
+          "outlineRadius": "6px"
+        },
+        "expected": {
+          "brand": "rgb(15, 149, 251)",
+          "buttonRadius": "6px",
+          "buttonHeight": "36px",
+          "font": [
+            "SFMono-Regular, Consolas, monospace",
+            "14px",
+            "21px"
+          ],
+          "footerBg": "rgb(255, 255, 255)",
+          "footerRadius": "12px",
+          "footerShadow": "rgba(0, 0, 0, 0.08) 0px 5px 20px 0px, rgba(0, 0, 0, 0.12) 0px 5px 8px 0px, rgba(0, 0, 0, 0.18) 0px 5px 10px -1px",
+          "gap": "3px",
+          "padding": "10px",
+          "outlineBorder": "rgb(230, 232, 235)",
+          "outlineHeight": "36px",
+          "outlineRadius": "6px"
+        },
+        "stableEditorBrand": "#0052d9",
+        "activeBrand": "#0f95fb",
+        "allNativeButtons": true,
+        "importIsButton": true,
+        "footerWithinViewport": true,
+        "parameterAreaHeight": 507.203125
+      },
+      {
+        "state": "custom dark",
+        "actual": {
+          "brand": "rgb(15, 149, 251)",
+          "buttonRadius": "6px",
+          "buttonHeight": "36px",
+          "font": [
+            "SFMono-Regular, Consolas, monospace",
+            "14px",
+            "21px"
+          ],
+          "footerBg": "rgb(32, 36, 40)",
+          "footerRadius": "12px",
+          "footerShadow": "rgba(0, 0, 0, 0.08) 0px 5px 20px 0px, rgba(0, 0, 0, 0.12) 0px 5px 8px 0px, rgba(0, 0, 0, 0.18) 0px 5px 10px -1px",
+          "gap": "3px",
+          "padding": "10px",
+          "outlineBorder": "rgb(66, 75, 82)",
+          "outlineHeight": "36px",
+          "outlineRadius": "6px"
+        },
+        "expected": {
+          "brand": "rgb(15, 149, 251)",
+          "buttonRadius": "6px",
+          "buttonHeight": "36px",
+          "font": [
+            "SFMono-Regular, Consolas, monospace",
+            "14px",
+            "21px"
+          ],
+          "footerBg": "rgb(32, 36, 40)",
+          "footerRadius": "12px",
+          "footerShadow": "rgba(0, 0, 0, 0.08) 0px 5px 20px 0px, rgba(0, 0, 0, 0.12) 0px 5px 8px 0px, rgba(0, 0, 0, 0.18) 0px 5px 10px -1px",
+          "gap": "3px",
+          "padding": "10px",
+          "outlineBorder": "rgb(66, 75, 82)",
+          "outlineHeight": "36px",
+          "outlineRadius": "6px"
+        },
+        "stableEditorBrand": "#4582e6",
+        "activeBrand": "#0f95fb",
+        "allNativeButtons": true,
+        "importIsButton": true,
+        "footerWithinViewport": true,
+        "parameterAreaHeight": 819.203125
+      }
+    ],
+    "extraRuleProof": {
+      "officialRules": 226,
+      "officialKeyframes": 3,
+      "scopedRules": 214
+    },
+    "dockDrag": true,
+    "screenTokens": 243,
+    "rounds": 20,
+    "pageErrors": []
+  },
+  "brandGeometry": {
+    "cases": 80,
+    "parameterIcons": 5,
+    "presetLogos": 2,
+    "modeThumbnails": 3,
+    "records": [
+      {
+        "label": "tdesign-default/side/light/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/side/light/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/side/light/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/top/light/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/top/light/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/top/light/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/mix/light/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/mix/light/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/mix/light/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/dual-column/light/normal",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "light",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          },
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/dual-column/light/custom",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "light",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          },
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/dual-column/light/extreme",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "light",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          },
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/mix-vertical/light/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/mix-vertical/light/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/mix-vertical/light/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/mix-horizontal/light/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/mix-horizontal/light/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/mix-horizontal/light/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tdesign-default/side/dark/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/side/dark/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/side/dark/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/top/dark/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/top/dark/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/top/dark/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/mix/dark/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/mix/dark/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/mix/dark/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/dual-column/dark/normal",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "dark",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          },
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/dual-column/dark/custom",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "dark",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          },
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/dual-column/dark/extreme",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "dark",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          },
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/mix-vertical/dark/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/mix-vertical/dark/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/mix-vertical/dark/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/mix-horizontal/dark/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/mix-horizontal/dark/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tdesign-default/mix-horizontal/dark/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "tencent-cloud/side/light/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/side/light/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/side/light/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/top/light/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/top/light/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/top/light/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/mix/light/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/mix/light/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/mix/light/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/dual-column/light/normal",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "light",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          },
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/dual-column/light/custom",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "light",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          },
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/dual-column/light/extreme",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "light",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          },
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/mix-vertical/light/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/mix-vertical/light/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/mix-vertical/light/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/mix-horizontal/light/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/mix-horizontal/light/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/mix-horizontal/light/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "light",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "tencent-cloud/side/dark/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/side/dark/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/side/dark/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/top/dark/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/top/dark/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/top/dark/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/mix/dark/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/mix/dark/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/mix/dark/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/dual-column/dark/normal",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "dark",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          },
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/dual-column/dark/custom",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "dark",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          },
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/dual-column/dark/extreme",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "dark",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          },
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/mix-vertical/dark/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/mix-vertical/dark/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/mix-vertical/dark/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/mix-horizontal/dark/normal",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/mix-horizontal/dark/custom",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "tencent-cloud/mix-horizontal/dark/extreme",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 6.070992689946667
+      },
+      {
+        "label": "side/light/compact",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "light",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "dual-column/light/compact",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "light",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          },
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "light",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "mix-vertical/light/compact",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "light",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "side/dark/compact",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "dark",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "dual-column/dark/compact",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "dark",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          },
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "dark",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "mix-vertical/dark/compact",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "dark",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.6853351959546465
+      },
+      {
+        "label": "side/light/independent-dark",
+        "marks": [
+          {
+            "width": 164,
+            "height": 24,
+            "variant": "wordmark",
+            "mode": "dark",
+            "naturalWidth": 188,
+            "naturalHeight": 26,
+            "fit": "contain",
+            "paintedWidth": 164,
+            "paintedHeight": 22.680851063829788
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": 5.74183648145415
+      },
+      {
+        "label": "side/narrow-auto",
+        "marks": [
+          {
+            "width": 24,
+            "height": 24,
+            "variant": "compact",
+            "mode": "light",
+            "naturalWidth": 32,
+            "naturalHeight": 32,
+            "fit": "contain",
+            "paintedWidth": 24,
+            "paintedHeight": 24
+          }
+        ],
+        "smallestActionIcon": 16,
+        "dockContrast": null
+      }
+    ]
+  },
+  "stability": {
+    "layouts": 6,
+    "viewports": [
+      "1440x1080",
+      "1920x1080"
+    ],
+    "brandGeometryCases": 80,
+    "fullRoundTrips": 20,
+    "rafRaceVerified": true,
+    "screenAiDrawerDarkVerified": true,
+    "realCsvExportVerified": true,
+    "finalCheck": {
+      "styleNodes": 1,
+      "autoMediaListeners": 0,
+      "activeCharts": 0,
+      "activeObservers": 0,
+      "mode": "light",
+      "brand": "#0052D9",
+      "layout": "side"
+    },
+    "pageErrors": []
+  }
+}

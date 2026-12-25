@@ -10,7 +10,7 @@
   >
     <t-popup v-model:visible="presetVisible" trigger="click" placement="top" :destroy-on-close="true">
       <button type="button" aria-label="官方推荐主题" title="官方推荐主题" data-testid="studio-preset-open">
-        <img :src="paletteIcon" alt="" />
+        <DockIcon :src="paletteIcon" />
       </button>
       <template #content>
         <div>
@@ -34,11 +34,11 @@
       </template>
     </t-popup>
     <button type="button" class="dock-adjust" data-testid="theme-studio-open" @click="emit('open')">
-      <img :src="adjustIcon" alt="" />
+      <DockIcon :src="adjustIcon" />
       主参数调节
     </button>
     <button type="button" title="页面配置" aria-label="页面配置" @click="layout.setSettingDrawerVisible(true)">
-      <img :src="settingIcon" alt="" />
+      <DockIcon :src="settingIcon" />
     </button>
     <button
       type="button"
@@ -46,10 +46,10 @@
       aria-label="下载主题 CSS"
       @click="download('theme.css', exportOfficialThemeCss(profile), 'text/css')"
     >
-      <img :src="downloadIcon" alt="" />
+      <DockIcon :src="downloadIcon" />
     </button>
     <t-popconfirm content="恢复默认主题？打开预览后可保存或取消。" @confirm="emit('preset', 'tdesign-default')">
-      <button type="button" aria-label="恢复默认主题" title="恢复默认主题"><img :src="recoverIcon" alt="" /></button>
+      <button type="button" aria-label="恢复默认主题" title="恢复默认主题"><DockIcon :src="recoverIcon" /></button>
     </t-popconfirm>
     <button class="dock-grip" type="button" aria-label="拖动工具条" title="拖动工具条">⠿</button>
   </div>
@@ -60,6 +60,7 @@ import { useStudio } from './studio/use-studio';
 import { exportOfficialThemeCss } from '../../theme/admin-compiler';
 import { download } from './studio/download';
 import type { AdminThemeProfile } from '../../theme/admin-profile';
+import DockIcon from './studio/DockIcon.vue';
 import paletteIcon from './studio/palette.svg';
 import adjustIcon from './studio/adjust.svg';
 import settingIcon from './studio/setting.svg';
@@ -134,10 +135,6 @@ onUnmounted(() => window.removeEventListener('resize', resize));
   height: 48px;
   min-width: 48px;
   cursor: pointer;
-}
-.theme-dock button img {
-  width: 24px;
-  height: 24px;
 }
 .theme-dock .dock-adjust {
   gap: 10px;

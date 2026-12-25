@@ -87,7 +87,7 @@
         @click="layoutStore.setSettingDrawerVisible(true)"
       >
         <template #icon>
-          <SettingIcon />
+          <SettingIcon size="var(--nds-admin-chrome-icon-size)" />
         </template>
       </t-button>
     </t-tooltip>
@@ -118,7 +118,8 @@ const layoutStore = useLayoutStore();
 const host = inject<PluginHost>('nds-plugin-host');
 
 const studioOpen = ref(false);
-const ThemeDock = import.meta.env.VITE_NDS_PRODUCT_KIND === 'screen' ? null : defineAsyncComponent(() => import('./ThemeDock.vue'));
+const ThemeDock =
+  import.meta.env.VITE_NDS_PRODUCT_KIND === 'screen' ? null : defineAsyncComponent(() => import('./ThemeDock.vue'));
 function previewPreset(id: AdminThemeProfile['presetId']) {
   layoutStore.adminTheme.begin();
   layoutStore.adminTheme.change(presetAdminTheme(id));

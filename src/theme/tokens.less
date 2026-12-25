@@ -4,3 +4,8 @@
   --nds-panel-bg: var(--td-bg-color-container);
   --nds-panel-border: var(--td-component-stroke);
 }
+
+/* Structural Admin controls retain readable icons across editable theme sizes. */
+[data-shell='admin'] {
+  --nds-admin-chrome-icon-size: clamp(16px, var(--td-font-size-body-large), 20px);
+}

@@ -451,6 +451,58 @@
           "evidence": "普通node浏览器测试直接import tvision-color触发其material-color-utilities无扩展名ESM模块无法解析；由项目tsx loader生成固定纯色板oracle JSON，浏览器测试只读JSON而非改依赖/放宽断言。"
         }
       ]
+    },
+    {
+      "id": "MEM-0031",
+      "fingerprint": "verification:theme-studio:closing-color-popup-overlap",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-25",
+          "evidence": "Quality #12 两平台色阶断言失败；历史浏览器观察关闭过渡输入重叠，修复 inert 与具体编辑器定位。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0032",
+      "fingerprint": "theme:studio:footer-stale-editor-tokens",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-25",
+          "evidence": "用户截图底部操作区域不跟随主题，局部编辑器固定 token 误覆盖工具按钮；底部采用草稿 token。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0033",
+      "fingerprint": "theme:brand:svg-intrinsic-square-contain",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-25",
+          "evidence": "顶部三布局字标实际24×4px，容器164×24px；修正 SVG 固有比例并统一品牌组件。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0034",
+      "fingerprint": "environment:cloud-scratch-restart-unpushed",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-25",
+          "evidence": "云端重连后原工作区与本地未推送提交丢失，远端 Git 对象不可取；基于 ecc48de 恢复并重新验收，交付前保存持久备份。"
+        }
+      ]
     }
   ]
 }

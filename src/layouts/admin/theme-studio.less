@@ -23,9 +23,23 @@
   .token-row { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:5px 0; }
   .token-row code { font:11px/1.4 monospace; overflow-wrap:anywhere; }
   .choice-row { display:flex; flex-wrap:wrap; gap:4px; }
-  .studio-footer { background:var(--td-bg-color-container); border-radius:9px; padding:8px; }
-  .studio-footer small { display:block; margin-top:6px; color:var(--td-text-color-secondary); font-size:11px; }
-  .studio-footer p { margin:4px 0 0; }
-  .studio-import { position:relative; cursor:pointer; color:var(--td-brand-color); }
-  .studio-import input { position:absolute; opacity:0; width:1px; }
+  // Keep editing controls stable; preview current Admin tokens in the action area only.
+  .studio-footer {
+    flex: 0 0 auto;
+    max-height: 45%;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--td-comp-margin-xs);
+    background: var(--td-bg-color-container);
+    color: var(--td-text-color-primary);
+    border-radius: var(--td-radius-medium);
+    box-shadow: var(--td-shadow-1);
+    padding: var(--td-comp-paddingTB-s) var(--td-comp-paddingLR-s);
+    font: var(--td-font-body-medium);
+  }
+  .studio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--td-comp-margin-xs); }
+  .studio-actions-main .studio-save { margin-left: auto; }
+  .studio-footer small { display: block; color: var(--td-text-color-secondary); font: var(--td-font-body-small); }
+  .studio-footer p { margin: 0; }
 }

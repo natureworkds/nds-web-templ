@@ -11,11 +11,7 @@
         data-testid="host-brand"
         @click="router.push({ name: DEFAULT_HOME_ROUTE_NAME })"
       >
-        <img
-          :src="layoutStore.resolvedMode === 'dark' ? logoDark : logoLight"
-          class="w-[164px] h-6 object-contain"
-          alt="TDesign Starter"
-        />
+        <BrandMark :mode="layoutStore.resolvedMode" />
       </div>
 
       <div v-if="hasTopNav && topItems.length" class="min-w-0 flex-1" data-testid="admin-top-nav">
@@ -59,7 +55,7 @@
           data-testid="header-search-input"
           @change="onSearchSelect"
         >
-          <template #prefixIcon><SearchIcon /></template>
+          <template #prefixIcon><SearchIcon size="var(--nds-admin-chrome-icon-size)" /></template>
         </t-select>
       </div>
     </div>
@@ -76,7 +72,7 @@
             @click="notifyDemo('消息通知中心：当前 4 条未读演示消息')"
           >
             <template #icon>
-              <MailIcon />
+              <MailIcon size="var(--nds-admin-chrome-icon-size)" />
             </template>
           </t-button>
         </t-badge>
@@ -91,7 +87,7 @@
           @click="notifyDemo('代码仓库：nds-web-templ v3.0（演示入口）')"
         >
           <template #icon>
-            <LogoGithubIcon />
+            <LogoGithubIcon size="var(--nds-admin-chrome-icon-size)" />
           </template>
         </t-button>
       </t-tooltip>
@@ -105,7 +101,7 @@
           @click="notifyDemo('帮助文档：详见仓库 README 与 docs/development/')"
         >
           <template #icon>
-            <HelpCircleIcon />
+            <HelpCircleIcon size="var(--nds-admin-chrome-icon-size)" />
           </template>
         </t-button>
       </t-tooltip>
@@ -119,7 +115,7 @@
           @click="notifyDemo('多语言切换：当前为简体中文（zh-CN）')"
         >
           <template #icon>
-            <TranslateIcon />
+            <TranslateIcon size="var(--nds-admin-chrome-icon-size)" />
           </template>
         </t-button>
       </t-tooltip>
@@ -127,11 +123,11 @@
       <t-dropdown :options="userMenuOptions" trigger="click" @click="onUserMenuClick">
         <t-button variant="text" class="px-2 h-8 gap-1.5" data-testid="header-user-btn">
           <template #icon>
-            <UserCircleIcon />
+            <UserCircleIcon size="var(--nds-admin-chrome-icon-size)" />
           </template>
           <span class="text-sm font-normal">{{ displayUserName }}</span>
           <template #suffix>
-            <ChevronDownIcon />
+            <ChevronDownIcon size="var(--nds-admin-chrome-icon-size)" />
           </template>
         </t-button>
       </t-dropdown>
@@ -146,7 +142,7 @@
           @click="layoutStore.setSettingDrawerVisible(true)"
         >
           <template #icon>
-            <SettingIcon />
+            <SettingIcon size="var(--nds-admin-chrome-icon-size)" />
           </template>
         </t-button>
       </t-tooltip>
@@ -163,7 +159,7 @@
           @click="router.push({ name: 'screen-command' })"
         >
           <template #icon>
-            <FullscreenIcon />
+            <FullscreenIcon size="var(--nds-admin-chrome-icon-size)" />
           </template>
         </t-button>
       </t-tooltip>
@@ -178,7 +174,7 @@
           @click="openAiAssistant()"
         >
           <template #icon>
-            <ChatBubbleSmileIcon />
+            <ChatBubbleSmileIcon size="var(--nds-admin-chrome-icon-size)" />
           </template>
         </t-button>
       </t-tooltip>
@@ -199,8 +195,7 @@ import {
   TranslateIcon,
   UserCircleIcon
 } from 'tdesign-icons-vue-next';
-import logoDark from '../../assets/imgs/starter-logo-dark.svg';
-import logoLight from '../../assets/imgs/starter-logo-light.svg';
+import BrandMark from './BrandMark.vue';
 import { MessagePlugin } from 'tdesign-vue-next';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';

@@ -33,7 +33,7 @@
         class="w-8 h-8 mb-2"
         @click="router.push({ name: DEFAULT_HOME_ROUTE_NAME })"
       >
-        <img :src="logoIcon" alt="" class="w-6 h-6" />
+        <BrandMark :mode="layoutStore.resolvedSideMode" compact decorative />
       </t-button>
       <t-tooltip v-for="item in railItems" :key="item.key" :content="item.label" placement="right">
         <button
@@ -75,17 +75,7 @@
             data-testid="host-brand"
             @click="router.push({ name: DEFAULT_HOME_ROUTE_NAME })"
           >
-            <img
-              :src="
-                layoutStore.resolvedSidebarCompact
-                  ? logoIcon
-                  : layoutStore.resolvedSideMode === 'dark'
-                    ? logoDark
-                    : logoLight
-              "
-              :class="layoutStore.resolvedSidebarCompact ? 'w-6 h-6' : 'w-[164px] h-6'"
-              alt="TDesign Starter"
-            />
+            <BrandMark :mode="layoutStore.resolvedSideMode" :compact="layoutStore.resolvedSidebarCompact" />
           </div>
         </template>
 
@@ -117,11 +107,15 @@
               variant="text"
               shape="square"
               aria-label="折叠或展开侧栏"
+              class="w-8 h-8 shrink-0"
               data-testid="sider-collapse-btn"
               @click="layoutStore.toggleSidebarCompact()"
             >
               <template #icon>
-                <component :is="layoutStore.resolvedSidebarCompact ? MenuUnfoldIcon : MenuFoldIcon" />
+                <component
+                  :is="layoutStore.resolvedSidebarCompact ? MenuUnfoldIcon : MenuFoldIcon"
+                  size="var(--nds-admin-chrome-icon-size)"
+                />
               </template>
             </t-button>
             <span v-if="!layoutStore.resolvedSidebarCompact">NDS Starter v3.0</span>
@@ -133,9 +127,7 @@
 </template>
 
 <script setup lang="ts">
-import logoDark from '../../assets/imgs/starter-logo-dark.svg';
-import logoLight from '../../assets/imgs/starter-logo-light.svg';
-import logoIcon from '../../assets/imgs/starter-t-logo.svg';
+import BrandMark from './BrandMark.vue';
 import { AppIcon, DashboardIcon, ExtensionIcon, MenuFoldIcon, MenuUnfoldIcon } from 'tdesign-icons-vue-next';
 import { computed, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';

@@ -25,7 +25,11 @@
             @click="({ value }) => handleMenu(tab.path, String(value))"
           >
             <span :data-testid="`admin-tab-${tab.name || tab.path}`">
-              <HomeIcon v-if="tab.path === DEFAULT_HOME_PATH" aria-label="首页" />
+              <HomeIcon
+                v-if="tab.path === DEFAULT_HOME_PATH"
+                aria-label="首页"
+                size="var(--nds-admin-chrome-icon-size)"
+              />
               <span v-else>{{ tab.title }}</span>
             </span>
           </t-dropdown>
