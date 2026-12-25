@@ -1,25 +1,25 @@
 <template>
   <header
-    class="h-[var(--nds-header-height)] px-4 bg-[var(--td-bg-color-container)] border-b border-[var(--td-component-stroke)] flex items-center justify-between gap-4 shrink-0 z-20"
+    class="h-[var(--nds-header-height)] px-4 bg-[var(--td-bg-color-container)] flex items-center justify-between gap-4 shrink-0 z-20"
     :class="layoutStore.isHeaderFixed ? 'sticky top-0' : ''"
     :data-testid="headerScope === 'full-width' ? 'admin-header-full' : 'admin-header-content'"
   >
-    <div class="flex items-center gap-3 min-w-0 flex-1">
+    <div class="flex items-center min-w-0 flex-1" :class="alignSearch ? 'gap-6' : 'gap-3'">
       <div
         v-if="headerScope === 'full-width'"
         class="flex items-center gap-2 shrink-0 cursor-pointer select-none pr-2"
+        :style="alignSearch ? { minWidth: `calc(${layoutStore.layoutExt.subSiderWidth}px - 1rem)` } : undefined"
         data-testid="host-brand"
         @click="router.push({ name: DEFAULT_HOME_ROUTE_NAME })"
       >
         <BrandMark :mode="layoutStore.resolvedMode" />
       </div>
 
-      <div v-if="hasTopNav && topItems.length" class="min-w-0 flex-1" data-testid="admin-top-nav">
+      <div v-if="showTopNav" class="min-w-0 flex-1" data-testid="admin-top-nav">
         <t-head-menu
           :theme="layoutStore.resolvedMode"
           :value="topNavMode === 'full' ? activeLeafKey : activeRootKey"
           expand-type="popup"
-          height="55px"
           @change="onTopMenuChange"
         >
           <template v-for="item in topItems" :key="item.key">
@@ -225,6 +225,15 @@ const props = defineProps<{
 
 const router = useRouter();
 const layoutStore = useLayoutStore();
+const showTopNav = computed(() => props.hasTopNav && props.topItems.length > 0);
+// Deduct the header's px-4 inset from the sidebar column, then match main's px-6 gutter.
+const alignSearch = computed(
+  () =>
+    layoutStore.layout === 'mix' &&
+    props.headerScope === 'full-width' &&
+    !showTopNav.value &&
+    !layoutStore.resolvedSidebarCompact
+);
 const authStore = useAuthStore();
 const searchKeyword = ref('');
 const searchOptions = computed(() =>

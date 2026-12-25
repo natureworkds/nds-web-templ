@@ -133,6 +133,23 @@ export async function verifyAdminConfiguration(page, screenshotDir) {
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.waitForFunction(() => !window.__NDS_LAYOUT_STORE__.resolvedSidebarCompact);
 
+  const previous = await page.evaluate(() => {
+    const { __NDS_LAYOUT_STORE__: store } = window;
+    const saved = { layout: store.layout, splitMenu: store.splitMenu };
+    store.applyStyleConfig({ layout: 'mix', splitMenu: false });
+    return saved;
+  });
+  await page.setViewportSize({ width: 1358, height: 908 });
+  await page.getByTestId('admin-header-full').waitFor();
+  const search = await page.locator('.admin-search .t-input').boundingBox();
+  const panel = await page.getByTestId('dashboard-top-panel').boundingBox();
+  assert.ok(search && panel && Math.abs(search.x - panel.x) <= 1, 'Mixed header search should align with KPI cards');
+  await page.evaluate(saved => {
+    const { __NDS_LAYOUT_STORE__: store } = window;
+    store.applyStyleConfig(saved);
+  }, previous);
+  await page.setViewportSize({ width: 1920, height: 1080 });
+
   await page.getByTestId('open-settings-btn').click();
   await page.getByTestId('switch-use-tabs').click();
   await page.keyboard.press('Escape');

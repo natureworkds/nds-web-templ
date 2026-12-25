@@ -3,25 +3,12 @@
     class="flex shrink-0 admin-sider-theme"
     :data-sidebar-theme="layoutStore.resolvedSideMode"
     :class="layoutStore.isSidebarFixed ? 'sticky self-start' : ''"
-    :style="
-      layoutStore.isSidebarFixed
-        ? {
-            top:
-              headerScope === 'full-width' && layoutStore.showHeader && layoutStore.isHeaderFixed
-                ? 'var(--nds-header-height)'
-                : '0',
-            height:
-              headerScope === 'full-width' && layoutStore.showHeader
-                ? 'calc(100vh - var(--nds-header-height))'
-                : '100vh'
-          }
-        : undefined
-    "
+    :style="stickyStyle"
   >
     <!-- Dual-column narrow rail (semantic list + t-tooltip) -->
     <nav
       v-if="showDualRail"
-      class="bg-[var(--td-bg-color-container)] border-r border-[var(--td-component-stroke)] py-3 px-2 flex flex-col items-center gap-2 shrink-0"
+      class="admin-rail bg-[var(--td-bg-color-container)] border-r border-[var(--td-component-stroke)] flex flex-col items-center shrink-0"
       :style="{ width: `${layoutStore.layoutExt.railWidth}px` }"
       data-testid="admin-dual-rail"
     >
@@ -30,7 +17,7 @@
         variant="text"
         shape="square"
         aria-label="首页"
-        class="w-8 h-8 mb-2"
+        class="admin-rail-home w-8 h-8"
         @click="router.push({ name: DEFAULT_HOME_ROUTE_NAME })"
       >
         <BrandMark :mode="layoutStore.resolvedSideMode" compact decorative />
@@ -38,10 +25,10 @@
       <t-tooltip v-for="item in railItems" :key="item.key" :content="item.label" placement="right">
         <button
           type="button"
-          class="w-full py-2 px-1 rounded text-xs border-0 cursor-pointer transition-colors"
+          class="admin-rail-item w-full px-1 text-xs border-0 cursor-pointer transition-colors shrink-0"
           :class="
             activeRootKey === item.key
-              ? 'bg-[var(--td-brand-color-light)] text-[var(--td-brand-color)] font-semibold'
+              ? 'bg-[var(--nds-rail-active-bg)] text-[var(--nds-rail-active-text)] font-semibold'
               : 'bg-transparent text-[var(--td-text-color-secondary)] hover:bg-[var(--td-bg-color-container-hover)]'
           "
           :data-testid="`rail-item-${item.key}`"
@@ -65,7 +52,7 @@
         :value="activeLeafKey"
         :expanded="expandedKeys"
         :expand-mutex="layoutStore.menuAutoCollapsed"
-        :width="`${layoutStore.layoutExt.subSiderWidth}px`"
+        :width="[layoutStore.layoutExt.subSiderWidth, 'var(--nds-collapsed-width)']"
         @expand="(val: Array<string | number>) => (expandedKeys = val.map(String))"
         @change="onMenuSelect"
       >
@@ -130,6 +117,7 @@
 import BrandMark from './BrandMark.vue';
 import AdminMenuIcon from './AdminMenuIcon.vue';
 import { MenuFoldIcon, MenuUnfoldIcon } from 'tdesign-icons-vue-next';
+import { useWindowScroll } from '@vueuse/core';
 import { computed, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { DEFAULT_HOME_ROUTE_NAME } from '../../router/modules/base';
@@ -148,6 +136,20 @@ const props = defineProps<{
 
 const router = useRouter();
 const layoutStore = useLayoutStore();
+
+const { y: scrollY } = useWindowScroll();
+const stickyStyle = computed(() => {
+  if (!layoutStore.isSidebarFixed) return undefined;
+  const hasHeader = props.headerScope === 'full-width' && layoutStore.showHeader;
+  const fixed = hasHeader && layoutStore.isHeaderFixed;
+  // A scrolling header only occupies the part that is still visible.
+  const offset = fixed
+    ? 'var(--nds-header-height)'
+    : hasHeader
+      ? `max(0px, var(--nds-header-height) - ${Math.max(0, scrollY.value)}px)`
+      : '0px';
+  return { top: fixed ? offset : '0px', height: `calc(100vh - ${offset})` };
+});
 
 const expandedKeys = ref<string[]>([]);
 
@@ -184,27 +186,37 @@ function onMenuSelect(value: string | number) {
 </script>
 
 <style scoped lang="less">
-/* Independent sidebar neutral domain, shared by the native menu and NDS dual rail.
- * Variables are TDesign semantic tokens, no component-internal selectors. */
-.admin-sider-theme[data-sidebar-theme='light'] {
-  --td-bg-color-container: #fff;
-  --td-bg-color-container-hover: #f3f3f3;
-  --td-bg-color-secondarycontainer-hover: #eee;
-  --td-component-stroke: #e7e7e7;
-  --td-component-border: #ddd;
-  --td-text-color-primary: rgba(0, 0, 0, 0.9);
-  --td-text-color-secondary: rgba(0, 0, 0, 0.6);
-  --td-text-color-placeholder: rgba(0, 0, 0, 0.4);
+.admin-rail {
+  padding: 12px 8px;
+  gap: 8px;
 }
+.admin-rail-home {
+  margin-bottom: 8px;
+}
+.admin-rail-item {
+  padding-block: 8px;
+  border-radius: var(--td-radius-default);
+}
+
+/* The NDS rail follows the same row geometry as its adjacent Tencent Cloud menu. */
+[data-admin-preset='tencent-cloud'] .admin-rail {
+  padding: 0;
+  gap: 0;
+  .admin-rail-home {
+    margin-block: calc((var(--nds-header-height) - 32px) / 2);
+  }
+  .admin-rail-item {
+    padding-block: 0;
+    height: var(--td-comp-size-xl);
+  }
+}
+
+/* Use the same dark palette as TDesign Menu, including an independent dark side on light pages. */
 .admin-sider-theme[data-sidebar-theme='dark'] {
-  --td-bg-color-container: #242424;
-  --td-bg-color-container-hover: #393939;
-  --td-bg-color-secondarycontainer-hover: #393939;
-  --td-component-stroke: #4b4b4b;
-  --td-component-border: #5e5e5e;
-  --td-text-color-primary: rgba(255, 255, 255, 0.9);
-  --td-text-color-secondary: rgba(255, 255, 255, 0.55);
-  --td-text-color-placeholder: rgba(255, 255, 255, 0.35);
-  --td-text-color-anti: #fff;
+  --td-bg-color-container: var(--td-gray-color-13);
+  --td-bg-color-container-hover: var(--td-gray-color-10);
+  --td-component-stroke: var(--td-gray-color-10);
+  --td-text-color-primary: var(--td-font-white-1);
+  --td-text-color-secondary: var(--td-font-white-2);
 }
 </style>

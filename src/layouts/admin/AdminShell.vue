@@ -2,6 +2,7 @@
   <div
     class="min-h-screen flex flex-col bg-[var(--td-bg-color-page)] text-[var(--td-text-color-primary)]"
     data-shell="admin"
+    :data-admin-preset="layoutStore.adminTheme.effective.presetId"
     :data-layout-mode="layoutStore.layout"
     data-testid="admin-shell"
   >

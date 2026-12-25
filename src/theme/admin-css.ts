@@ -46,6 +46,11 @@ export function extraRules(profile: AdminThemeProfile, scoped: boolean) {
     const selector = scoped
       ? splitSelectors(rule.selector)
           .map(s => {
+            // Scoping boosts the generic active rules above TDesign's opened sidebar rule.
+            // Keep the parent active for routing, but let the visible child carry the fill.
+            if (s === '.t-menu__item.t-is-active' || s === '.t-menu--dark .t-menu__item.t-is-active') {
+              s += ':not(:where(.t-default-menu:not(.t-is-collapsed) .t-menu__item.t-is-opened))';
+            }
             // Avoid changing the editor itself; preserve pseudo-element grammar.
             const pseudo = s.indexOf('::');
             const exclusion = ':not(:where(.theme-studio, .theme-studio *):not(.studio-footer, .studio-footer *))';

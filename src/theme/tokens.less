@@ -1,11 +1,21 @@
 :root {
-  --nds-header-height: 56px;
-  --nds-sider-width: 220px;
   --nds-panel-bg: var(--td-bg-color-container);
   --nds-panel-border: var(--td-component-stroke);
 }
 
 /* Structural Admin controls retain readable icons across editable theme sizes. */
 [data-shell='admin'] {
+  --nds-header-height: var(--td-comp-size-xxxl);
+  --nds-collapsed-width: 64px;
+  --nds-rail-active-bg: var(--td-brand-color-light);
+  --nds-rail-active-text: var(--td-brand-color);
   --nds-admin-chrome-icon-size: clamp(16px, var(--td-font-size-body-large), 20px);
+}
+
+/* Match the official layout header, collapsed menu and active item in the custom shell. */
+[data-shell='admin'][data-admin-preset='tencent-cloud'] {
+  --nds-header-height: var(--td-comp-size-xxl);
+  --nds-collapsed-width: 56px;
+  --nds-rail-active-bg: var(--td-brand-color);
+  --nds-rail-active-text: var(--td-text-color-anti);
 }

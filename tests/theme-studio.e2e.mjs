@@ -89,6 +89,15 @@ try {
   const dockEnd = await page.locator('.theme-dock').boundingBox();
   assert.ok(dockEnd.y < dockStart.y - 50);
   await page.setViewportSize({ width: 1440, height: 900 });
+  // Wait for the resize listener and Vue to apply the new position before measuring.
+  await page.waitForFunction(
+    () => {
+      const rect = document.querySelector('.theme-dock')?.getBoundingClientRect();
+      return rect && rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight;
+    },
+    undefined,
+    { timeout: 3000 }
+  );
   const clamped = await page.locator('.theme-dock').boundingBox();
   assert.ok(clamped.x >= 0 && clamped.x + clamped.width <= 1440 && clamped.y >= 0 && clamped.y + clamped.height <= 900);
   await page.setViewportSize({ width: 1920, height: 1080 });
