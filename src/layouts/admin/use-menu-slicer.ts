@@ -17,30 +17,30 @@ export interface SlicedMenuState {
   showSubSider: boolean;
 }
 
+interface MenuEntry {
+  key: string;
+  path: string;
+  label: string;
+  parents: NavMenuItem[];
+}
+
+export function menuEntries(items: readonly NavMenuItem[], parents: NavMenuItem[] = []): MenuEntry[] {
+  return items.flatMap(item => {
+    if (item.children?.length) return menuEntries(item.children, [...parents, item]);
+    return item.path ? [{ key: item.key, path: item.path, label: item.label, parents }] : [];
+  });
+}
+
 function findMatchingRoot(items: readonly NavMenuItem[], activePath: string, routeName?: string) {
-  // Dynamic routes share a menu key across all parameter values.
-  if (routeName) {
-    for (const root of items) {
-      if (root.children?.some(child => child.key === routeName)) {
-        return { rootKey: root.key, leafKey: routeName };
-      }
-      if (root.path && root.key === routeName) return { rootKey: root.key, leafKey: routeName };
-    }
-  }
-  for (const root of items) {
-    if (root.path && (activePath === root.path || activePath.startsWith(`${root.path}/`))) {
-      return { rootKey: root.key, leafKey: root.key };
-    }
-    for (const child of root.children ?? []) {
-      if (child.path && (activePath === child.path || activePath.startsWith(`${child.path}/`))) {
-        return { rootKey: root.key, leafKey: child.key };
-      }
-    }
-  }
-  const fallbackRoot = items[0];
+  const entries = menuEntries(items);
+  const match =
+    entries.find(entry => entry.key === routeName) ??
+    entries.find(entry => entry.path === activePath) ??
+    entries.filter(entry => activePath.startsWith(entry.path + '/')).sort((a, b) => b.path.length - a.path.length)[0] ??
+    entries[0];
   return {
-    rootKey: fallbackRoot?.key ?? '',
-    leafKey: fallbackRoot?.children?.[0]?.key ?? fallbackRoot?.key ?? ''
+    rootKey: match?.parents[0]?.key ?? match?.key ?? '',
+    leafKey: match?.key ?? ''
   };
 }
 
@@ -66,7 +66,7 @@ export function sliceMenuTree(
     effectiveTopNav === 'none'
       ? []
       : effectiveTopNav === 'first-level'
-        ? items.map(i => ({ key: i.key, label: i.label, path: i.path ?? i.children?.[0]?.path }))
+        ? items.map(i => ({ key: i.key, label: i.label, path: i.path ?? menuEntries([i])[0]?.path }))
         : [...items];
 
   const railItems =
@@ -75,7 +75,7 @@ export function sliceMenuTree(
           key: i.key,
           label: i.label,
           shortLabel: i.shortLabel ?? i.label.slice(0, 2),
-          path: i.path ?? i.children?.[0]?.path
+          path: i.path ?? menuEntries([i])[0]?.path
         }))
       : [];
 

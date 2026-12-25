@@ -4,6 +4,9 @@ export const DEFAULT_HOME_ROUTE_NAME = 'dashboard-base';
 export const DEFAULT_HOME_PATH = '/dashboard/base';
 export const WORKBENCH_ROUTE_NAME = 'workspace-workbench';
 
+const multiLevel = { key: 'workspace-multi', label: '多级菜单' };
+const thirdGroup = { key: 'workspace-third', label: '三级菜单' };
+
 export const baseRoutes: RouteRecordRaw[] = [
   {
     path: '/',
@@ -56,6 +59,32 @@ export const baseRoutes: RouteRecordRaw[] = [
       ai: {
         summary: '用于验证显式路由参数与直接刷新恢复的详情页'
       }
+    }
+  },
+  {
+    path: '/workspace/menu/level-3',
+    name: 'workspace-level-3',
+    component: () => import('../../pages/workspace/menu-demo.vue'),
+    meta: {
+      title: '三级页面',
+      group: 'workspace',
+      groupTitle: '工作台',
+      menuGroups: [multiLevel],
+      shell: 'admin',
+      ai: { summary: '验证三级菜单导航与选中状态' }
+    }
+  },
+  {
+    path: '/workspace/menu/level-4',
+    name: 'workspace-level-4',
+    component: () => import('../../pages/workspace/menu-demo.vue'),
+    meta: {
+      title: '四级页面',
+      group: 'workspace',
+      groupTitle: '工作台',
+      menuGroups: [multiLevel, thirdGroup],
+      shell: 'admin',
+      ai: { summary: '验证四级菜单导航与选中状态' }
     }
   },
   {

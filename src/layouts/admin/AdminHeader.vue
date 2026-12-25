@@ -22,32 +22,7 @@
           expand-type="popup"
           @change="onTopMenuChange"
         >
-          <template v-for="item in topItems" :key="item.key">
-            <t-submenu
-              v-if="item.children?.length"
-              :value="item.key"
-              :title="item.label"
-              :data-testid="`top-submenu-${item.key}`"
-            >
-              <template #icon>
-                <AdminMenuIcon :menu-key="item.key" />
-              </template>
-              <t-menu-item
-                v-for="child in item.children"
-                :key="child.key"
-                :value="child.key"
-                :data-testid="`top-nav-item-${child.key}`"
-              >
-                {{ child.label }}
-              </t-menu-item>
-            </t-submenu>
-            <t-menu-item v-else :value="item.key" :data-testid="`top-nav-item-${item.key}`">
-              <template #icon>
-                <AdminMenuIcon :menu-key="item.key" />
-              </template>
-              {{ item.label }}
-            </t-menu-item>
-          </template>
+          <AdminMenuItems :items="topItems" top />
         </t-head-menu>
       </div>
 
@@ -202,7 +177,7 @@ import {
   UserCircleIcon
 } from 'tdesign-icons-vue-next';
 import BrandMark from './BrandMark.vue';
-import AdminMenuIcon from './AdminMenuIcon.vue';
+import AdminMenuItems from './AdminMenuItems.vue';
 import { MessagePlugin } from 'tdesign-vue-next';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
@@ -211,7 +186,7 @@ import { DEFAULT_HOME_ROUTE_NAME } from '../../router/modules/base';
 import { useAuthStore } from '../../stores/auth';
 import { supportsScreen } from '../../config/product';
 import { useLayoutStore } from '../../stores/layout';
-import type { NavMenuItem } from './use-menu-slicer';
+import { menuEntries, type NavMenuItem } from './use-menu-slicer';
 
 const props = defineProps<{
   headerScope: 'full-width' | 'content-only';
@@ -237,11 +212,10 @@ const alignSearch = computed(
 const authStore = useAuthStore();
 const searchKeyword = ref('');
 const searchOptions = computed(() =>
-  props.searchItems.flatMap(group =>
-    (group.children ?? [group])
-      .filter(item => item.path)
-      .map(item => ({ label: `${group.label} / ${item.label}`, value: item.path! }))
-  )
+  menuEntries(props.searchItems).map(item => ({
+    label: [...item.parents.map(parent => parent.label), item.label].join(' / '),
+    value: item.path
+  }))
 );
 function onSearchSelect(value: unknown) {
   if (typeof value === 'string' && value) {
@@ -262,16 +236,7 @@ function notifyDemo(text: string) {
   void MessagePlugin.info(text);
 }
 
-const topPathMap = computed(() => {
-  const map = new Map<string, string>();
-  for (const item of props.topItems) {
-    if (item.path) map.set(item.key, item.path);
-    for (const child of item.children ?? []) {
-      if (child.path) map.set(child.key, child.path);
-    }
-  }
-  return map;
-});
+const topPathMap = computed(() => new Map(menuEntries(props.topItems).map(item => [item.key, item.path])));
 
 function onTopMenuChange(value: string | number) {
   const targetPath = topPathMap.value.get(String(value));

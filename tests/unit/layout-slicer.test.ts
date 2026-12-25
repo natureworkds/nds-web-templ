@@ -79,3 +79,32 @@ test('named routes win over path prefixes without rewriting the default click ta
   }
   assert.equal(sampleTree[0]?.children?.[1]?.path, '/workspace/detail/42');
 });
+
+test('deep routes preserve their root, default entry and selected leaf in all layouts', () => {
+  const tree = [
+    {
+      key: 'root',
+      label: '工作台',
+      children: [
+        {
+          key: 'multi',
+          label: '多级菜单',
+          children: [
+            { key: 'third', label: '三级页面', path: '/third' },
+            { key: 'group', label: '三级菜单', children: [{ key: 'fourth', label: '四级页面', path: '/fourth' }] }
+          ]
+        }
+      ]
+    }
+  ];
+  for (const { mode } of ADMIN_LAYOUT_LIST) {
+    for (const name of [undefined, 'fourth']) {
+      const result = sliceMenuTree(tree, mode, name ? '/other' : '/fourth', true, true, name);
+      assert.equal(result.activeRootKey, 'root');
+      assert.equal(result.activeLeafKey, 'fourth');
+      for (const item of [...result.topItems, ...result.railItems]) {
+        if (!item.children) assert.equal(item.path, '/third');
+      }
+    }
+  }
+});

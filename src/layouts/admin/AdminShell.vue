@@ -149,6 +149,7 @@ const navTree = computed<NavMenuItem[]>(() => {
 
   const dashboardChildren: NavMenuItem[] = [];
   const workspaceChildren: NavMenuItem[] = [];
+  const workspaceGroups: NavMenuItem[] = [];
   const pluginChildren: NavMenuItem[] = [];
   const pluginPaths = new Set<string>();
   for (const inst of host?.activeMap.values() ?? []) {
@@ -164,8 +165,22 @@ const navTree = computed<NavMenuItem[]>(() => {
     };
     if (pluginPaths.has(r.path)) pluginChildren.push(item);
     else if (r.meta?.group === 'dashboard') dashboardChildren.push(item);
-    else workspaceChildren.push(item);
+    else if (!r.meta.menuGroups?.length) workspaceChildren.push(item);
+    else {
+      let siblings = workspaceGroups;
+      for (const group of r.meta.menuGroups) {
+        let node = siblings.find(child => child.key === group.key);
+        if (!node) {
+          node = { ...group, children: [] };
+          siblings.push(node);
+        }
+        siblings = node.children!;
+      }
+      siblings.push(item);
+    }
   }
+  // Keep direct links first for split-menu and rail navigation.
+  workspaceChildren.push(...workspaceGroups);
 
   const groups: NavMenuItem[] = [];
   if (dashboardChildren.length > 0) {
@@ -202,7 +217,7 @@ const sliced = computed(() =>
 const breadcrumbs = computed<string[]>(() => {
   const groupTitle = typeof route.meta.groupTitle === 'string' ? route.meta.groupTitle : '';
   const pageTitle = typeof route.meta.title === 'string' ? route.meta.title : String(route.name || route.path);
-  return groupTitle ? [groupTitle, pageTitle] : [pageTitle];
+  return groupTitle ? [groupTitle, ...(route.meta.menuGroups ?? []).map(group => group.label), pageTitle] : [pageTitle];
 });
 
 watch(

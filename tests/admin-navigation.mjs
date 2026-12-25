@@ -50,6 +50,7 @@ export async function verifyAdminNavigation(page) {
     assert.equal(await byId('admin-sider').isVisible(), mode !== 'top');
     assert.equal(await byId('admin-top-nav').isVisible(), kind === 'full' || kind === 'split');
     await navigate(workbench);
+    await verifyNestedMenu(page, kind);
     await navigate(detail(42));
     await page.goto(origin + detail(73)[2]);
     await verify(detail(73));
@@ -102,5 +103,38 @@ export async function verifyAdminNavigation(page) {
     assert.equal(await page.evaluate(() => window.__NDS_LAYOUT_STORE__.splitMenu), true);
     await verify(dashboard);
     console.log('Navigation passed', mode);
+  }
+}
+
+// Start from the workspace group, as a user would after opening the workbench.
+export async function verifyNestedMenu(page, kind) {
+  const popup = kind === 'full';
+  const get = key => page.getByTestId((popup ? 'top-' : '') + key);
+  async function expand(level) {
+    const groups = ['workspace-multi'];
+    if (popup) groups.unshift('workspace');
+    if (level === 4) groups.push('workspace-third');
+    for (const key of groups) {
+      const group = get('submenu-' + key);
+      if (popup) await group.hover();
+      else if (!(await group.evaluate(el => el.classList.contains('t-is-opened')))) {
+        await group.locator(':scope > .t-menu__item').click();
+      }
+    }
+  }
+  for (const level of [3, 4]) {
+    const key = 'workspace-level-' + level;
+    await expand(level);
+    await get('nav-item-' + key).click();
+    await expect(page.getByTestId(key + '-page')).toBeVisible();
+    assert.equal(new URL(page.url()).pathname, '/workspace/menu/level-' + level);
+    await page.reload();
+    await expect(page.getByTestId(key + '-page')).toBeVisible();
+    if (popup) await expand(level);
+    const selected = get('nav-item-' + key);
+    await expect(selected).toBeVisible();
+    await expect(selected).toHaveClass(/t-is-active/);
+    if (kind === 'split') await expect(page.getByTestId('top-nav-item-workspace')).toHaveClass(/t-is-active/);
+    if (kind === 'rail') await expect(page.getByTestId('rail-item-workspace')).toHaveClass(/font-semibold/);
   }
 }

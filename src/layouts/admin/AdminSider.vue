@@ -66,27 +66,7 @@
           </div>
         </template>
 
-        <template v-for="item in sideItems" :key="item.key">
-          <t-submenu v-if="item.children?.length" :value="item.key" :title="item.label">
-            <template #icon>
-              <AdminMenuIcon :menu-key="item.key" />
-            </template>
-            <t-menu-item
-              v-for="child in item.children"
-              :key="child.key"
-              :value="child.key"
-              :data-testid="`nav-item-${child.key}`"
-            >
-              {{ child.label }}
-            </t-menu-item>
-          </t-submenu>
-          <t-menu-item v-else :value="item.key" :data-testid="`nav-item-${item.key}`">
-            <template #icon>
-              <AdminMenuIcon :menu-key="item.key" />
-            </template>
-            {{ item.label }}
-          </t-menu-item>
-        </template>
+        <AdminMenuItems :items="sideItems" />
 
         <template #operations>
           <div class="flex items-center justify-between w-full px-1 text-xs">
@@ -115,14 +95,14 @@
 
 <script setup lang="ts">
 import BrandMark from './BrandMark.vue';
-import AdminMenuIcon from './AdminMenuIcon.vue';
+import AdminMenuItems from './AdminMenuItems.vue';
 import { MenuFoldIcon, MenuUnfoldIcon } from 'tdesign-icons-vue-next';
 import { useWindowScroll } from '@vueuse/core';
 import { computed, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { DEFAULT_HOME_ROUTE_NAME } from '../../router/modules/base';
 import { useLayoutStore } from '../../stores/layout';
-import type { NavMenuItem } from './use-menu-slicer';
+import { menuEntries, type NavMenuItem } from './use-menu-slicer';
 
 const props = defineProps<{
   headerScope: 'full-width' | 'content-only';
@@ -153,27 +133,21 @@ const stickyStyle = computed(() => {
 
 const expandedKeys = ref<string[]>([]);
 
+const entries = computed(() => menuEntries(props.sideItems));
 watch(
-  () => [props.activeRootKey, layoutStore.menuAutoCollapsed, props.sideItems] as const,
-  ([active, mutex, items]) => {
-    const keys = items.filter(i => i.children?.length).map(i => i.key);
+  () => [props.activeLeafKey, layoutStore.menuAutoCollapsed, entries.value] as const,
+  ([active, mutex, leaves]) => {
+    const ancestors = leaves.find(leaf => leaf.key === active)?.parents.map(parent => parent.key) ?? [];
+    const roots = props.sideItems.filter(item => item.children?.length).map(item => item.key);
+    const valid = new Set(leaves.flatMap(leaf => leaf.parents.map(parent => parent.key)));
     expandedKeys.value = mutex
-      ? keys.filter(k => k === active)
-      : [...new Set([...expandedKeys.value.filter(k => keys.includes(k)), ...keys])];
+      ? ancestors
+      : [...new Set([...roots, ...expandedKeys.value.filter(key => valid.has(key)), ...ancestors])];
   },
   { immediate: true }
 );
 
-const leafPathMap = computed(() => {
-  const map = new Map<string, string>();
-  for (const item of props.sideItems) {
-    if (item.path) map.set(item.key, item.path);
-    for (const child of item.children ?? []) {
-      if (child.path) map.set(child.key, child.path);
-    }
-  }
-  return map;
-});
+const leafPathMap = computed(() => new Map(entries.value.map(item => [item.key, item.path])));
 
 function navigateTo(path?: string) {
   if (path) void router.push(path);
