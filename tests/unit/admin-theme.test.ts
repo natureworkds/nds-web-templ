@@ -10,6 +10,7 @@ test('Admin profile: strict versioned JSON rejects arbitrary CSS, wrong version 
   assert.deepEqual(parseAdminThemeJson(JSON.stringify(profile)), profile);
   for (const bad of [
     { ...profile, schemaVersion: 3 },
+    { ...profile, lineHeight: { type: 'plus', value: 8, frozen: true } },
     { ...profile, overrides: { '--td-gray-color-1': 'red; } body { display:none' } },
     { ...profile, overrides: { '--unknown': '12px' } },
     { ...profile, brandInput: 'red; } body { display:none' },
@@ -101,8 +102,10 @@ test('Profile storage: legacy records and atomic extension remain app/base/user 
     map.set(key, JSON.stringify({ ...DEFAULT_STYLE_CONFIG, brandTheme: '#E34D59' }));
     assert.deepEqual(adapter.load('alice'), {
       style: { ...DEFAULT_STYLE_CONFIG, brandTheme: '#E34D59' },
-      adminTheme: null
+      adminTheme: { ...defaultAdminTheme('#E34D59'), brandStrategy: 'recommended' }
     });
+    assert.equal(adapter.save({ ...DEFAULT_STYLE_CONFIG, brandTheme: '#E34D59' }, 'alice'), true);
+    assert.equal(adapter.load('alice').adminTheme, null, 'new flat records use retain-input default');
     const profile = { ...presetAdminTheme('tencent-cloud'), radius: 12 };
     assert.equal(adapter.save({ ...DEFAULT_STYLE_CONFIG, brandTheme: profile.brandInput }, 'alice', profile), true);
     assert.equal(map.size, 1);
@@ -119,4 +122,39 @@ test('Profile storage: legacy records and atomic extension remain app/base/user 
     if (original) Object.defineProperty(globalThis, 'window', original);
     else Reflect.deleteProperty(globalThis, 'window');
   }
+});
+
+test('Official typography actions preserve height on size edits and freeze explicit height results', async () => {
+  const { editFontSize, editLineHeight } = await import('../../src/theme/admin-typography');
+  const base = defaultAdminTheme();
+  assert.equal(base.brandStrategy, 'retain-input');
+  const patch = { '--td-font-size-body-medium': '15px' };
+  const sized = { ...base, ...editFontSize(base, compileAdminTokens(base, 'light'), patch) };
+  assert.equal(compileAdminTokens(sized, 'light')['--td-line-height-body-medium'], '22px');
+  const measured = { ...sized, ...editLineHeight(sized, compileAdminTokens(sized, 'light'), 'time', 1.5) };
+  assert.equal(compileAdminTokens(measured, 'light')['--td-line-height-body-medium'], '22.5px');
+  const edited = {
+    ...measured,
+    ...editFontSize(measured, compileAdminTokens(measured, 'light'), { '--td-font-size-body-medium': '20px' })
+  };
+  const restored = parseAdminThemeJson(JSON.stringify(edited));
+  for (const mode of ['light', 'dark'] as const) {
+    assert.equal(compileAdminTokens(restored, mode)['--td-font-size-body-medium'], '20px');
+    assert.equal(compileAdminTokens(restored, mode)['--td-line-height-body-medium'], '22.5px');
+  }
+  const legacy = { ...base, brandStrategy: 'recommended' as const, lineHeight: { type: 'plus' as const, value: 12 } };
+  const old = parseAdminThemeJson(JSON.stringify(legacy));
+  assert.equal(old.brandStrategy, 'recommended');
+  assert.equal(compileAdminTokens(old, 'light')['--td-line-height-body-medium'], '26px');
+  const migrated = { ...old, ...editFontSize(old, compileAdminTokens(old, 'light'), patch) };
+  assert.equal(compileAdminTokens(migrated, 'light')['--td-line-height-body-medium'], '26px');
+});
+
+test('Semantic token registry resolves active CSS rather than upstream static panel mapping', async () => {
+  const { describeAdminToken } = await import('../../src/theme/admin-token-registry');
+  const tokens = compileAdminTokens(presetAdminTheme('tencent-cloud'), 'light');
+  assert.equal(describeAdminToken(tokens, '--td-comp-paddingLR-xs').editTarget, '--td-size-3');
+  assert.equal(describeAdminToken(tokens, '--td-comp-paddingLR-xs').value, '5px');
+  assert.equal(describeAdminToken(tokens, '--td-pop-padding-s').editTarget, '--td-pop-padding-s');
+  assert.equal(describeAdminToken(tokens, '--td-pop-padding-s').value, '0');
 });

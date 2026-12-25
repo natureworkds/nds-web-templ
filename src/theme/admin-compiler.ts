@@ -116,7 +116,7 @@ export function compileAdminTokens(raw: AdminThemeProfile, mode: ResolvedThemeMo
     tokens['--td-font-body-medium'] =
       '400 var(--td-font-size-body-medium) / var(--td-line-height-body-medium) var(--td-font-family)';
   }
-  if (profile.lineHeight) {
+  if (profile.lineHeight && !profile.lineHeight.frozen) {
     for (const { label } of FONT_SIZE_TOKEN_LIST) {
       const size = parseFloat(tokens[label] ?? '');
       if (Number.isFinite(size)) {

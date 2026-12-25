@@ -173,7 +173,7 @@ try {
   });
   assert.deepEqual(adminBrandBefore, {
     shellAttr: 'admin',
-    brandCss: '#D74753',
+    brandCss: '#E34D59',
     pluginShell: 'admin',
     pluginThemeMode: 'light'
   });
@@ -217,7 +217,7 @@ try {
       pluginThemeMode: pluginShell?.themeMode
     };
   });
-  assert.deepEqual(adminBrandAfter, { brandCss: '#D74753', pluginShell: 'admin', pluginThemeMode: 'light' });
+  assert.deepEqual(adminBrandAfter, { brandCss: '#E34D59', pluginShell: 'admin', pluginThemeMode: 'light' });
 
   await page.evaluate(() => window.__NDS_LAYOUT_STORE__.applyStyleConfig({ splitMenu: true }));
   await verifyAdminNavigation(page);

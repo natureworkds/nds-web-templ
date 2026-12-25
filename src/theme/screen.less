@@ -1,12 +1,24 @@
+/* Screen-specific design contract: customize these variables, not global TDesign. */
 [data-shell='screen'] {
-  --td-bg-color-page: #060d1f;
-  --td-bg-color-container: rgba(15, 23, 42, 0.88);
-  --td-bg-color-container-hover: rgba(30, 41, 59, 0.92);
-  --td-bg-color-secondarycontainer: rgba(30, 41, 59, 0.72);
-  --td-text-color-primary: #f1f5f9;
-  --td-text-color-secondary: #94a3b8;
-  --td-component-stroke: rgba(56, 189, 248, 0.35);
-  --td-brand-color: #38bdf8;
-  --nds-panel-bg: rgba(15, 23, 42, 0.85);
-  --nds-panel-border: rgba(56, 189, 248, 0.35);
+  --nds-screen-page: #060d1f;
+  --nds-screen-container: rgba(15, 23, 42, 0.88);
+  --nds-screen-container-hover: rgba(30, 41, 59, 0.92);
+  --nds-screen-secondary-container: rgba(30, 41, 59, 0.72);
+  --nds-screen-text-primary: #f1f5f9;
+  --nds-screen-text-secondary: #94a3b8;
+  --nds-screen-stroke: rgba(56, 189, 248, 0.35);
+  --nds-screen-accent: #38bdf8;
+  --nds-screen-panel: rgba(15, 23, 42, 0.85);
+
+  /* Adapter to the pinned official component library. Do not change :root. */
+  --td-bg-color-page: var(--nds-screen-page);
+  --td-bg-color-container: var(--nds-screen-container);
+  --td-bg-color-container-hover: var(--nds-screen-container-hover);
+  --td-bg-color-secondarycontainer: var(--nds-screen-secondary-container);
+  --td-text-color-primary: var(--nds-screen-text-primary);
+  --td-text-color-secondary: var(--nds-screen-text-secondary);
+  --td-component-stroke: var(--nds-screen-stroke);
+  --td-brand-color: var(--nds-screen-accent);
+  --nds-panel-bg: var(--nds-screen-panel);
+  --nds-panel-border: var(--nds-screen-stroke);
 }

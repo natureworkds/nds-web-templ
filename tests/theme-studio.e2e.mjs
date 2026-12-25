@@ -4,6 +4,8 @@ import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { launchBrowser } from './browser-launch.mjs';
 import { setColor, verifyOfficialActions } from './e2e/theme-studio-actions.mjs';
+import { verifyLiveUpstream } from './e2e/theme-upstream-actions.mjs';
+import { verifyTencentSize } from './e2e/theme-upstream-tencent.mjs';
 import { verifyFooterTheme } from './e2e/theme-studio-footer.mjs';
 import { sampleTheme, verifyOracle, verifyExtraRules } from './e2e/theme-studio-oracle.mjs';
 
@@ -123,6 +125,8 @@ try {
   assert.equal(snapshots.preset.values['radius-medium'], '0px');
   assert.equal(snapshots.preset.values['font-size-body-medium'], '12px');
   const parity = await verifyOracle(browser, page, preset, baselineTokens);
+  const liveUpstream = await verifyLiveUpstream(browser, page, { preset, tab, select });
+  const tencentSize = await verifyTencentSize(browser, page, { preset, tab });
   const actionChecks = await verifyOfficialActions(page, { preset, tab, select });
   await preset('tencent-cloud');
   await tab('color');
@@ -277,6 +281,17 @@ try {
   assert.deepEqual(await screenTokens(), screenBeforeAll);
   assert.deepEqual(snapshots.screenAfter, snapshots.screenBaseline);
   assert.equal(await page.getByTestId('theme-studio').count(), 0);
+  const screenOverride = await page.evaluate(() => {
+    const screen = document.querySelector('[data-shell="screen"]');
+    screen.style.setProperty('--nds-screen-accent', '#ff00ff');
+    const screenBrand = getComputedStyle(screen).getPropertyValue('--td-brand-color').trim();
+    const rootBrand = getComputedStyle(document.documentElement).getPropertyValue('--td-brand-color').trim();
+    screen.style.removeProperty('--nds-screen-accent');
+    return { screenBrand, rootBrand };
+  });
+  assert.equal(screenOverride.screenBrand, '#ff00ff');
+  assert.notEqual(screenOverride.rootBrand, '#ff00ff');
+  assert.deepEqual(await screenTokens(), screenBeforeAll);
   await page.screenshot({ path: 'test-results/studio-screen-isolated.png' });
   await page.getByTestId('screen-back-admin').click();
   assert.deepEqual(await sample(), snapshots.dark);
@@ -307,6 +322,9 @@ try {
         snapshots,
         parity,
         actionChecks,
+        liveUpstream,
+        tencentSize,
+        screenOverride,
         footerThemeProof,
         extraRuleProof,
         dockDrag: true,

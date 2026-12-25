@@ -56,7 +56,7 @@ import verticalImg from './vertical-padding.svg';
 import horizontalImg from './horizontal-padding.svg';
 import popupImg from './popup-padding.svg';
 import marginImg from './margin.svg';
-const { value, tokens, setTokens } = useStudio();
+const { value, describe, setTokens } = useStudio();
 const groups = [
   { label: '组件大小', rows: COMP_SIZE_MAP, icon: sizeImg },
   { label: '组件上下边距', rows: COMP_PADDING_TB_MAP, icon: verticalImg },
@@ -66,7 +66,7 @@ const groups = [
 ];
 function base(name: string) {
   const key = '--td-' + name;
-  return /^var\((--td-size-\d+)\)$/.exec(tokens.value[key] ?? '')?.[1] ?? key;
+  return describe(key).editTarget;
 }
 function edit(key: string, v: unknown) {
   if (typeof v === 'number') setTokens({ [key]: v + 'px' }, { density: 100 });

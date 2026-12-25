@@ -47,6 +47,7 @@ const colors = [
 export async function verifyOfficialActions(page, { preset, tab, select }) {
   const checks = [];
   await preset('tdesign-default');
+  await tab('color');
   await page.getByTestId('color-gray').locator('summary').click();
   assert.equal(await page.getByTestId('palette-gray').locator('[data-token]').count(), 12);
   await page.evaluate(() => window.__NDS_LAYOUT_STORE__.setThemeMode('dark'));
@@ -97,6 +98,11 @@ export async function verifyOfficialActions(page, { preset, tab, select }) {
   assert.equal(await get(page, '--td-gray-color-1'), baseline);
   checks.push('neutral 14 grades, 12 aliases, edit/recover/link/unlink');
 
+  // New/reset profiles retain literal input by default; recommendation is opt-in.
+  await page.getByRole('button', { name: '风信子蓝', exact: true }).click();
+  await page.waitForTimeout(120);
+  assert.equal(await get(page, '--td-brand-color'), '#0894fa');
+  await page.getByText('智能推荐', { exact: true }).click();
   // Every recommendation is an actual user-facing action, not only a compiler test.
   for (let i = 0; i < colors.length; i++) {
     const [label, hex] = colors[i];
@@ -192,6 +198,7 @@ export async function verifyOfficialActions(page, { preset, tab, select }) {
   await page.waitForTimeout(120);
   assert.equal(await get(page, '--td-font-size-body-medium'), '15px');
   assert.equal(await get(page, '--td-font-size-link-medium'), '15px');
+  assert.equal(await get(page, '--td-line-height-body-medium'), '22px');
   await page.getByText('Token模式', { exact: true }).click();
   assert.equal(await page.locator('.studio-content .font-sample').count(), 16);
   await setInput(
@@ -211,6 +218,10 @@ export async function verifyOfficialActions(page, { preset, tab, select }) {
   assert.equal(await get(page, '--td-line-height-body-medium'), '28px');
   await page.getByText('递增倍数', { exact: true }).click();
   await page.waitForTimeout(120);
+  assert.equal(await get(page, '--td-line-height-body-medium'), '24px');
+  await select('studio-font-preset', '大号');
+  await page.waitForTimeout(120);
+  assert.equal(await get(page, '--td-font-size-body-medium'), '15px');
   assert.equal(await get(page, '--td-line-height-body-medium'), '24px');
   assert.equal(await page.locator('.studio-content [aria-label^="--td-text-color-"]').count(), 7);
   await setColor(page, '--td-text-color-primary', 'rgba(1, 2, 3, 0.5)');

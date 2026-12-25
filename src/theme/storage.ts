@@ -1,5 +1,5 @@
 import { DEFAULT_STYLE_CONFIG, HEX_COLOR_RE, type StyleConfig, type ThemeModePreference } from '../config/style';
-import { adminThemeSchema, type AdminThemeProfile } from './admin-profile';
+import { adminThemeSchema, defaultAdminTheme, type AdminThemeProfile } from './admin-profile';
 import { LAYOUT_REGISTRY, type AdminLayoutMode } from '../layouts/admin/layout-registry';
 
 export interface ThemeStorageAdapter {
@@ -76,7 +76,20 @@ export function createLocalThemeStorage(appId = 'nds-web-templ', basePath = '/')
         const result = adminThemeSchema.safeParse(
           parsed && typeof parsed === 'object' && 'adminThemeProfile' in parsed ? parsed.adminThemeProfile : null
         );
-        return { style, adminTheme: result.success ? { ...result.data, brandInput: style.brandTheme } : null };
+        // Old flat records had no strategy: their custom brand used recommendation.
+        // Migrate only valid, unversioned style-only records, without writing on load.
+        const legacyBrand =
+          parsed &&
+          typeof parsed === 'object' &&
+          !('adminThemeProfile' in parsed) &&
+          !('adminThemePolicy' in parsed) &&
+          style.brandTheme !== DEFAULT_STYLE_CONFIG.brandTheme;
+        const adminTheme = result.success
+          ? { ...result.data, brandInput: style.brandTheme }
+          : legacyBrand
+            ? { ...defaultAdminTheme(style.brandTheme), brandStrategy: 'recommended' as const }
+            : null;
+        return { style, adminTheme };
       } catch {
         return fallback;
       }
@@ -91,6 +104,7 @@ export function createLocalThemeStorage(appId = 'nds-web-templ', basePath = '/')
           buildThemeStorageKey(appId, userId, basePath),
           JSON.stringify({
             ...clean,
+            adminThemePolicy: 2,
             ...(profile ? { adminThemeProfile: profile } : {})
           })
         );

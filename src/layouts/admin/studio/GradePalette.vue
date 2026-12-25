@@ -36,7 +36,7 @@ import { computed, ref } from 'vue';
 import { useStudio } from './use-studio';
 import ColorEditor from './ColorEditor.vue';
 const props = defineProps<{ type: string; count: number; semantic: string[] }>();
-const { profile, tokens, value, setTokens, clearTokens } = useStudio();
+const { profile, describe, value, setTokens, clearTokens } = useStudio();
 const selected = ref('');
 const prefix = computed(() => '--td-' + props.type + '-color-');
 const grades = computed(() =>
@@ -48,9 +48,9 @@ const grades = computed(() =>
 const rows = computed(() =>
   props.semantic
     .flatMap(key => {
-      const match = /^var\((--td-[\w-]+)\)$/.exec(tokens.value[key] ?? '');
-      if (!match || !match[1]!.startsWith(prefix.value)) return [];
-      return [{ key, grade: match[1]!, value: value(key) }];
+      const token = describe(key);
+      if (!token.reference || !token.editTarget.startsWith(prefix.value)) return [];
+      return [{ key, grade: token.editTarget, value: token.value ?? '' }];
     })
     .sort((a, b) => Number(a.grade.split('-').at(-1)) - Number(b.grade.split('-').at(-1)))
 );

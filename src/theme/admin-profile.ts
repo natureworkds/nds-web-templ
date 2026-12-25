@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { adminOverridesSchema } from './admin-overrides';
+import { FONT_SIZE_TOKEN_LIST } from './official/font-map';
 
 const hex = z
   .string()
@@ -31,12 +32,25 @@ const v2Schema = legacyAdminThemeSchema
     brandRegenerated: z.boolean(),
     overrides: adminOverridesSchema,
     lineHeight: z
-      .object({ type: z.enum(['plus', 'time']), value: z.number().min(1).max(99) })
+      .object({ type: z.enum(['plus', 'time']), value: z.number().min(1).max(99), frozen: z.literal(true).optional() })
       .strict()
       .refine(v => (v.type === 'plus' ? Number.isInteger(v.value) : v.value <= 5 && Number.isInteger(v.value * 2)))
       .nullable()
   })
-  .strict();
+  .strict()
+  .superRefine((profile, ctx) => {
+    if (!profile.lineHeight?.frozen) return;
+    for (const { label } of FONT_SIZE_TOKEN_LIST) {
+      const key = label.replace('font-size', 'line-height');
+      if (!Object.hasOwn(profile.overrides, key)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['overrides', key],
+          message: 'Frozen height snapshot is incomplete'
+        });
+      }
+    }
+  });
 
 export const adminThemeSchema = z.union([
   v2Schema,
@@ -62,7 +76,7 @@ export function defaultAdminTheme(brandInput = '#0052D9'): AdminThemeProfile {
     lineHeight: null,
     presetId: 'tdesign-default',
     brandInput,
-    brandStrategy: 'recommended',
+    brandStrategy: 'retain-input',
     neutralLinked: false,
     success: null,
     warning: null,

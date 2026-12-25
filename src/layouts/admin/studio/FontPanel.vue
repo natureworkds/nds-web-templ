@@ -89,13 +89,14 @@ import {
   FONT_SIZE_TOKEN_LIST,
   FONT_COLOR_TOKEN_MAP
 } from '../../../theme/official/font-map';
+import { editFontSize, editLineHeight } from '../../../theme/admin-typography';
 import type { AdminThemeProfile } from '../../../theme/admin-profile';
 import { useStudio } from './use-studio';
 import PresetSelector from './PresetSelector.vue';
 import ColorEditor from './ColorEditor.vue';
 import fontColorImg from './font-color.svg';
 import lineHeightImg from './line-height.svg';
-const { profile, value, change, setTokens, attach } = useStudio();
+const { profile, tokens, value, change, setTokens, attach } = useStudio();
 const display = ref('step');
 const fontFamilies = [
   { label: '预设字体', value: 'preset' },
@@ -119,22 +120,16 @@ const fontGroups = computed(() => {
 function chooseFont(v: unknown) {
   const list = FONT_SIZE_STEPS[Number(v)];
   if (list)
-    setTokens(Object.fromEntries(list.map(item => [item.name, item.value])), {
-      fontDelta: 0,
-      lineHeight: profile.value.lineHeight ?? { type: 'plus', value: 8 }
-    });
+    change(editFontSize(profile.value, tokens.value, Object.fromEntries(list.map(item => [item.name, item.value]))));
 }
 function editFont(keys: string[], v: unknown) {
   if (typeof v === 'number' && v >= 1 && v <= 99)
-    setTokens(Object.fromEntries(keys.map(key => [key, v + 'px'])), {
-      fontDelta: 0,
-      lineHeight: profile.value.lineHeight ?? { type: 'plus', value: 8 }
-    });
+    change(editFontSize(profile.value, tokens.value, Object.fromEntries(keys.map(key => [key, v + 'px']))));
 }
 const lineType = computed(() => profile.value.lineHeight?.type ?? 'plus');
 const lineValue = computed(() => profile.value.lineHeight?.value ?? 8);
 function line(type: 'plus' | 'time', v: unknown) {
-  if (typeof v === 'number') change({ lineHeight: { type, value: v } });
+  if (typeof v === 'number') change(editLineHeight(profile.value, tokens.value, type, v));
 }
 function switchLine(v: unknown) {
   line(v === 'time' ? 'time' : 'plus', v === 'time' ? 1.5 : 8);

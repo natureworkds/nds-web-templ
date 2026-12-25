@@ -572,6 +572,32 @@
           "evidence": "腾讯云侧栏通用 padding 经作用域增强后各级均为 20px。将该规则恢复到原优先级后，Chrome 实测一至四级为 20、44、60、76px。"
         }
       ]
+    },
+    {
+      "id": "MEM-0040",
+      "fingerprint": "theme:official:static-oracle-misses-editor-events",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-25",
+          "evidence": "815be02 静态四态 964 Token 对照通过，真实发行挂件默认为保留输入，而 NDS 推荐；风信子蓝实际 #0894fa vs #0f95fb。大号字号两边 15px，行高官方 22px、NDS 23px。新增真实 widget 操作及版本候选检查，默认保留、字号仅改字号，显式行高冻结，历史策略保留。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0041",
+      "fingerprint": "theme:upstream:widget-distributed-process-env",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-25",
+          "evidence": "官方 npm 1.3.0 原包在纯 HTML ESM 探针首轮未挂载，实际 pageerror process is not defined。隔离参考 context 添加生产环境 process.env.NODE_ENV 后实际运行，未改发行包内容，验证四态 964 Token 零差异。"
+        }
+      ]
     }
   ]
 }

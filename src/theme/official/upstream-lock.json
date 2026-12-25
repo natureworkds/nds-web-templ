@@ -1,0 +1,27 @@
+{
+  "generator": {
+    "name": "@tdesign/theme-generator",
+    "version": "1.3.0",
+    "bundleSha256": "09d7eb754964b45cb2fa587866625e1974c0e0081669eb6a0669ee8981a30d09",
+    "sourceCommit": "67926e56762fd90965f116495ec987fd23ca2144",
+    "sourceSha256": {
+      "color-panel/built-in/color-map.ts": "f967577a275e515f229420470c884c43224198d24b05725bb89aba30400d7068",
+      "color-panel/built-in/color-preset.ts": "4c98b6b4d245c59f24cbafa28c9f84f2191f99e0c799091a6548a79395ccb2cb",
+      "font-panel/built-in/font-map.ts": "050d41a773bb3a830573887e513dddfbe40f78cb318ec99a0db2262364ebfc2b",
+      "font-panel/built-in/line-height-map.ts": "b29e21ac0d4f6f4f98d3fca8ca3d84dd34dd04a5bb895bacd92bb8e36fd14301",
+      "radius-panel/built-in/radius-map.ts": "bececc53e4737e41d29460e6d431938c70abcc313bb79d0f3e436a227e0a9eb6",
+      "shadow-panel/built-in/shadow-map.ts": "0302d9ec569a1d8ff463e91033976344c65d5791430da8ffc0fa631981e737c4",
+      "size-panel/built-in/size-map.ts": "dc8f963e5f2d510ae1065676d753f913fce793fd5ed18b85018f32a17e41c5c8",
+      "common/themes/core.ts": "693b19bde981fde4c9ee20f1048b1b1c72fc33cb9c57fbca93307e93895ada69"
+    }
+  },
+  "component": {
+    "name": "tdesign-vue-next",
+    "version": "1.21.1",
+    "cssSha256": "e2977dbd243f565fab9b17df91d4bd98dec86d318eee0c83d224c723f13cf1a1"
+  },
+  "palette": {
+    "name": "tvision-color",
+    "version": "1.6.0"
+  }
+}
