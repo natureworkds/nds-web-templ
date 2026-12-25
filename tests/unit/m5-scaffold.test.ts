@@ -19,11 +19,18 @@ test('M5 Scaffold: creates standard 3.0 plugin repo with peerDependencies, ADR-0
 
     const pkg = JSON.parse(await readFile(path.join(tmp, 'package.json'), 'utf8'));
     assert.equal(pkg.name, '@nds-plugin/map-gis');
+    assert.equal(pkg.packageManager, 'pnpm@10.29.2');
     assert.ok(pkg.peerDependencies.vue);
     assert.ok(pkg.peerDependencies.pinia);
     assert.ok(pkg.peerDependencies['vue-router']);
     assert.ok(pkg.peerDependencies['tdesign-vue-next']);
     assert.ok(pkg.peerDependencies['@nds/plugin-sdk']);
+    assert.ok(pkg.devDependencies.vite);
+    assert.ok(pkg.devDependencies['@module-federation/vite']);
+    assert.equal(pkg.devDependencies['@nds/plugin-sdk'], 'file:./vendor/plugin-sdk');
+
+    const vendoredSdkPkg = JSON.parse(await readFile(path.join(tmp, 'vendor/plugin-sdk/package.json'), 'utf8'));
+    assert.equal(vendoredSdkPkg.name, '@nds/plugin-sdk');
 
     const viteCfg = await readFile(path.join(tmp, 'vite.config.ts'), 'utf8');
     assert.match(viteCfg, /name:\s*'map_gis__v1_2_0'/);
