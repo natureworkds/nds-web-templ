@@ -1,5 +1,39 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { openUpstreamWidget, selectUpstreamPreset, settle, read, setOfficialSize } from './theme-upstream-widget.mjs';
+
+export async function verifyDefaultSize(browser, page, { preset, tab }) {
+  const official = await openUpstreamWidget(browser);
+  const ref = official.page;
+  const baseline = JSON.parse(await readFile('src/theme/admin-preset-tokens.json', 'utf8'))['tdesign-default'];
+  try {
+    await preset('tdesign-default');
+    await tab('size');
+    await ref.locator('.switch-tabs').getByText('尺寸', { exact: true }).click();
+    await ref.getByText('组件大小', { exact: true }).click();
+    await ref.getByText('comp-size-m', { exact: true }).click();
+    await setOfficialSize(ref, 36, '--td-size-10');
+    const input = page.getByTestId('studio-size-10').locator('input');
+    await input.fill('36');
+    await input.press('Enter');
+    await input.blur();
+    const proof = [];
+    for (const mode of ['light', 'dark']) {
+      await page.evaluate(mode => window.__NDS_LAYOUT_STORE__.setThemeMode(mode), mode);
+      await ref.evaluate(mode => document.documentElement.setAttribute('theme-mode', mode), mode);
+      await Promise.all([settle(ref), settle(page)]);
+      const keys = Object.keys(baseline[mode]);
+      assert.deepEqual(await read(page, keys), await read(ref, keys), 'default size via size-10 ' + mode);
+      assert.equal((await read(page, ['--td-comp-size-m']))['--td-comp-size-m'], '36px');
+      proof.push({ mode, tokens: keys.length });
+    }
+    await page.evaluate(() => window.__NDS_LAYOUT_STORE__.setThemeMode('light'));
+    assert.deepEqual(official.errors, []);
+    return proof;
+  } finally {
+    await official.context.close();
+  }
+}
 
 /** Verify the upstream TCloud static panel mismatch without duplicating the bug. */
 export async function verifyTencentSize(browser, page, { preset, tab }) {

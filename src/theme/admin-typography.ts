@@ -19,7 +19,8 @@ export function editFontSize(
 ): Partial<AdminThemeProfile> {
   const legacy = Boolean(profile.fontDelta || (profile.lineHeight && !profile.lineHeight.frozen));
   return {
-    fontDelta: 0,
+    // Keep the legacy delta for official baseline tokens outside the 16 editable rows.
+    fontDelta: profile.fontDelta,
     lineHeight: profile.lineHeight ? { ...profile.lineHeight, frozen: true } : null,
     overrides: {
       ...profile.overrides,

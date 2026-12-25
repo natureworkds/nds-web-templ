@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
-import { openUpstreamWidget, settle, read, setOfficialSize } from './theme-upstream-widget.mjs';
+import { openUpstreamWidget, settle, read } from './theme-upstream-widget.mjs';
 
 const require = createRequire(import.meta.url);
 const defaultTokens = JSON.parse(await readFile('src/theme/admin-preset-tokens.json', 'utf8'))['tdesign-default'];
@@ -101,6 +101,16 @@ export async function verifyLiveUpstream(browser, page, { preset, tab, select })
     heightEditedThenSize = true;
     await compare('font after explicit height');
 
+    // Reapply a fixed height before the remaining actions, so exported CSS
+    // is compared after an explicit equal-height operation on both sides.
+    if (!(await ref.getByText('固定模式', { exact: true }).isVisible())) {
+      await ref.getByText('字体行高', { exact: true }).click();
+    }
+    await ref.getByText('固定模式', { exact: true }).click();
+    await page.getByText('固定行高', { exact: true }).click();
+    heightEditedThenSize = false;
+    await compare('reapply fixed height');
+
     await ref.locator('.switch-tabs').getByText('圆角', { exact: true }).click();
     await tab('radius');
     await refFontPreset('超大');
@@ -111,30 +121,8 @@ export async function verifyLiveUpstream(browser, page, { preset, tab, select })
     await refFontPreset('超深');
     await select('studio-shadow-preset', '超深');
     await compare('shadow preset');
-    await ref.mouse.move(100, 100);
-    await ref.mouse.click(100, 100);
+    await ref.mouse.move(960, 1000);
     await ref.waitForTimeout(350);
-    if (!(await ref.locator('.switch-tabs').isVisible())) await ref.locator('.dock .generator-btn').nth(1).click();
-    await ref.locator('.switch-tabs').getByText('尺寸', { exact: true }).click();
-    await tab('size');
-    await ref.getByText('组件大小', { exact: true }).click();
-    await ref.getByText('comp-size-m', { exact: true }).click();
-    await setOfficialSize(ref, 36, '--td-size-10');
-    const ndsNumber = page.getByTestId('studio-size-10').locator('input');
-    await ndsNumber.fill('36');
-    await ndsNumber.press('Enter');
-    await ndsNumber.blur();
-    await compare('component size via size-10');
-    assert.equal((await read(page, ['--td-comp-size-m']))['--td-comp-size-m'], '36px');
-
-    await ref.locator('.switch-tabs').getByText('字体', { exact: true }).click();
-    await tab('font');
-    if (!(await ref.getByText('固定模式', { exact: true }).isVisible()))
-      await ref.getByText('字体行高', { exact: true }).click();
-    await ref.getByText('固定模式', { exact: true }).click();
-    await page.getByText('固定行高', { exact: true }).click();
-    heightEditedThenSize = false;
-    await compare('reapply fixed height');
     // Apply exactly the same current component library CSS on the reference side,
     // before its official theme styles. Compare final computed button geometry/style
     // to the same class contract inside the NDS admin scope.
@@ -165,13 +153,16 @@ export async function verifyLiveUpstream(browser, page, { preset, tab, select })
     const expected = await probe(ref, null);
     assert.deepEqual(await probe(page, '[data-shell="admin"]'), expected, 'component computed style');
     assert.deepEqual(official.errors, []);
+    console.log('Live official component computed style passed');
     // Download both actual CSS outputs; round-trip computed values in clean documents.
     const refDownload = ref.waitForEvent('download');
     await ref.locator('.dock .export-btn button').click();
     const officialCss = await readFile(await (await refDownload).path(), 'utf8');
+    console.log('Live official CSS download passed');
     const ndsDownload = page.waitForEvent('download');
     await page.getByTestId('studio-export-official-css').click();
     const ndsCss = await readFile(await (await ndsDownload).path(), 'utf8');
+    console.log('NDS CSS download passed');
     const roundTrip = [];
     for (const [name, css, original] of [
       ['official', officialCss, ref],
@@ -195,6 +186,7 @@ export async function verifyLiveUpstream(browser, page, { preset, tab, select })
       }
     }
     await page.evaluate(() => window.__NDS_LAYOUT_STORE__.setThemeMode('light'));
+    console.log('Live official and NDS CSS round-trip passed');
     return { checks, component: expected, roundTrip };
   } finally {
     await official.context.close();

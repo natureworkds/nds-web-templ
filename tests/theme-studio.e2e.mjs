@@ -5,7 +5,7 @@ import path from 'node:path';
 import { launchBrowser } from './browser-launch.mjs';
 import { setColor, verifyOfficialActions } from './e2e/theme-studio-actions.mjs';
 import { verifyLiveUpstream } from './e2e/theme-upstream-actions.mjs';
-import { verifyTencentSize } from './e2e/theme-upstream-tencent.mjs';
+import { verifyDefaultSize, verifyTencentSize } from './e2e/theme-upstream-tencent.mjs';
 import { verifyFooterTheme } from './e2e/theme-studio-footer.mjs';
 import { sampleTheme, verifyOracle, verifyExtraRules } from './e2e/theme-studio-oracle.mjs';
 
@@ -126,8 +126,12 @@ try {
   assert.equal(snapshots.preset.values['font-size-body-medium'], '12px');
   const parity = await verifyOracle(browser, page, preset, baselineTokens);
   const liveUpstream = await verifyLiveUpstream(browser, page, { preset, tab, select });
+  const defaultSize = await verifyDefaultSize(browser, page, { preset, tab });
+  console.log('Live official default size passed');
   const tencentSize = await verifyTencentSize(browser, page, { preset, tab });
+  console.log('Live official Tencent size exception passed');
   const actionChecks = await verifyOfficialActions(page, { preset, tab, select });
+  console.log('Existing complete theme actions passed');
   await preset('tencent-cloud');
   await tab('color');
   // Actual official preset semantics in both modes, including gray aliases.
@@ -323,6 +327,7 @@ try {
         parity,
         actionChecks,
         liveUpstream,
+        defaultSize,
         tencentSize,
         screenOverride,
         footerThemeProof,

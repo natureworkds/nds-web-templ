@@ -148,6 +148,12 @@ test('Official typography actions preserve height on size edits and freeze expli
   assert.equal(compileAdminTokens(old, 'light')['--td-line-height-body-medium'], '26px');
   const migrated = { ...old, ...editFontSize(old, compileAdminTokens(old, 'light'), patch) };
   assert.equal(compileAdminTokens(migrated, 'light')['--td-line-height-body-medium'], '26px');
+  const legacyDelta = { ...base, fontDelta: 2 };
+  const legacyTokens = compileAdminTokens(legacyDelta, 'light');
+  const deltaEdited = { ...legacyDelta, ...editFontSize(legacyDelta, legacyTokens, patch) };
+  const deltaTokens = compileAdminTokens(deltaEdited, 'light');
+  assert.equal(deltaTokens['--td-font-size-title-extraLarge'], legacyTokens['--td-font-size-title-extraLarge']);
+  assert.equal(deltaTokens['--td-line-height-title-extraLarge'], legacyTokens['--td-line-height-title-extraLarge']);
 });
 
 test('Semantic token registry resolves active CSS rather than upstream static panel mapping', async () => {
