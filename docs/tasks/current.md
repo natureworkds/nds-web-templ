@@ -1,5 +1,12 @@
 # 当前实施状态
 
+## 2026-12-25 · 修复侧栏自动展开和缩进
+
+在 1121 × 908 的 Chrome 中复现。原先切换页面会把所有顶层分组重新加入展开列表，腾讯云主题还把各层左内边距统一覆盖成 20px。
+
+- 参照 [Starter SideNav](https://github.com/Tencent/tdesign-vue-next-starter/blob/main/src/layouts/components/SideNav.vue)，进入页面时仅补齐当前分支。关闭「自动收起其他菜单」时保留手动展开的分支，开启后只展开当前路径。打开四级页面，手动展开并收起「业务插件」，再点击「概览仪表盘」，业务插件应保持收起。
+- 在仓库根目录执行 `pnpm build` 和 `pnpm test:theme:stability`。[对照测试](../../tests/e2e/admin-shell-parity.mjs)同时加载 TDesign Vue Next 1.21.1 与官方预设 CSS，实测默认主题一至四级左内边距为 16、44、60、76px，腾讯云为 20、44、60、76px，明暗模式一致。该数值不含图标和外部留白。分割布局从侧栏第一层重新计算。将腾讯云 `--td-size-7` 改为 24px 后，二至四级仍为 44、60、76px。
+
 ## 2026-12-25 · 六布局多级菜单回归
 
 在 macOS、Node 22.22.2、本机 Chrome 上，对比远端基线 `54c43634`。在仓库根目录先运行 `pnpm build`，再运行 `pnpm test:theme:stability`。日志应包含六条 Navigation passed 和腾讯云浅色、深色两条 four-level menu passed。

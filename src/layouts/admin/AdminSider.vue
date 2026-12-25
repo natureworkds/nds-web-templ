@@ -138,11 +138,11 @@ watch(
   () => [props.activeLeafKey, layoutStore.menuAutoCollapsed, entries.value] as const,
   ([active, mutex, leaves]) => {
     const ancestors = leaves.find(leaf => leaf.key === active)?.parents.map(parent => parent.key) ?? [];
-    const roots = props.sideItems.filter(item => item.children?.length).map(item => item.key);
     const valid = new Set(leaves.flatMap(leaf => leaf.parents.map(parent => parent.key)));
+    // Preserve manual choices and reveal only the ancestors of the destination.
     expandedKeys.value = mutex
       ? ancestors
-      : [...new Set([...roots, ...expandedKeys.value.filter(key => valid.has(key)), ...ancestors])];
+      : [...new Set([...expandedKeys.value.filter(key => valid.has(key)), ...ancestors])];
   },
   { immediate: true }
 );

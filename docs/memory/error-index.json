@@ -546,6 +546,32 @@
           "evidence": "腾讯云侧栏展开时，作用域使通用选中背景覆盖组件的透明父项。实测官方父项保留激活类，展开时透明、收起后填蓝。两条通用规则排除展开的侧栏父项，增加明暗及分割回归。"
         }
       ]
+    },
+    {
+      "id": "MEM-0038",
+      "fingerprint": "admin:sidebar:navigation-reopens-all-roots",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-25",
+          "evidence": "6418ba7c 的 AdminSider 在路由切换时强制合并所有根组。改为补充当前路径祖先，收起业务插件再点击仪表盘后保持收起。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0039",
+      "fingerprint": "admin:sidebar:scoped-padding-overrides-nesting",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-25",
+          "evidence": "腾讯云侧栏通用 padding 经作用域增强后各级均为 20px。将该规则恢复到原优先级后，Chrome 实测一至四级为 20、44、60、76px。"
+        }
+      ]
     }
   ]
 }

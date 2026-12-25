@@ -1,3 +1,4 @@
+import { expandSideGroup } from './admin-navigation.mjs';
 import { createHash } from 'node:crypto';
 import http from 'node:http';
 import { readdir, readFile } from 'node:fs/promises';
@@ -149,6 +150,7 @@ try {
   await pageRemote.goto('http://127.0.0.1:19540/?mode=remote-only', { waitUntil: 'networkidle' });
   await pageRemote.getByTestId('dashboard-base-page').waitFor();
   assert.equal(new URL(pageRemote.url()).searchParams.get('mode'), 'remote-only');
+  await expandSideGroup(pageRemote, 'workspace');
   await pageRemote.getByTestId('nav-item-workspace-workbench').click();
   await pageRemote.getByTestId('home-page').waitFor();
   assert.match(await pageRemote.getByTestId('plugin-count-tag').innerText(), /Active Plugins:\s*0/);

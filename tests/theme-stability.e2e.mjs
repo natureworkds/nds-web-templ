@@ -1,7 +1,7 @@
 import { verifyShellParity } from './e2e/admin-shell-parity.mjs';
 import { verifyAdminBrandGeometry } from './e2e/admin-brand-geometry.mjs';
 import { verifyAdminConfiguration } from './admin-configuration.mjs';
-import { verifyAdminNavigation } from './admin-navigation.mjs';
+import { expandSideGroup, verifyAdminNavigation } from './admin-navigation.mjs';
 import http from 'node:http';
 import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -227,7 +227,8 @@ try {
     window.__NDS_LAYOUT_STORE__.applyStyleConfig({ splitMenu: false });
   });
   assert.equal(await page.getByTestId('admin-top-nav').isVisible(), false);
-  assert.equal(await page.getByTestId('nav-item-workspace-workbench').isVisible(), true);
+  await expandSideGroup(page, 'workspace');
+  await page.getByTestId('nav-item-workspace-workbench').waitFor();
   await page.evaluate(() => {
     window.__NDS_LAYOUT_STORE__.applyStyleConfig({ splitMenu: true });
     window.__NDS_LAYOUT_STORE__.setLayout('side');
@@ -312,6 +313,7 @@ try {
     await page.getByTestId('brand-color-picker').locator('input').fill(color);
     await page.keyboard.press('Escape');
 
+    await expandSideGroup(page, 'workspace');
     await page.getByTestId('nav-item-workspace-workbench').click();
     await page.getByTestId('home-page').waitFor();
     const leftMetrics = await page.evaluate(() => ({
@@ -328,6 +330,7 @@ try {
   }
 
   await page.evaluate(() => window.__NDS_LAYOUT_STORE__.resetStyleConfig());
+  await expandSideGroup(page, 'workspace');
   await page.getByTestId('nav-item-workspace-workbench').click();
   await page.getByTestId('home-page').waitFor();
   const finalCheck = await page.evaluate(() => ({

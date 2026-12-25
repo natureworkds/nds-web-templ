@@ -1,22 +1,52 @@
 import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
+import { expandSideGroup } from '../admin-navigation.mjs';
 
 // Measure the vendor layout/menu CSS and frozen official export in a document without NDS styles.
 async function referenceSizes(reference, cloud) {
   await reference.goto('about:blank');
+  let tree = '<div class="t-menu__item"></div>';
+  for (let depth = 1; depth < 4; depth++) {
+    tree = '<div class="t-menu__item"></div><div class="t-menu__sub">' + tree + '</div>';
+  }
   await reference.setContent(`
     <style>* { transition: none !important; }</style>
     <header class="t-layout__header"><div class="t-head-menu">
       <div class="t-head-menu__inner"><div class="t-menu__item t-is-active"></div></div>
     </div></header>
-    <div class="t-default-menu t-is-collapsed"></div>`);
+    <div class="t-default-menu t-is-collapsed"></div>
+    <div class="t-default-menu" id="tree">${tree}</div>`);
   await reference.addStyleTag({ path: 'node_modules/tdesign-vue-next/dist/tdesign.css' });
   await reference.addStyleTag({ path: 'tests/e2e/theme-oracle/' + (cloud ? 'tencent-cloud' : 'default') + '.css' });
   return reference.evaluate(() => ({
     header: document.querySelector('header').offsetHeight,
     active: document.querySelector('.t-menu__item').offsetHeight,
-    collapsed: document.querySelector('.t-default-menu').offsetWidth
+    collapsed: document.querySelector('.t-default-menu').offsetWidth,
+    indent: [...document.querySelectorAll('#tree .t-menu__item')].map(el => getComputedStyle(el).paddingLeft)
   }));
+}
+
+async function verifySidebarTree(page, indent) {
+  const id = key => page.getByTestId(key);
+  const title = key => id('submenu-' + key).locator(':scope > .t-menu__item');
+  await expect(id('nav-item-demo-map.view')).toBeHidden();
+  await expandSideGroup(page, 'plugins');
+  await title('plugins').click();
+  await expect(id('nav-item-demo-map.view')).toBeHidden();
+  for (const key of ['workspace', 'workspace-multi', 'workspace-third']) await expandSideGroup(page, key);
+  const leaf = id('nav-item-workspace-level-4');
+  await leaf.click();
+  await id('workspace-level-4-page').waitFor();
+  const rows = [title('workspace'), title('workspace-multi'), title('workspace-third'), leaf];
+  for (const [index, row] of rows.entries()) await expect(row).toHaveCSS('padding-left', indent[index]);
+  await expect(id('nav-item-workspace-workbench')).toHaveCSS('padding-left', indent[1]);
+  await expect(id('nav-item-workspace-level-3')).toHaveCSS('padding-left', indent[2]);
+  await id('nav-item-dashboard-base').click();
+  await id('dashboard-base-page').waitFor();
+  await expect(leaf).toBeVisible();
+  await expect(id('submenu-plugins')).not.toHaveClass(/t-is-opened/);
+  await title('workspace').click();
+  await expect(leaf).toBeHidden();
 }
 
 export async function verifyShellParity(browser, url) {
@@ -108,12 +138,14 @@ export async function verifyShellParity(browser, url) {
           }
           if (layout === 'side') {
             await checkTree('dashboard-base', bg, cloud);
+            await verifySidebarTree(page, sizes.indent);
             if (cloud) {
               await parent.click();
               await expect(id('nav-item-dashboard-base')).toBeHidden();
               await expect(parent).toHaveCSS('background-color', bg);
               await parent.click();
               await checkTree('dashboard-base', bg, cloud);
+              await expandSideGroup(page, 'workspace');
               await id('nav-item-workspace-workbench').click();
               await id('home-page').waitFor();
               await checkTree('workspace-workbench', bg, cloud);

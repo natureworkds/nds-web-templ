@@ -51,6 +51,11 @@ export function extraRules(profile: AdminThemeProfile, scoped: boolean) {
             if (s === '.t-menu__item.t-is-active' || s === '.t-menu--dark .t-menu__item.t-is-active') {
               s += ':not(:where(.t-default-menu:not(.t-is-collapsed) .t-menu__item.t-is-opened))';
             }
+            // Keep the base sidebar rule at two classes of specificity. TDesign's
+            // deeper .t-menu__sub rules must win, including for custom token values.
+            if (s === '.t-default-menu .t-menu__item') {
+              return ADMIN_ROOT + ' :where(' + s + '):not(:where(.theme-studio, .theme-studio *))';
+            }
             // Avoid changing the editor itself; preserve pseudo-element grammar.
             const pseudo = s.indexOf('::');
             const exclusion = ':not(:where(.theme-studio, .theme-studio *):not(.studio-footer, .studio-footer *))';

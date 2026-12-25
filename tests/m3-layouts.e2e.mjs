@@ -1,3 +1,4 @@
+import { expandSideGroup } from './admin-navigation.mjs';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -157,6 +158,7 @@ try {
   await page.getByTestId('screen-back-admin').click();
   await page.getByTestId('dashboard-base-page').waitFor();
   assert.equal(new URL(page.url()).pathname, '/dashboard/base');
+  await expandSideGroup(page, 'workspace');
   await page.getByTestId('nav-item-workspace-workbench').click();
   await page.getByTestId('home-page').waitFor();
   assert.match(await page.getByTestId('home-session-counter').innerText(), /Session Counter:\s*2/);

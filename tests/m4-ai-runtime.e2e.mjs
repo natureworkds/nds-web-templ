@@ -1,3 +1,4 @@
+import { expandSideGroup } from './admin-navigation.mjs';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -162,6 +163,7 @@ try {
 
   // 6. Unload demo-map -> historical card degrades to unavailable placeholder
   await page.keyboard.press('Escape');
+  await expandSideGroup(page, 'workspace');
   await page.getByTestId('nav-item-workspace-workbench').click();
   await page.getByTestId('home-page').waitFor();
   await page.getByTestId('unload-demo-map-btn').first().click();

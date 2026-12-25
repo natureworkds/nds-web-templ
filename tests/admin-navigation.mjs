@@ -16,6 +16,14 @@ const dispatch = ['plugins', 'demo-dispatch.view', '/demo-dispatch/view', 'demo-
 const map = ['plugins', 'demo-map.view', '/demo-map/view', 'demo-map-view'];
 const detail = id => ['workspace', 'workspace-detail', '/workspace/detail/' + id, 'workspace-detail-page'];
 
+export async function expandSideGroup(page, key) {
+  const group = page.getByTestId('submenu-' + key);
+  if (!(await group.evaluate(el => el.classList.contains('t-is-opened')))) {
+    await group.locator(':scope > .t-menu__item').click();
+  }
+  await expect(group).toHaveClass(/t-is-opened/);
+}
+
 export async function verifyAdminNavigation(page) {
   const byId = id => page.getByTestId(id);
   const origin = new URL(page.url()).origin;
@@ -24,6 +32,7 @@ export async function verifyAdminNavigation(page) {
     async function openGroup(group, nav) {
       if (nav === 'full') await byId('top-submenu-' + group).hover();
       if (nav === 'split') await byId('top-nav-item-' + group).click();
+      if (nav === 'side') await expandSideGroup(page, group);
       if (nav === 'rail') await byId('rail-item-' + group).click();
     }
     async function verify([group, key, path, marker], nav = kind) {
@@ -117,9 +126,7 @@ export async function verifyNestedMenu(page, kind) {
     for (const key of groups) {
       const group = get('submenu-' + key);
       if (popup) await group.hover();
-      else if (!(await group.evaluate(el => el.classList.contains('t-is-opened')))) {
-        await group.locator(':scope > .t-menu__item').click();
-      }
+      else await expandSideGroup(page, key);
     }
   }
   for (const level of [3, 4]) {
