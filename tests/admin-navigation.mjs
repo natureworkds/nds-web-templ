@@ -24,9 +24,43 @@ export async function expandSideGroup(page, key) {
   await expect(group).toHaveClass(/t-is-opened/);
 }
 
+// The live window location is the authoritative browser address; Playwright's
+// page.url() is a cached frame-event observation. Keep the exact target-path
+// requirement, and record both values plus router/history on any discrepancy.
+async function verifyBrowserPath(page, expected, label) {
+  const read = () =>
+    page.evaluate(() => ({
+      location: window.location.pathname,
+      history: window.history.state?.current ?? null,
+      route: document.querySelector('#q-app')?.__vue_app__?.config.globalProperties.$route?.fullPath ?? null
+    }));
+  const first = await read();
+  try {
+    await expect.poll(async () => (await read()).location, { message: label + ' actual browser path' }).toBe(expected);
+  } catch (error) {
+    console.error(
+      'Navigation actual path evidence',
+      JSON.stringify({ label, expected, first, final: await read(), playwrightPath: new URL(page.url()).pathname })
+    );
+    throw error;
+  }
+  const final = await read();
+  assert.equal(final.location, expected, label);
+  const cached = new URL(page.url()).pathname;
+  if (first.location !== expected || cached !== expected)
+    console.log(
+      'Navigation address evidence',
+      JSON.stringify({ label, expected, first, final, playwrightPath: cached })
+    );
+}
+
 export async function verifyAdminNavigation(page) {
   const byId = id => page.getByTestId(id);
   const origin = new URL(page.url()).origin;
+  page.on('console', message => {
+    if (/throttl|navigation rate|pushstate|replacestate/i.test(message.text()))
+      console.log('Navigation console evidence', message.type(), message.text());
+  });
   for (const [mode, kind, rail] of layouts) {
     const leaf = (key, nav) => byId((nav === 'full' ? 'top-' : '') + 'nav-item-' + key);
     async function openGroup(group, nav) {
@@ -37,12 +71,7 @@ export async function verifyAdminNavigation(page) {
     }
     async function verify([group, key, path, marker], nav = kind) {
       await expect(byId(marker)).toBeVisible();
-      // The visible keep-alive page marker may precede the browser history update.
-      // Still require the exact target path; wait for the observed router transition.
-      const initialPath = new URL(page.url()).pathname;
-      await expect.poll(() => new URL(page.url()).pathname, { message: mode + ' router path' }).toBe(path);
-      if (initialPath !== path) console.log('Navigation settled', mode, initialPath, '->', path);
-      assert.equal(new URL(page.url()).pathname, path, mode);
+      await verifyBrowserPath(page, path, mode + ' router path');
       if (nav === 'full') await byId('top-submenu-' + group).hover();
       await expect(leaf(key, nav)).toHaveClass(/t-is-active/);
       if (nav === 'split') await expect(byId('top-nav-item-' + group)).toHaveClass(/t-is-active/);
@@ -141,8 +170,7 @@ export async function verifyNestedMenu(page, kind) {
     await expand(level);
     await get('nav-item-' + key).click();
     await expect(page.getByTestId(key + '-page')).toBeVisible();
-    await expect.poll(() => new URL(page.url()).pathname).toBe('/workspace/menu/level-' + level);
-    assert.equal(new URL(page.url()).pathname, '/workspace/menu/level-' + level);
+    await verifyBrowserPath(page, '/workspace/menu/level-' + level, kind + ' nested navigation');
     await page.reload();
     await expect(page.getByTestId(key + '-page')).toBeVisible();
     if (popup) await expand(level);

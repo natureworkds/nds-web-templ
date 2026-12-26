@@ -2,7 +2,11 @@
   <div
     ref="dock"
     class="theme-dock"
-    :class="{ 'theme-dock-expanded': panel !== null, 'theme-dock-presets-open': panel === 'preset' }"
+    :class="{
+      'theme-dock-expanded': panel !== null,
+      'theme-dock-presets-open': panel === 'preset',
+      'theme-dock-files-open': panel === 'files'
+    }"
     :data-editor-open="editorOpen"
     :data-mode="layout.resolvedMode"
     :style="positionStyle"
@@ -49,19 +53,21 @@
       <button
         type="button"
         class="dock-adjust"
+        :aria-pressed="editorOpen"
         aria-label="主参数调节"
         title="主参数调节"
         data-testid="theme-studio-open"
         @click="openEditor"
       >
         <DockIcon :src="adjustIcon" />
-        <span v-if="panel !== 'preset'">主参数调节</span>
+        <span v-if="panel === null">主参数调节</span>
       </button>
       <button type="button" title="页面配置" aria-label="页面配置" @click="openSettings">
         <DockIcon :src="settingIcon" />
       </button>
       <button
         ref="fileTrigger"
+        class="dock-file-trigger"
         type="button"
         title="主题文件（导入/导出）"
         aria-label="主题文件（导入/导出）"
@@ -71,6 +77,7 @@
         @click="setPanel(panel === 'files' ? null : 'files')"
       >
         <DockIcon :src="downloadIcon" />
+        <span v-if="panel === 'files'">主题文件</span>
       </button>
       <t-popconfirm content="恢复默认主题？打开预览后可保存或取消。" @confirm="choosePreset('tdesign-default')">
         <button type="button" aria-label="恢复默认主题" title="恢复默认主题"><DockIcon :src="recoverIcon" /></button>
@@ -92,6 +99,7 @@ import recoverIcon from './studio/recover.svg';
 import ThemePresetPanel from './studio/ThemePresetPanel.vue';
 import ThemeFilePanel from './studio/ThemeFilePanel.vue';
 import { useThemeFiles } from './studio/use-theme-files';
+import { THEME_STUDIO_WIDTH } from './studio/geometry';
 const props = defineProps<{ editorOpen: boolean }>();
 const emit = defineEmits<{ open: []; preview: []; preset: [id: AdminThemeProfile['presetId']] }>();
 const { profile, layout } = useStudio();
@@ -144,13 +152,17 @@ watch(
 );
 const dock = ref<HTMLElement>();
 const pos = ref<{ x: number; y: number } | null>(null);
-const positionStyle = computed(() =>
-  pos.value ? { left: pos.value.x + 'px', top: pos.value.y + 'px', bottom: 'auto', transform: 'none' } : {}
-);
+const positionStyle = computed(() => ({
+  '--nds-theme-studio-width': THEME_STUDIO_WIDTH + 'px',
+  ...(pos.value ? { left: pos.value.x + 'px', top: pos.value.y + 'px', bottom: 'auto', transform: 'none' } : {})
+}));
 let dragging: { id: number; dx: number; dy: number } | null = null;
 function clamp(x: number, y: number) {
   return {
-    x: Math.max(0, Math.min(x, window.innerWidth - (props.editorOpen ? 348 : 0) - (dock.value?.offsetWidth ?? 0))),
+    x: Math.max(
+      0,
+      Math.min(x, window.innerWidth - (props.editorOpen ? THEME_STUDIO_WIDTH : 0) - (dock.value?.offsetWidth ?? 0))
+    ),
     y: Math.max(0, Math.min(y, window.innerHeight - (dock.value?.offsetHeight ?? 0)))
   };
 }
@@ -199,7 +211,7 @@ onUnmounted(() => {
   display: none;
 }
 .theme-dock[data-editor-open='true'] {
-  left: calc((100% - 348px) / 2);
+  left: calc((100% - var(--nds-theme-studio-width)) / 2);
 }
 .dock-operations {
   display: flex;
@@ -240,14 +252,16 @@ onUnmounted(() => {
   --nds-dock-preset-card: #383838;
   background: rgba(44, 44, 44, 0.6);
 }
-.theme-dock-presets-open .dock-preset-trigger {
+.theme-dock-presets-open .dock-preset-trigger,
+.theme-dock-files-open .dock-file-trigger {
   width: 216px;
   gap: 8px;
   font:
     16px/24px system-ui,
     sans-serif;
 }
-.theme-dock-presets-open .dock-adjust {
+.theme-dock-presets-open .dock-adjust,
+.theme-dock-files-open .dock-adjust {
   width: 48px;
 }
 @media (max-width: 960px) {

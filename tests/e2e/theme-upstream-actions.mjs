@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 import { openUpstreamWidget, settle, read } from './theme-upstream-widget.mjs';
+import { exportFromThemeFiles, closeThemeFiles } from './theme-file-dock.mjs';
 
 const require = createRequire(import.meta.url);
 const defaultTokens = JSON.parse(await readFile('src/theme/admin-preset-tokens.json', 'utf8'))['tdesign-default'];
@@ -159,9 +160,9 @@ export async function verifyLiveUpstream(browser, page, { preset, tab, select })
     await ref.locator('.dock .export-btn button').click();
     const officialCss = await readFile(await (await refDownload).path(), 'utf8');
     console.log('Live official CSS download passed');
-    const ndsDownload = page.waitForEvent('download');
-    await page.getByTestId('studio-export-official-css').click();
-    const ndsCss = await readFile(await (await ndsDownload).path(), 'utf8');
+    const ndsDownload = await exportFromThemeFiles(page, 'studio-export-official-css');
+    const ndsCss = await readFile(await ndsDownload.path(), 'utf8');
+    await closeThemeFiles(page);
     console.log('NDS CSS download passed');
     const roundTrip = [];
     for (const [name, css, original] of [

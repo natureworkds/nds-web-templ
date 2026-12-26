@@ -8,6 +8,7 @@ import { verifyLiveUpstream } from './e2e/theme-upstream-actions.mjs';
 import { verifyDefaultSize, verifyTencentSize } from './e2e/theme-upstream-tencent.mjs';
 import { verifyFooterTheme } from './e2e/theme-studio-footer.mjs';
 import { verifyThemePresetDock } from './e2e/theme-preset-dock.mjs';
+import { verifyThemeFileDock, exportFromThemeFiles, openThemeFiles, closeThemeFiles } from './e2e/theme-file-dock.mjs';
 import { sampleTheme, verifyOracle, verifyExtraRules } from './e2e/theme-studio-oracle.mjs';
 
 const root = path.resolve('dist/spa');
@@ -76,6 +77,7 @@ const snapshots = {};
 const footerThemeProof = [];
 try {
   await verifyThemePresetDock(browser, 'http://127.0.0.1:19548/');
+  await verifyThemeFileDock(browser, 'http://127.0.0.1:19548/');
   await page.goto('http://127.0.0.1:19548/', { waitUntil: 'networkidle' });
   await page.getByTestId('dashboard-base-page').waitFor();
   assert.equal(
@@ -196,22 +198,17 @@ try {
     ),
     false
   );
-  const dlPromise = page.waitForEvent('download');
-  await page.getByTestId('studio-export-css').click();
-  const cssDownload = await dlPromise;
+  const cssDownload = await exportFromThemeFiles(page, 'studio-export-css');
   const css = await readFile(await cssDownload.path(), 'utf8');
   assert.equal(cssDownload.suggestedFilename(), 'admin.theme.css');
   assert.equal((css.match(/:root\[data-active-shell='admin'\]\[theme-mode='/g) ?? []).length, 2);
   assert.match(css, /--td-radius-medium: 12px/);
-  const jsonPromise = page.waitForEvent('download');
-  await page.getByTestId('studio-export-json').click();
-  const jsonDownload = await jsonPromise;
+  const jsonDownload = await exportFromThemeFiles(page, 'studio-export-json');
   const json = await readFile(await jsonDownload.path(), 'utf8');
   assert.equal(JSON.parse(json).brandInput, '#0894FA');
   assert.equal(JSON.parse(json).schemaVersion, 2);
-  const officialPromise = page.waitForEvent('download');
-  await page.getByTestId('studio-export-official-css').click();
-  const officialDownload = await officialPromise;
+  const officialDownload = await exportFromThemeFiles(page, 'studio-export-official-css');
+  await closeThemeFiles(page);
   const official = await readFile(await officialDownload.path(), 'utf8');
   assert.equal(officialDownload.suggestedFilename(), 'theme.css');
   assert.match(official, /@keyframes t-tree-toggle/);
@@ -238,8 +235,9 @@ try {
   await page.getByTestId('studio-cancel').click();
   assert.deepEqual(await sample(), snapshots.adminBaseline);
   await open();
+  const filePanel = await openThemeFiles(page);
   const chooserPromise = page.waitForEvent('filechooser');
-  await page.getByTestId('studio-import-trigger').click();
+  await filePanel.getByTestId('studio-import-trigger').click();
   const chooser = await chooserPromise;
   await chooser.setFiles({
     name: 'bad.json',
@@ -254,10 +252,14 @@ try {
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify({ ...legacy, schemaVersion: 1, radius: 8 }))
   });
+  await filePanel.waitFor({ state: 'detached' });
   assert.equal((await sample()).values['radius-medium'], '8px');
+  await openThemeFiles(page);
   await page
     .getByTestId('studio-import')
     .setInputFiles({ name: 'theme-profile.json', mimeType: 'application/json', buffer: Buffer.from(json) });
+  await filePanel.getByTestId('theme-import-replace').click();
+  await filePanel.waitFor({ state: 'detached' });
   assert.deepEqual(await sample(), snapshots.draft);
   await page.getByTestId('studio-save').click();
   await page.reload({ waitUntil: 'networkidle' });

@@ -1,6 +1,6 @@
 .theme-studio {
   position: fixed; right: 0; top: 0; bottom: 0; z-index: 1000;
-  width: min(348px, 100vw); display: flex; flex-direction: column; gap: 10px;
+  width: min(var(--nds-theme-studio-width), 100vw); display: flex; flex-direction: column; gap: 10px;
   background: var(--td-bg-color-page); color: var(--td-text-color-primary);
   box-shadow: 0 4px 20px rgba(0,0,0,.12); padding: 8px;
   font: 14px/1.5 system-ui, sans-serif;
@@ -40,6 +40,6 @@
   }
   .studio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--td-comp-margin-xs); }
   .studio-actions-main .studio-save { margin-left: auto; }
-  .studio-footer small { display: block; color: var(--td-text-color-secondary); font: var(--td-font-body-small); }
+  .studio-footer small { display: block; color: var(--td-text-color-secondary); font: 12px/20px system-ui, sans-serif; }
   .studio-footer p { margin: 0; }
 }

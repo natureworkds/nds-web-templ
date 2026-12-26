@@ -36,56 +36,21 @@
         >
           撤销
         </t-button>
-        <t-popconfirm content="恢复默认主题并清除当前自定义参数？" @confirm="change(defaultAdminTheme())">
-          <t-button variant="outline" data-testid="studio-reset">恢复默认</t-button>
-        </t-popconfirm>
         <t-button class="studio-save" theme="primary" data-testid="studio-save" @click="save">保存</t-button>
       </div>
-      <div class="studio-actions studio-actions-export">
-        <t-button
-          variant="outline"
-          data-testid="studio-export-official-css"
-          @click="download('theme.css', exportOfficialThemeCss(profile), 'text/css')"
-        >
-          官方 CSS
-        </t-button>
-        <t-button
-          variant="outline"
-          data-testid="studio-export-css"
-          @click="download('admin.theme.css', exportAdminThemeCss(profile), 'text/css')"
-        >
-          NDS CSS
-        </t-button>
-        <t-button
-          variant="outline"
-          data-testid="studio-export-json"
-          @click="download('theme-profile.json', JSON.stringify(profile, null, 2), 'application/json')"
-        >
-          导出 JSON
-        </t-button>
-        <t-button variant="outline" data-testid="studio-import-trigger" @click="importInput?.click()">
-          导入 JSON
-        </t-button>
-        <input
-          ref="importInput"
-          type="file"
-          accept=".json,application/json"
-          data-testid="studio-import"
-          hidden
-          @change="importProfile"
-        />
-      </div>
-      <small>仅中后台预览，保存后生效；退出或切号取消草稿。</small>
+      <small data-testid="studio-dirty-status" :data-dirty="layout.adminTheme.dirty" aria-live="polite">
+        {{ layout.adminTheme.dirty ? '有未保存的修改；关闭或切号取消草稿。' : '已与保存配置一致，调整后实时预览。' }}
+      </small>
       <p v-if="feedback" role="status">{{ feedback }}</p>
     </footer>
   </aside>
 </template>
 <script setup lang="ts">
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue';
-import { defaultAdminTheme, parseAdminThemeJson, ADMIN_THEME_JSON_LIMIT } from '../../theme/admin-profile';
-import { compileAdminTokens, exportAdminThemeCss, exportOfficialThemeCss } from '../../theme/admin-compiler';
+import { defaultAdminTheme } from '../../theme/admin-profile';
+import { compileAdminTokens } from '../../theme/admin-compiler';
 import { useStudio } from './studio/use-studio';
-import { download } from './studio/download';
+import { THEME_STUDIO_WIDTH } from './studio/geometry';
 import ColorPanel from './studio/ColorPanel.vue';
 import FontPanel from './studio/FontPanel.vue';
 import RadiusPanel from './studio/RadiusPanel.vue';
@@ -98,9 +63,12 @@ import shadowIcon from './studio/boxshadow.svg';
 import sizeIcon from './studio/size-tab.svg';
 
 const emit = defineEmits<{ close: [] }>();
-const { layout, profile, tokens, value, change } = useStudio();
+const { layout, profile, tokens, value } = useStudio();
 layout.adminTheme.begin();
-const editorTokens = computed(() => compileAdminTokens(defaultAdminTheme(), layout.resolvedMode));
+const editorTokens = computed(() => ({
+  ...compileAdminTokens(defaultAdminTheme(), layout.resolvedMode),
+  '--nds-theme-studio-width': THEME_STUDIO_WIDTH + 'px'
+}));
 const tabs = [
   { key: 'color', label: '色彩', icon: colorIcon, panel: ColorPanel },
   { key: 'font', label: '字体', icon: fontIcon, panel: FontPanel },
@@ -111,8 +79,6 @@ const tabs = [
 const category = ref('color');
 const activePanel = computed(() => tabs.find(tab => tab.key === category.value)?.panel ?? ColorPanel);
 const feedback = ref('');
-const importInput = ref<HTMLInputElement>();
-let disposed = false;
 function close() {
   layout.adminTheme.cancel();
   emit('close');
@@ -125,22 +91,6 @@ function save() {
     feedback.value = '无法写入浏览器存储，草稿仍保留。';
   }
 }
-async function importProfile(event: Event) {
-  const input = event.target as HTMLInputElement;
-  const file = input.files?.[0];
-  const user = layout.activeUserId;
-  if (!file) return;
-  try {
-    if (file.size > ADMIN_THEME_JSON_LIMIT) throw new Error('size');
-    const profile = parseAdminThemeJson(await file.text());
-    if (disposed || layout.activeShell !== 'admin' || user !== layout.activeUserId) return;
-    change(profile);
-    feedback.value = '已载入草稿，请预览后保存。';
-  } catch {
-    feedback.value = '配置不合法：仅支持本工具导出的 v1/v2 JSON。';
-  }
-  input.value = '';
-}
 let narrow: MediaQueryList | undefined;
 function handleNarrow(e: MediaQueryListEvent) {
   if (e.matches) close();
@@ -152,7 +102,6 @@ onMounted(() => {
 });
 onBeforeUnmount(() => {
   narrow?.removeEventListener('change', handleNarrow);
-  disposed = true;
   layout.adminTheme.cancel();
 });
 </script>

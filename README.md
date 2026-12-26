@@ -4,6 +4,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v3.3 | 2026-12-26 | 主题文件和编辑事务职责拆分，导入草稿确认与工具条扩展。 |
 | v3.2 | 2026-12-24 | 对齐官方 Web 主题生成器 1.3.0，全量五类参数、v2配置与双CSS导出。 |
 | v3.1 | 2026-12-24 | 增加 Admin 主题工作室与大屏主题边界。 |
 | v3.0 | 2026-12-20 | 全新升级至 3.0.0：全面收敛至 TDesign + 纯 Less + 显式模块化路由 + Vite Module Federation 热插拔 + AI 原生运行时；同步 M0–M5 macOS 实测基线与 Windows 待验交接边界。 |
@@ -34,7 +35,7 @@ pnpm check:governance    # 仓库目录政策、文件行数与文档链接硬�
 
 ### 中后台主题设计
 
-底部官方主题工具条提供默认/腾讯云推荐主题及「主参数调节」：调整色彩（含中性色及功能色全部色阶）、字体、圆角、阴影和尺寸时即时预览；保存后才写入当前用户配置。可撤销、导出/导入 JSON，并分别导出通用官方 theme.css 和 NDS Admin 专用 CSS。大屏不继承 Admin 自定义主题，也不加载编辑器。构建时通过 VITE_NDS_PRODUCT_KIND=hybrid|admin|screen 选择产品形态（默认 hybrid）；生成新应用时使用 scaffold:app 的 --product-kind admin|screen|hybrid 参数。详见 [官方主题对照整改与验收](docs/tasks/v3-theme-official-parity-20261224.md)。
+底部官方主题工具条提供默认/腾讯云推荐主题及「主参数调节」：调整色彩（含中性色及功能色全部色阶）、字体、圆角、阴影和尺寸时即时预览；保存后才写入当前用户配置。右侧编辑器仅保留撤销、保存与状态提示；底部「主题文件」统一导入/导出 JSON、通用官方 theme.css 与 NDS Admin 专用 CSS。导出遵循当前已保存/预览状态；导入已有未保存草稿时先确认，保存才落盘。大屏不继承 Admin 自定义主题，也不加载编辑器。构建时通过 VITE_NDS_PRODUCT_KIND=hybrid|admin|screen 选择产品形态（默认 hybrid）；生成新应用时使用 scaffold:app 的 --product-kind admin|screen|hybrid 参数。详见 [官方主题对照整改与验收](docs/tasks/v3-theme-official-parity-20261224.md) 与 [主题文件和编辑事务](docs/tasks/v3-theme-file-workflow-20261226.md)。
 
 ## 3. 自动化验收与 3.0 脚手架
 

@@ -7,9 +7,18 @@ export async function verifyFooterTheme(page, state) {
   const proof = await page.evaluate(async () => {
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const footer = document.querySelector('[data-testid="studio-footer"]');
+    // Theme changes transition the actual buttons; compare their settled values
+    // to the independent current-token probe, not a mid-transition frame.
+    await Promise.allSettled(
+      footer
+        .getAnimations({ subtree: true })
+        .filter(a => a instanceof CSSTransition)
+        .map(a => a.finished)
+    );
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const editor = document.querySelector('[data-testid="theme-studio"]');
     const save = document.querySelector('[data-testid="studio-save"]');
-    const outline = document.querySelector('[data-testid="studio-export-css"]');
+    const outline = document.querySelector('[data-testid="studio-undo"]');
     const root = document.documentElement;
     const style = node => getComputedStyle(node);
     const token = (node, key) => style(node).getPropertyValue(key).trim();
@@ -30,7 +39,7 @@ export async function verifyFooterTheme(page, state) {
     p.style.font = 'var(--td-font-body-medium)';
     p.style.gap = 'var(--td-comp-margin-xs)';
     p.style.paddingTop = 'var(--td-comp-paddingTB-s)';
-    p.style.borderColor = 'var(--td-component-border)';
+    p.style.borderColor = outline.disabled ? 'var(--td-border-level-2-color)' : 'var(--td-component-border)';
     const expected = {
       ...saveExpected,
       font: [style(p).fontFamily, style(p).fontSize, style(p).lineHeight],
@@ -64,14 +73,23 @@ export async function verifyFooterTheme(page, state) {
       stableEditorBrand: token(editor, '--td-brand-color'),
       activeBrand: token(root, '--td-brand-color'),
       allNativeButtons: [...footer.querySelectorAll('button')].every(b => b.classList.contains('t-button')),
-      importIsButton: footer.querySelector('[data-testid="studio-import-trigger"]').tagName === 'BUTTON',
+      transactionOnly:
+        [...footer.querySelectorAll('button')]
+          .map(b => b.dataset.testid)
+          .sort()
+          .join(',') === 'studio-save,studio-undo',
+      dirtyStatusReadable: style(footer.querySelector('[data-testid="studio-dirty-status"]')).fontSize === '12px',
       footerWithinViewport: footer.getBoundingClientRect().bottom <= innerHeight + 1,
       parameterAreaHeight: editor.querySelector('.studio-content').getBoundingClientRect().height
     };
   });
   assert.deepEqual(proof.actual, proof.expected, state + ' footer theme');
   assert.ok(
-    proof.allNativeButtons && proof.importIsButton && proof.footerWithinViewport && proof.parameterAreaHeight > 0,
+    proof.allNativeButtons &&
+      proof.transactionOnly &&
+      proof.dirtyStatusReadable &&
+      proof.footerWithinViewport &&
+      proof.parameterAreaHeight > 0,
     state
   );
   if (state === 'Tencent light')

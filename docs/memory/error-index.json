@@ -603,12 +603,16 @@
       "id": "MEM-0042",
       "fingerprint": "theme:browser:navigation-marker-url-observation-race",
       "causeStatus": "unknown",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "mitigated",
       "events": [
         {
           "date": "2026-12-26",
           "evidence": "同一最终生产候选的主题稳定性复跑，mix-vertical 隐藏顶栏时目标 marker 已可见但即时页 URL /workspace/workbench，预期 /demo-dispatch/view；退出1。仅改测试等待精确 pathname，不放宽路径或重试点击；独立同布局 12 轮×3 导航共36/36正确且零 pageErrors，未复现首次瞬态，不能据此断言产品缺陷或确证时序根因。原失败和复跑分列。"
+        },
+        {
+          "date": "2026-12-26",
+          "evidence": "主题文件最终产物首次完整稳定性串行运行：89导航轨、74标签、官方尺寸、80品牌、配置及前三布局导航通过后，mix-vertical 隐藏顶栏路径仍被 Playwright page.url() 观察为 /workspace/workbench，目标 marker 显示 demo-dispatch，5s 超时。未确认产品根因。浏览器真实 location.pathname 是入口地址；校验改为读取实时 location 并保留匹配目标路径/可见页面/激活叶子的严格断言，若异常同时报告 history、vue route 与 Playwright 缓存观察和浏览器历史控制台告警。同一最终产物独立执行未完成段，mix-vertical 实际路径导航通过，未复现旧地址；不将缓存观察问题称为已确证根因。"
         }
       ]
     },
@@ -700,6 +704,45 @@
         {
           "date": "2026-12-26",
           "evidence": "最终生产产物并行主题回归：89组导航轨与74组标签滚动通过后，admin-shell-parity.mjs:180 折叠64px预期在5s内仅采到232px和156.094px，退出1。保留原失败，等待完整主题工作室结束后独立运行未完成的原 shell parity 与后续所有稳定性检查；两个预设尺寸与80组品牌几何通过，未再现该折叠观测超时，未改产品侧栏代码、未放宽断言；并发资源影响是可能解释，尚未确证。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0050",
+      "fingerprint": "theme:import:union-status-narrowing",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-26",
+          "evidence": "阶段2首次 vue-tsc 因 {status:invalid|stale} 联合类型未按分支收窄，TS2322/2345，拆成独立状态类型后类型检查与主题契约单测通过。产品草稿失败未被误报。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0051",
+      "fingerprint": "theme:browser:brand-grade-assumed-seven",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-26",
+          "evidence": "阶段2候选实际52组矩阵通过，导出#0894FA时断言错误期望第7阶。实际官方策略第5阶#0894FA，--td-brand-color别名指向第5阶，第7阶为#0060a8。测试读取导出CSS语义别名、对应值及浏览器当前实际根值，不固定色阶；同一构建独立重跑54组与28官方推荐组通过。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0052",
+      "fingerprint": "theme:browser:footer-color-transition-sampling",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-26",
+          "evidence": "第三阶段 footer 预检默认和腾讯云浅色通过，立即切深色测得按钮中间色 rgb(28,126,255) vs 目标 rgb(38,132,255)；outline亦中间色。等待真实 CSSTransition 完成及双 rAF 后同一最终产物三态独立通过，保持实际 token 对照断言未放宽。"
         }
       ]
     }

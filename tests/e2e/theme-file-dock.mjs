@@ -170,6 +170,16 @@ export async function verifyThemeFileDock(browser, url, { stage2 = false } = {})
   async function openEditor() {
     if (!(await editor.isVisible())) await page.getByTestId('theme-studio-open').click();
     await editor.waitFor();
+    if (!stage2) {
+      assert.equal(await page.getByTestId('studio-import').count(), 1, 'one file input owned by dock');
+      assert.equal(await page.getByRole('button', { name: '恢复默认主题', exact: true }).count(), 1, 'one reset owner');
+      assert.equal(
+        await editor
+          .locator('[data-testid^=studio-export], [data-testid=studio-import-trigger], [data-testid=studio-reset]')
+          .count(),
+        0
+      );
+    }
   }
   async function cancelEditor() {
     await closeThemeFiles(page);
@@ -247,7 +257,10 @@ export async function verifyThemeFileDock(browser, url, { stage2 = false } = {})
     await panel.waitFor({ state: 'detached' });
     assert.equal((await profile()).brandInput, a.brandInput);
     assert.equal(await dirty(), true);
-    if (!stage2) assert.match(await page.getByTestId('studio-dirty-status').innerText(), /未保存/);
+    if (!stage2) {
+      assert.equal(await page.getByTestId('studio-dirty-status').getAttribute('data-dirty'), 'true');
+      assert.match(await page.getByTestId('studio-dirty-status').innerText(), /未保存/);
+    }
     const draft = await state();
     for (const id of Object.keys(names)) {
       const file = await exportFromThemeFiles(page, id),
@@ -284,6 +297,30 @@ export async function verifyThemeFileDock(browser, url, { stage2 = false } = {})
     await panel.waitFor({ state: 'detached' });
     await editor.waitFor({ state: 'detached' });
     await page.evaluate(() => window.__NDS_AUTH_STORE__.setSession('operator-alice', ['map:read', 'map:admin']));
+    assert.deepEqual(await profile(), saved);
+    // Delayed actual file-read result cannot cross a user change even if the same
+    // account returns before the read completes. The pure gate uses the same check.
+    await page.evaluate(() => {
+      window.__themeFileNativeText = File.prototype.text;
+      File.prototype.text = function () {
+        return new Promise(resolve => {
+          window.__themeFileRelease = () => window.__themeFileNativeText.call(this).then(resolve);
+        });
+      };
+    });
+    await importFile(JSON.stringify(a));
+    await panel.getByTestId('studio-import-trigger').filter({ hasText: '正在读取 JSON' }).waitFor();
+    await page.evaluate(() => {
+      window.__NDS_AUTH_STORE__.setSession('file-late', []);
+      window.__NDS_AUTH_STORE__.setSession('operator-alice', ['map:read', 'map:admin']);
+      window.__themeFileRelease();
+      File.prototype.text = window.__themeFileNativeText;
+      delete window.__themeFileNativeText;
+      delete window.__themeFileRelease;
+    });
+    await panel.waitFor({ state: 'detached' });
+    await page.waitForTimeout(150);
+    assert.equal(await editor.isVisible(), false);
     assert.deepEqual(await profile(), saved);
     // Import from saved state, save then refresh. No persist until save.
     await importFile(JSON.stringify(a));
