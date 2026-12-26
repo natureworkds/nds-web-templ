@@ -624,6 +624,58 @@
           "evidence": "d5c5c4f 在 Chrome 156 实际开启多标签页并滚轮滚动 320px，固定顶栏下标签栏纵坐标由 56px 变为 -264px，回归断言失败。参照官方 Starter 22589d1b 的 sticky 标签栏，为 NDS 标签栏增加粘性定位及动态顶栏偏移，74 组真实滚动回归通过，零页面异常。"
         }
       ]
+    },
+    {
+      "id": "MEM-0044",
+      "fingerprint": "admin:dual-rail:shared-row-rhythm-and-brand-ownership",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-26",
+          "evidence": "7eb8c63d 六布局×两预设×明暗×显示/隐藏顶栏48组基线：双列默认轨 y60/h32，侧栏 y72/h36；腾讯云第二/三行偏差3/6px，双列品牌数2、混合水平隐藏顶栏品牌数0。共享自定义轨省略官方间距、字号驱动行高且品牌所有权重复。统一主题几何、语义图标、单品牌与模块标题；独立对照全部对应行，不能只测第一行。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0045",
+      "fingerprint": "admin:dual-rail:default-dark-active-paint",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-26",
+          "evidence": "同轮48组基线与首轮候选对照：默认主题深色双轨选中背景 RGB(27,47,81)，官方侧栏 RGB(69,130,230)。腾讯云一致。官方组件深色使用品牌色填充及反白文字，NDS 自定义轨只按 preset 选择颜色。依据实际 sidebar theme 统一变量，验证明暗及独立深色侧栏的背景、文字、图标计算色。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0046",
+      "fingerprint": "theme:browser:collapsed-menu-trigger-testid",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-26",
+          "evidence": "最终候选初次严格导航轨回归在默认预设自定义折叠组等待超时；独立实测三级行 y79/128/177、h42、标题宽50、选中背景/图标一致，进一步序列探针显示 geometry=true/heading=true 但 sidePaint=null。折叠后的官方菜单实际渲染行缺少直接测试 ID，改为匹配当前激活行中的语义 SVG key 后完整89组通过；保持颜色/坐标/标题断言不放宽。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0047",
+      "fingerprint": "admin:rail:home-native-button-padding",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-26",
+          "evidence": "最终候选综合回归通过89导航轨+74多标签+两官方预设几何+腾讯云四级菜单后，80组品牌几何在默认双列首组失败。渲染取证：32×32 原生品牌按钮浏览器默认 padding 1px 6px，img 20×24，实际绘制20×20；BrandMark 固有32×32且 object-fit contain。显式清零按钮内边距恢复24×24，新增每组双轨品牌尺寸断言，保留失败。"
+        }
+      ]
     }
   ]
 }

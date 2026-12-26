@@ -5,6 +5,7 @@ export interface NavMenuItem {
   label: string;
   path?: string;
   shortLabel?: string;
+  icon?: string;
   children?: NavMenuItem[];
 }
 
@@ -13,6 +14,7 @@ export interface SlicedMenuState {
   railItems: NavMenuItem[];
   sideItems: NavMenuItem[];
   activeRootKey: string;
+  activeRootLabel: string;
   activeLeafKey: string;
   showSubSider: boolean;
 }
@@ -66,7 +68,7 @@ export function sliceMenuTree(
     effectiveTopNav === 'none'
       ? []
       : effectiveTopNav === 'first-level'
-        ? items.map(i => ({ key: i.key, label: i.label, path: i.path ?? menuEntries([i])[0]?.path }))
+        ? items.map(i => ({ key: i.key, label: i.label, icon: i.icon, path: i.path ?? menuEntries([i])[0]?.path }))
         : [...items];
 
   const railItems =
@@ -74,7 +76,8 @@ export function sliceMenuTree(
       ? items.map(i => ({
           key: i.key,
           label: i.label,
-          shortLabel: i.shortLabel ?? i.label.slice(0, 2),
+          shortLabel: i.shortLabel,
+          icon: i.icon,
           path: i.path ?? menuEntries([i])[0]?.path
         }))
       : [];
@@ -92,6 +95,7 @@ export function sliceMenuTree(
     railItems,
     sideItems,
     activeRootKey: rootKey,
+    activeRootLabel: activeRoot?.label ?? '',
     activeLeafKey: leafKey,
     showSubSider
   };

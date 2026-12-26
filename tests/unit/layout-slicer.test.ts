@@ -108,3 +108,24 @@ test('deep routes preserve their root, default entry and selected leaf in all la
     }
   }
 });
+
+test('rail navigation preserves complete labels and explicit local icon metadata', () => {
+  const tree = [
+    {
+      key: 'root',
+      label: 'Infrastructure management',
+      icon: 'layers',
+      children: [{ key: 'leaf', label: 'GIS', icon: 'map', path: '/gis' }]
+    },
+    { key: 'single', label: 'A long module name', path: '/single' }
+  ];
+  for (const mode of ['dual-column', 'mix-horizontal'] as const) {
+    const sliced = sliceMenuTree(tree, mode, '/gis');
+    assert.equal(sliced.activeRootLabel, 'Infrastructure management');
+    assert.equal(sliced.railItems[0]?.icon, 'layers');
+    assert.equal(sliced.railItems[0]?.shortLabel, undefined);
+    assert.equal(sliced.sideItems[0]?.icon, 'map');
+    assert.equal(sliced.railItems[1]?.label, 'A long module name');
+  }
+  assert.equal(sliceMenuTree(tree, 'mix', '/gis').topItems[0]?.icon, 'layers');
+});

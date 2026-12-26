@@ -25,6 +25,7 @@ export const demoMapPlugin = defineNdsPlugin({
       component: DemoMapView,
       meta: {
         title: '地图业务域 A',
+        icon: 'map',
         shell: 'admin',
         ai: { summary: '无壳地图业务视图，支持 demo-map.flyTo 动作' }
       }

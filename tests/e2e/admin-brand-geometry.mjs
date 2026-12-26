@@ -99,7 +99,7 @@ export async function verifyAdminBrandGeometry(page) {
         assert.ok(mark.paintedWidth >= 160 && mark.paintedHeight >= 21, label + ' ' + JSON.stringify(mark));
       } else {
         assert.deepEqual([mark.naturalWidth, mark.naturalHeight], [32, 32], label);
-        assert.ok(mark.paintedWidth >= 23 && mark.paintedHeight >= 23, label);
+        assert.ok(mark.paintedWidth >= 23 && mark.paintedHeight >= 23, label + ' ' + JSON.stringify(mark));
       }
     }
     assert.ok(
@@ -188,7 +188,7 @@ export async function verifyAdminBrandGeometry(page) {
             await set(preset, brand, layout, mode, kind);
             await check(
               [preset, layout, mode, kind].join('/'),
-              layout === 'dual-column' ? ['compact', 'wordmark'] : ['wordmark'],
+              layout === 'dual-column' ? ['compact'] : ['wordmark'],
               mode,
               true,
               topLayouts.has(layout)
@@ -197,13 +197,7 @@ export async function verifyAdminBrandGeometry(page) {
     for (const mode of ['light', 'dark'])
       for (const layout of ['side', 'dual-column', 'mix-vertical']) {
         await set(...presets[0], layout, mode, 'extreme', true);
-        await check(
-          layout + '/' + mode + '/compact',
-          layout === 'dual-column' ? ['compact', 'compact'] : ['compact'],
-          mode,
-          true,
-          topLayouts.has(layout)
-        );
+        await check(layout + '/' + mode + '/compact', ['compact'], mode, true, topLayouts.has(layout));
       }
     await set(...presets[0], 'side', 'light', 'normal', false, 'dark');
     await check('side/light/independent-dark', ['wordmark'], 'dark');

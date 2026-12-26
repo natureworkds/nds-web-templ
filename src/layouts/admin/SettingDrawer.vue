@@ -216,6 +216,12 @@ const switches = computed<SwitchOption[]>(() => {
       testId: 'switch-split-menu',
       disabled: cap.menuSplit !== 'top-to-side'
     },
+    {
+      key: 'showRailTitle',
+      label: '一级导航显示名称',
+      testId: 'switch-rail-title',
+      disabled: cap.sideNav !== 'dual-rail'
+    },
     { key: 'isSidebarFixed', label: '固定侧边栏', testId: 'switch-sidebar-fixed', disabled: noSider },
     { key: 'isHeaderFixed', label: '固定顶栏', testId: 'switch-header-fixed', disabled: !layoutStore.showHeader },
     { key: 'isSidebarCompact', label: '折叠侧边栏', testId: 'switch-sidebar-compact', disabled: noSider },

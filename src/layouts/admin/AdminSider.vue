@@ -9,34 +9,43 @@
     <nav
       v-if="showDualRail"
       class="admin-rail bg-[var(--td-bg-color-container)] border-r border-[var(--td-component-stroke)] flex flex-col items-center shrink-0"
-      :style="{ width: `${layoutStore.layoutExt.railWidth}px` }"
+      :style="{ width: `${railWidth}px` }"
+      aria-label="一级模块导航"
       data-testid="admin-dual-rail"
     >
-      <t-button
-        v-if="headerScope === 'content-only'"
-        variant="text"
-        shape="square"
-        aria-label="首页"
-        class="admin-rail-home w-8 h-8"
-        @click="router.push({ name: DEFAULT_HOME_ROUTE_NAME })"
-      >
-        <BrandMark :mode="layoutStore.resolvedSideMode" compact decorative />
-      </t-button>
-      <t-tooltip v-for="item in railItems" :key="item.key" :content="item.label" placement="right">
-        <button
-          type="button"
-          class="admin-rail-item w-full px-1 text-xs border-0 cursor-pointer transition-colors shrink-0"
-          :class="
-            activeRootKey === item.key
-              ? 'bg-[var(--nds-rail-active-bg)] text-[var(--nds-rail-active-text)] font-semibold'
-              : 'bg-transparent text-[var(--td-text-color-secondary)] hover:bg-[var(--td-bg-color-container-hover)]'
-          "
-          :data-testid="`rail-item-${item.key}`"
-          @click="navigateTo(item.path)"
-        >
-          {{ layoutStore.layoutExt.showRailTitle ? item.shortLabel || item.label.slice(0, 2) : item.label.slice(0, 1) }}
-        </button>
-      </t-tooltip>
+      <div v-if="showSiderBrand" class="admin-rail-brand" data-testid="admin-rail-brand">
+        <t-tooltip content="TDesign Starter · 首页" placement="right">
+          <button
+            type="button"
+            aria-label="TDesign Starter 首页"
+            class="admin-rail-home"
+            data-testid="host-brand"
+            @click="router.push({ name: DEFAULT_HOME_ROUTE_NAME })"
+          >
+            <BrandMark :mode="layoutStore.resolvedSideMode" compact decorative />
+          </button>
+        </t-tooltip>
+      </div>
+      <div class="admin-rail-list">
+        <t-tooltip v-for="item in railItems" :key="item.key" :content="item.label" placement="right">
+          <button
+            type="button"
+            class="admin-rail-item w-full text-xs border-0 cursor-pointer transition-colors shrink-0"
+            :class="
+              activeRootKey === item.key
+                ? 'bg-[var(--nds-rail-active-bg)] text-[var(--nds-rail-active-text)] font-semibold'
+                : 'bg-transparent text-[var(--td-text-color-secondary)] hover:bg-[var(--td-bg-color-container-hover)]'
+            "
+            :aria-label="item.label"
+            :aria-current="activeRootKey === item.key ? 'true' : undefined"
+            :data-testid="`rail-item-${item.key}`"
+            @click="navigateTo(item.path)"
+          >
+            <AdminMenuIcon :menu-key="item.key" :icon-name="item.icon" />
+            <span v-if="layoutStore.showRailTitle" class="admin-rail-label">{{ item.shortLabel || item.label }}</span>
+          </button>
+        </t-tooltip>
+      </div>
     </nav>
 
     <!-- Official TDesign t-menu Sider -->
@@ -56,8 +65,22 @@
         @expand="(val: Array<string | number>) => (expandedKeys = val.map(String))"
         @change="onMenuSelect"
       >
-        <template v-if="headerScope === 'content-only'" #logo>
+        <template v-if="showSiderBrand" #logo>
           <div
+            v-if="showDualRail"
+            class="admin-module-heading"
+            :class="{ 'admin-module-heading-compact': layoutStore.resolvedSidebarCompact }"
+            :style="layoutStore.resolvedSidebarCompact ? { marginInline: 'var(--td-comp-margin-xs)' } : undefined"
+            data-testid="admin-module-heading"
+          >
+            <t-tooltip :content="activeRootLabel" placement="right">
+              <span class="admin-module-title" :aria-label="activeRootLabel">
+                {{ layoutStore.resolvedSidebarCompact ? activeRootShortLabel : activeRootLabel }}
+              </span>
+            </t-tooltip>
+          </div>
+          <div
+            v-else
             class="flex items-center gap-2 px-2 cursor-pointer select-none overflow-hidden"
             data-testid="host-brand"
             @click="router.push({ name: DEFAULT_HOME_ROUTE_NAME })"
@@ -96,6 +119,7 @@
 <script setup lang="ts">
 import BrandMark from './BrandMark.vue';
 import AdminMenuItems from './AdminMenuItems.vue';
+import AdminMenuIcon from './AdminMenuIcon.vue';
 import { MenuFoldIcon, MenuUnfoldIcon } from 'tdesign-icons-vue-next';
 import { useWindowScroll } from '@vueuse/core';
 import { computed, ref, watch } from 'vue';
@@ -111,11 +135,19 @@ const props = defineProps<{
   railItems: NavMenuItem[];
   sideItems: NavMenuItem[];
   activeRootKey: string;
+  activeRootLabel: string;
   activeLeafKey: string;
 }>();
 
 const router = useRouter();
 const layoutStore = useLayoutStore();
+const showSiderBrand = computed(() => props.headerScope === 'content-only' || !layoutStore.showHeader);
+const railWidth = computed(() =>
+  layoutStore.showRailTitle ? Math.max(88, layoutStore.layoutExt.railWidth) : layoutStore.layoutExt.railWidth
+);
+const activeRootShortLabel = computed(
+  () => props.railItems.find(item => item.key === props.activeRootKey)?.shortLabel || props.activeRootLabel
+);
 
 const { y: scrollY } = useWindowScroll();
 const stickyStyle = computed(() => {
@@ -160,33 +192,85 @@ function onMenuSelect(value: string | number) {
 </script>
 
 <style scoped lang="less">
-.admin-rail {
-  padding: 12px 8px;
-  gap: 8px;
+.admin-rail-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--nds-header-height);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--td-component-stroke);
 }
 .admin-rail-home {
-  margin-bottom: 8px;
-}
-.admin-rail-item {
-  padding-block: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
   border-radius: var(--td-radius-default);
 }
-
-/* The NDS rail follows the same row geometry as its adjacent Tencent Cloud menu. */
-[data-admin-preset='tencent-cloud'] .admin-rail {
-  padding: 0;
-  gap: 0;
-  .admin-rail-home {
-    margin-block: calc((var(--nds-header-height) - 32px) / 2);
-  }
-  .admin-rail-item {
-    padding-block: 0;
-    height: var(--td-comp-size-xl);
-  }
+.admin-rail-home:hover {
+  background: var(--td-bg-color-container-hover);
+}
+.admin-rail-home:focus-visible,
+.admin-rail-item:focus-visible {
+  outline: 2px solid var(--td-brand-color);
+  outline-offset: -2px;
+}
+.admin-rail-list {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 0;
+  padding: var(--nds-rail-padding-block) var(--nds-rail-padding-inline);
+  gap: var(--nds-rail-row-gap);
+  overflow-y: auto;
+}
+.admin-rail-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--td-comp-margin-xs);
+  height: var(--nds-rail-row-height);
+  padding-block: 0;
+  padding-inline: 2px;
+  border-radius: var(--td-radius-default);
+}
+.admin-rail-item svg {
+  flex-shrink: 0;
+}
+.admin-rail-label,
+.admin-module-title {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.admin-module-heading {
+  flex: 1;
+  min-width: 0;
+  margin-right: var(--td-comp-margin-s);
+  font: var(--td-font-body-large);
+  font-weight: 600;
+  color: var(--td-text-color-primary);
+}
+.admin-module-title {
+  display: block;
+}
+.admin-module-heading-compact {
+  text-align: center;
+  font-size: clamp(12px, var(--td-font-size-body-medium), 14px);
 }
 
 /* Use the same dark palette as TDesign Menu, including an independent dark side on light pages. */
 .admin-sider-theme[data-sidebar-theme='dark'] {
+  --nds-rail-active-bg: var(--td-brand-color);
+  --nds-rail-active-text: var(--td-text-color-anti);
   --td-bg-color-container: var(--td-gray-color-13);
   --td-bg-color-container-hover: var(--td-gray-color-10);
   --td-component-stroke: var(--td-gray-color-10);

@@ -27,6 +27,7 @@
         :rail-items="sliced.railItems"
         :side-items="sliced.sideItems"
         :active-root-key="sliced.activeRootKey"
+        :active-root-label="sliced.activeRootLabel"
         :active-leaf-key="sliced.activeLeafKey"
       />
 
@@ -161,6 +162,7 @@ const navTree = computed<NavMenuItem[]>(() => {
     const item: NavMenuItem = {
       key: String(r.name || r.path),
       label: r.meta?.title || String(r.name || r.path),
+      icon: r.meta?.icon,
       path: resolvedPath
     };
     if (pluginPaths.has(r.path)) pluginChildren.push(item);
@@ -184,13 +186,19 @@ const navTree = computed<NavMenuItem[]>(() => {
 
   const groups: NavMenuItem[] = [];
   if (dashboardChildren.length > 0) {
-    groups.push({ key: 'dashboard', label: '仪表盘', shortLabel: '仪表', children: dashboardChildren });
+    groups.push({
+      key: 'dashboard',
+      label: '仪表盘',
+      shortLabel: '仪表',
+      icon: 'dashboard',
+      children: dashboardChildren
+    });
   }
   if (workspaceChildren.length > 0) {
-    groups.push({ key: 'workspace', label: '工作台', shortLabel: '工作', children: workspaceChildren });
+    groups.push({ key: 'workspace', label: '工作台', shortLabel: '工作台', icon: 'app', children: workspaceChildren });
   }
   if (pluginChildren.length > 0) {
-    groups.push({ key: 'plugins', label: '业务插件', shortLabel: '插件', children: pluginChildren });
+    groups.push({ key: 'plugins', label: '业务插件', shortLabel: '插件', icon: 'extension', children: pluginChildren });
   }
   return groups;
 });

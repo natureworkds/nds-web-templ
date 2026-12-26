@@ -13,6 +13,7 @@ export interface StyleConfig {
   mode: ThemeModePreference;
   layout: AdminLayoutMode;
   splitMenu: boolean;
+  showRailTitle: boolean;
   isSidebarFixed: boolean;
   isHeaderFixed: boolean;
   isUseTabsRouter: boolean;
@@ -30,6 +31,7 @@ export const DEFAULT_STYLE_CONFIG: Readonly<StyleConfig> = {
   mode: 'light',
   layout: 'side',
   splitMenu: false,
+  showRailTitle: false,
   isSidebarFixed: true,
   isHeaderFixed: true,
   isUseTabsRouter: false,

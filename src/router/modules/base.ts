@@ -4,8 +4,8 @@ export const DEFAULT_HOME_ROUTE_NAME = 'dashboard-base';
 export const DEFAULT_HOME_PATH = '/dashboard/base';
 export const WORKBENCH_ROUTE_NAME = 'workspace-workbench';
 
-const multiLevel = { key: 'workspace-multi', label: '多级菜单' };
-const thirdGroup = { key: 'workspace-third', label: '三级菜单' };
+const multiLevel = { key: 'workspace-multi', label: '多级菜单', icon: 'folder' };
+const thirdGroup = { key: 'workspace-third', label: '三级菜单', icon: 'layers' };
 
 export const baseRoutes: RouteRecordRaw[] = [
   {
@@ -25,6 +25,7 @@ export const baseRoutes: RouteRecordRaw[] = [
     component: () => import('../../pages/dashboard/base/index.vue'),
     meta: {
       title: '概览仪表盘',
+      icon: 'dashboard',
       group: 'dashboard',
       groupTitle: '仪表盘',
       shell: 'admin',
@@ -39,6 +40,7 @@ export const baseRoutes: RouteRecordRaw[] = [
     component: () => import('../../pages/home/index.vue'),
     meta: {
       title: '插件工作台',
+      icon: 'work',
       group: 'workspace',
       groupTitle: '工作台',
       shell: 'admin',
@@ -53,6 +55,7 @@ export const baseRoutes: RouteRecordRaw[] = [
     component: () => import('../../pages/workspace/detail.vue'),
     meta: {
       title: '深链接详情页',
+      icon: 'file',
       group: 'workspace',
       groupTitle: '工作台',
       shell: 'admin',

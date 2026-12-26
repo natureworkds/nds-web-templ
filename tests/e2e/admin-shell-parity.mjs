@@ -15,14 +15,21 @@ async function referenceSizes(reference, cloud) {
       <div class="t-head-menu__inner"><div class="t-menu__item t-is-active"></div></div>
     </div></header>
     <div class="t-default-menu t-is-collapsed"></div>
-    <div class="t-default-menu" id="tree">${tree}</div>`);
+    <div class="t-default-menu" id="tree">${tree}</div>
+    <div class="t-default-menu" id="rail-reference"><div class="t-default-menu__inner">
+      <div class="t-menu"><div class="t-menu__item"></div><div class="t-menu__item"></div></div>
+    </div></div>`);
   await reference.addStyleTag({ path: 'node_modules/tdesign-vue-next/dist/tdesign.css' });
   await reference.addStyleTag({ path: 'tests/e2e/theme-oracle/' + (cloud ? 'tencent-cloud' : 'default') + '.css' });
   return reference.evaluate(() => ({
     header: document.querySelector('header').offsetHeight,
     active: document.querySelector('.t-menu__item').offsetHeight,
     collapsed: document.querySelector('.t-default-menu').offsetWidth,
-    indent: [...document.querySelectorAll('#tree .t-menu__item')].map(el => getComputedStyle(el).paddingLeft)
+    indent: [...document.querySelectorAll('#tree .t-menu__item')].map(el => getComputedStyle(el).paddingLeft),
+    railRowHeight: document.querySelector('#rail-reference .t-menu__item').getBoundingClientRect().height,
+    railGap: parseFloat(
+      getComputedStyle(document.querySelector('#rail-reference .t-menu__item:nth-child(2)')).marginTop
+    )
   }));
 }
 
@@ -125,6 +132,12 @@ export async function verifyShellParity(browser, url) {
             }
           }
           if (layout === 'top') continue;
+          if (['dual-column', 'mix-horizontal'].includes(layout)) {
+            const first = await id('rail-item-dashboard').boundingBox();
+            const next = await id('rail-item-workspace').boundingBox();
+            assert.equal(first.height, sizes.railRowHeight, layout + ' official rail row height');
+            assert.equal(next.y - first.y - first.height, sizes.railGap, layout + ' official rail gap');
+          }
           await expect.poll(() => bounds(sidebar)).toEqual([full ? sizes.header : 0, 780]);
           if (!full) await expect(sidebar.locator('.t-menu__logo')).toHaveCSS('height', sizes.header + 'px');
           if (cloud) {

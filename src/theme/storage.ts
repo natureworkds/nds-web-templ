@@ -40,6 +40,7 @@ export function sanitizeStyleConfig(raw: unknown): StyleConfig {
     mode,
     layout,
     splitMenu: typeof src.splitMenu === 'boolean' ? src.splitMenu : DEFAULT_STYLE_CONFIG.splitMenu,
+    showRailTitle: typeof src.showRailTitle === 'boolean' ? src.showRailTitle : DEFAULT_STYLE_CONFIG.showRailTitle,
     isSidebarFixed: typeof src.isSidebarFixed === 'boolean' ? src.isSidebarFixed : DEFAULT_STYLE_CONFIG.isSidebarFixed,
     isHeaderFixed: typeof src.isHeaderFixed === 'boolean' ? src.isHeaderFixed : DEFAULT_STYLE_CONFIG.isHeaderFixed,
     isUseTabsRouter:

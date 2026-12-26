@@ -15,6 +15,7 @@ export const demoDispatchPlugin = defineNdsPlugin({
       component: DemoDispatchView,
       meta: {
         title: '调度业务域 B',
+        icon: 'swap',
         shell: 'admin',
         ai: { summary: '无壳调度视图，通过动作总闸与 demo-map 解耦联动' }
       }

@@ -84,6 +84,7 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   const sideMode = ref<ResolvedThemeMode>(DEFAULT_STYLE_CONFIG.sideMode);
   const isFooterAside = ref(DEFAULT_STYLE_CONFIG.isFooterAside);
   const splitMenu = ref<boolean>(DEFAULT_STYLE_CONFIG.splitMenu);
+  const showRailTitle = ref(DEFAULT_STYLE_CONFIG.showRailTitle);
   const isSidebarFixed = ref<boolean>(DEFAULT_STYLE_CONFIG.isSidebarFixed);
   const isHeaderFixed = ref<boolean>(DEFAULT_STYLE_CONFIG.isHeaderFixed);
   const isUseTabsRouter = ref<boolean>(DEFAULT_STYLE_CONFIG.isUseTabsRouter);
@@ -100,7 +101,13 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   const layoutExt = reactive<LayoutExtConfig>({
     railWidth: 68,
     subSiderWidth: 232,
-    showRailTitle: true,
+    // Compatibility for callers of the original runtime-only extension field.
+    get showRailTitle() {
+      return showRailTitle.value;
+    },
+    set showRailTitle(value) {
+      applyStyleConfig({ showRailTitle: value });
+    },
     hideSubWhenEmpty: true
   });
 
@@ -189,6 +196,7 @@ export const useLayoutStore = defineStore('nds-layout', () => {
       mode: mode.value,
       layout: layout.value,
       splitMenu: splitMenu.value,
+      showRailTitle: showRailTitle.value,
       isSidebarFixed: isSidebarFixed.value,
       isHeaderFixed: isHeaderFixed.value,
       isUseTabsRouter: isUseTabsRouter.value,
@@ -214,6 +222,7 @@ export const useLayoutStore = defineStore('nds-layout', () => {
     mode.value = merged.mode;
     layout.value = merged.layout;
     splitMenu.value = merged.splitMenu;
+    showRailTitle.value = merged.showRailTitle;
     isSidebarFixed.value = merged.isSidebarFixed;
     isHeaderFixed.value = merged.isHeaderFixed;
     isUseTabsRouter.value = merged.isUseTabsRouter;
@@ -309,6 +318,7 @@ export const useLayoutStore = defineStore('nds-layout', () => {
     resolvedSideMode,
     isFooterAside,
     splitMenu,
+    showRailTitle,
     isSidebarFixed,
     isHeaderFixed,
     isUseTabsRouter,

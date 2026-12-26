@@ -31,6 +31,9 @@ test('Theme storage: sanitizes corrupted payload, unknown layout/mode enums, and
   assert.equal(DEFAULT_STYLE_CONFIG.isUseTabsRouter, false);
   assert.equal(DEFAULT_STYLE_CONFIG.showBreadcrumb, false);
   assert.equal(DEFAULT_STYLE_CONFIG.splitMenu, false);
+  assert.equal(DEFAULT_STYLE_CONFIG.showRailTitle, false);
+  assert.equal(sanitizeStyleConfig({ showRailTitle: true }).showRailTitle, true);
+  assert.equal(sanitizeStyleConfig({ showRailTitle: 'yes' }).showRailTitle, false);
 
   assert.equal(buildThemeStorageKey('nds', 'alice'), 'nds:theme:nds:__root__:alice');
   assert.equal(buildThemeStorageKey('nds', 'alice', '/sub-app/'), 'nds:theme:nds:sub-app:alice');

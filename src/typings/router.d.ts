@@ -5,7 +5,7 @@ declare module 'vue-router' {
   interface RouteMeta {
     title?: string;
     shell?: ShellType;
-    menuGroups?: readonly { key: string; label: string }[];
+    menuGroups?: readonly { key: string; label: string; icon?: string }[];
     icon?: string;
     hidden?: boolean;
     permissions?: string[];
