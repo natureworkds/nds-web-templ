@@ -94,7 +94,14 @@
       </t-button>
     </t-tooltip>
 
-    <component :is="ThemeDock" v-if="ThemeDock" @open="studioOpen = !studioOpen" @preset="previewPreset" />
+    <component
+      :is="ThemeDock"
+      v-if="ThemeDock"
+      :editor-open="studioOpen"
+      @open="studioOpen = !studioOpen"
+      @preview="studioOpen = true"
+      @preset="previewPreset"
+    />
     <component :is="ThemeStudio" v-if="ThemeStudio && studioOpen" @close="studioOpen = false" />
     <SettingDrawer />
   </div>
