@@ -225,7 +225,7 @@ export async function verifyAdminBrandGeometry(page) {
     await page.getByTestId('studio-cancel').click();
     await page.getByTestId('theme-studio').waitFor({ state: 'detached' });
     await page.getByTestId('studio-preset-open').click();
-    const presetImages = page.locator('.dock-presets .preset-swatch img');
+    const presetImages = page.locator('.dock-presets .preset-logo');
     await presetImages.first().waitFor();
     assert.equal(await presetImages.count(), 2);
     for (const img of await presetImages.all()) {
@@ -237,7 +237,8 @@ export async function verifyAdminBrandGeometry(page) {
           Math.min(r.height, (r.width * node.naturalHeight) / node.naturalWidth)
         ];
       });
-      assert.ok(size[0] >= 50 && size[1] >= 20);
+      // Official logo illustrations have natural dimensions 46×28 and 49×26.
+      assert.ok(size[0] >= 46 && size[1] >= 26);
     }
     await page.getByTestId('studio-preset-open').click();
     await page.getByTestId('studio-preset-tencent-cloud').waitFor({ state: 'detached' });

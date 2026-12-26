@@ -7,6 +7,7 @@ import { setColor, verifyOfficialActions } from './e2e/theme-studio-actions.mjs'
 import { verifyLiveUpstream } from './e2e/theme-upstream-actions.mjs';
 import { verifyDefaultSize, verifyTencentSize } from './e2e/theme-upstream-tencent.mjs';
 import { verifyFooterTheme } from './e2e/theme-studio-footer.mjs';
+import { verifyThemePresetDock } from './e2e/theme-preset-dock.mjs';
 import { sampleTheme, verifyOracle, verifyExtraRules } from './e2e/theme-studio-oracle.mjs';
 
 const root = path.resolve('dist/spa');
@@ -74,6 +75,7 @@ const screenTokens = () =>
 const snapshots = {};
 const footerThemeProof = [];
 try {
+  await verifyThemePresetDock(browser, 'http://127.0.0.1:19548/');
   await page.goto('http://127.0.0.1:19548/', { waitUntil: 'networkidle' });
   await page.getByTestId('dashboard-base-page').waitFor();
   assert.equal(

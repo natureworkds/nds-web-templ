@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url);
 
 /** Genuine distributed widget. Separate origin/context prevents its global CSS
  * and localStorage from touching the host or the user's saved settings. */
-export async function openUpstreamWidget(browser) {
+export async function openUpstreamWidget(browser, { openEditor = true, showSetting = false } = {}) {
   const bundle = await readFile(require.resolve('@tdesign/theme-generator'));
   const context = await browser.newContext({
     viewport: { width: 1920, height: 1080 },
@@ -26,7 +26,7 @@ export async function openUpstreamWidget(browser) {
     if (url === 'http://theme-upstream.invalid/') {
       return route.fulfill({
         contentType: 'text/html',
-        body: '<!doctype html><html lang="zh-CN"><body><td-theme-generator device="web"></td-theme-generator><script type="module" src="/widget.js"></script></body></html>'
+        body: `<!doctype html><html lang="zh-CN"><body><td-theme-generator device="web"${showSetting ? ' show-setting="true"' : ''}></td-theme-generator><script type="module" src="/widget.js"></script></body></html>`
       });
     }
     if (url === 'http://theme-upstream.invalid/widget.js') {
@@ -36,8 +36,10 @@ export async function openUpstreamWidget(browser) {
   });
   await page.goto('http://theme-upstream.invalid/');
   await page.locator('td-theme-generator .dock').waitFor();
-  await page.locator('.dock .generator-btn').nth(1).click();
-  await page.locator('.color-content__main').filter({ visible: true }).waitFor();
+  if (openEditor) {
+    await page.locator('.dock .generator-btn').nth(1).click();
+    await page.locator('.color-content__main').filter({ visible: true }).waitFor();
+  }
   return { page, context, errors };
 }
 

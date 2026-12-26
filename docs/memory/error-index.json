@@ -676,6 +676,32 @@
           "evidence": "最终候选综合回归通过89导航轨+74多标签+两官方预设几何+腾讯云四级菜单后，80组品牌几何在默认双列首组失败。渲染取证：32×32 原生品牌按钮浏览器默认 padding 1px 6px，img 20×24，实际绘制20×20；BrandMark 固有32×32且 object-fit contain。显式清零按钮内边距恢复24×24，新增每组双轨品牌尺寸断言，保留失败。"
         }
       ]
+    },
+    {
+      "id": "MEM-0048",
+      "fingerprint": "admin:theme-dock:unisolated-popup-heading-and-card-layout",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-26",
+          "evidence": "7c70f326 真实四态浏览器基线：推荐弹层 h4 受 Quasar 全局 2.125rem 影响实际34/40px，默认标题垂直 margin45.22px；卡片102×106/108，腾讯云小字9.6px。官方1.3.0实际集成 dock 上展，标题14/22、卡片90×96、色块78×62圆角12。抽取独立 ThemePresetPanel，固定编辑器排版，原生语义按钮，选中角标及展开结构，真实28组对照、拖动、键盘、保存/取消刷新通过。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0049",
+      "fingerprint": "theme:browser:sidebar-collapse-transition-timeout-during-concurrent-regression",
+      "causeStatus": "unknown",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-26",
+          "evidence": "最终生产产物并行主题回归：89组导航轨与74组标签滚动通过后，admin-shell-parity.mjs:180 折叠64px预期在5s内仅采到232px和156.094px，退出1。保留原失败，等待完整主题工作室结束后独立运行未完成的原 shell parity 与后续所有稳定性检查；两个预设尺寸与80组品牌几何通过，未再现该折叠观测超时，未改产品侧栏代码、未放宽断言；并发资源影响是可能解释，尚未确证。"
+        }
+      ]
     }
   ]
 }

@@ -2,60 +2,61 @@
   <div
     ref="dock"
     class="theme-dock"
+    :class="{ 'theme-dock-expanded': presetVisible }"
+    :data-mode="layout.resolvedMode"
     :style="positionStyle"
     @pointerdown="start"
     @pointermove="move"
     @pointerup="end"
     @pointercancel="end"
   >
-    <t-popup v-model:visible="presetVisible" trigger="click" placement="top" :destroy-on-close="true">
-      <button type="button" aria-label="官方推荐主题" title="官方推荐主题" data-testid="studio-preset-open">
+    <ThemePresetPanel v-if="presetVisible" :selected="profile.presetId" @select="choosePreset" />
+    <div class="dock-operations">
+      <button
+        ref="presetTrigger"
+        type="button"
+        class="dock-preset-trigger"
+        aria-label="官方推荐主题"
+        title="官方推荐主题"
+        :aria-expanded="presetVisible"
+        :aria-controls="presetVisible ? 'nds-recommended-themes' : undefined"
+        data-testid="studio-preset-open"
+        @click="setPresetVisible(!presetVisible)"
+      >
         <DockIcon :src="paletteIcon" />
+        <span v-if="presetVisible">{{ profile.presetId === 'tencent-cloud' ? '腾讯云' : '默认主题' }}</span>
       </button>
-      <template #content>
-        <div>
-          <h4>官方推荐</h4>
-          <div class="dock-presets">
-            <button
-              v-for="item in presets"
-              :key="item.id"
-              type="button"
-              :data-testid="'studio-preset-' + item.id"
-              @click="choosePreset(item.id)"
-            >
-              <div class="preset-swatch" :style="{ background: item.color }">
-                <img :src="item.icon" :alt="item.subtitle" />
-                <span v-if="profile.presetId === item.id" aria-label="已选择">✓</span>
-              </div>
-              <small>{{ item.label }}</small>
-            </button>
-          </div>
-        </div>
-      </template>
-    </t-popup>
-    <button type="button" class="dock-adjust" data-testid="theme-studio-open" @click="emit('open')">
-      <DockIcon :src="adjustIcon" />
-      主参数调节
-    </button>
-    <button type="button" title="页面配置" aria-label="页面配置" @click="layout.setSettingDrawerVisible(true)">
-      <DockIcon :src="settingIcon" />
-    </button>
-    <button
-      type="button"
-      title="下载主题 CSS"
-      aria-label="下载主题 CSS"
-      @click="download('theme.css', exportOfficialThemeCss(profile), 'text/css')"
-    >
-      <DockIcon :src="downloadIcon" />
-    </button>
-    <t-popconfirm content="恢复默认主题？打开预览后可保存或取消。" @confirm="emit('preset', 'tdesign-default')">
-      <button type="button" aria-label="恢复默认主题" title="恢复默认主题"><DockIcon :src="recoverIcon" /></button>
-    </t-popconfirm>
-    <button class="dock-grip" type="button" aria-label="拖动工具条" title="拖动工具条">⠿</button>
+      <button
+        type="button"
+        class="dock-adjust"
+        aria-label="主参数调节"
+        title="主参数调节"
+        data-testid="theme-studio-open"
+        @click="openEditor"
+      >
+        <DockIcon :src="adjustIcon" />
+        <span v-if="!presetVisible">主参数调节</span>
+      </button>
+      <button type="button" title="页面配置" aria-label="页面配置" @click="openSettings">
+        <DockIcon :src="settingIcon" />
+      </button>
+      <button
+        type="button"
+        title="下载主题 CSS"
+        aria-label="下载主题 CSS"
+        @click="download('theme.css', exportOfficialThemeCss(profile), 'text/css')"
+      >
+        <DockIcon :src="downloadIcon" />
+      </button>
+      <t-popconfirm content="恢复默认主题？打开预览后可保存或取消。" @confirm="choosePreset('tdesign-default')">
+        <button type="button" aria-label="恢复默认主题" title="恢复默认主题"><DockIcon :src="recoverIcon" /></button>
+      </t-popconfirm>
+      <button class="dock-grip" type="button" aria-label="拖动工具条" title="拖动工具条">⠿</button>
+    </div>
   </div>
 </template>
 <script setup lang="ts">
-import { computed, ref, onMounted, onUnmounted } from 'vue';
+import { computed, ref, nextTick, onMounted, onUnmounted } from 'vue';
 import { useStudio } from './studio/use-studio';
 import { exportOfficialThemeCss } from '../../theme/admin-compiler';
 import { download } from './studio/download';
@@ -66,18 +67,39 @@ import adjustIcon from './studio/adjust.svg';
 import settingIcon from './studio/setting.svg';
 import downloadIcon from './studio/download.svg';
 import recoverIcon from './studio/recover.svg';
-import defaultIcon from './studio/tdesign-original.svg';
-import tcloudIcon from './studio/tencent-cloud.svg';
+import ThemePresetPanel from './studio/ThemePresetPanel.vue';
 const emit = defineEmits<{ open: []; preset: [id: AdminThemeProfile['presetId']] }>();
 const { profile, layout } = useStudio();
-const presets = [
-  { id: 'tdesign-default', label: '默认主题', subtitle: 'TDesign Original', color: '#0052D9', icon: defaultIcon },
-  { id: 'tencent-cloud', label: '腾讯云', subtitle: 'Tencent Cloud', color: '#006EFF', icon: tcloudIcon }
-] as const;
 const presetVisible = ref(false);
+const presetTrigger = ref<HTMLButtonElement>();
+async function setPresetVisible(visible: boolean) {
+  if (visible === presetVisible.value) return;
+  const bottom = dock.value?.getBoundingClientRect().bottom;
+  presetVisible.value = visible;
+  await nextTick();
+  // When the dock has been dragged, keep the operation row anchored while
+  // the upper region expands/closes, then constrain the complete dock.
+  if (pos.value && bottom !== undefined) pos.value = clamp(pos.value.x, bottom - (dock.value?.offsetHeight ?? 0));
+}
 function choosePreset(id: AdminThemeProfile['presetId']) {
-  presetVisible.value = false;
+  void setPresetVisible(false);
   emit('preset', id);
+}
+function openEditor() {
+  void setPresetVisible(false);
+  emit('open');
+}
+function openSettings() {
+  void setPresetVisible(false);
+  layout.setSettingDrawerVisible(true);
+}
+function outside(e: PointerEvent) {
+  if (presetVisible.value && e.target instanceof Node && !dock.value?.contains(e.target)) void setPresetVisible(false);
+}
+function escape(e: KeyboardEvent) {
+  if (e.key !== 'Escape' || !presetVisible.value) return;
+  if (dock.value?.contains(document.activeElement)) presetTrigger.value?.focus();
+  void setPresetVisible(false);
 }
 const dock = ref<HTMLElement>();
 const pos = ref<{ x: number; y: number } | null>(null);
@@ -104,10 +126,19 @@ function end() {
   dragging = null;
 }
 function resize() {
+  if (window.innerWidth <= 960) void setPresetVisible(false);
   if (pos.value) pos.value = clamp(pos.value.x, pos.value.y);
 }
-onMounted(() => window.addEventListener('resize', resize));
-onUnmounted(() => window.removeEventListener('resize', resize));
+onMounted(() => {
+  window.addEventListener('resize', resize);
+  document.addEventListener('pointerdown', outside);
+  document.addEventListener('keydown', escape);
+});
+onUnmounted(() => {
+  window.removeEventListener('resize', resize);
+  document.removeEventListener('pointerdown', outside);
+  document.removeEventListener('keydown', escape);
+});
 </script>
 <style scoped>
 .theme-dock {
@@ -116,15 +147,19 @@ onUnmounted(() => window.removeEventListener('resize', resize));
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
   padding: 8px;
   background: var(--td-bg-color-secondarycontainer);
   border-radius: 40px;
   z-index: 40;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
-.theme-dock button {
+.dock-operations {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dock-operations button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -145,42 +180,28 @@ onUnmounted(() => window.removeEventListener('resize', resize));
   touch-action: none;
   min-width: 30px;
 }
-.dock-presets {
-  display: flex;
-  gap: 10px;
+.theme-dock-expanded {
+  --nds-dock-preset-text: rgba(0, 0, 0, 0.9);
+  --nds-dock-preset-card: #fff;
+  background: rgba(238, 238, 238, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 32px;
+  box-shadow: none;
 }
-.dock-presets button {
-  border: 0;
-  border-radius: 8px;
-  padding: 12px;
-  text-align: left;
-  min-width: 84px;
-  height: auto;
-  flex-direction: column;
-  background: var(--td-bg-color-container);
-  cursor: pointer;
+.theme-dock-expanded[data-mode='dark'] {
+  --nds-dock-preset-text: rgba(255, 255, 255, 0.9);
+  --nds-dock-preset-card: #383838;
+  background: rgba(44, 44, 44, 0.6);
 }
-.preset-swatch {
-  width: 78px;
-  height: 62px;
-  border-radius: 9px;
-  padding: 8px;
-  position: relative;
+.theme-dock-expanded .dock-preset-trigger {
+  width: 216px;
+  gap: 8px;
+  font:
+    16px/24px system-ui,
+    sans-serif;
 }
-.preset-swatch img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.preset-swatch span {
-  position: absolute;
-  bottom: 2px;
-  right: 4px;
-  color: white;
-}
-.dock-presets small {
-  display: block;
-  opacity: 0.8;
+.theme-dock-expanded .dock-adjust {
+  width: 48px;
 }
 @media (max-width: 960px) {
   .theme-dock {
