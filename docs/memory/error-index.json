@@ -611,6 +611,19 @@
           "evidence": "同一最终生产候选的主题稳定性复跑，mix-vertical 隐藏顶栏时目标 marker 已可见但即时页 URL /workspace/workbench，预期 /demo-dispatch/view；退出1。仅改测试等待精确 pathname，不放宽路径或重试点击；独立同布局 12 轮×3 导航共36/36正确且零 pageErrors，未复现首次瞬态，不能据此断言产品缺陷或确证时序根因。原失败和复跑分列。"
         }
       ]
+    },
+    {
+      "id": "MEM-0043",
+      "fingerprint": "admin:tabs:missing-sticky-position",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-26",
+          "evidence": "d5c5c4f 在 Chrome 156 实际开启多标签页并滚轮滚动 320px，固定顶栏下标签栏纵坐标由 56px 变为 -264px，回归断言失败。参照官方 Starter 22589d1b 的 sticky 标签栏，为 NDS 标签栏增加粘性定位及动态顶栏偏移，74 组真实滚动回归通过，零页面异常。"
+        }
+      ]
     }
   ]
 }

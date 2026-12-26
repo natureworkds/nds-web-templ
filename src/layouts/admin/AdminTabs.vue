@@ -1,6 +1,7 @@
 <template>
   <div
-    class="bg-[var(--td-bg-color-container)] border-b border-[var(--td-component-stroke)] px-4 pt-1 shrink-0"
+    class="sticky z-10 bg-[var(--td-bg-color-container)] border-b border-[var(--td-component-stroke)] px-4 pt-1 shrink-0"
+    :style="{ top: layoutStore.showHeader && layoutStore.isHeaderFixed ? 'var(--nds-header-height)' : '0px' }"
     data-testid="admin-tab-bar"
   >
     <t-tabs
