@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-28 · [G3框架接入与开发实践](../development/v3-framework-consumer-guide.md)：最新九包候选、独立产品、主题/壳、三方互装、资源和发布限制。
+
 2026-12-28 · [V3 固定包生成器与互装契约](../development/generator.md)：真实候选归档、同一业务双产物、稳定身份、相对远程manifest与宿主域隔离。
 
 2026-12-28 · [独立包版本与离线候选](v3-release-candidates.md)：固定主题三包，真实 Changesets 计划、不可变归档/SBOM 与摘要，实际 registry 发布独立审批。

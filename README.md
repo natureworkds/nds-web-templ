@@ -76,6 +76,7 @@ pnpm scaffold:app --dir ../my-portal --name my-portal --base-path /portal --cand
 
 - 智能体工作约定：[AGENTS.md](AGENTS.md)
 - 目录与业务编码规范：[docs/development/directory-guide.md](docs/development/directory-guide.md)
+- 独立框架接入与开发实践：[docs/development/v3-framework-consumer-guide.md](docs/development/v3-framework-consumer-guide.md)
 - 当前实施状态：[docs/tasks/current.md](docs/tasks/current.md)
 - 知识与架构决策：[docs/knowledge/index.md](docs/knowledge/index.md)、[docs/decisions/index.md](docs/decisions/index.md)
 - 许可证与来源归属：[LICENSE](LICENSE)（继承上游 MIT 许可证与原作者归属）
