@@ -57,7 +57,7 @@ export async function createAppScaffold({ targetDir, name, basePath = '/', produ
   copiedFiles += await copyTreeCounting(path.join(templateRoot, 'build'), path.join(root, 'build'));
   copiedFiles += await copyTreeCounting(path.join(templateRoot, 'src'), path.join(root, 'src'));
   // Until approved package publication, vend the same workspace source (M3 replaces this with versioned tarballs).
-  for (const pkg of ['plugin-sdk', 'theme-core']) {
+  for (const pkg of ['plugin-sdk', 'theme-core', 'theme-runtime']) {
     copiedFiles += await copyTreeCounting(path.join(templateRoot, 'packages', pkg), path.join(root, 'packages', pkg));
   }
 
@@ -89,7 +89,7 @@ patchedDependencies:
       pnpm: '>=10.29.2'
     },
     scripts: {
-      'packages:build': 'pnpm --filter @nds/theme-core build',
+      'packages:build': 'pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build',
       dev: 'pnpm packages:build && quasar dev',
       build: 'pnpm packages:build && quasar build',
       'build:plugin': 'pnpm packages:build && vite build -c build/vite.plugin.config.ts && node build/scripts/emit-plugin-manifest.mjs',
@@ -102,6 +102,7 @@ patchedDependencies:
       '@module-federation/runtime': '2.9.7',
       '@nds/plugin-sdk': 'workspace:*',
       '@nds/theme-core': 'workspace:*',
+      '@nds/theme-runtime': 'workspace:*',
       '@tdesign-vue-next/chat': '0.7.0',
       '@vueuse/core': '14.3.0',
       dayjs: '1.11.20',
@@ -138,7 +139,7 @@ patchedDependencies:
   await writeFile(path.join(root, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');
   await writeFile(
     path.join(root, '.env'),
-    `VITE_BASE_URL=${normalizedBase}\nVITE_APP_TITLE=${name}\nVITE_ROUTER_HISTORY_MODE=history\nVITE_NDS_PRODUCT_KIND=${productKind}\n`
+    `VITE_BASE_URL=${normalizedBase}\nVITE_APP_TITLE=${name}\nVITE_APP_ID=${name}\nVITE_ROUTER_HISTORY_MODE=history\nVITE_NDS_PRODUCT_KIND=${productKind}\n`
   );
   await writeFile(
     path.join(root, 'public/config.js'),

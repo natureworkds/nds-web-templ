@@ -16,6 +16,13 @@ export default defineBoot(({ app }) => {
     const layoutStore = useLayoutStore(pinia);
     // 挂载前同步应用初始主题，避免首屏明暗闪烁（FOUC）
     layoutStore.hydrateForUser(authStore.userId);
+    app.onUnmount(() => {
+      layoutStore.$dispose();
+      if (typeof window !== 'undefined') {
+        const root = window as unknown as Record<string, unknown>;
+        if (root.__NDS_LAYOUT_STORE__ === layoutStore) delete root.__NDS_LAYOUT_STORE__;
+      }
+    });
     if (typeof window !== 'undefined') {
       (window as unknown as Record<string, unknown>).__NDS_LAYOUT_STORE__ = layoutStore;
     }

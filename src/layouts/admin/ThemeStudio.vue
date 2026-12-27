@@ -36,11 +36,12 @@
         >
           撤销
         </t-button>
-        <t-button class="studio-save" theme="primary" data-testid="studio-save" @click="save">保存</t-button>
+        <t-button class="studio-save" theme="primary" data-testid="studio-save" :loading="layout.savingTheme" :disabled="layout.savingTheme" @click="save">保存</t-button>
       </div>
       <small data-testid="studio-dirty-status" :data-dirty="layout.adminTheme.dirty" aria-live="polite">
         {{ layout.adminTheme.dirty ? '有未保存的修改；关闭或切号取消草稿。' : '已与保存配置一致，调整后实时预览。' }}
       </small>
+      <p v-if="layout.persistenceCoordination === 'single-tab'" role="status">当前环境仅支持单标签保存，请勿同时编辑主题。</p>
       <p v-if="feedback" role="status">{{ feedback }}</p>
     </footer>
   </aside>
@@ -83,12 +84,16 @@ function close() {
   layout.adminTheme.cancel();
   emit('close');
 }
-function save() {
+async function save() {
   try {
-    layout.saveAdminTheme();
+    await layout.saveAdminTheme();
     emit('close');
   } catch {
-    feedback.value = '无法写入浏览器存储，草稿仍保留。';
+    feedback.value = layout.persistenceError.startsWith('其他标签页')
+      ? layout.persistenceError
+      : layout.persistenceError
+        ? '无法写入浏览器存储，草稿仍保留。'
+        : '保存已取消，草稿未提交。';
   }
 }
 let narrow: MediaQueryList | undefined;

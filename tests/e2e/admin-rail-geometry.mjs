@@ -239,6 +239,12 @@ export async function verifyAdminRailGeometry(browser, url) {
     await expect(page.locator('.t-popup__content').filter({ hasText: '业务插件' })).toBeVisible();
     await page.mouse.move(1000, 500);
     // Actual controls, persistence, keyboard navigation and dynamic module context.
+    // Geometry setup above is deliberately preview-only. Persist the intended initial
+    // layout explicitly; the rail-title action must not implicitly save unrelated preview fields.
+    assert.equal(await page.evaluate(() => window.__NDS_LAYOUT_STORE__.applyStyleConfig({
+      layout: 'dual-column', splitMenu: true, mode: 'light', sideMode: 'light',
+      showHeader: true, isSidebarCompact: false, showRailTitle: false
+    }, { immediate: true })), true);
     await id('open-settings-btn').click();
     await id('switch-rail-title').click();
     await page.keyboard.press('Escape');

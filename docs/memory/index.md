@@ -1,5 +1,8 @@
 # 项目记忆
 
+2026-12-27 · MEM-0054/0055/0056：主题草稿冲突反馈定位到实际 Studio footer；几何 preview-only 夹具不得假设后续单字段设置会保存其他预览布局，真实 UI 验收前明确持久化所需初始状态；11组事务负对照与89组导航轨复验通过。直接异步设置写入后如需刷新验证，先等待实际事务成功，不把乐观预览当持久化；完整稳定性复验退出0。
+
+
 2026-12-27 · MEM-0042 第三次，详见 [移动点击目标的真实复现及门禁](errors/MEM-0042.md)。WorkBench 包含 dispatch widget，marker 不证明路由成功；原版 trace 确认 slide 动画导致 pointerdown/up 落在不同菜单。等待真实展开结束再点击，路径与激活断言不放宽。原版/候选各12轮全部通过，同一候选完整稳定性复验退出0；状态缓解，历史根因仍不确定。
 
 2026-12-27 · MEM-0053：新增 workspace importer 的 offline lockfile 更新可能缺 registry 元数据，prefer-offline 后审查实际 lock diff，再冻结安装。

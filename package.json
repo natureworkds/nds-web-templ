@@ -78,8 +78,10 @@
     "theme:upstream:candidate": "node scripts/theme-upstream.mjs --candidate",
     "typecheck": "pnpm packages:build && vue-tsc --noEmit --skipLibCheck",
     "typecheck:sdk": "tsc -p packages/plugin-sdk/tsconfig.json --noEmit",
-    "packages:build": "pnpm --filter @nds/theme-core build",
-    "test:theme:core:pack": "pnpm packages:build && node tests/theme-core-package.mjs"
+    "packages:build": "pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build",
+    "test:theme:core:pack": "pnpm packages:build && node tests/theme-core-package.mjs",
+    "test:theme:runtime:transactions": "node tests/e2e/theme-runtime-transactions.mjs",
+    "test:theme:runtime:pack": "pnpm packages:build && node tests/theme-runtime-package.mjs"
   },
   "dependencies": {
     "@iconify/vue": "5.0.1",
@@ -87,6 +89,7 @@
     "@nds/hooks": "workspace:*",
     "@nds/plugin-sdk": "workspace:*",
     "@nds/theme-core": "workspace:*",
+    "@nds/theme-runtime": "workspace:*",
     "@nds/utils": "workspace:*",
     "@tdesign-vue-next/chat": "0.7.0",
     "@vueuse/core": "14.3.0",

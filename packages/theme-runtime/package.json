@@ -1,0 +1,52 @@
+{
+  "name": "@nds/theme-runtime",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "license": "MIT",
+  "description": "NDS 主题事务、样式域生命周期与 Vue 适配",
+  "type": "module",
+  "main": "./dist/admin.js",
+  "types": "./dist/admin.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/admin.d.ts",
+      "import": "./dist/admin.js"
+    },
+    "./admin": {
+      "types": "./dist/admin.d.ts",
+      "import": "./dist/admin.js"
+    },
+    "./screen": {
+      "types": "./dist/screen.d.ts",
+      "import": "./dist/screen.js"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "import": "./dist/vue.js"
+    },
+    "./persistence": {
+      "types": "./dist/persistence.d.ts",
+      "import": "./dist/persistence.js"
+    },
+    "./screen.css": "./screen.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "screen.css"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@nds/theme-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.34"
+  },
+  "devDependencies": {
+    "vue": "3.5.34",
+    "typescript": "6.0.3"
+  }
+}

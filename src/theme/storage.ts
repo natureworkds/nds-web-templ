@@ -1,9 +1,20 @@
 import { DEFAULT_STYLE_CONFIG, HEX_COLOR_RE, type StyleConfig, type ThemeModePreference } from '../config/style';
 import { adminThemeSchema, defaultAdminTheme, type AdminThemeProfile } from '@nds/theme-core';
+import { createStorageCoordinator } from '@nds/theme-runtime/persistence';
+import type { PersistenceCoordination } from '@nds/theme-runtime/persistence';
 import { LAYOUT_REGISTRY, type AdminLayoutMode } from '../layouts/admin/layout-registry';
 
+export interface ThemeSettingsSnapshot {
+  style: StyleConfig;
+  adminTheme: AdminThemeProfile | null;
+}
+
 export interface ThemeStorageAdapter {
-  load(userId?: string | null): { style: StyleConfig; adminTheme: AdminThemeProfile | null };
+  readonly coordination: PersistenceCoordination;
+  key(userId?: string | null): string;
+  load(userId?: string | null): ThemeSettingsSnapshot;
+  loadStrict(userId?: string | null): ThemeSettingsSnapshot;
+  update(userId: string, isCurrent: () => boolean, transform: (latest: ThemeSettingsSnapshot) => ThemeSettingsSnapshot | null): Promise<void>;
   save(config: StyleConfig, userId?: string | null, adminTheme?: AdminThemeProfile | null): boolean;
   clear(userId?: string | null): void;
 }
@@ -64,63 +75,67 @@ export function buildThemeStorageKey(appId: string, userId?: string | null, base
   return `nds:theme:${safeApp}:${safeBase}:${safeUser}`;
 }
 
+export function resolveThemeAppId(appId?: string, title?: string): string {
+  // Existing deployments keep their previous effective title-based key unless they pin that ID explicitly.
+  return appId || title || 'nds-web-templ';
+}
+
 export function createLocalThemeStorage(appId = 'nds-web-templ', basePath = '/'): ThemeStorageAdapter {
+  const coordinator = createStorageCoordinator();
+  const key = (userId?: string | null) => buildThemeStorageKey(appId, userId, basePath);
+  const fallback = (): ThemeSettingsSnapshot => ({ style: { ...DEFAULT_STYLE_CONFIG }, adminTheme: null });
+
+  function read(userId?: string | null): ThemeSettingsSnapshot {
+    if (typeof window === 'undefined') return fallback();
+    // Access errors must abort a transaction, not be treated as absent records.
+    const raw = window.localStorage.getItem(key(userId));
+    if (!raw) return fallback();
+    let parsed: unknown;
+    try { parsed = JSON.parse(raw); } catch { return fallback(); }
+    const style = sanitizeStyleConfig(parsed);
+    const result = adminThemeSchema.safeParse(
+      parsed && typeof parsed === 'object' && 'adminThemeProfile' in parsed ? parsed.adminThemeProfile : null
+    );
+    const legacyBrand =
+      parsed && typeof parsed === 'object' &&
+      !('adminThemeProfile' in parsed) && !('adminThemePolicy' in parsed) &&
+      style.brandTheme !== DEFAULT_STYLE_CONFIG.brandTheme;
+    const adminTheme = result.success
+      ? { ...result.data, brandInput: style.brandTheme }
+      : legacyBrand
+        ? { ...defaultAdminTheme(style.brandTheme), brandStrategy: 'recommended' as const }
+        : null;
+    return { style, adminTheme };
+  }
+  function write(config: StyleConfig, userId?: string | null, adminTheme?: AdminThemeProfile | null) {
+    if (typeof window === 'undefined') throw new Error('Theme storage unavailable');
+    const clean = sanitizeStyleConfig(config);
+    const profile = adminTheme ? adminThemeSchema.parse({ ...adminTheme, brandInput: clean.brandTheme }) : null;
+    window.localStorage.setItem(key(userId), JSON.stringify({
+      ...clean, adminThemePolicy: 2, ...(profile ? { adminThemeProfile: profile } : {})
+    }));
+  }
   return {
-    load(userId?: string | null) {
-      const fallback = { style: { ...DEFAULT_STYLE_CONFIG }, adminTheme: null };
-      if (typeof window === 'undefined') return fallback;
-      try {
-        const raw = window.localStorage.getItem(buildThemeStorageKey(appId, userId, basePath));
-        if (!raw) return fallback;
-        const parsed: unknown = JSON.parse(raw);
-        const style = sanitizeStyleConfig(parsed);
-        const result = adminThemeSchema.safeParse(
-          parsed && typeof parsed === 'object' && 'adminThemeProfile' in parsed ? parsed.adminThemeProfile : null
-        );
-        // Old flat records had no strategy: their custom brand used recommendation.
-        // Migrate only valid, unversioned style-only records, without writing on load.
-        const legacyBrand =
-          parsed &&
-          typeof parsed === 'object' &&
-          !('adminThemeProfile' in parsed) &&
-          !('adminThemePolicy' in parsed) &&
-          style.brandTheme !== DEFAULT_STYLE_CONFIG.brandTheme;
-        const adminTheme = result.success
-          ? { ...result.data, brandInput: style.brandTheme }
-          : legacyBrand
-            ? { ...defaultAdminTheme(style.brandTheme), brandStrategy: 'recommended' as const }
-            : null;
-        return { style, adminTheme };
-      } catch {
-        return fallback;
-      }
+    coordination: coordinator.coordination,
+    key,
+    loadStrict: read,
+    load(userId) {
+      try { return read(userId); } catch { return fallback(); }
     },
-    save(config: StyleConfig, userId?: string | null, adminTheme?: AdminThemeProfile | null): boolean {
-      if (typeof window === 'undefined') return false;
-      try {
-        const clean = sanitizeStyleConfig(config);
-        const profile = adminTheme ? adminThemeSchema.parse({ ...adminTheme, brandInput: clean.brandTheme }) : null;
-        // One atomic storage write: compatible flat StyleConfig plus an optional versioned profile.
-        window.localStorage.setItem(
-          buildThemeStorageKey(appId, userId, basePath),
-          JSON.stringify({
-            ...clean,
-            adminThemePolicy: 2,
-            ...(profile ? { adminThemeProfile: profile } : {})
-          })
-        );
-        return true;
-      } catch {
-        return false;
-      }
+    async update(userId, isCurrent, transform) {
+      await coordinator.run(key(userId), isCurrent, () => {
+        const next = transform(read(userId));
+        if (typeof window === 'undefined') throw new Error('Theme storage unavailable');
+        if (next) write(next.style, userId, next.adminTheme);
+        else window.localStorage.removeItem(key(userId));
+      });
     },
-    clear(userId?: string | null): void {
-      if (typeof window === 'undefined') return;
-      try {
-        window.localStorage.removeItem(buildThemeStorageKey(appId, userId, basePath));
-      } catch {
-        // Ignore storage failures gracefully
-      }
+    // Legacy explicit full-record adapter surface; interactive host writes use update().
+    save(config, userId, adminTheme) {
+      try { write(config, userId, adminTheme); return true; } catch { return false; }
+    },
+    clear(userId) {
+      try { if (typeof window !== 'undefined') window.localStorage.removeItem(key(userId)); } catch {}
     }
   };
 }

@@ -226,24 +226,25 @@ try {
   await page.evaluate(() => window.__NDS_LAYOUT_STORE__.applyStyleConfig({ splitMenu: true }));
   await verifyAdminNavigation(page);
 
-  await page.evaluate(() => {
-    window.__NDS_LAYOUT_STORE__.setLayout('mix-vertical');
-    window.__NDS_LAYOUT_STORE__.applyStyleConfig({ splitMenu: false });
-  });
+  assert.deepEqual(await page.evaluate(async () => {
+    const s = window.__NDS_LAYOUT_STORE__;
+    return [await s.setLayout('mix-vertical'), await s.applyStyleConfig({ splitMenu: false })];
+  }), [true, true]);
   assert.equal(await page.getByTestId('admin-top-nav').isVisible(), false);
   await expandSideGroup(page, 'workspace');
   await page.getByTestId('nav-item-workspace-workbench').waitFor();
-  await page.evaluate(() => {
-    window.__NDS_LAYOUT_STORE__.applyStyleConfig({ splitMenu: true });
-    window.__NDS_LAYOUT_STORE__.setLayout('side');
-  });
+  assert.deepEqual(await page.evaluate(async () => {
+    const s = window.__NDS_LAYOUT_STORE__;
+    return [await s.applyStyleConfig({ splitMenu: true }), await s.setLayout('side')];
+  }), [true, true]);
 
   // 6. Account isolation (including Bob reload persistence!), corrupted config recovery, auto listener bind/unbind
-  await page.evaluate(() => {
+  // Reload checks durable state, so await the real async storage transactions first.
+  assert.deepEqual(await page.evaluate(async () => {
     window.__NDS_AUTH_STORE__.setSession('operator-alice', ['map:read', 'map:admin']);
-    window.__NDS_LAYOUT_STORE__.setThemeMode('dark');
-    window.__NDS_LAYOUT_STORE__.setBrandTheme('#00A870', true);
-  });
+    const s = window.__NDS_LAYOUT_STORE__;
+    return [await s.setThemeMode('dark'), await s.setBrandTheme('#00A870', true)];
+  }), [true, true]);
   await page.reload({ waitUntil: 'networkidle' });
   await page.getByTestId('dashboard-base-page').waitFor();
   assert.deepEqual(
@@ -256,11 +257,11 @@ try {
   );
 
   // Switch to Bob, set orange #ED7B2F, reload -> Bob & #ED7B2F must both persist!
-  await page.evaluate(() => {
+  assert.deepEqual(await page.evaluate(async () => {
     window.__NDS_AUTH_STORE__.setSession('operator-bob', ['map:read']);
-    window.__NDS_LAYOUT_STORE__.setThemeMode('light');
-    window.__NDS_LAYOUT_STORE__.setBrandTheme('#ED7B2F', true);
-  });
+    const s = window.__NDS_LAYOUT_STORE__;
+    return [await s.setThemeMode('light'), await s.setBrandTheme('#ED7B2F', true)];
+  }), [true, true]);
   await page.reload({ waitUntil: 'networkidle' });
   await page.getByTestId('dashboard-base-page').waitFor();
   assert.deepEqual(

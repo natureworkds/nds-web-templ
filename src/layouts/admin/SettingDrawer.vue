@@ -152,6 +152,8 @@
 
       <section class="setting-actions">
         <p>配置会保存到当前应用和用户的浏览器，复制配置可用于修改项目默认值。</p>
+        <p v-if="layoutStore.persistenceCoordination === 'single-tab'" role="status">当前环境仅提供单标签保存保障，请勿同时在多个标签修改配置。</p>
+        <p v-if="layoutStore.persistenceError" role="status">{{ layoutStore.persistenceError }}</p>
         <t-space>
           <t-button theme="primary" variant="text" data-testid="copy-theme-config-btn" @click="copyConfigJson">
             复制配置项
@@ -250,10 +252,10 @@ async function copyConfigJson() {
     copyFeedback.value = `剪贴板不可用，当前配置：${json.replace(/\s+/g, ' ')}`;
   }
 }
-function handleReset() {
-  layoutStore.resetStyleConfig();
+async function handleReset() {
+  const saved = await layoutStore.resetStyleConfig();
   hexInput.value = layoutStore.brandTheme;
-  copyFeedback.value = '已恢复默认主题配置';
+  copyFeedback.value = saved ? '已恢复默认主题配置' : '恢复默认未保存';
 }
 </script>
 

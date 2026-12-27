@@ -135,7 +135,7 @@ export async function verifyThemeFileDock(browser, url, { stage2 = false } = {})
   };
   async function seed(presetId, mode, layout, overrides = {}) {
     await page.evaluate(
-      ({ presetId, mode, layout, overrides }) => {
+      async ({ presetId, mode, layout, overrides }) => {
         const s = window.__NDS_LAYOUT_STORE__;
         s.adminTheme.cancel();
         s.adminTheme.change({
@@ -143,7 +143,7 @@ export async function verifyThemeFileDock(browser, url, { stage2 = false } = {})
           brandInput: presetId === 'tdesign-default' ? '#0052D9' : '#006EFF',
           overrides
         });
-        s.saveAdminTheme();
+        await s.saveAdminTheme();
         s.applyStyleConfig({ mode, layout, showHeader: true, splitMenu: true }, { immediate: true, persist: false });
       },
       { presetId, mode, layout, overrides }

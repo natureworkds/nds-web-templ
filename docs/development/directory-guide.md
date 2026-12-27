@@ -69,6 +69,7 @@ patches 的逐项用途、Windows 故障原理、pnpm 安装注入链、只读�
 | packages 子目录 | 用途                         |
 | --------------- | ---------------------------- |
 | theme-core      | 纯主题模型、官方映射及编译   |
+| theme-runtime   | 独立主题域生命周期、Vue 事务与存储协调 |
 | hooks           | 不绑定具体业务的组合函数     |
 | plugin-sdk      | 插件契约与类型护栏           |
 | scripts         | 工程 CLI 命令                |

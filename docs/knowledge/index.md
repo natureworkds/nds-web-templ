@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-27 · [主题 Runtime 与设置事务](v3-theme-runtime.md)：同文档样式 owner、账号 scope、Web Locks 合并写入、预览不隐式持久化、旧记录与稳定应用 ID。
+
 2026-12-27 · [Monorepo 渐进式迁移与资源契约](../tasks/v3-monorepo-migration-plan.md)：保留同仓独立版本，主题、Shell、包消费、权限四阶段，资源本地优先/受控远程/失败降级。
 
 2026-12-26 · [主题文件与草稿事务](../tasks/v3-theme-file-workflow-20261226.md)：文件入口统一管理三类导出和JSON导入；当前预览与已保存配置区分，替换未保存草稿需确认；按账号/Shell/版本保护迟到文件，并限制浮动工具条不被参数面板遮挡。

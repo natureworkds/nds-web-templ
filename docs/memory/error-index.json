@@ -763,6 +763,45 @@
           "evidence": "新增 theme-core importer 后 pnpm install --lockfile-only --offline 因 @types/node@25.7.0 registry metadata cache 缺失报 ERR_PNPM_NO_OFFLINE_META。重新 prefer-offline 获取元数据，lockfile 仅增22行 root link 与新 importer，原依赖解析无变；冻结安装通过。保留第一次失败日志。"
         }
       ]
+    },
+    {
+      "id": "MEM-0054",
+      "fingerprint": "theme:browser:conflict-feedback-locator-two-scopes",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "M1-02 首次定向浏览器测试真实冲突反馈同时存在于 Studio footer 和隐藏设置抽屉 DOM，getByText 全局定位 strict mode violation；限定到实际 Studio footer 保持相同文本与草稿断言，后续11组事务真实通过。首次日志因云端临时环境丢失，保留当时观测，恢复后真实复验日志为证。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0055",
+      "fingerprint": "theme:browser:preview-fixture-assumed-full-record-persist",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "M1-02 恢复后首次完整 stability：rail-title 点开后 rail-item-workspace .admin-rail-label 不存在，退出1。几何夹具用 persist:false 临时 dual-column，旧 save 全量误保存了预览布局；新按字段事务仅写 showRailTitle 并与 durable side 协调，不能暗中保存预览。新增真实负对照证明 preview dual-column 不入存储、后续 title 独立写仍 side；真实11组事务通过。进入实际 rail-title UI 操作前明确以同一 Store API 持久化所需初始布局；保留所有真实可见性/刷新/账号/几何断言，89组专项通过。原错误日志保存在阶段证据。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0056",
+      "fingerprint": "theme:browser:reload-before-async-settings-commit",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "M1-02 stability 第二轮几何/六布局导航已通过，账户隔离测试设 Alice dark/#00A870 后立即 reload，未 await Web Locks async setThemeMode/setBrandTheme，实际保留上次已提交 light/#E34D59，退出1。明确等待两次事务结果 [true,true] 后再对 Alice/Bob reload，保留相同预期及故意不等待的 raceReset/raceSwitch；同一产品第三轮完整 stability 退出0，89/74/80、六布局、账号隔离、20轮、零页面异常。直接调用异步设置 API 必须等待实际保存，不能把 DOM 乐观预览当作 durable state。"
+        }
+      ]
     }
   ]
 }
