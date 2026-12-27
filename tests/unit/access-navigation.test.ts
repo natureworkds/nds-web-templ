@@ -125,3 +125,24 @@ test('dynamic plugin route ownership survives revocation; actual registration an
   assert.equal(router.hasRoute('gis-main'),false);
   assert.equal(host.activeMap.size,0);
 });
+
+
+test('demo adapter normalizes malformed plugin label/icon to local fallback without invalidating the session',async()=>{
+  const router=makeRouter(),catalog=createAccessCatalog(router,resources);
+  catalog.update([{pluginId:'asset-icons',normalizedRoutes:[
+    {name:'asset-icons.valid',path:'/asset/valid',component,meta:{shell:'admin',title:'Valid',icon:'custom-sensor'}},
+    {name:'asset-icons.blocked',path:'/asset/blocked',component,meta:{shell:'admin',title:'bad\nlabel',icon:'https://forbidden.invalid/icon.svg'}}
+  ]}]);
+  const access=createAccessRuntime(catalog.registry,createDemoAccessAdapter(catalog,resources,()=>({userId:'alice',permissions:['map:read'],revision:1})));
+  await access.refresh();
+  assert.equal(access.state.status,'ready');
+  const group=access.state.snapshot?.menus.find(n=>n.key==='plugins');
+  assert.equal(group?.kind,'group');
+  if(group?.kind!=='group')return;
+  assert.deepEqual(group.children.map(n=>({key:n.key,label:n.label,icon:n.icon})),[
+    {key:'asset-icons.valid',label:'Valid',icon:'custom-sensor'},
+    {key:'asset-icons.blocked',label:'asset-icons.blocked',icon:'local:fallback'}
+  ]);
+  assert.ok(access.resolve({kind:'page',pageKey:'asset-icons:asset-icons.blocked'}));
+  assert.equal(access.can('map:read'),true);
+});

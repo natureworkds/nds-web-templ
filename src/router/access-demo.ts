@@ -5,8 +5,23 @@ import { menuPath, type AccessCatalog } from './access-catalog';
 type Group = { kind:'group';key:string;label:string;icon?:string;children:MutableNode[] };
 type MutableNode = Group | Extract<MenuNode,{kind:'leaf'}>;
 
+function demoIcon(value:unknown):string|undefined{
+  if(typeof value!=='string'||!value)return undefined;
+  // Normalize frontend plugin metadata before the strict IAM contract. The colon sentinel
+  // is a valid Access identifier but cannot resolve any Shell remote asset ID.
+  return /^[a-z0-9][a-z0-9.-]{0,62}$/.test(value)?value:'local:fallback';
+}
+function demoLabel(value:unknown,fallback:string):string{
+  const text=typeof value==='string'?value.trim():'';
+  return text&&text.length<=160&&!/[\x00-\x1f\x7f]/.test(text)?text:fallback;
+}
+function iconMeta(value:unknown){
+  const icon=demoIcon(value);
+  return icon?{icon}:{};
+}
+
 function group(key:string,label:string,icon?:string):Group{
-  return {kind:'group',key,label,...(icon?{icon}:{}),children:[]};
+  return {kind:'group',key,label:demoLabel(label,key),...iconMeta(icon),children:[]};
 }
 
 /** This is explicitly synthetic template navigation, not enterprise authorization. */
@@ -20,8 +35,8 @@ export function buildDemoMenus(catalog:AccessCatalog,resources:NavigationResourc
     const meta=page.meta;
     if(meta.hidden||meta.shell==='screen'||meta.shell==='blank'||!menuPath(page))continue;
     const leaf:MutableNode={
-      kind:'leaf',key:page.routeName,label:String(meta.title||page.routeName),
-      ...(typeof meta.icon==='string'?{icon:meta.icon}:{}),
+      kind:'leaf',key:page.routeName,label:demoLabel(meta.title,page.routeName),
+      ...iconMeta(meta.icon),
       target:{kind:'page',pageKey:page.pageKey}
     };
     if(page.pluginId)plugins.children.push(leaf);
@@ -40,11 +55,11 @@ export function buildDemoMenus(catalog:AccessCatalog,resources:NavigationResourc
   }
   workspace.children.push(...nested);
   for(const item of Object.values(resources.frames))if(item.menu)integrations.children.push({
-    kind:'leaf',key:'frame:'+item.id,label:item.label,...(item.icon?{icon:item.icon}:{}),
+    kind:'leaf',key:'frame:'+item.id,label:item.label,...iconMeta(item.icon),
     target:{kind:'iframe',resourceId:item.id}
   });
   for(const item of Object.values(resources.links))if(item.menu)integrations.children.push({
-    kind:'leaf',key:'link:'+item.id,label:item.label,...(item.icon?{icon:item.icon}:{}),
+    kind:'leaf',key:'link:'+item.id,label:item.label,...iconMeta(item.icon),
     target:{kind:'external',linkId:item.id}
   });
   return [dashboard,workspace,plugins,integrations].filter(g=>g.children.length);
