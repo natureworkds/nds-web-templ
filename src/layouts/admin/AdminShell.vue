@@ -13,7 +13,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, inject, defineAsyncComponent, ref, watch } from 'vue';
+import { computed, inject, defineAsyncComponent, nextTick, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { PluginHost } from '@nds/platform-runtime';
 import { useLayoutStore } from '../../stores/layout';
@@ -54,9 +54,22 @@ function authorizeTarget(target:NavTarget){
 }
 const navigate = createHostNavigator(router, resources,authorizeTarget);
 const activeFrame = computed(() => auth.routeAllowed(route)?currentFrame(resources,route.name,route.params.resourceId):undefined);
+const studioOpen = ref(false);
+const resourceUser=ref<string|null>(layoutStore.activeUserId);
+watch(()=>layoutStore.activeUserId,async (user,_,onCleanup)=>{
+  // Close the old editor first and revoke the resource scope immediately. Publish the
+  // new account scope only after Vue has removed the obsolete consumers from the DOM.
+  studioOpen.value=false;
+  layoutStore.setSettingDrawerVisible(false);
+  resourceUser.value=null;
+  let live=true;
+  onCleanup(()=>{live=false;});
+  await nextTick();
+  if(live)resourceUser.value=user;
+},{flush:'sync'});
 provideThemeEditorSession(layoutStore);
 const { brandFontLoaded } = provideThemeAssetScope(getRuntimeConfig().assetPolicy,
-  () => layoutStore.activeShell === 'admin' && (auth.mode==='demo'||auth.accessState.status==='ready') ? layoutStore.activeUserId : null,
+  () => layoutStore.activeShell === 'admin' && (auth.mode==='demo'||auth.accessState.status==='ready') ? resourceUser.value : null,
   { onFailure: (id, reason) => console.warn('Theme asset fallback', id, reason) });
 const brandFontStyle = computed(() => brandFontLoaded.value ? {
   '--td-font-family': '"' + REMOTE_BRAND_FONT + '", var(--nds-system-font-family)',
@@ -64,7 +77,6 @@ const brandFontStyle = computed(() => brandFontLoaded.value ? {
 } : undefined);
 const host = inject<PluginHost>('nds-plugin-host');
 
-const studioOpen = ref(false);
 const settingsEnabled=computed(()=>auth.canCapability('ui:settings'));
 watch(settingsEnabled,enabled=>{if(!enabled){studioOpen.value=false;layoutStore.adminTheme.cancel();layoutStore.setSettingDrawerVisible(false);}}, {flush:'sync'});
 const ThemeDock =
@@ -81,12 +93,6 @@ watch(
   () => layoutStore.settingDrawerVisible,
   visible => {
     if (visible) studioOpen.value = false;
-  }
-);
-watch(
-  () => layoutStore.activeUserId,
-  () => {
-    studioOpen.value = false;
   }
 );
 
