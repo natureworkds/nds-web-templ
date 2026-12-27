@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 2026-12-28 · Monorepo M2-06 Shell资源共享解析
+
+产品提交 c26972e。可选窄资源接口复用Runtime，默认本地，受控Logo与menu语义Blob及currentColor mask，非法URL本地兜底。Hybrid/Admin 72资源几何与60导航、离线/摘要/格式/账号在途释放、插件真实语义与非法URL0请求、66单测10治理、全四包实际独立消费及89/74/80/20、Screen图31/1859、生成/回退均通过。见 [M2-06实测](../verification/v3-monorepo-m2-assets-20261228.md)。17/30项，G2综合审核；未推送发布。
+
 ## 2026-12-28 · Monorepo M2-05 六布局与独立Shell联合矩阵
 
 产品提交 2e3bcc3。Hybrid及Admin 60/60组真实可信iframe/外链导航；实际普通Admin/Screen/Blank/Custom各root与portal、历史及刷新；混合水平右键遮挡经公开Popup层级修正，同一反例真实复验。66单测10治理、89/74/80/20、官方/资源/11事务、M5+0.23、Screen图31/1859、实际生成与原版回退通过，见 [M2-05实测](../verification/v3-monorepo-m2-joint-20261228.md)。16/30项，进入M2-06；G2未达、未推送发布。

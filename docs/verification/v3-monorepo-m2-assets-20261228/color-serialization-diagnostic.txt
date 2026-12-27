@@ -1,0 +1,1 @@
+normalized-shell-assets was actually unchanged repeat because Python edit failed before command; both raw failures show rgb/rgba serialization of exact same 255,255,255,alpha1. Canonical RGBA channels and wait real finite CSS transitions added for following verified normalization; no product code changed.
