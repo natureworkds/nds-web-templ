@@ -43,7 +43,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { ScreenScaleMode } from '../screen';
-const props = defineProps<{ mode: ScreenScaleMode; modeSwitchEnabled?: boolean; onCommand?: () => void; onReturn?: () => void }>();
+const props = withDefaults(defineProps<{ mode: ScreenScaleMode; modeSwitchEnabled?: boolean; onCommand?: () => void; onReturn?: () => void }>(), {modeSwitchEnabled:true});
 const emit = defineEmits<{ 'update:mode': [mode: ScreenScaleMode] }>();
 const DESIGN_WIDTH = 1920;
 const DESIGN_HEIGHT = 1080;
