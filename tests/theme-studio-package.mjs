@@ -1,3 +1,4 @@
+import { copyCandidateArchive } from './e2e/candidate-archive.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, readdir, writeFile, rm } from 'node:fs/promises';
@@ -16,7 +17,7 @@ function run(cwd,args){
 const app=await mkdtemp(path.join(os.tmpdir(),'nds-theme-studio-consumer-'));
 let server, browser;
 try{
-  for(const name of ['core','runtime','studio'])run(repo,['--filter','@nds/theme-'+name,'pack','--pack-destination',app]);
+  for(const name of ['core','runtime','studio'])if(!copyCandidateArchive('@nds/theme-'+name,app))run(repo,['--filter','@nds/theme-'+name,'pack','--pack-destination',app]);
   const files=await readdir(app), packs={};
   for(const name of ['core','runtime','studio']){
     const file=files.find(f=>f.startsWith('nds-theme-'+name+'-')&&f.endsWith('.tgz'));

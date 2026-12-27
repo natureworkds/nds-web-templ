@@ -183,6 +183,29 @@ try{
  assert.deepEqual(errors,[]);
  proof.push({host:'C',remotes:['A','B'],bothActive:true,peerActions:true,hostOwnedApi:true,shared:shares,wrongSdkOriginCycleRedirectRejected:true,relativeStylePartialFailureClean:true,identityRejected:true,actualUpgradeRollback:true,actualConflictStyleClean:true,activeCycleRejected:true,independentUnload:true,pageErrors:errors});
  await page.close();
+ const stressRounds=Number(process.env.NDS_COMPOSITION_STRESS_ROUNDS??0);
+ if(stressRounds){
+  const {page:stressPage,errors:stressErrors}=await openHost('C');
+  const cdp=await stressPage.context().newCDPSession(stressPage);await cdp.send('Performance.enable');
+  const measure=async()=>{await cdp.send('HeapProfiler.collectGarbage');const {metrics}=await cdp.send('Performance.getMetrics');return Number(((metrics.find(m=>m.name==='JSHeapUsedSize')?.value??0)/1024/1024).toFixed(2));};
+  const cycle=async()=>{
+   await load(stressPage,'A');await load(stressPage,'B');
+   await peerPing(stressPage,'A','B');await peerPing(stressPage,'B','A');
+   await unload(stressPage,'A');await unload(stressPage,'B');
+   assert.equal(await stressPage.evaluate(ids=>ids.some(id=>window.__NDS_PLUGIN_HOST__.activeMap.has(id)||window.__NDS_PLUGIN_HOST__.actions.hasAction(id+'.ping')), [apps.A.id,apps.B.id]),false);
+  };
+  for(let i=0;i<10;i++)await cycle();
+  const warmup=await measure(),samples=[];
+  for(let i=1;i<=stressRounds;i++){
+   await cycle();
+   if(i%20===0||i===stressRounds)samples.push({round:i,heapMiB:await measure()});
+  }
+  const delta=Number((samples.at(-1).heapMiB-warmup).toFixed(2));
+  assert.ok(delta<=4,'Composition release heap delta '+delta+' MiB');
+  assert.deepEqual(stressErrors,[]);
+  proof.push({host:'C',warmupRounds:10,rounds:stressRounds,pluginsPerRound:2,warmupHeapMiB:warmup,samples,deltaMiB:delta,allActionsAndStylesRemoved:true,pageErrors:stressErrors});
+  await stressPage.close();
+ }
  const d=await openHost('D');await d.page.goto(origins.D+'/portal/'+apps.D.id+'/view',{waitUntil:'networkidle'});
  await d.page.getByTestId(apps.D.id+'-view').waitFor();
  assert.equal(await d.page.getByTestId('theme-studio-open').count(),0);

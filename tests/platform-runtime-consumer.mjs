@@ -1,3 +1,4 @@
+import { copyCandidateArchive } from './e2e/candidate-archive.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtemp, mkdir, readFile, readdir, writeFile, realpath, rm } from 'node:fs/promises';
@@ -37,8 +38,8 @@ async function serve(dir,portal=false,cors=false){
   return{server,origin:'http://127.0.0.1:'+server.address().port};
 }
 try {
-  run(repo,['--filter','@nds/plugin-sdk','pack','--pack-destination',work]);
-  run(repo,['--filter','@nds/platform-runtime','pack','--pack-destination',work]);
+  if(!copyCandidateArchive('@nds/plugin-sdk',work))run(repo,['--filter','@nds/plugin-sdk','pack','--pack-destination',work]);
+  if(!copyCandidateArchive('@nds/platform-runtime',work))run(repo,['--filter','@nds/platform-runtime','pack','--pack-destination',work]);
   const archives=await readdir(work);
   const sdk=archives.find(f=>f.startsWith('nds-plugin-sdk-')&&f.endsWith('.tgz'));
   const platform=archives.find(f=>f.startsWith('nds-platform-runtime-')&&f.endsWith('.tgz'));
@@ -170,11 +171,13 @@ try {
     // @ts-expect-error mismatched output schema
     dispatcher.dispatchDynamic<string>('test.read',{},z.number());`);
   install(zod4);run(zod4,['exec','tsc','-p','tsconfig.json']);
-  const node=spawnSync(process.execPath,['--input-type=module','-e',`import assert from 'node:assert/strict';import {z} from 'zod';import {createActionDispatcher} from '@nds/platform-runtime';import {createMockPluginContext} from '@nds/plugin-sdk/testing';
-    const d=createActionDispatcher(),m=createMockPluginContext();d.registerAction({name:'test.read',description:'test',risk:'read',inputSchema:z.object({}),outputSchema:z.number(),handler:()=>3},'test','test1',m.ctx);assert.equal(await d.dispatchDynamic('test.read',{},z.number()),3);`],{cwd:zod4,encoding:'utf8'});
-  assert.equal(node.status,0,node.stderr);
+  for(const runtime of [process.execPath,...(process.env.NDS_NODE24?[process.env.NDS_NODE24]:[])]){
+    const node=spawnSync(runtime,['--input-type=module','-e',`import assert from 'node:assert/strict';import {z} from 'zod';import {createActionDispatcher} from '@nds/platform-runtime';import {createMockPluginContext} from '@nds/plugin-sdk/testing';
+      const d=createActionDispatcher(),m=createMockPluginContext();d.registerAction({name:'test.read',description:'test',risk:'read',inputSchema:z.object({}),outputSchema:z.number(),handler:()=>3},'test','test1',m.ctx);assert.equal(await d.dispatchDynamic('test.read',{},z.number()),3);console.log(process.version);`],{cwd:zod4,encoding:'utf8'});
+    assert.equal(node.status,0,node.stderr);console.log('Actual native Platform',zodVersion,node.stdout.trim());
   }
-  success=true;console.log(JSON.stringify({browser:browser.version(),actualArchives:2,ordinaryVueHost:true,noQuasarShellOrAE:true,platformStrictTypesZod3And4:true,uiConsumerTypes:true,upstreamUiStrictDiagnosticCount:uiStrictDiagnostics.length,portal:true,staticRoute:true,hostAdapters:true,confirmation:true,revocation:true,replayDenied:true,rollbackPreserved:true,actualGeneratedRemote:true,shared:remoteResult.shared,remotePing:true,activeUnload:true,disposeAll:true,zod3And4NativeAndTypes:true,pageErrors:errors},null,2));
+  }
+  success=true;console.log(JSON.stringify({browser:browser.version(),actualArchives:2,ordinaryVueHost:true,noQuasarShellOrAE:true,platformStrictTypesZod3And4:true,uiConsumerTypes:true,upstreamUiStrictDiagnosticCount:uiStrictDiagnostics.length,portal:true,staticRoute:true,hostAdapters:true,confirmation:true,revocation:true,replayDenied:true,rollbackPreserved:true,actualGeneratedRemote:true,shared:remoteResult.shared,remotePing:true,activeUnload:true,disposeAll:true,zod3And4NativeAndTypes:true,node24:!!process.env.NDS_NODE24,pageErrors:errors},null,2));
 }finally{
   if(browser)await browser.close();if(hostServer)await new Promise(r=>hostServer.close(r));if(remoteServer)await new Promise(r=>remoteServer.close(r));
   if(success||!process.env.NDS_KEEP_FAILED_CONSUMER)await rm(work,{recursive:true,force:true});else console.log('Failed platform fixture retained',work);

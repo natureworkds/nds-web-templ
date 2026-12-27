@@ -1,3 +1,4 @@
+import { copyCandidateArchive } from './e2e/candidate-archive.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, readdir, writeFile, copyFile, rm } from 'node:fs/promises';
@@ -14,7 +15,7 @@ function run(cwd, args) {
 }
 const consumer = await mkdtemp(path.join(os.tmpdir(), 'nds-theme-core-consumer-'));
 try {
-  run(repo, ['--filter', '@nds/theme-core', 'pack', '--pack-destination', consumer]);
+  if(!copyCandidateArchive('@nds/theme-core',consumer))run(repo, ['--filter', '@nds/theme-core', 'pack', '--pack-destination', consumer]);
   const tgz = (await readdir(consumer)).find(f=>f.endsWith('.tgz'));
   assert.ok(tgz);
   await writeFile(path.join(consumer,'package.json'), JSON.stringify({

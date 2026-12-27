@@ -1,3 +1,4 @@
+import { copyCandidateArchive } from './e2e/candidate-archive.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, readdir, writeFile, rm } from 'node:fs/promises';
@@ -17,7 +18,7 @@ function run(cwd,args){
 const work=await mkdtemp(path.join(os.tmpdir(),'nds-admin-shell-consumer-'));
 let browser,server;
 try {
-  run(repo,['--filter','@nds/shell','pack','--pack-destination',work]);
+  if(!copyCandidateArchive('@nds/shell',work))run(repo,['--filter','@nds/shell','pack','--pack-destination',work]);
   const archive=(await readdir(work)).find(f=>f.endsWith('.tgz'));assert.ok(archive);
   await writeFile(path.join(work,'package.json'),JSON.stringify({
     name:'plain-admin-shell',private:true,type:'module',

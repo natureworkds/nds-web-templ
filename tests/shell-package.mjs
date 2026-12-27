@@ -1,3 +1,4 @@
+import { copyCandidateArchive } from './e2e/candidate-archive.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtemp, mkdir, readFile, readdir, writeFile, rm, access } from 'node:fs/promises';
@@ -13,7 +14,7 @@ function run(cwd,args) {
 }
 const consumer=await mkdtemp(path.join(os.tmpdir(),'nds-shell-consumer-'));
 try {
-  run(root,['--filter','@nds/shell','pack','--pack-destination',consumer]);
+  if(!copyCandidateArchive('@nds/shell',consumer))run(root,['--filter','@nds/shell','pack','--pack-destination',consumer]);
   const file=(await readdir(consumer)).find(f=>f.endsWith('.tgz'));
   assert.ok(file);
   const args=['install','--ignore-scripts','--prefer-offline'];

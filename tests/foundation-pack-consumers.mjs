@@ -1,3 +1,4 @@
+import { copyCandidateArchive } from './e2e/candidate-archive.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtemp, mkdir, readFile, readdir, writeFile, realpath, rm } from 'node:fs/promises';
@@ -65,7 +66,7 @@ async function web(dir,source,verify){
 }
 try{
   for(const n of names){
-    run(repo,['--filter','@nds/'+n,'pack','--pack-destination',work]);
+    if(!copyCandidateArchive('@nds/'+n,work))run(repo,['--filter','@nds/'+n,'pack','--pack-destination',work]);
     const archive=(await readdir(work)).find(f=>f.startsWith('nds-'+n+'-')&&f.endsWith('.tgz'));
     assert.ok(archive,n);archiveFiles[n]=archive;
     const files=checked(work,'tar',['-tzf',archive]).trim().split('\n');

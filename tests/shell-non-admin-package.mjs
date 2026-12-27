@@ -1,3 +1,4 @@
+import { copyCandidateArchive } from './e2e/candidate-archive.mjs';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {mkdtemp,readFile,readdir,writeFile,rm} from 'node:fs/promises';
@@ -18,7 +19,7 @@ const work=await mkdtemp(path.join(os.tmpdir(),'nds-non-admin-consumers-'));
 let browser;
 try {
   const names=['shell','theme-runtime','theme-core'];
-  for(const name of names)run(repo,['--filter','@nds/'+name,'pack','--pack-destination',work]);
+  for(const name of names)if(!copyCandidateArchive('@nds/'+name,work))run(repo,['--filter','@nds/'+name,'pack','--pack-destination',work]);
   const files=await readdir(work),deps={vue:'3.5.34','vue-router':'5.0.7','tdesign-vue-next':'1.21.1'},overrides={};
   for(const n of names){const f=files.find(f=>f.startsWith('nds-'+n+'-')&&f.endsWith('.tgz'));assert.ok(f);deps['@nds/'+n]=overrides['@nds/'+n]='file:./'+f;}
   await writeFile(path.join(work,'package.json'),JSON.stringify({
