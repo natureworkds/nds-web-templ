@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
+import { waitForDurableStyle } from './e2e/durable-style.mjs';
 
 const layouts = [
   ['top', 'full', false],
@@ -95,6 +96,7 @@ export async function verifyAdminNavigation(page) {
     await byId('open-settings-btn').click();
     await byId('layout-option-' + mode).click();
     await page.keyboard.press('Escape');
+    await waitForDurableStyle(page,{layout:mode},'layout '+mode);
     await page.reload();
     await expect(byId('admin-shell')).toHaveAttribute('data-layout-mode', mode);
     assert.equal(await byId('admin-dual-rail').isVisible(), rail);
@@ -132,6 +134,7 @@ export async function verifyAdminNavigation(page) {
     await byId('open-settings-btn').click();
     await byId('switch-show-header').click();
     await page.keyboard.press('Escape');
+    await waitForDurableStyle(page,{showHeader:false},'hide header '+mode);
     await page.reload();
     await expect(byId('floating-settings-btn')).toBeVisible();
     await expect(byId('admin-top-nav')).toHaveCount(0);
@@ -151,6 +154,7 @@ export async function verifyAdminNavigation(page) {
     await byId('floating-settings-btn').click();
     await byId('switch-show-header').click();
     await page.keyboard.press('Escape');
+    await waitForDurableStyle(page,{showHeader:true},'show header '+mode);
     await expect(byId('open-settings-btn')).toBeVisible();
     await expect(byId('admin-shell')).toHaveAttribute('data-layout-mode', mode);
     assert.equal(await page.evaluate(() => window.__NDS_LAYOUT_STORE__.splitMenu), true);

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
+import { readDurableStyle, waitForDurableStyle } from './durable-style.mjs';
 
 const layouts = ['side', 'top', 'mix', 'dual-column', 'mix-vertical', 'mix-horizontal'];
 const railLayouts = ['dual-column', 'mix-horizontal'];
@@ -258,23 +259,10 @@ export async function verifyAdminRailGeometry(browser, url, { geometryOnly = fal
     await id('switch-rail-title').click();
     await page.keyboard.press('Escape');
     await expect(id('rail-item-workspace').locator('.admin-rail-label')).toBeVisible();
-    const persistedTitle = () => page.evaluate(() => {
-      const store = window.__NDS_LAYOUT_STORE__;
-      const keys = Object.keys(localStorage).filter(key => key.startsWith('nds:theme:') && key.endsWith(':__root__:' + store.activeUserId));
-      return { visual: store.showRailTitle, errors: store.persistenceError, records: keys.map(key => ({ key, showRailTitle: JSON.parse(localStorage.getItem(key)).showRailTitle })) };
-    });
-    // An optimistic UI update precedes the Web Locks transaction. Reload only
-    // after the actual current-account record is committed, not just visible.
-    const beforeReload = await persistedTitle();
-    console.log('Rail title before durable wait', JSON.stringify(beforeReload));
-    await expect.poll(async () => {
-      const state = await persistedTitle();
-      return { visual: state.visual, error: state.errors, records: state.records.map(record => record.showRailTitle) };
-    }, {message:'rail title committed to current scoped browser record'}).toEqual({visual:true,error:'',records:[true]});
-    console.log('Rail title committed before reload', JSON.stringify(await persistedTitle()));
+    await waitForDurableStyle(page,{showRailTitle:true},'rail title');
     await page.reload();
     try { await expect(id('rail-item-workspace').locator('.admin-rail-label')).toBeVisible(); }
-    catch (error) { console.error('Rail title after reload', JSON.stringify(await persistedTitle())); throw error; }
+    catch (error) { console.error('Rail title after reload', JSON.stringify(await readDurableStyle(page,{showRailTitle:true}))); throw error; }
     await id('rail-item-plugins').focus();
     await page.keyboard.press('Enter');
     await expect(id('rail-item-plugins')).toHaveAttribute('aria-current', 'true');

@@ -1287,6 +1287,19 @@
           "evidence": "M3-04添加无归属stylesheet link的浏览器强断言时，脚本字符串替换未插入remoteLinkCount函数，真实运行ReferenceError。留存日志；补齐函数，重新在同一不可变六项目dist测试通过，不归因产品。"
         }
       ]
+    },
+    {
+      "id": "MEM-0093",
+      "fingerprint": "navigation:layout-reload-before-durable-guard",
+      "causeStatus": "unknown",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-04真实全稳定性中 top→mix设置后立即reload，实际仍top，原日志保留。与MEM0088同一乐观UI/异步WebLocks写入窗口，但本轮未直接观察原故障的reload前持久记录，因此不确认具体根因。现抽取共享durable-style测试工具，一级导航标题、布局选项及隐藏/恢复页眉均要求当前账号对应唯一持久记录和实际UI值严格相等、无错误，再执行原有reload与交互断言。完整6布局、89rail/74tabs/80品牌/20跨壳实际复验exit0；本次日志未复现旧值。产品逻辑不改，不弱化reload断言。"
+        }
+      ]
     }
   ]
 }
