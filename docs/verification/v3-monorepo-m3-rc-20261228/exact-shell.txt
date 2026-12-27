@@ -1,0 +1,45 @@
+(node:4323) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:shell:pack /workspace/scratch/5c844905133a/nds-migration/repo
+> pnpm --filter @nds/shell build && node tests/shell-package.mjs
+
+(node:4336) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/shell@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/shell
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json && vite build && vue-tsc -p tsconfig.ui.json
+
+(node:4354) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4375) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v8.3.4 building client environment for production...
+transforming...
+(node:4375) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4375) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4375) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4375) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4375) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✓ 39 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/blank.css                                      0.16 kB │ gzip:  0.14 kB
+dist/screen.css                                     0.60 kB │ gzip:  0.35 kB
+dist/admin.css                                     10.96 kB │ gzip:  2.45 kB
+dist/chunks/_plugin-vue_export-helper-B3ysoDQm.js   0.16 kB │ gzip:  0.15 kB
+dist/blank.js                                       0.41 kB │ gzip:  0.30 kB
+dist/screen.js                                      3.32 kB │ gzip:  1.46 kB
+dist/admin.js                                      41.60 kB │ gzip: 11.52 kB
+
+✓ built in 547ms
+(node:4436) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Exact candidate archive {"name":"@nds/shell","version":"1.0.0-rc.1","sha256":"8eb0f4d341ae19dcd2b109c01f2956426013c0873c37c85278cdce7e0cbf2985","sourceCommit":"2b1c2559d8a0d5fc3276958b7375e0dbe5694301"}
+{"node":"v22.22.2","layouts":6,"nativeESM":true,"noDOM":true,"strictTargets":true,"controller":true,"pureNoVue":true}
+Actual @nds/shell tarball: pure ES2022 without DOM, optional Vue controller + NodeNext types; three negative target contracts passed

@@ -1,0 +1,9 @@
+(node:5992) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:theme:nds:pack /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/theme-packed-nds-consumer.mjs
+
+(node:6005) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"browser":"156.0.8078.4","archives":9,"providedCandidate":true,"candidateSource":"2b1c2559d8a0d5fc3276958b7375e0dbe5694301","frozenReinstall":true,"nativeFoundation":true,"actualNdsConsumer":true,"installedDistOnly":true,"noWorkspaceSource":true,"types":true,"build":true,"portal":true,"packedShellNavigation":true,"saveReload":true,"screenRoundTrip":true,"pageErrors":[]}

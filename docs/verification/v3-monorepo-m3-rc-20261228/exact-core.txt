@@ -1,0 +1,135 @@
+(node:2423) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:theme:core:pack /workspace/scratch/5c844905133a/nds-migration/repo
+> pnpm packages:build && node tests/theme-core-package.mjs
+
+(node:2436) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 packages:build /workspace/scratch/5c844905133a/nds-migration/repo
+> pnpm --filter @nds/utils build && pnpm --filter @nds/hooks build && pnpm --filter @nds/uno-preset build && pnpm --filter @nds/scripts build && pnpm --filter @nds/plugin-sdk build && pnpm --filter @nds/platform-runtime build && pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build && pnpm --filter @nds/theme-studio build && pnpm --filter @nds/shell build
+
+(node:2454) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/utils@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/utils
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:2472) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2493) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/hooks@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/hooks
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:2511) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2532) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/uno-preset@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/uno-preset
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:2550) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2571) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/scripts@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/scripts
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:2589) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2610) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/plugin-sdk@3.0.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/plugin-sdk
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:2628) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2649) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/platform-runtime@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/platform-runtime
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:2667) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2688) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/theme-core@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/theme-core
+> node build.mjs && tsc -p tsconfig.build.json
+
+(node:2706) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2744) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/theme-runtime@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/theme-runtime
+> tsc -p tsconfig.build.json
+
+(node:2775) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/theme-studio@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/theme-studio
+> vite build && vue-tsc -p tsconfig.build.json
+
+(node:2793) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v8.3.4 building client environment for production...
+transforming...
+(node:2793) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✓ 72 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/dock.css                        5.65 kB │ gzip:  1.61 kB
+dist/editor.css                      7.29 kB │ gzip:  1.86 kB
+dist/chunks/AssetImage-BjkT9nPc.js   1.57 kB │ gzip:  0.82 kB
+dist/dock.js                        30.87 kB │ gzip: 10.71 kB
+dist/editor.js                      75.23 kB │ gzip: 19.58 kB
+
+✓ built in 482ms
+(node:2850) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/shell@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/shell
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json && vite build && vue-tsc -p tsconfig.ui.json
+
+(node:2868) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2889) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v8.3.4 building client environment for production...
+transforming...
+(node:2889) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2889) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2889) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2889) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2889) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✓ 39 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/blank.css                                      0.16 kB │ gzip:  0.14 kB
+dist/screen.css                                     0.60 kB │ gzip:  0.35 kB
+dist/admin.css                                     10.96 kB │ gzip:  2.45 kB
+dist/chunks/_plugin-vue_export-helper-B3ysoDQm.js   0.16 kB │ gzip:  0.15 kB
+dist/blank.js                                       0.41 kB │ gzip:  0.30 kB
+dist/screen.js                                      3.32 kB │ gzip:  1.46 kB
+dist/admin.js                                      41.60 kB │ gzip: 11.52 kB
+
+✓ built in 524ms
+(node:2950) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Exact candidate archive {"name":"@nds/theme-core","version":"1.0.0-rc.1","sha256":"f7f18349efb22209ba7fc340fb56602739c52708ab1911407ee3453161e13ece","sourceCommit":"2b1c2559d8a0d5fc3276958b7375e0dbe5694301"}
+{"node":"v22.22.2","tokens":24,"files":36,"v1":true,"invalid":true,"oversize":true,"stale":true}
+Packed Core clean-room Native Node, NodeNext declarations and notices passed

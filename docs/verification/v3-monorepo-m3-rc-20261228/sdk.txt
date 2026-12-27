@@ -1,0 +1,5 @@
+(node:2887) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 typecheck:sdk /workspace/scratch/5c844905133a/nds-migration/repo
+> tsc -p packages/plugin-sdk/tsconfig.json --noEmit

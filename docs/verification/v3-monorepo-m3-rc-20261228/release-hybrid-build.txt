@@ -1,0 +1,266 @@
+(node:6394) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 build /workspace/scratch/5c844905133a/nds-migration/repo
+> pnpm packages:build && quasar build
+
+(node:6407) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 packages:build /workspace/scratch/5c844905133a/nds-migration/repo
+> pnpm --filter @nds/utils build && pnpm --filter @nds/hooks build && pnpm --filter @nds/uno-preset build && pnpm --filter @nds/scripts build && pnpm --filter @nds/plugin-sdk build && pnpm --filter @nds/platform-runtime build && pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build && pnpm --filter @nds/theme-studio build && pnpm --filter @nds/shell build
+
+(node:6425) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/utils@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/utils
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:6443) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6464) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/hooks@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/hooks
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:6482) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6503) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/uno-preset@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/uno-preset
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:6521) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6542) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/scripts@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/scripts
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:6560) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6581) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/plugin-sdk@3.0.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/plugin-sdk
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:6599) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6620) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/platform-runtime@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/platform-runtime
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:6638) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6659) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/theme-core@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/theme-core
+> node build.mjs && tsc -p tsconfig.build.json
+
+(node:6677) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6715) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/theme-runtime@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/theme-runtime
+> tsc -p tsconfig.build.json
+
+(node:6746) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/theme-studio@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/theme-studio
+> vite build && vue-tsc -p tsconfig.build.json
+
+(node:6764) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v8.3.4 building client environment for production...
+transforming...
+(node:6764) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✓ 72 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/dock.css                        5.65 kB │ gzip:  1.61 kB
+dist/editor.css                      7.29 kB │ gzip:  1.86 kB
+dist/chunks/AssetImage-BjkT9nPc.js   1.57 kB │ gzip:  0.82 kB
+dist/dock.js                        30.87 kB │ gzip: 10.71 kB
+dist/editor.js                      75.23 kB │ gzip: 19.58 kB
+
+✓ built in 378ms
+(node:6821) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/shell@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/shell
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json && vite build && vue-tsc -p tsconfig.ui.json
+
+(node:6839) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6860) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v8.3.4 building client environment for production...
+transforming...
+(node:6860) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6860) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6860) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6860) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6860) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✓ 39 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/blank.css                                      0.16 kB │ gzip:  0.14 kB
+dist/screen.css                                     0.60 kB │ gzip:  0.35 kB
+dist/admin.css                                     10.96 kB │ gzip:  2.45 kB
+dist/chunks/_plugin-vue_export-helper-B3ysoDQm.js   0.16 kB │ gzip:  0.15 kB
+dist/blank.js                                       0.41 kB │ gzip:  0.30 kB
+dist/screen.js                                      3.32 kB │ gzip:  1.46 kB
+dist/admin.js                                      41.60 kB │ gzip: 11.52 kB
+
+✓ built in 456ms
+(node:6920) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[38;2;25;118;210m [39m[38;2;28;117;207m█[39m[38;2;31;115;204m█[39m[38;2;34;114;201m█[39m[38;2;37;112;197m█[39m[38;2;40;111;194m█[39m[38;2;43;109;191m█[39m[38;2;45;108;188m╗[39m[38;2;48;106;185m [39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m╗[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m╗[39m[38;2;78;92;153m [39m[38;2;80;90;150m█[39m[38;2;83;89;147m█[39m[38;2;86;88;144m█[39m[38;2;89;86;140m█[39m[38;2;92;85;137m█[39m[38;2;95;83;134m╗[39m[38;2;98;82;131m [39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m╗[39m[38;2;124;69;102m [39m[38;2;127;67;99m█[39m[38;2;130;66;96m█[39m[38;2;133;64;93m█[39m[38;2;136;63;90m█[39m[38;2;139;61;87m█[39m[38;2;142;60;83m╗[39m[38;2;145;59;80m [39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m█[39m[38;2;156;53;68m█[39m[38;2;159;51;64m█[39m[38;2;162;50;61m█[39m[38;2;165;48;58m╗[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m╔[39m[38;2;34;114;201m═[39m[38;2;37;112;197m═[39m[38;2;40;111;194m═[39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m╗[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m╔[39m[38;2;86;88;144m═[39m[38;2;89;86;140m═[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m╗[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m╔[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m═[39m[38;2;118;72;109m═[39m[38;2;121;70;106m╝[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m╔[39m[38;2;133;64;93m═[39m[38;2;136;63;90m═[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m╗[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m╔[39m[38;2;156;53;68m═[39m[38;2;159;51;64m═[39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m╗[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m║[39m[38;2;34;114;201m [39m[38;2;37;112;197m [39m[38;2;40;111;194m [39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m║[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m█[39m[38;2;86;88;144m█[39m[38;2;89;86;140m█[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m╗[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m█[39m[38;2;133;64;93m█[39m[38;2;136;63;90m█[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m█[39m[38;2;156;53;68m█[39m[38;2;159;51;64m█[39m[38;2;162;50;61m█[39m[38;2;165;48;58m╔[39m[38;2;168;47;55m╝[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m║[39m[38;2;34;114;201m▄[39m[38;2;37;112;197m▄[39m[38;2;40;111;194m [39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m║[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m╔[39m[38;2;86;88;144m═[39m[38;2;89;86;140m═[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m╚[39m[38;2;104;79;125m═[39m[38;2;107;77;121m═[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m║[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m╔[39m[38;2;133;64;93m═[39m[38;2;136;63;90m═[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m╔[39m[38;2;156;53;68m═[39m[38;2;159;51;64m═[39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m╗[39m
+[38;2;25;118;210m╚[39m[38;2;28;117;207m█[39m[38;2;31;115;204m█[39m[38;2;34;114;201m█[39m[38;2;37;112;197m█[39m[38;2;40;111;194m█[39m[38;2;43;109;191m█[39m[38;2;45;108;188m╔[39m[38;2;48;106;185m╝[39m[38;2;51;105;182m╚[39m[38;2;54;104;178m█[39m[38;2;57;102;175m█[39m[38;2;60;101;172m█[39m[38;2;63;99;169m█[39m[38;2;66;98;166m█[39m[38;2;69;96;163m█[39m[38;2;72;95;159m╔[39m[38;2;75;93;156m╝[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m║[39m[38;2;86;88;144m [39m[38;2;89;86;140m [39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m║[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m║[39m[38;2;133;64;93m [39m[38;2;136;63;90m [39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m║[39m[38;2;156;53;68m [39m[38;2;159;51;64m [39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m║[39m
+[38;2;25;118;210m [39m[38;2;28;117;207m╚[39m[38;2;31;115;204m═[39m[38;2;34;114;201m═[39m[38;2;37;112;197m▀[39m[38;2;40;111;194m▀[39m[38;2;43;109;191m═[39m[38;2;45;108;188m╝[39m[38;2;48;106;185m [39m[38;2;51;105;182m [39m[38;2;54;104;178m╚[39m[38;2;57;102;175m═[39m[38;2;60;101;172m═[39m[38;2;63;99;169m═[39m[38;2;66;98;166m═[39m[38;2;69;96;163m═[39m[38;2;72;95;159m╝[39m[38;2;75;93;156m [39m[38;2;78;92;153m╚[39m[38;2;80;90;150m═[39m[38;2;83;89;147m╝[39m[38;2;86;88;144m [39m[38;2;89;86;140m [39m[38;2;92;85;137m╚[39m[38;2;95;83;134m═[39m[38;2;98;82;131m╝[39m[38;2;101;80;128m╚[39m[38;2;104;79;125m═[39m[38;2;107;77;121m═[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m═[39m[38;2;118;72;109m═[39m[38;2;121;70;106m╝[39m[38;2;124;69;102m╚[39m[38;2;127;67;99m═[39m[38;2;130;66;96m╝[39m[38;2;133;64;93m [39m[38;2;136;63;90m [39m[38;2;139;61;87m╚[39m[38;2;142;60;83m═[39m[38;2;145;59;80m╝[39m[38;2;148;57;77m╚[39m[38;2;150;56;74m═[39m[38;2;153;54;71m╝[39m[38;2;156;53;68m [39m[38;2;159;51;64m [39m[38;2;162;50;61m╚[39m[38;2;165;48;58m═[39m[38;2;168;47;55m╝[39m
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.4
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; dotenv files: .env)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: VITE_; dotenv files: .env
+ App • Removing build artifacts: /workspace/scratch/5c844905133a/nds-migration/repo/dist/spa
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SPA UI...
+[plugin unocss:global:build:scan] [unocss] "/workspace/scratch/5c844905133a/nds-migration/repo/src/boot/__uno.css" is being imported multiple times in different files, using the first occurrence: "/workspace/scratch/5c844905133a/nds-migration/repo/src/boot/__uno.css"
+(node:6920) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6920) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 14.0s of this 15.4s build (91%).
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - plugin proxyRemoteEntry load (81%, 12.5s, 5512 calls)
+  - plugin generateLocalSharedImportMap load (81%, 12.5s, 5510 calls)
+These rows add up to more than the total. Callbacks can overlap, so the same time counts for more than one row.
+3 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - plugin proxyPreBuildShared:resolve-shared-loadShare resolveId (51194 calls)
+  - plugin vite:css transform (88 calls)
+  - plugin vite:asset load (3 calls)
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+ App •  DONE  • Vite • Compiled SPA UI • 16120ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╦══════════════╦══════════════╗
+ ║                                                                                                                                               Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                                                                                                              assets/AssetImage-BjkT9nPc-EdlgPd1N.js ║      1.06 KB ║      0.66 KB ║
+ ║                                                                                                                    assets/CopilotDrawer-DP8v4tF8.js ║     10.59 KB ║      4.30 KB ║
+ ║                                                                                                                      assets/PortalShell-COlAbdMR.js ║      0.58 KB ║      0.42 KB ║
+ ║                                                                                                                        assets/ThemeDock-DkOjHRT_.js ║     27.08 KB ║      9.80 KB ║
+ ║                                                                                                                      assets/ThemeStudio-M7jlHmRg.js ║     68.27 KB ║     19.02 KB ║
+ ║                                                                                                        assets/_plugin-vue_export-helper-BDNMzG2s.js ║      0.08 KB ║      0.10 KB ║
+ ║                                                 assets/_virtual_mf-localSharedImportMap___mfe_internal__nds_web_templ_host__mf_owner__1-DfThqLSg.js ║      4.06 KB ║      1.01 KB ║
+ ║                      assets/_virtual_mf___mfe_internal__nds_web_templ_host__mf_owner__225440423186517__loadShare__pinia__loadShare__.js-BlYjOeBO.js ║    125.39 KB ║     45.87 KB ║
+ ║                                     assets/_virtual_mf___mfe_internal__nds_web_templ_host__mf_owner__225440423186517__loadShare__shared-Btpt4rJ2.js ║      3.25 KB ║      1.46 KB ║
+ ║ assets/_virtual_mf___mfe_internal__nds_web_templ_host__mf_owner__225440423186517__loadShare__tdesign_mf_2_vue_mf_2_next__loadShare__.js-BAWanHsy.js ║   1246.99 KB ║    313.39 KB ║
+ ║            assets/_virtual_mf___mfe_internal__nds_web_templ_host__mf_owner__225440423186517__loadShare__vue_mf_2_router__loadShare__.js-CusqAtHy.js ║     30.50 KB ║     11.28 KB ║
+ ║                                                                                                                               assets/ai-hOHMkNMI.js ║      0.08 KB ║      0.09 KB ║
+ ║                                                                                                                              assets/app-D-cqFqdx.js ║      6.36 KB ║      2.83 KB ║
+ ║                                                                                                                             assets/base-BXhvxav3.js ║     18.36 KB ║      6.45 KB ║
+ ║                                                                                                                           assets/client-Bk1HjGB0.js ║     66.13 KB ║     20.23 KB ║
+ ║                                                                                                                    assets/custom-portal-CbQ_1xv0.js ║      0.98 KB ║      0.61 KB ║
+ ║                                                                                                                        assets/dayjs.min-Cwitxq0J.js ║      7.02 KB ║      3.01 KB ║
+ ║                                                                                                                           assets/detail-Bnu8-YeA.js ║      1.05 KB ║      0.61 KB ║
+ ║                                                                                                                             assets/dist-9TvXl5L0.js ║      0.53 KB ║      0.33 KB ║
+ ║                                                                                                                             assets/dist-Df_L8ESa.js ║      0.40 KB ║      0.29 KB ║
+ ║                                                                                                                     assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║                                                                                                                          assets/echarts-Dk-W5GJ9.js ║   1097.87 KB ║    361.85 KB ║
+ ║                                                                                                                         assets/embedded-BqDLNmmB.js ║      2.27 KB ║      1.22 KB ║
+ ║                                                                                                                               assets/es-CBRb0qqn.js ║   4177.26 KB ║   1160.29 KB ║
+ ║                                                                                                                          assets/helpers-DdMQF611.js ║      0.09 KB ║      0.10 KB ║
+ ║                                                                                                                             assets/home-CLP_pLns.js ║      3.26 KB ║      1.47 KB ║
+ ║                                                                                                                         assets/hostInit-739mtUJj.js ║      5.40 KB ║      2.28 KB ║
+ ║                                                                                                                            assets/index-BvFzHFfH.js ║    458.13 KB ║    109.54 KB ║
+ ║                                                                                                                              assets/lib-D8Mb20In.js ║     57.95 KB ║     13.74 KB ║
+ ║                                                                                                                        assets/menu-demo-MN-6ET5q.js ║      1.25 KB ║      0.68 KB ║
+ ║                                                                                                             assets/mf-entry-bootstrap-0-860ef7dc.js ║      2.11 KB ║      0.69 KB ║
+ ║                                                                                                                        assets/not-found-DpvFlP3m.js ║      1.01 KB ║      0.58 KB ║
+ ║                                                                                                                    assets/pendingShares-B_-L28yV.js ║      1.47 KB ║      0.82 KB ║
+ ║                                                                                                                          assets/plugins-BtiWmZwg.js ║     28.35 KB ║     10.09 KB ║
+ ║                                                                                                                      assets/quasar-boot-D1-fY00C.js ║      4.56 KB ║      2.02 KB ║
+ ║                                                                                                                 assets/rolldown-runtime-XKyaHtl9.js ║      0.71 KB ║      0.42 KB ║
+ ║                                                                                                                   assets/runtime-config-DoSUdRvf.js ║      0.13 KB ║      0.13 KB ║
+ ║                                                                                                                           assets/screen-DpzYAhE1.js ║      3.09 KB ║      1.45 KB ║
+ ║                                                                                                                assets/unsupported-shell-Blrj7JT9.js ║      0.94 KB ║      0.57 KB ║
+ ║                                                                                                                            assets/utils-CgbAThZH.js ║     66.04 KB ║     19.46 KB ║
+ ║                                                                                                              assets/vite-preload-helper-BLdHbfdN.js ║      1.48 KB ║      0.78 KB ║
+ ║                                                                                                                                           config.js ║      0.64 KB ║      0.40 KB ║
+ ║                                                                                                                             remoteEntry-DcPlLkYJ.js ║     21.25 KB ║      7.10 KB ║
+ ╟─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                                                                                                                     assets/PortalShell-tlAuGFFg.css ║      0.39 KB ║      0.22 KB ║
+ ║                                                                                                                       assets/ThemeDock-BV2pdTjn.css ║      5.59 KB ║      1.57 KB ║
+ ║                                                                                                                     assets/ThemeStudio-bCdK5mm1.css ║      7.13 KB ║      1.81 KB ║
+ ║   assets/_virtual_mf___mfe_internal__nds_web_templ_host__mf_owner__225440423186517__loadShare__tdesign_mf_2_vue_mf_2_next__loadShare__-DUiH74HF.css ║    439.71 KB ║     50.50 KB ║
+ ║                                                                                                                             assets/app-B7qGYBFY.css ║     18.48 KB ║      3.57 KB ║
+ ║                                                                                                                            assets/base-TMjmqRYU.css ║      1.66 KB ║      0.58 KB ║
+ ║                                                                                                                        assets/embedded-C1JhklJa.css ║      0.54 KB ║      0.29 KB ║
+ ║                                                                                                                              assets/es-DJI2L3sz.css ║     18.78 KB ║      3.36 KB ║
+ ║                                                                                                                           assets/index-NuSyh-OS.css ║    222.66 KB ║     37.95 KB ║
+ ║                                                                                                                             assets/uno-Dnx1iFgm.css ║      5.85 KB ║      1.43 KB ║
+ ╟─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                                                                                                                                          index.html ║      2.09 KB ║      0.70 KB ║
+ ╠═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╬══════════════╬══════════════╣
+ ║                                                                                                                                 Total JS (43 files) ║   7573.38 KB ║            - ║
+ ║                                                                                                                                Total CSS (10 files) ║    720.79 KB ║            - ║
+ ║                                                                                                                                 Total HTML (1 file) ║      2.09 KB ║            - ║
+ ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.4
+ Debugging.............. no
+ Browser target......... es2022
+ =======================
+ Output folder.......... /workspace/scratch/5c844905133a/nds-migration/repo/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
