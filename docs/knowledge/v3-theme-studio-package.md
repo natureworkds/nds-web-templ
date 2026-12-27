@@ -10,4 +10,4 @@ Theme Core 是主题模型/Token/算法/文件的唯一源；Runtime 管理草�
 ## 实际复验
 在仓库根目录按冻结版本安装，运行 `pnpm build`、`pnpm test:theme:studio`、`pnpm test:theme:studio:pack`。后者实际打包 three candidate packages、仓库外独立空消费者安装 tgz，用普通 Vite/Vue+TDesign 完成类型、生产构建、/portal 页面、保存/取消、settings 事件、真实 JSON 下载、编译 CSS 和浏览器错误检查；不使用源码 workspace 链接。当前这些真实检查均通过（Linux Chrome156）。独立发包版本/三类生成工程全量消费及真实私服发布仍属后续阶段；本候选未发布。正式许可需 M3 审查。
 
-库源码构建使用包内独立 `tsconfig.json`；声明构建只扩展包内 `tsconfig.build.json` 配置，不能从上层宿主继承 Quasar 生成配置。实际首次空目录安装错误已修复，必须再次从空目录实测。
+库源码构建使用包内独立 `tsconfig.json`；声明构建由 `tsconfig.build.json` 只扩展包内 `tsconfig.json`，不能从上层宿主继承 Quasar 生成配置。实际首次空目录安装错误已修复，必须再次从空目录实测。

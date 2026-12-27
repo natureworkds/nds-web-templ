@@ -1,0 +1,6 @@
+Actual M1-03 Screen production dist: no Studio assets (product matrix). Admin persistence markers in JS (diagnostic strings, not module graph):
+assets/index-631bdqAv.js
+Admin profile compiler schema markers:
+assets/index-631bdqAv.js
+07db10d7d66f9848edb5687373cfcd3f4ce42d628ce5a073e40a783ec30715eb  assets/index-631bdqAv.js
+M1-04 must verify actual Vite module graph and separate domain; no claim of compiler isolation from Studio filenames.

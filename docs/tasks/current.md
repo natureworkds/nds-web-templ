@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 2026-12-27 · Monorepo M1-03 Studio 门禁
+
+私有 `@nds/theme-studio@1.0.0-rc.1` 独立双入口与 CSS/声明已完成，产品提交 346a72bd；Runtime 统一窄编辑端口，宿主接收设置事件，脱后台 Store。真实三包/Vite普通Vue消费、官方964/28/54、11主题事务、46单测10治理、完整稳定性89/74/80/20轮、M5-20净增0.23MiB、独立产品与生成Screen通过。首次空目录安装发现上层Quasar tsconfig 依赖，包内配置修复后25份 dist 文件摘要一致，全新目录重测通过。见 [M1-03实测](../verification/v3-monorepo-m1-studio-20261227.md)。G1尚未达，进入M1-04真实依赖图/完整消费；未推送未发布。
+
 ## 2026-12-27 · Monorepo M1-02 Runtime 门禁
 
 私有 `@nds/theme-runtime@1.0.0-rc.1` 已独立候选打包，产品提交 948e89e5；真实双标签事务11/11、新旧scope、失败与dispose；Runtime/Core 实际包消费、46单测/10治理、官方964、六布局89/74/80及20轮、M5-20净增0.16MiB、独立Admin/Screen与仓库外生成大屏均通过。两次稳定性夹具失败原始记录保留，保持精确断言第三轮完整实测通过。详见 [M1-02实测](../verification/v3-monorepo-m1-runtime-20261227.md) 与 [主题事务知识](../knowledge/v3-theme-runtime.md)。无Web Locks只承诺单标签，G1尚未达到，进入M1-03 Studio；未推送未发布。
