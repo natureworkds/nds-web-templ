@@ -1,0 +1,54 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "product": "hybrid",
+  "browser": "156.0.8078.4",
+  "records": [
+    {
+      "layout": "side",
+      "path": "/workspace/workbench",
+      "file": "side.png"
+    },
+    {
+      "layout": "top",
+      "path": "/workspace/workbench",
+      "file": "top.png"
+    },
+    {
+      "layout": "mix",
+      "path": "/workspace/workbench",
+      "file": "mix.png"
+    },
+    {
+      "layout": "dual-column",
+      "path": "/workspace/workbench",
+      "file": "dual-column.png"
+    },
+    {
+      "layout": "mix-vertical",
+      "path": "/workspace/workbench",
+      "file": "mix-vertical.png"
+    },
+    {
+      "layout": "mix-horizontal",
+      "path": "/workspace/workbench",
+      "file": "mix-horizontal.png"
+    },
+    {
+      "shell": "screen",
+      "path": "/screen/command",
+      "file": "screen.png"
+    },
+    {
+      "shell": "custom",
+      "path": "/_nds/custom/portal",
+      "file": "custom.png"
+    },
+    {
+      "shell": "blank",
+      "path": "/g2-preview-not-found",
+      "file": "blank.png"
+    }
+  ],
+  "pageErrors": []
+}

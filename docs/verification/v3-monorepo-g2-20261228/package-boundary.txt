@@ -1,0 +1,248 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "checkedPackages": [
+    {
+      "name": "@nds/theme-core",
+      "version": "1.0.0-rc.1",
+      "private": true,
+      "entries": [
+        [
+          ".:types",
+          "./dist/index.d.ts"
+        ],
+        [
+          ".:import",
+          "./dist/index.js"
+        ],
+        [
+          "./official:types",
+          "./dist/official.d.ts"
+        ],
+        [
+          "./official:import",
+          "./dist/official.js"
+        ],
+        [
+          "./model:types",
+          "./dist/model.d.ts"
+        ],
+        [
+          "./model:import",
+          "./dist/model.js"
+        ]
+      ],
+      "dependencies": {
+        "zod": "3.24.4"
+      },
+      "peerDependencies": {}
+    },
+    {
+      "name": "@nds/theme-runtime",
+      "version": "1.0.0-rc.1",
+      "private": true,
+      "entries": [
+        [
+          ".:types",
+          "./dist/admin.d.ts"
+        ],
+        [
+          ".:import",
+          "./dist/admin.js"
+        ],
+        [
+          "./admin:types",
+          "./dist/admin.d.ts"
+        ],
+        [
+          "./admin:import",
+          "./dist/admin.js"
+        ],
+        [
+          "./screen:types",
+          "./dist/screen.d.ts"
+        ],
+        [
+          "./screen:import",
+          "./dist/screen.js"
+        ],
+        [
+          "./vue:types",
+          "./dist/vue.d.ts"
+        ],
+        [
+          "./vue:import",
+          "./dist/vue.js"
+        ],
+        [
+          "./persistence:types",
+          "./dist/persistence.d.ts"
+        ],
+        [
+          "./persistence:import",
+          "./dist/persistence.js"
+        ],
+        [
+          "./screen.css",
+          "./screen.css"
+        ],
+        [
+          "./assets:types",
+          "./dist/assets.d.ts"
+        ],
+        [
+          "./assets:import",
+          "./dist/assets.js"
+        ],
+        [
+          "./assets-vue:types",
+          "./dist/assets-vue.d.ts"
+        ],
+        [
+          "./assets-vue:import",
+          "./dist/assets-vue.js"
+        ],
+        [
+          "./blank:types",
+          "./dist/blank.d.ts"
+        ],
+        [
+          "./blank:import",
+          "./dist/blank.js"
+        ]
+      ],
+      "dependencies": {
+        "@nds/theme-core": "workspace:*"
+      },
+      "peerDependencies": {
+        "vue": "^3.5.34"
+      }
+    },
+    {
+      "name": "@nds/theme-studio",
+      "version": "1.0.0-rc.1",
+      "private": true,
+      "entries": [
+        [
+          ".:types",
+          "./dist/dock.d.ts"
+        ],
+        [
+          ".:import",
+          "./dist/dock.js"
+        ],
+        [
+          "./dock:types",
+          "./dist/dock.d.ts"
+        ],
+        [
+          "./dock:import",
+          "./dist/dock.js"
+        ],
+        [
+          "./editor:types",
+          "./dist/editor.d.ts"
+        ],
+        [
+          "./editor:import",
+          "./dist/editor.js"
+        ],
+        [
+          "./dock.css",
+          "./dist/dock.css"
+        ],
+        [
+          "./editor.css",
+          "./dist/editor.css"
+        ]
+      ],
+      "dependencies": {
+        "@nds/theme-core": "workspace:*",
+        "@nds/theme-runtime": "workspace:*"
+      },
+      "peerDependencies": {
+        "vue": "^3.5.34",
+        "tdesign-vue-next": "1.21.1",
+        "tdesign-icons-vue-next": "^0.4.12"
+      }
+    },
+    {
+      "name": "@nds/shell",
+      "version": "1.0.0-rc.1",
+      "private": true,
+      "entries": [
+        [
+          "./layout:types",
+          "./dist/layout.d.ts"
+        ],
+        [
+          "./layout:import",
+          "./dist/layout.js"
+        ],
+        [
+          "./navigation:types",
+          "./dist/navigation.d.ts"
+        ],
+        [
+          "./navigation:import",
+          "./dist/navigation.js"
+        ],
+        [
+          "./layout-controller:types",
+          "./dist/layout-controller.d.ts"
+        ],
+        [
+          "./layout-controller:import",
+          "./dist/layout-controller.js"
+        ],
+        [
+          "./admin:types",
+          "./dist/admin.d.ts"
+        ],
+        [
+          "./admin:import",
+          "./dist/admin.js"
+        ],
+        [
+          "./admin.css",
+          "./dist/admin.css"
+        ],
+        [
+          "./screen:types",
+          "./dist/screen.d.ts"
+        ],
+        [
+          "./screen:import",
+          "./dist/screen.js"
+        ],
+        [
+          "./screen.css",
+          "./dist/screen.css"
+        ],
+        [
+          "./blank:types",
+          "./dist/blank.d.ts"
+        ],
+        [
+          "./blank:import",
+          "./dist/blank.js"
+        ],
+        [
+          "./blank.css",
+          "./dist/blank.css"
+        ]
+      ],
+      "dependencies": {},
+      "peerDependencies": {
+        "vue": "^3.5.34",
+        "tdesign-vue-next": "1.21.1",
+        "tdesign-icons-vue-next": "^0.4.12",
+        "@vueuse/core": "^14.3.0"
+      }
+    }
+  ],
+  "sourceFiles": 21,
+  "rootOrAdminHostReferences": [],
+  "actualBuiltExports": true,
+  "privateCandidate": true
+}
