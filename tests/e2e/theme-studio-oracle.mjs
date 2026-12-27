@@ -47,7 +47,7 @@ export async function verifyOracle(browser, page, preset, baselineTokens) {
     ]) {
       await preset(presetId);
       await reference.goto('about:blank');
-      await reference.addStyleTag({ content: await readFile('tests/e2e/theme-oracle/' + file, 'utf8') });
+      await reference.addStyleTag({ content: await readFile('packages/theme-core/oracle/' + file, 'utf8') });
       for (const mode of ['light', 'dark']) {
         await page.evaluate(m => window.__NDS_LAYOUT_STORE__.setThemeMode(m), mode);
         await reference.evaluate(m => document.documentElement.setAttribute('theme-mode', m), mode);
@@ -77,7 +77,7 @@ export async function verifyOracle(browser, page, preset, baselineTokens) {
 }
 
 export async function verifyExtraRules(page, official, scoped) {
-  const raw = await readFile('tests/e2e/theme-oracle/tencent-cloud.css', 'utf8');
+  const raw = await readFile('packages/theme-core/oracle/tencent-cloud.css', 'utf8');
   const compared = await page.evaluate(
     ({ raw, official, scoped }) => {
       const read = css => {

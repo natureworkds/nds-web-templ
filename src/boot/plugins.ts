@@ -5,7 +5,7 @@ import { getRuntimeConfig } from '../config/runtime';
 import { createPluginHost } from '../plugins/host/plugin-host';
 import { staticPlugins } from '../plugins/registry';
 import { useAuthStore } from '../stores/auth';
-import { useLayoutStore } from '../stores/layout';
+import { useShellStateStore } from '../stores/shell';
 
 /**
  * 通过 nds-request-api-ae 受管运行时创建逻辑服务客户端（R07），
@@ -36,7 +36,7 @@ export default defineBoot(async ({ app, router }) => {
   const pinia = getActivePinia();
   if (!pinia) throw new Error('Pinia instance must be initialized before plugins boot');
   const authStore = useAuthStore(pinia);
-  const layoutStore = useLayoutStore(pinia);
+  const shellState = useShellStateStore(pinia);
 
   const resolveActiveShell = (): 'admin' | 'screen' | 'blank' => {
     const shell = router.currentRoute.value?.meta?.shell;
@@ -55,7 +55,7 @@ export default defineBoot(async ({ app, router }) => {
     getPermissions: () => authStore.permissions,
     getCurrentUserId: () => authStore.userId,
     getShell: resolveActiveShell,
-    getThemeMode: () => (resolveActiveShell() === 'screen' ? 'dark' : layoutStore.resolvedMode)
+    getThemeMode: () => (resolveActiveShell() === 'screen' ? 'dark' : shellState.themeMode)
   });
   app.provide('nds-plugin-host', host);
   (window as unknown as Record<string, unknown>).__NDS_PLUGIN_HOST__ = host;

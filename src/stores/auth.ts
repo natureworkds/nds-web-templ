@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
-import { useLayoutStore } from './layout';
 
 const DEMO_USER_STORAGE_KEY = 'nds:demo-user-id';
 
@@ -23,6 +22,7 @@ function defaultPermissionsFor(id: string): string[] {
 export const useAuthStore = defineStore('nds-auth', () => {
   const initialUserId = readInitialDemoUserId();
   const userId = ref<string>(initialUserId);
+  const sessionRevision = ref(0);
   const permissions = ref<string[]>(defaultPermissionsFor(initialUserId));
 
   function setSession(nextUserId: string, nextPermissions: string[]) {
@@ -35,11 +35,12 @@ export const useAuthStore = defineStore('nds-auth', () => {
         // Ignore sessionStorage restrictions
       }
     }
-    useLayoutStore().hydrateForUser(nextUserId);
+    sessionRevision.value += 1;
   }
 
   return {
     userId,
+    sessionRevision,
     permissions,
     setSession
   };

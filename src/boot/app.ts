@@ -1,4 +1,5 @@
 import { defineBoot } from '#q-app';
+import { watch } from 'vue';
 import { getActivePinia } from 'pinia';
 import TDesign from 'tdesign-vue-next';
 import '../styles/index.less';
@@ -15,8 +16,9 @@ export default defineBoot(({ app }) => {
     const authStore = useAuthStore(pinia);
     const layoutStore = useLayoutStore(pinia);
     // 挂载前同步应用初始主题，避免首屏明暗闪烁（FOUC）
-    layoutStore.hydrateForUser(authStore.userId);
+    const stopHydration = watch(() => authStore.sessionRevision, () => layoutStore.hydrateForUser(authStore.userId), { immediate: true, flush: 'sync' });
     app.onUnmount(() => {
+      stopHydration();
       layoutStore.$dispose();
       if (typeof window !== 'undefined') {
         const root = window as unknown as Record<string, unknown>;

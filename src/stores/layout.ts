@@ -1,4 +1,4 @@
-import { defineStore } from 'pinia';
+import { defineStore, storeToRefs } from 'pinia';
 import { useMediaQuery } from '@vueuse/core';
 import { computed, reactive, ref, watch, onScopeDispose, toRefs } from 'vue';
 import {
@@ -17,7 +17,8 @@ import { ThemePersistenceCancelled } from '@nds/theme-runtime/persistence';
 import { createThemeStyleController } from '@nds/theme-runtime/admin';
 import { createLocalThemeStorage, sanitizeStyleConfig, resolveThemeAppId, type ThemeStorageAdapter } from '../theme/storage';
 
-export type ScreenScaleMode = 'scale' | 'fluid-hud';
+import { useShellStateStore } from './shell';
+export type { ScreenScaleMode } from './shell';
 
 export interface LayoutExtConfig {
   railWidth: number;
@@ -75,7 +76,8 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   });
   const adminTheme = createAdminThemeState(brandTheme);
   const styleController = createThemeStyleController();
-  const activeShell = ref<'admin' | 'screen' | 'blank'>('blank');
+  const shellState = useShellStateStore();
+  const { activeShell, screenMode, sessionCounter } = storeToRefs(shellState);
   const narrowViewport = useMediaQuery('(max-width: 991px)');
   const narrowOverride = ref<boolean | null>(null);
   watch(narrowViewport, () => (narrowOverride.value = null));
@@ -85,8 +87,6 @@ export const useLayoutStore = defineStore('nds-layout', () => {
 
   // Runtime-only state (never persisted to theme storage)
   const settingDrawerVisible = ref(false);
-  const screenMode = ref<ScreenScaleMode>('scale');
-  const sessionCounter = ref(1);
   const openTabs = ref<OpenTabItem[]>([
     { name: DEFAULT_HOME_ROUTE_NAME, path: DEFAULT_HOME_PATH, title: '概览仪表盘' }
   ]);
@@ -111,6 +111,7 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   const themeMode = resolvedMode;
 
   function applyDomTheme(immediate = false) {
+    shellState.setThemeMode(activeShell.value === 'screen' ? 'dark' : resolvedMode.value);
     styleController.apply({
       shell: activeShell.value,
       mode: resolvedMode.value,
@@ -132,7 +133,7 @@ export const useLayoutStore = defineStore('nds-layout', () => {
       adminTheme.cancel();
       settingDrawerVisible.value = false;
     }
-    activeShell.value = shell;
+    shellState.setActiveShell(shell);
     applyDomTheme(true);
   }
 
@@ -249,10 +250,6 @@ export const useLayoutStore = defineStore('nds-layout', () => {
     settingDrawerVisible.value = visible;
   }
 
-  function setScreenMode(nextScreenMode: ScreenScaleMode) {
-    screenMode.value = nextScreenMode;
-  }
-
   function ensureTab(path: string, title: string, name?: string, fullPath = path) {
     const existing = openTabs.value.find(tab => tab.path === path);
     if (existing) Object.assign(existing, { name, title, fullPath });
@@ -262,10 +259,6 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   function closeTab(path: string) {
     if (path === DEFAULT_HOME_PATH) return;
     openTabs.value = openTabs.value.filter(t => t.path !== path);
-  }
-
-  function incrementSessionCounter() {
-    sessionCounter.value += 1;
   }
 
   function exportStyleConfigJson(): string {
@@ -300,10 +293,10 @@ export const useLayoutStore = defineStore('nds-layout', () => {
     setBrandTheme,
     toggleSidebarCompact,
     setSettingDrawerVisible,
-    setScreenMode,
+    setScreenMode: shellState.setScreenMode,
     ensureTab,
     closeTab,
-    incrementSessionCounter,
+    incrementSessionCounter: shellState.incrementSessionCounter,
     exportStyleConfigJson,
     unbindAutoMediaListener: system.dispose
   };

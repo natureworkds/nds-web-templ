@@ -5,15 +5,17 @@ import { createViteProxy } from './build/config/proxy';
 import { createHostFederationPlugin } from './build/plugins/federation';
 import { setupUiAuditPlugin } from './build/plugins/ui-audit';
 import { setupUnplugin } from './build/plugins/unplugin';
+import { createProductGraphAudit } from './build/plugins/product-graph';
 
 export default defineConfig(ctx => {
   const env = loadEnv(ctx.dev ? 'dev' : 'prod', ctx.appPaths.appDir, 'VITE_');
   const buildTime = new Date().toISOString();
+  const screenOnly = env.VITE_NDS_PRODUCT_KIND === 'screen';
 
   return {
     boot: [
       'runtime-config',
-      'app',
+      screenOnly ? 'app-screen' : 'app',
       { path: '~quasar-app-extension-nds-request-api/quasar/boot', server: false },
       'ai',
       'plugins',
@@ -22,7 +24,8 @@ export default defineConfig(ctx => {
     css: [],
     extras: [],
     sourceFiles: {
-      router: 'src/router/index',
+      rootComponent: screenOnly ? 'src/ScreenApp.vue' : 'src/App.vue',
+      router: screenOnly ? 'src/router/screen-index' : 'src/router/index',
       store: 'src/stores/index'
     },
     build: {
@@ -49,6 +52,9 @@ export default defineConfig(ctx => {
           ...setupUnplugin(),
           createHostFederationPlugin()
         );
+        if (process.env.NDS_PRODUCT_GRAPH_REPORT) {
+          config.plugins.push(createProductGraphAudit(process.env.NDS_PRODUCT_GRAPH_REPORT, ctx.appPaths.appDir));
+        }
         config.css ??= {};
         config.css.preprocessorOptions ??= {};
         config.css.preprocessorOptions.less = { javascriptEnabled: true };

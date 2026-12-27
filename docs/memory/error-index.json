@@ -815,6 +815,32 @@
           "evidence": "M1-03 实际空目录 Screen scaffold 首次 install 中 Studio Vite/Rolldown 向上解析宿主 tsconfig.json，宿主 Quasar prepare 尚未完成，缺 .quasar/tsconfig.json 退出1。成熟仓库及实际已编译 pack 消费此前通过，不能替代首次安装。增加 Studio 独立 tsconfig.json 和基于本地配置的 tsconfig.build.json；编译后25个文件 SHA256逐项零差异，根类型/46单测/治理通过；另全新目录实际生成/安装/类型/构建/Chrome /portal Screen 全部退出0。原失败和实际修复日志/摘要保留阶段证据，不要求消费方存在 Quasar。"
         }
       ]
+    },
+    {
+      "id": "MEM-0058",
+      "fingerprint": "theme:product-graph:rolldown-renderedmodule-original-length-type",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "M1-04 首次新增 opt-in generateBundle 审计，Screen 基线实际 build 成功但 root typecheck TS2339: RenderedModule 无 originalLength。删除非必要元数据字段，保留实际 emitted module renderedLength/importers/chunk。复验类型和 Screen 构建通过，实际原版负对照拒绝、候选 graph 检查通过。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0059",
+      "fingerprint": "theme:upstream:screen-css-compat-shim-vacuous-membership",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "M1-04 官方工具迁移复核发现 M1-02 Screen CSS 已移入 Runtime，旧 src/theme/screen.less 仅兼容导入，若仍正则提取会检查0个映射、missing=[]不能证明适配正确；过往真实浏览器243 Screen Token检查仍是独立证据。宿主工具传入实际 packages/theme-runtime/screen.css，断言非空并报告8项映射、缺项0；Core独立oracle无host CSS明确报告0项不作产品验收。实际官方964/额外规则/源版本仍无差异。"
+        }
+      ]
     }
   ]
 }

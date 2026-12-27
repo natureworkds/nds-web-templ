@@ -4,7 +4,7 @@
     class="w-screen h-screen overflow-hidden relative bg-[var(--td-bg-color-page)] text-[var(--td-text-color-primary)]"
     theme-mode="dark"
     data-shell="screen"
-    :data-screen-mode="layoutStore.screenMode"
+    :data-screen-mode="shellState.screenMode"
     data-testid="screen-shell"
   >
     <t-config-provider :global-config="providerConfig">
@@ -18,7 +18,7 @@
         data-testid="screen-command-bar"
       >
         <t-button size="small" variant="outline" data-testid="screen-mode-toggle" @click="toggleScreenMode">
-          模式：{{ layoutStore.screenMode }}
+          模式：{{ shellState.screenMode }}
         </t-button>
         <t-button size="small" theme="primary" data-testid="screen-open-ai" @click="openAiAssistant('大屏态势分析')">
           AI 指令条
@@ -45,13 +45,13 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { openAiAssistant } from '../../ai/entry';
 import { supportsAdmin } from '../../config/product';
-import { useLayoutStore } from '../../stores/layout';
+import { useShellStateStore } from '../../stores/shell';
 
 const DESIGN_WIDTH = 1920;
 const DESIGN_HEIGHT = 1080;
 
 const router = useRouter();
-const layoutStore = useLayoutStore();
+const shellState = useShellStateStore();
 const viewportRef = ref<HTMLElement | null>(null);
 const popupRootRef = ref<HTMLElement | null>(null);
 const scaleRatio = ref(1);
@@ -83,7 +83,7 @@ onBeforeUnmount(() => {
 });
 
 const stageStyle = computed(() => {
-  if (layoutStore.screenMode === 'fluid-hud') {
+  if (shellState.screenMode === 'fluid-hud') {
     return { width: '100%', height: '100%' };
   }
   return {
@@ -95,6 +95,6 @@ const stageStyle = computed(() => {
 });
 
 function toggleScreenMode() {
-  layoutStore.setScreenMode(layoutStore.screenMode === 'scale' ? 'fluid-hud' : 'scale');
+  shellState.setScreenMode(shellState.screenMode === 'scale' ? 'fluid-hud' : 'scale');
 }
 </script>

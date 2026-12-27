@@ -6,3 +6,13 @@ export function createScreenThemeStyleController(doc = typeof document === 'unde
   }
   return { apply, dispose: owner.dispose };
 }
+
+/** Independent Screen product may also display a neutral Blank route without Admin theme data. */
+export function createScreenProductThemeController(doc = typeof document === 'undefined' ? undefined : document) {
+  const owner = createStyleOwner(doc);
+  function apply(shell: 'screen' | 'blank') {
+    const screen = shell === 'screen';
+    owner.apply({ shell, mode: screen ? 'dark' : 'light', sideMode: screen ? 'dark' : 'light', brand: screen ? '#38BDF8' : '#0052D9', css: () => '' }, true);
+  }
+  return { apply, dispose: owner.dispose };
+}

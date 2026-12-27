@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-const oracle = JSON.parse(await readFile(new URL('./theme-oracle/palettes.json', import.meta.url), 'utf8'));
+const oracle = JSON.parse(await readFile(new URL('../../packages/theme-core/oracle/palettes.json', import.meta.url), 'utf8'));
 
 const get = async (page, key) =>
   page.evaluate(key => getComputedStyle(document.documentElement).getPropertyValue(key).trim(), key);

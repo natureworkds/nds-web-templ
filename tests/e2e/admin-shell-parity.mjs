@@ -20,7 +20,7 @@ async function referenceSizes(reference, cloud) {
       <div class="t-menu"><div class="t-menu__item"></div><div class="t-menu__item"></div></div>
     </div></div>`);
   await reference.addStyleTag({ path: 'node_modules/tdesign-vue-next/dist/tdesign.css' });
-  await reference.addStyleTag({ path: 'tests/e2e/theme-oracle/' + (cloud ? 'tencent-cloud' : 'default') + '.css' });
+  await reference.addStyleTag({ path: 'packages/theme-core/oracle/' + (cloud ? 'tencent-cloud' : 'default') + '.css' });
   return reference.evaluate(() => ({
     header: document.querySelector('header').offsetHeight,
     active: document.querySelector('.t-menu__item').offsetHeight,

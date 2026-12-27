@@ -42,12 +42,13 @@ try {
   await writeFile(path.join(consumer,'consumer.mjs'),`
     import assert from 'node:assert/strict';
     import {ref} from 'vue';
-    import {createScreenThemeStyleController} from '@nds/theme-runtime/screen';
+    import {createScreenThemeStyleController,createScreenProductThemeController} from '@nds/theme-runtime/screen';
     import {createThemeStyleController} from '@nds/theme-runtime/admin';
     import {createAdminThemeState} from '@nds/theme-runtime/vue';
     import {createStorageCoordinator} from '@nds/theme-runtime/persistence';
     assert.equal(typeof document,'undefined');
     const s=createScreenThemeStyleController(); s.apply(); s.dispose();
+    const product=createScreenProductThemeController();product.apply('screen');product.apply('blank');product.dispose();
     const a=createThemeStyleController();a.apply({shell:'admin',mode:'light',sideMode:'light',brand:'#0052D9'},true);a.dispose();
     const state=createAdminThemeState(ref('#0052D9'));state.begin();assert.equal(state.change({brandInput:'#0894FA'}),true);assert.equal(state.draft.value.brandInput,'#0894FA');state.cancel();
     const c=createStorageCoordinator();assert.equal(await c.run('theme',()=>true,()=>42),42);
@@ -56,12 +57,12 @@ try {
   `);
   await writeFile(path.join(consumer,'consumer.ts'),`
     import {ref} from 'vue';
-    import {createScreenThemeStyleController} from '@nds/theme-runtime/screen';
+    import {createScreenThemeStyleController,createScreenProductThemeController} from '@nds/theme-runtime/screen';
     import {createThemeStyleController,type ThemeStyleSnapshot} from '@nds/theme-runtime/admin';
     import {createAdminThemeState} from '@nds/theme-runtime/vue';
     import {createStorageCoordinator} from '@nds/theme-runtime/persistence';
     const snapshot:ThemeStyleSnapshot={shell:'admin',mode:'light',sideMode:'light',brand:'#0052D9'};
-    createThemeStyleController().apply(snapshot,true);createScreenThemeStyleController().apply();
+    createThemeStyleController().apply(snapshot,true);createScreenThemeStyleController().apply();createScreenProductThemeController().apply('blank');
     const theme=createAdminThemeState(ref('#0052D9'));theme.begin();
     const result:Promise<number>=createStorageCoordinator().run('x',()=>true,()=>42);
     export {theme,result};

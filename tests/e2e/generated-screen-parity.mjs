@@ -52,6 +52,7 @@ try {
   assert.equal(await page.getByTestId('theme-studio-open').count(), 0);
   assert.equal(await page.evaluate(() => document.documentElement.getAttribute('theme-mode')), 'dark');
   assert.equal(await page.evaluate(() => document.querySelector('#nds-theme-stylesheet')?.textContent), '');
+  assert.equal(await page.evaluate(() => typeof window.__NDS_LAYOUT_STORE__), 'undefined');
   assert.ok(requests.some(url => url.endsWith('/portal/config.js')));
   assert.equal(
     requests.some(url => /ThemeStudio|ThemeDock/i.test(url)),
@@ -67,6 +68,7 @@ try {
         studioAssetCount: 0,
         configLoaded: true,
         adminStyleEmpty: true,
+        adminStoreAbsent: true,
         pageErrors: errors
       },
       null,

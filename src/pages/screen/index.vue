@@ -1,10 +1,10 @@
 <template>
   <div class="w-full h-full flex flex-col p-6 box-border gap-4" data-testid="screen-command-page">
     <header class="flex items-center justify-between px-4 py-3 rounded border border-[var(--nds-panel-border)] bg-[var(--nds-panel-bg)]">
-      <div class="text-lg font-semibold">NDS 3.0 态势指挥大屏（{{ layoutStore.screenMode }}）</div>
+      <div class="text-lg font-semibold">NDS 3.0 态势指挥大屏（{{ shellState.screenMode }}）</div>
       <div class="flex items-center gap-3">
         <span class="text-xs text-[var(--td-text-color-secondary)]" data-testid="screen-session-counter">
-          Session Counter: {{ layoutStore.sessionCounter }}
+          Session Counter: {{ shellState.sessionCounter }}
         </span>
         <t-select
           v-model="selectedLayer"
@@ -38,7 +38,7 @@
       </section>
       <section class="col-span-3 p-4 rounded border border-[var(--nds-panel-border)] bg-[var(--nds-panel-bg)]">
         <div class="text-sm font-medium mb-2">右侧 HUD 面板</div>
-        <t-button size="small" variant="outline" data-testid="screen-inc-session" @click="layoutStore.incrementSessionCounter()">
+        <t-button size="small" variant="outline" data-testid="screen-inc-session" @click="shellState.incrementSessionCounter()">
           跨 Shell 状态 +1
         </t-button>
       </section>
@@ -51,7 +51,7 @@
       data-testid="screen-dialog"
     >
       <div class="text-sm" data-testid="screen-dialog-content">
-        当前模式：{{ layoutStore.screenMode }} · 弹层挂载于 [data-shell='screen'] 暗色主题域内
+        当前模式：{{ shellState.screenMode }} · 弹层挂载于 [data-shell='screen'] 暗色主题域内
       </div>
     </t-dialog>
   </div>
@@ -59,9 +59,9 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { useLayoutStore } from '../../stores/layout';
+import { useShellStateStore } from '../../stores/shell';
 
-const layoutStore = useLayoutStore();
+const shellState = useShellStateStore();
 const selectedLayer = ref('gis');
 const dialogVisible = ref(false);
 const popupAttach = () => (document.querySelector("[data-shell='screen']") as HTMLElement) || document.body;

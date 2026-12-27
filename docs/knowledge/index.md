@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-27 · [独立产品入口与主题域依赖图](v3-product-theme-boundary.md)：Screen 真正独立入口、共享宿主状态投影、真实输出依赖图和深链/Blank 回退验收。
+
 2026-12-27 · [可选 Theme Studio 包](v3-theme-studio-package.md)：窄编辑端口、预编译双入口与样式、真实三包普通 Vue 消费。
 
 2026-12-27 · [主题 Runtime 与设置事务](v3-theme-runtime.md)：同文档样式 owner、账号 scope、Web Locks 合并写入、预览不隐式持久化、旧记录与稳定应用 ID。
