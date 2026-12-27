@@ -1,4 +1,4 @@
-import { computed, markRaw, reactive, ref, shallowReactive, type App, type Component } from 'vue';
+import { computed, markRaw, reactive, ref, toRaw, shallowReactive, type App, type Component } from 'vue';
 import type { Pinia } from 'pinia';
 import { isNavigationFailure, NavigationFailureType, type Router, type RouteLocationRaw, type RouteRecordRaw } from 'vue-router';
 import type { AiContextProvider, NdsPlugin, NdsPluginContext, RemotePluginManifest, ShellType } from '@nds/plugin-sdk';
@@ -9,6 +9,7 @@ import { assertAcyclicActiveGraph, resolvePluginOrder } from './dependency-graph
 import { runPluginPreflight } from './preflight.js';
 import { assertAllowedRemoteOrigin, loadFederatedRemotePlugin, resolveRemoteManifestUrls, validateRemoteManifestMeta } from './remote-loader.js';
 import { mountPluginStyles } from './style-loader.js';
+import { extractPluginRouteInfo, registerVisiblePluginRoutes, visiblePluginRoutes } from './route-access.js';
 
 interface ActivePluginInstance {
   pluginId: string;
@@ -22,6 +23,8 @@ interface ActivePluginInstance {
   blockTypes: string[];
   slotNames: string[];
   removeRoutes: Array<() => void>;
+  registeredRoutes: RouteRecordRaw[];
+  routeAccessSignature: string;
   styleEls: HTMLLinkElement[];
   disposers: Array<() => void>;
   readShell: () => { current: 'admin' | 'screen' | 'blank'; themeMode: 'light' | 'dark' };
@@ -38,6 +41,9 @@ export interface PluginHostDeps {
   getServiceClient?: (serviceName: string) => unknown;
   getPermissions?: () => readonly string[];
   getCurrentUserId?: () => string | undefined;
+  /** Optional host-provided route admission. Undefined keeps standalone runtime behavior. */
+  canRegisterRoute?: (routeName:string) => boolean;
+  validateRouteDefinitions?: (pluginId:string,routes:readonly RouteRecordRaw[])=>void;
   allowedOrigins?: readonly string[];
   hostCapabilities?: readonly string[];
 }
@@ -119,14 +125,25 @@ export function createPluginHost(deps: PluginHostDeps) {
     for (const el of inst.styleEls) el.remove();
   }
 
-  function extractRouteMeta(routes: readonly RouteRecordRaw[]) {
-    const names: string[] = [];
-    const paths: string[] = [];
-    for (const r of routes) {
-      if (r.name) names.push(String(r.name));
-      paths.push(r.path);
+  /** Reconcile registered routes after a host Access epoch, retaining definition ownership. */
+  function syncRouteAccess(){
+    if(!deps.canRegisterRoute)return;
+    for(const inst of activeMap.values()){
+      const next=visiblePluginRoutes(toRaw(inst.normalizedRoutes),deps.canRegisterRoute);
+      if(next.signature===inst.routeAccessSignature)continue;
+      inst.removeRoutes.forEach(remove=>remove());
+      inst.removeRoutes=[];
+      inst.registeredRoutes=[];
+      inst.routeAccessSignature='';
+      try{
+        inst.removeRoutes=registerVisiblePluginRoutes(deps.router,next.routes);
+        inst.registeredRoutes=next.routes;
+        inst.routeAccessSignature=next.signature;
+      }catch{
+        // A failed admission leaves no routes registered, never restores a denied prior view.
+        cleanupErrors.value.push('route access reconciliation failed: '+inst.pluginId);
+      }
     }
-    return { names, paths };
   }
 
   async function installPlugin(plugin: NdsPlugin, opts: InstallOptions = {}) {
@@ -148,6 +165,7 @@ export function createPluginHost(deps: PluginHostDeps) {
           },
           opts.requiredCapabilities
         );
+        deps.validateRouteDefinitions?.(plugin.id,normalizedRoutes);
         return { depCheck, normalizedRoutes };
       } catch (error) {
         styleEls.forEach(el => el.remove());
@@ -218,18 +236,21 @@ export function createPluginHost(deps: PluginHostDeps) {
         prev.routeNames.forEach(n => routeNameOwners.delete(n));
         prev.routePaths.forEach(p => routePathOwners.delete(p));
         commitRollback.push(() => {
-          prev.removeRoutes = prev.normalizedRoutes.map(r => deps.router.addRoute(r));
+          prev.removeRoutes = registerVisiblePluginRoutes(deps.router,toRaw(prev.registeredRoutes));
           prev.routeNames.forEach(n => routeNameOwners.set(n, prev.pluginId));
           prev.routePaths.forEach(p => routePathOwners.set(p, prev.pluginId));
         });
       }
 
-      for (const route of normalizedRoutes) {
+      const visible=visiblePluginRoutes(normalizedRoutes,deps.canRegisterRoute);
+      for (const route of visible.routes) {
         const rm = deps.router.addRoute(route);
         addedRemoveRoutes.push(rm);
         commitRollback.push(rm);
       }
-      const { names: routeNames, paths: routePaths } = extractRouteMeta(normalizedRoutes);
+      const routeInfo=extractPluginRouteInfo(normalizedRoutes);
+      const routeNames=routeInfo.flatMap(r=>r.name?[r.name]:[]);
+      const routePaths=routeInfo.map(r=>r.path);
       routeNames.forEach(n => routeNameOwners.set(n, plugin.id));
       routePaths.forEach(p => routePathOwners.set(p, plugin.id));
       commitRollback.push(() => {
@@ -302,6 +323,8 @@ export function createPluginHost(deps: PluginHostDeps) {
         blockTypes,
         slotNames,
         removeRoutes: addedRemoveRoutes,
+        registeredRoutes:visible.routes,
+        routeAccessSignature:visible.signature,
         styleEls,
         disposers,
         readShell: () => ({ current: ctx.shell.current.value, themeMode: ctx.shell.themeMode.value })
@@ -404,6 +427,7 @@ export function createPluginHost(deps: PluginHostDeps) {
     contextHub,
     installPlugin,
     installBatch,
+    syncRouteAccess,
     loadRemoteManifest,
     unloadPlugin,
     disposeAll

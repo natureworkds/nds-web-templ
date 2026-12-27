@@ -143,23 +143,41 @@ try {
     document.querySelector('[data-testid="copilot-stream-error"]')?.textContent?.includes('HTTP 500')
   );
 
-  // 5. Real auth user-switch test during confirmation: issue as alice -> switch to bob -> approve REJECTED!
+  // 5. Authorization epoch change dismisses the UI and revokes all outstanding tickets.
   await page.getByTestId('copilot-request-dangerous').click();
   await page.getByTestId('confirm-card').waitFor();
+  const oldTicket=await page.evaluate(async()=>{
+    const result=await window.__NDS_PLUGIN_HOST__.actions.requestAiAction('demo-map.resetAll',{reason:'epoch-probe'});
+    return result.ticket;
+  });
   await page.evaluate(() => window.__NDS_AUTH_STORE__.setSession('operator-bob', ['map:admin']));
-  await page.getByTestId('confirm-card-approve').click();
-  await page.waitForFunction(() =>
-    document.querySelector('[data-testid="copilot-confirm-result"]')?.textContent?.includes('user mismatch')
-  );
+  await page.getByTestId('confirm-card').waitFor({state:'detached'});
+  const rejected=await page.evaluate(async ticket=>{
+    try{
+      await window.__NDS_PLUGIN_HOST__.actions.confirmAndExecute(ticket.ticketId,{action:ticket.action,input:{reason:'epoch-probe'}});
+      return 'UNEXPECTED_EXECUTION';
+    }catch(e){return e.message;}
+  },oldTicket);
+  assert.match(rejected,/unknown confirmation ticket/i);
 
-  // Switch back to alice -> re-request & approve SUCCEEDS!
+  // Switch back to alice -> old ticket must still fail; new UI approval succeeds!
   await page.evaluate(() => window.__NDS_AUTH_STORE__.setSession('operator-alice', ['map:read', 'map:admin']));
+  const oldStillRejected=await page.evaluate(async ticket=>{
+    try{
+      await window.__NDS_PLUGIN_HOST__.actions.confirmAndExecute(ticket.ticketId,{action:ticket.action,input:{reason:'epoch-probe'}});
+      return false;
+    }catch{return true;}
+  },oldTicket);
+  assert.equal(oldStillRejected,true);
+  await page.getByTestId('open-copilot-btn').click();
   await page.getByTestId('copilot-request-dangerous').click();
   await page.getByTestId('confirm-card').waitFor();
   await page.getByTestId('confirm-card-approve').click();
   await page.waitForFunction(() =>
     document.querySelector('[data-testid="copilot-confirm-result"]')?.textContent?.includes('CONFIRMED_OK')
   );
+  // New identity starts clean; explicitly create a new card for the unload/placeholder check.
+  await page.getByTestId('copilot-spawn-card').click();
 
   // 6. Unload demo-map -> historical card degrades to unavailable placeholder
   await page.keyboard.press('Escape');

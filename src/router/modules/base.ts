@@ -1,7 +1,7 @@
 import type { RouteRecordRaw } from 'vue-router';
 
 import { ADMIN_BASE_ROUTES, DEFAULT_HOME_ROUTE_NAME, EMBEDDED_ROUTE, CUSTOM_PORTAL_ROUTE } from './paths';
-import { screenRoute, blankRoute, unsupportedShellRoute } from './screen-routes';
+import { screenRoute, blankRoute, unsupportedShellRoute, accessDeniedRoute } from './screen-routes';
 export { DEFAULT_HOME_PATH, DEFAULT_HOME_ROUTE_NAME, WORKBENCH_ROUTE_NAME } from './paths';
 
 const multiLevel = { key: 'workspace-multi', label: '多级菜单', icon: 'folder' };
@@ -96,6 +96,7 @@ export const baseRoutes: RouteRecordRaw[] = [
     meta: { title: '独立门户', shell: 'blank', shellId: 'portal', hidden: true }
   },
   unsupportedShellRoute,
+  accessDeniedRoute,
   screenRoute,
   blankRoute
 ];

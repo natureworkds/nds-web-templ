@@ -2,6 +2,8 @@
 // No request or SSE/WebSocket connection is opened by configuration/initialization.
 window['__NDS_CFG__'] = {
   requestDemo: false,
+  // Explicit synthetic template mode; production must configure a managed authorization adapter.
+  access: { mode: 'demo' },
   origins: [
     {
       tag: 'api',

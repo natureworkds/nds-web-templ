@@ -30,7 +30,7 @@ async function pageFor(config){
     URL.revokeObjectURL=function(url){window.__assetTrace.revoked.push(url);return revoke.call(this,url);};
   });
   if(config!==undefined)await page.route('**/config.js',r=>r.fulfill({contentType:'application/javascript',body:'window.__NDS_CFG__='+JSON.stringify({
-    origins:[{tag:'api',baseURL:origin+'/api/'}],requestDemo:false,allowedPluginOrigins:[origin],hostCapabilities:[],assetPolicy:config
+    origins:[{tag:'api',baseURL:origin+'/api/'}],requestDemo:false,access:{mode:'demo'},allowedPluginOrigins:[origin],hostCapabilities:[],assetPolicy:config
   })+';'}));
   return {context,page};
 }

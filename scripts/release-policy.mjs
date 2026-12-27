@@ -6,9 +6,7 @@ import { createHash } from 'node:crypto';
 
 export const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
 export const themeGroup = ['@nds/theme-core', '@nds/theme-runtime', '@nds/theme-studio'];
-// Access is provisional during M4-01. The G3 nine-package catalog remains immutable;
-// enroll Access together with the host/generator in M4-02, not in an isolated contract change.
-export const excluded = new Set(['@nds/scripts', '@nds/create', 'nds-web-templ', '@nds/access']);
+export const excluded = new Set(['@nds/scripts', '@nds/create', 'nds-web-templ']);
 export const sh = (cwd, program, args) => {
   const result = spawnSync(program, args, { cwd, encoding: 'utf8', maxBuffer: 50 * 1024 * 1024 });
   assert.equal(result.status, 0, [result.stdout, result.stderr, result.error?.message].filter(Boolean).join('\n'));

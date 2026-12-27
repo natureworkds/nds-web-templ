@@ -4,6 +4,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v3.1 | 2026-12-28 | 纳入独立 Access 候选，生成模板显式启用合成演示授权。 |
 | v3.0 | 2026-12-28 | 仅使用 TDesign V3 路径；固定版本归档、独立应用与插件双产物、稳定应用/插件 ID。 |
 | v1.0 | 2026-11-07 | 历史 AE 双UI生成器，留存原分支适用说明。 |
 
@@ -27,10 +28,10 @@ pnpm build:plugin
 - product-kind 为 admin、screen、hybrid。Screen 独立构建不得含后台 Theme Studio 或 Admin 样式；路由/主题作用域使用对应壳。
 - app-id 用于部署主题/设置持久化，与展示名称分离；plugin-id 决定唯一 mountPrefix、动作和远程容器命名空间。两者不盲目从展示标题推导，后续升级保持稳定。
 - config/nds-app.json 是独立业务的唯一身份定义；生成工程静态 registry 和 src/plugin-export.ts 引用相同业务实现。独立应用 dist/spa，插件 dist/plugin（manifest、remoteEntry、资源）。远程加载时使用目标宿主提供的路由/Pinia/权限/AE服务与主题，不能启动另一套Shell。插件 ID 和 version 必须与 manifest/实际 export 一致。
-- 本期未发布，vendor/nds-packages 保存实际 tgz、SBOM 与 candidate.lock.json（来源 catalog、版本、指纹和兼容组合）。第三方只有其需要的SDK归档；应用用九包，与官方基础 UI/AE 固定组合。生成器不复制公共包的 src，不生成跨仓 link。
+- 本期未发布，vendor/nds-packages 保存实际 tgz、SBOM 与 candidate.lock.json（来源 catalog、版本、指纹和兼容组合）。第三方只有其需要的SDK归档；应用用十包（包括 Access；历史 G3 九包保留），与官方基础 UI/AE 固定组合。生成器不复制公共包的 src，不生成跨仓 link。
 - 远程部署使用 manifest 所在目录解析相对 entry、styles、assetsBase；宿主在真实配置中显式允许可信来源，并验完整性和版本契约。不要部署任意用户上传的脚本，也不要把真实凭据放进插件或 public/config.js。
 
-真实 registry 发包、环境授权、权限中心与实际 SSO 联调是后续独立门禁。
+生成模板 config.js 明确为 access.mode=demo；生产应替换为实际受管 AuthAdapter，缺 access 默认关闭业务路由。真实 registry 发包、环境授权、权限中心与实际 SSO 联调是后续独立门禁。
 
 ## 历史参考（旧 AE 双 UI 分支，不适用于 V3 当前入口）
 

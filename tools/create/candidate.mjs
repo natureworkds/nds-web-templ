@@ -5,7 +5,7 @@ import path from 'node:path';
 import { inspectPackageArtifact } from './artifact.mjs';
 import { isExactVersion } from './v3-options.mjs';
 
-export const APP_PACKAGES=['@nds/hooks','@nds/platform-runtime','@nds/plugin-sdk','@nds/shell','@nds/theme-core','@nds/theme-runtime','@nds/theme-studio','@nds/uno-preset','@nds/utils'];
+export const APP_PACKAGES=['@nds/access','@nds/hooks','@nds/platform-runtime','@nds/plugin-sdk','@nds/shell','@nds/theme-core','@nds/theme-runtime','@nds/theme-studio','@nds/uno-preset','@nds/utils'];
 export const SDK_PACKAGES=['@nds/plugin-sdk'];
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 

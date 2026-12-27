@@ -1,13 +1,15 @@
 <template>
   <component :is="shellComponent">
-    <router-view />
+    <router-view v-if="routeAllowed" />
+    <div v-else role="status" data-testid="access-pending">正在校验访问权限</div>
   </component>
-  <LazyCopilotDrawer v-if="aiDrawerMounted" />
+  <LazyCopilotDrawer v-if="aiDrawerMounted && (auth.mode === 'demo' || routeAllowed)" />
 </template>
 
 <script setup lang="ts">
 import { computed, defineAsyncComponent, watch } from 'vue';
 import { useRoute } from 'vue-router';
+import { useAuthStore } from './stores/auth';
 import AdminShell from './layouts/admin/AdminShell.vue';
 import BlankShell from './layouts/blank/BlankShell.vue';
 import ScreenShell from './layouts/screen/ScreenShell.vue';
@@ -17,6 +19,9 @@ import { productKind } from './config/product';
 import { selectShell } from './config/shell-selection';
 
 const route = useRoute();
+const auth=useAuthStore();
+// Only the explicitly synthetic demo keeps its transient view during a local topology refresh.
+const routeAllowed=computed(()=>auth.routeAllowed(route)||(auth.mode==='demo'&&auth.accessState.status==='loading'));
 const layoutStore = useLayoutStore();
 const selection = computed(() => selectShell(route.meta, productKind));
 const activeId = computed(() => selection.value.kind === 'render' ? selection.value.id : 'blank');

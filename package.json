@@ -103,11 +103,13 @@
     "packages:check": "node scripts/release-verify.mjs",
     "test:release:plan": "node --test tests/release-plan.test.mjs",
     "test:theme:resource-consumer": "node tests/theme-resource-consumer.mjs",
-    "test:access:pack": "pnpm --filter @nds/access build && node tests/access-package.mjs"
+    "test:access:pack": "pnpm --filter @nds/access build && node tests/access-package.mjs",
+    "test:access:navigation": "node tests/e2e/access-navigation.mjs"
   },
   "dependencies": {
     "@iconify/vue": "5.0.1",
     "@module-federation/runtime": "2.9.7",
+    "@nds/access": "workspace:*",
     "@nds/hooks": "workspace:*",
     "@nds/platform-runtime": "workspace:*",
     "@nds/plugin-sdk": "workspace:*",
@@ -136,7 +138,6 @@
     "@changesets/cli": "3.2.0",
     "@iconify/json": "2.2.472",
     "@module-federation/vite": "1.26.1",
-    "@nds/access": "workspace:*",
     "@nds/scripts": "workspace:*",
     "@nds/uno-preset": "workspace:*",
     "@playwright/test": "1.64.1",

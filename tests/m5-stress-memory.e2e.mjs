@@ -29,7 +29,7 @@ const hostServer = http.createServer(async (req, res) => {
   if (url.pathname === '/config.js') {
     res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
     res.end(`window.__NDS_CFG__ = {
-      requestDemo: false,
+      requestDemo: false, access: { mode: 'demo' },
       origins: [{ tag: 'api', baseURL: 'http://127.0.0.1:19544/api/', authDomain: 'host-sso' }],
       allowedPluginOrigins: ['http://127.0.0.1:19544', 'http://127.0.0.1:19541'],
       hostCapabilities: ['canvas-webgl', 'web-worker', 'storage-indexeddb']

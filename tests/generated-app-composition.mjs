@@ -48,7 +48,7 @@ for(const key of keys){
   }
   if(u.pathname==='/portal/config.js'){
    res.setHeader('content-type','application/javascript');
-   return res.end('window.__NDS_CFG__='+JSON.stringify({requestDemo:false,origins:[{tag:'api',baseURL:origins[key]+'/api/',authDomain:'host-sso'}],allowedPluginOrigins:Object.values(origins),hostCapabilities:['canvas-webgl','web-worker','storage-indexeddb'],assetPolicy:{mode:'local'},navigationResources:{allowedOrigins:[],frames:{},links:{}}}));
+   return res.end('window.__NDS_CFG__='+JSON.stringify({requestDemo:false,access:{mode:'demo'},origins:[{tag:'api',baseURL:origins[key]+'/api/',authDomain:'host-sso'}],allowedPluginOrigins:Object.values(origins),hostCapabilities:['canvas-webgl','web-worker','storage-indexeddb'],assetPolicy:{mode:'local'},navigationResources:{allowedOrigins:[],frames:{},links:{}}}));
   }
   if(u.pathname==='/api/echo')return json(res,{host:key,auth:req.headers.authorization??null});
   if(app.host)return file(res,path.join(app.app,'dist/spa'),u.pathname.replace(/^\/portal\//,''),true);

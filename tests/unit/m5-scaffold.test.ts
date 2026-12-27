@@ -132,7 +132,8 @@ test('M5 Scaffold: explicit screen product and invalid product rejected before w
     assert.match(await readFile(path.join(tmp, '.env'), 'utf8'), /VITE_APP_ID=screen-app/);
     assert.ok(!(await readdir(tmp)).includes('packages'));
     const lock=JSON.parse(await readFile(path.join(tmp,'vendor/nds-packages/candidate.lock.json'),'utf8'));
-    assert.equal(lock.packages.length,9);
+    assert.equal(lock.packages.length,10);
+    assert.ok(lock.packages.some((p:{name:string})=>p.name==='@nds/access'));
     const descriptor=JSON.parse(await readFile(path.join(tmp,'config/nds-app.json'),'utf8'));
     assert.deepEqual(descriptor.shells,['screen']);
     assert.equal(descriptor.routeShell,'screen');

@@ -89,7 +89,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, inject, onMounted, ref } from 'vue';
+import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import type { PluginHost } from '@nds/platform-runtime';
 import { useAuthStore } from '../../stores/auth';
@@ -174,6 +174,15 @@ async function sendChat(mode: 'normal' | 'slow' | 'fail') {
     }
   );
 }
+
+function revokePending(){
+  activeTransport?.abort();
+  if(pendingTicket.value)host?.actions.rejectConfirmation(pendingTicket.value.ticketId);
+  pendingTicket.value=null;
+  pendingInput.value=null;
+}
+watch(()=>authStore.accessState.epoch,revokePending,{flush:'sync'});
+onBeforeUnmount(revokePending);
 
 function abortChat() {
   activeTransport?.abort();

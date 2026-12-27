@@ -8,6 +8,7 @@ export interface AccessRuntime {
   refresh(): Promise<AccessState>;
   replaceAdapter(adapter: AuthAdapter): Promise<AccessState>;
   logout(): Promise<void>;
+  dispose(): void;
   can(permission: string): boolean;
   resolve(target: RouteGrant): TrustedTarget | undefined;
 }
@@ -16,6 +17,7 @@ export interface AccessRuntime {
 export function createAccessRuntime(registry: TrustedPageRegistry, initialAdapter: AuthAdapter): AccessRuntime {
   let current: AccessState = Object.freeze({ status: 'idle', epoch: 0, snapshot: null });
   let adapter = initialAdapter;
+  let disposed=false;
   let pending: AbortController | undefined;
   const loggingOut = new Set<AuthAdapter>();
   const closed = new WeakSet<AuthAdapter>();
@@ -45,6 +47,7 @@ export function createAccessRuntime(registry: TrustedPageRegistry, initialAdapte
   }
 
   async function refresh(): Promise<AccessState> {
+    if(disposed)return current;
     const source = adapter;
     const epoch = invalidate(closed.has(source) || loggingOut.has(source) ? 'anonymous' : 'loading');
     if (closed.has(source) || loggingOut.has(source) || current.epoch !== epoch || adapter !== source) return current;
@@ -67,16 +70,19 @@ export function createAccessRuntime(registry: TrustedPageRegistry, initialAdapte
   return Object.freeze({
     get state() { return current; },
     subscribe(listener: (state: AccessState) => void) {
+      if(disposed)return ()=>{};
       listeners.add(listener);
       return () => { listeners.delete(listener); };
     },
     refresh,
     replaceAdapter(next: AuthAdapter) {
+      if(disposed)return Promise.resolve(current);
       adapter = next;
       if (!loggingOut.has(next)) closed.delete(next);
       return refresh();
     },
     async logout() {
+      if(disposed)return;
       const source = adapter;
       if (loggingOut.has(source)) return;
       loggingOut.add(source);
@@ -84,6 +90,13 @@ export function createAccessRuntime(registry: TrustedPageRegistry, initialAdapte
       invalidate('anonymous');
       try { await source.logout(); }
       finally { loggingOut.delete(source); }
+    },
+    dispose() {
+      if(disposed)return;
+      disposed=true;
+      closed.add(adapter);
+      invalidate('anonymous');
+      listeners.clear();
     },
     can(permission: string) { return permissions.has(permission); },
     resolve(target: RouteGrant) {

@@ -1,5 +1,6 @@
 import { parseAssetPolicy, LOCAL_ASSET_POLICY, type AssetPolicy } from '@nds/theme-runtime/assets';
 import { parseNavigationResources, EMPTY_NAVIGATION_RESOURCES, type NavigationResources } from './navigation-resources';
+import { parseAccessConfig, type AccessConfig } from './access';
 import type { OriginConfig } from 'quasar-app-extension-nds-request-api';
 
 export interface DeploymentOriginConfig extends OriginConfig {
@@ -11,13 +12,14 @@ export interface DeploymentOriginConfig extends OriginConfig {
 export interface DeploymentConfig {
   readonly origins: readonly DeploymentOriginConfig[];
   readonly requestDemo: boolean;
+  readonly access: AccessConfig;
   readonly allowedPluginOrigins: readonly string[];
   readonly hostCapabilities: readonly string[];
   readonly assetPolicy: AssetPolicy;
   readonly navigationResources: NavigationResources;
 }
 
-const ALLOWED_ROOT_KEYS = new Set(['origins', 'requestDemo', 'allowedPluginOrigins', 'hostCapabilities', 'assetPolicy', 'navigationResources']);
+const ALLOWED_ROOT_KEYS = new Set(['origins', 'requestDemo', 'allowedPluginOrigins', 'hostCapabilities', 'assetPolicy', 'navigationResources', 'access']);
 const ALLOWED_ORIGIN_KEYS = new Set([
   'tag',
   'baseURL',
@@ -95,6 +97,7 @@ export function parseDeploymentConfig(value: unknown, applicationBaseURL = windo
   return Object.freeze({
     origins: Object.freeze(origins),
     requestDemo: value.requestDemo === true,
+    access: parseAccessConfig(value.access, origins),
     allowedPluginOrigins: Object.freeze(allowedPluginOrigins),
     hostCapabilities: Object.freeze(hostCapabilities),
     assetPolicy,

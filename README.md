@@ -4,6 +4,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v3.4 | 2026-12-28 | 新增独立 Access 与宿主授权路由；缺少 access 配置默认关闭。 |
 | v3.3 | 2026-12-26 | 主题文件和编辑事务职责拆分，导入草稿确认与工具条扩展。 |
 | v3.2 | 2026-12-24 | 对齐官方 Web 主题生成器 1.3.0，全量五类参数、v2配置与双CSS导出。 |
 | v3.1 | 2026-12-24 | 增加 Admin 主题工作室与大屏主题边界。 |
@@ -32,6 +33,10 @@ pnpm build               # 构建独立部署 SPA (dist/spa)
 pnpm build:plugin        # 构建远程热插拔插件包与 manifest.json (dist/plugin)
 pnpm check:governance    # 仓库目录政策、文件行数与文档链接硬门禁
 ```
+
+### 授权配置（M4）
+
+模板演示的 public/config.js 明确设置 `access: { mode: 'demo' }`，仅用于合成用户和样例功能。旧部署如果缺少 access 字段，默认不开放业务路由；真实系统应接入受管 AE AuthAdapter，不能将演示模式作为生产认证。菜单、直接路径和操作码是独立授权维度；见[独立 Access 授权契约](docs/knowledge/v3-access-contract.md)。实际 IAM 联调尚未完成。
 
 ### 中后台主题设计
 

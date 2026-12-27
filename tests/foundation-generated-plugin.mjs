@@ -77,7 +77,7 @@ try{
   host=http.createServer(async(req,res)=>{
     if(req.url==='/config.js'){
       res.setHeader('Content-Type','application/javascript');
-      res.end('window.__NDS_CFG__='+JSON.stringify({requestDemo:false,origins:[{tag:'api',baseURL:hostOrigin+'/api/'}],allowedPluginOrigins:[hostOrigin,remoteOrigin],hostCapabilities:[],assetPolicy:{mode:'local'}})+';');return;
+      res.end('window.__NDS_CFG__='+JSON.stringify({requestDemo:false,access:{mode:'demo'},origins:[{tag:'api',baseURL:hostOrigin+'/api/'}],allowedPluginOrigins:[hostOrigin,remoteOrigin],hostCapabilities:[],assetPolicy:{mode:'local'}})+';');return;
     }
     await content(req,res,hostDir,true);
   });

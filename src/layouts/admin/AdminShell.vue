@@ -3,11 +3,11 @@
     <slot />
     <template #theme-workbench>
       <component
-        :is="ThemeDock" v-if="ThemeDock" :editor-open="studioOpen"
+        :is="ThemeDock" v-if="ThemeDock && (auth.mode==='demo'||auth.accessState.status==='ready')" :editor-open="studioOpen"
         @open="studioOpen = !studioOpen" @preview="studioOpen = true" @preset="previewPreset"
         @settings="layoutStore.setSettingDrawerVisible(true)"
       />
-      <component :is="ThemeStudio" v-if="ThemeStudio && studioOpen" @close="studioOpen = false" />
+      <component :is="ThemeStudio" v-if="ThemeStudio && studioOpen && (auth.mode==='demo'||auth.accessState.status==='ready')" @close="studioOpen = false" />
     </template>
   </AdminShellView>
 </template>
@@ -22,14 +22,16 @@ import { provideThemeEditorSession } from '@nds/theme-runtime/vue';
 import { provideThemeAssetScope, useThemeAssetUrl } from '@nds/theme-runtime/assets-vue';
 import { REMOTE_BRAND_FONT } from '@nds/theme-runtime/assets';
 import { getRuntimeConfig } from '../../config/runtime';
-import type { NavGroup, NavItem, NavLeaf } from '@nds/shell/navigation';
+import { menuEntries, type NavItem, type NavTarget } from '@nds/shell/navigation';
+import { projectAuthorizedMenus, isTabAuthorized } from '../../router/access-navigation';
+import { menuPath, type AccessCatalog } from '../../router/access-catalog';
 import { AdminShell as AdminShellView, type AdminShellState, type AdminNavigationView, type AdminChrome, type AdminShellActions } from '@nds/shell/admin';
 import '@nds/shell/admin.css';
 import { MessagePlugin } from 'tdesign-vue-next';
 import { DEFAULT_HOME_PATH } from '../../router/modules/base';
-import { EMBEDDED_PATH_PREFIX } from '../../router/modules/paths';
-import { createHostNavigator, resourceMenuItems, currentFrame, frameMenuKey, embeddedPath } from '../../router/host-navigation';
-import { supportsScreen } from '../../config/product';
+import { createHostNavigator, currentFrame, frameMenuKey, embeddedPath } from '../../router/host-navigation';
+import { productKind, supportsScreen } from '../../config/product';
+import { selectShell } from '../../config/shell-selection';
 import { useAuthStore } from '../../stores/auth';
 import { openAiAssistant } from '../../ai/entry';
 import { NDS_BRAND_COLOR_PRESETS, OFFICIAL_RECOMMENDED_THEMES } from '../../config/style';
@@ -41,11 +43,20 @@ const route = useRoute();
 const router = useRouter();
 const layoutStore = useLayoutStore();
 const resources = getRuntimeConfig().navigationResources;
-const navigate = createHostNavigator(router, resources);
-const activeFrame = computed(() => currentFrame(resources, route.name, route.params.resourceId));
+const auth=useAuthStore();
+const catalog=inject<AccessCatalog>('nds-access-catalog');
+if(!catalog)throw new Error('Access catalog unavailable');
+const accessCatalog=catalog;
+function authorizeTarget(target:NavTarget){
+  if(target.type==='iframe')return !!auth.resolve({kind:'iframe',resourceId:target.resourceId});
+  if(target.type==='external')return !!auth.resolve({kind:'external',linkId:target.linkId});
+  return auth.routeAllowed(router.resolve(target.path));
+}
+const navigate = createHostNavigator(router, resources,authorizeTarget);
+const activeFrame = computed(() => auth.routeAllowed(route)?currentFrame(resources,route.name,route.params.resourceId):undefined);
 provideThemeEditorSession(layoutStore);
 const { brandFontLoaded } = provideThemeAssetScope(getRuntimeConfig().assetPolicy,
-  () => layoutStore.activeShell === 'admin' ? layoutStore.activeUserId : null,
+  () => layoutStore.activeShell === 'admin' && (auth.mode==='demo'||auth.accessState.status==='ready') ? layoutStore.activeUserId : null,
   { onFailure: (id, reason) => console.warn('Theme asset fallback', id, reason) });
 const brandFontStyle = computed(() => brandFontLoaded.value ? {
   '--td-font-family': '"' + REMOTE_BRAND_FONT + '", var(--nds-system-font-family)',
@@ -76,85 +87,35 @@ watch(
   }
 );
 
-type HostNavItem = NavLeaf | (Omit<NavGroup, 'children'> & { children: HostNavItem[] });
-
-const navTree = computed<NavItem[]>(() => {
-  void host?.activeMap.size;
-  const allRoutes = router
-    .getRoutes()
-    .filter(r => !r.redirect && !r.meta?.hidden && r.meta?.shell !== 'screen' && r.meta?.shell !== 'blank');
-
-  const dashboardChildren: HostNavItem[] = [];
-  const workspaceChildren: HostNavItem[] = [];
-  const workspaceGroups: HostNavItem[] = [];
-  const pluginChildren: HostNavItem[] = [];
-  const pluginPaths = new Set<string>();
-  for (const inst of host?.activeMap.values() ?? []) {
-    inst.routePaths.forEach(p => pluginPaths.add(p));
+const navTree=computed<NavItem[]>(()=>projectAuthorizedMenus(
+  auth.accessState.snapshot?.menus??[],accessCatalog,resources,auth.resolve,page=>{
+    const path=menuPath(page);
+    return !!path&&selectShell(page.meta,productKind).kind==='render'&&router.hasRoute(page.routeName)&&auth.routeAllowed(router.resolve(path));
   }
-
-  for (const r of allRoutes) {
-    const resolvedPath = r.path.includes(':id') ? r.path.replace(':id', '42') : r.path;
-    const item: NavLeaf = {
-      key: String(r.name || r.path),
-      label: r.meta?.title || String(r.name || r.path),
-      icon: r.meta?.icon,
-      target: { type: 'route', path: resolvedPath }
-    };
-    if (pluginPaths.has(r.path)) pluginChildren.push(item);
-    else if (r.meta?.group === 'dashboard') dashboardChildren.push(item);
-    else if (!r.meta.menuGroups?.length) workspaceChildren.push(item);
-    else {
-      let siblings = workspaceGroups;
-      for (const group of r.meta.menuGroups) {
-        let node = siblings.find(child => child.key === group.key);
-        if (!node) {
-          node = { ...group, children: [] };
-          siblings.push(node);
-        }
-        if (!node.children) throw new Error('Conflicting navigation group key: ' + group.key);
-        siblings = node.children;
-      }
-      siblings.push(item);
-    }
-  }
-  // Keep direct links first for split-menu and rail navigation.
-  workspaceChildren.push(...workspaceGroups);
-
-  const groups: NavItem[] = [];
-  if (dashboardChildren.length > 0) {
-    groups.push({
-      key: 'dashboard',
-      label: '仪表盘',
-      shortLabel: '仪表',
-      icon: 'dashboard',
-      children: dashboardChildren
-    });
-  }
-  if (workspaceChildren.length > 0) {
-    groups.push({ key: 'workspace', label: '工作台', shortLabel: '工作台', icon: 'app', children: workspaceChildren });
-  }
-  if (pluginChildren.length > 0) {
-    groups.push({ key: 'plugins', label: '业务插件', shortLabel: '插件', icon: 'extension', children: pluginChildren });
-  }
-  groups.push(...resourceMenuItems(resources));
-  return groups;
+));
+const selectedEntry=computed(()=>menuEntries(navTree.value).find(entry=>{
+  const target=entry.target;
+  if(activeFrame.value)return target.type==='iframe'&&target.resourceId===activeFrame.value.id;
+  return target.type==='route'&&router.resolve(target.path).name===route.name;
+}));
+const breadcrumbs=computed<string[]>(()=>{
+  if(!auth.routeAllowed(route))return [];
+  const entry=selectedEntry.value;
+  if(entry)return [...entry.parents.map(p=>p.label),entry.label];
+  return [activeFrame.value?.label||String(route.meta.title??'')].filter(Boolean);
 });
-
-const breadcrumbs = computed<string[]>(() => {
-  if (activeFrame.value) return ['外部系统', activeFrame.value.label];
-  const groupTitle = typeof route.meta.groupTitle === 'string' ? route.meta.groupTitle : '';
-  const pageTitle = typeof route.meta.title === 'string' ? route.meta.title : String(route.name || route.path);
-  return groupTitle ? [groupTitle, ...(route.meta.menuGroups ?? []).map(group => group.label), pageTitle] : [pageTitle];
-});
+const homeAllowed=computed(()=>auth.routeAllowed(router.resolve(DEFAULT_HOME_PATH)));
+function tabAllowed(tab:{path:string;name?:string;fullPath?:string}){
+  return isTabAuthorized(tab,router,auth.routeAllowed,auth.resolve);
+}
 
 // Only the host knows Router, plugins, user identity and the shared settings store.
 const navigation = computed<AdminNavigationView>(() => ({
   items: navTree.value,
   current: activeFrame.value
-    ? { path: embeddedPath(activeFrame.value.id), routeName: frameMenuKey(activeFrame.value.id), title: activeFrame.value.label }
-    : { path: route.path, routeName: route.name == null ? undefined : String(route.name), title: String(route.meta.title ?? '') },
-  homePath: DEFAULT_HOME_PATH,
+    ? { path: embeddedPath(activeFrame.value.id), routeName: selectedEntry.value?.key??frameMenuKey(activeFrame.value.id), title: activeFrame.value.label }
+    : { path: route.path, routeName: selectedEntry.value?.key??(route.name == null ? undefined : String(route.name)), title: String(route.meta.title ?? '') },
+  homePath: homeAllowed.value?DEFAULT_HOME_PATH:'',
   breadcrumbs: breadcrumbs.value,
   navigate
 }));
@@ -168,18 +129,11 @@ const state = computed<AdminShellState>(() => {
     resolvedSidebarCompact: layoutStore.resolvedSidebarCompact,
     layoutExt: layoutStore.layoutExt,
     settingDrawerVisible: layoutStore.settingDrawerVisible,
-    tabs: layoutStore.openTabs.filter(tab => {
-      if (tab.path.startsWith(EMBEDDED_PATH_PREFIX + '/')) {
-        const id = tab.path.slice(EMBEDDED_PATH_PREFIX.length + 1);
-        return !!resources.frames[id] && tab.name === frameMenuKey(id);
-      }
-      return tab.path === DEFAULT_HOME_PATH || (tab.name && router.hasRoute(tab.name));
-    }),
+    tabs: layoutStore.openTabs.filter(tabAllowed),
     persistenceCoordination: layoutStore.persistenceCoordination,
     persistenceError: layoutStore.persistenceError
   };
 });
-const auth = useAuthStore();
 const info = (text: string) => { void MessagePlugin.info(text); };
 const chrome = computed<AdminChrome>(() => ({
   brand: { label: 'TDesign Starter', light: logoLight, dark: logoDark, compact: logoCompact },
@@ -189,15 +143,19 @@ const chrome = computed<AdminChrome>(() => ({
   settingsHint: '配置会保存到当前应用和用户的浏览器，复制配置可用于修改项目默认值。',
   user: {
     name: auth.userId || 'Tencent',
-    options: [
+    options: auth.mode==='demo'?[
       { content: '切换为 operator-alice', value: 'switch-alice' },
       { content: '切换为 operator-bob', value: 'switch-bob' },
       { content: '退出登录（guest）', value: 'logout' }
+    ]:[
+      {content:'刷新权限',value:'refresh'},
+      {content:'退出登录',value:'logout'}
     ],
     select(value) {
-      if (value === 'switch-alice') auth.setSession('operator-alice', ['map:read', 'map:admin']);
-      else if (value === 'switch-bob') auth.setSession('operator-bob', ['map:read']);
-      else if (value === 'logout') auth.setSession('', []);
+      if (value === 'switch-alice') void auth.setSession('operator-alice', ['map:read', 'map:admin']);
+      else if (value === 'switch-bob') void auth.setSession('operator-bob', ['map:read']);
+      else if (value === 'logout') void auth.logout().catch(()=>info('已关闭本地会话，退出请求失败'));
+      else if(value==='refresh')void auth.refresh();
     }
   },
   commands: {
@@ -205,7 +163,7 @@ const chrome = computed<AdminChrome>(() => ({
     repository: { tooltip: '代码仓库（演示）', run: () => info('代码仓库：nds-web-templ v3.0（演示入口）') },
     help: { tooltip: '帮助文档（演示）', run: () => info('帮助文档：详见仓库 README 与 docs/development/') },
     language: { tooltip: '切换语言（演示）', run: () => info('多语言切换：当前为简体中文（zh-CN）') },
-    ...(supportsScreen ? { screen: { tooltip: '大屏壳', run: () => { void router.push({ name: 'screen-command' }); } } } : {}),
+    ...(supportsScreen && auth.routeAllowed(router.resolve({name:'screen-command'})) ? { screen: { tooltip: '大屏壳', run: () => { void router.push({ name: 'screen-command' }); } } } : {}),
     assistant: { tooltip: 'AI 助手', run: openAiAssistant }
   },
   brandColors: NDS_BRAND_COLOR_PRESETS,
@@ -225,18 +183,17 @@ const actions: AdminShellActions = {
 };
 
 watch(
-  () => route.fullPath,
-  fullPath => {
-    const frame = activeFrame.value;
-    if (frame) {
-      layoutStore.ensureTab(embeddedPath(frame.id), frame.label, frameMenuKey(frame.id), fullPath);
-      return;
+  [()=>route.fullPath,()=>auth.accessState],
+  ([fullPath])=>{
+    if(auth.accessState.status!=='ready'||!auth.routeAllowed(route))return;
+    layoutStore.openTabs=layoutStore.openTabs.filter(tabAllowed);
+    if(homeAllowed.value&&!layoutStore.openTabs.some(t=>t.path===DEFAULT_HOME_PATH)){
+      layoutStore.openTabs.unshift({name:'dashboard-base',path:DEFAULT_HOME_PATH,title:'概览仪表盘'});
     }
-    const path = route.path;
-    if (path !== '/' && !route.meta.hidden && route.meta.shell !== 'screen' && route.meta.shell !== 'blank') {
-      layoutStore.ensureTab(path, route.meta.title || path, route.name ? String(route.name) : undefined, fullPath);
-    }
-  },
-  { immediate: true }
+    const frame=activeFrame.value;
+    if(frame){layoutStore.ensureTab(embeddedPath(frame.id),frame.label,frameMenuKey(frame.id),fullPath);return;}
+    if(route.path!=='/'&&!route.meta.hidden&&route.meta.shell!=='screen'&&route.meta.shell!=='blank')
+      layoutStore.ensureTab(route.path,selectedEntry.value?.label||route.meta.title||route.path,route.name?String(route.name):undefined,fullPath);
+  },{immediate:true}
 );
 </script>

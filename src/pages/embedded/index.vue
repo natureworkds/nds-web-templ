@@ -5,7 +5,7 @@
       <div class="embedded-help" role="status" data-testid="embedded-status">
         <span v-if="blocked">嵌入地址被浏览器安全策略阻止。</span>
         <span v-else>若目标页面无法显示，可能不允许嵌入或需要独立登录。</span>
-        <t-button v-if="frame.fallbackLinkId" variant="outline" size="small" data-testid="embedded-fallback" @click="openFallback">外部打开</t-button>
+        <t-button v-if="fallbackAllowed" variant="outline" size="small" data-testid="embedded-fallback" @click="openFallback">外部打开</t-button>
       </div>
       <iframe
         :key="frame.id" :src="frame.url" :title="frame.label" :sandbox="frame.sandbox"
@@ -21,9 +21,12 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { getRuntimeConfig } from '../../config/runtime';
+import { useAuthStore } from '../../stores/auth';
 import { currentFrame, openTrustedLink } from '../../router/host-navigation';
 const route=useRoute(),resources=getRuntimeConfig().navigationResources;
-const frame=computed(()=>currentFrame(resources,route.name,route.params.resourceId));
+const auth=useAuthStore();
+const frame=computed(()=>auth.routeAllowed(route)?currentFrame(resources,route.name,route.params.resourceId):undefined);
+const fallbackAllowed=computed(()=>!!frame.value?.fallbackLinkId&&!!auth.resolve({kind:'external',linkId:frame.value.fallbackLinkId}));
 const blocked=ref(false);
 watch(()=>frame.value?.id,()=>{blocked.value=false;});
 function onCsp(event:SecurityPolicyViolationEvent) {
@@ -31,7 +34,7 @@ function onCsp(event:SecurityPolicyViolationEvent) {
 }
 onMounted(()=>document.addEventListener('securitypolicyviolation',onCsp));
 onUnmounted(()=>document.removeEventListener('securitypolicyviolation',onCsp));
-function openFallback(){if(frame.value?.fallbackLinkId)openTrustedLink(resources,frame.value.fallbackLinkId);}
+function openFallback(){if(fallbackAllowed.value&&frame.value?.fallbackLinkId)openTrustedLink(resources,frame.value.fallbackLinkId);}
 </script>
 <style scoped>
 .embedded-resource { display:flex; flex-direction:column; gap:12px; background:var(--td-bg-color-container); padding:16px; border-radius:var(--td-radius-default); }

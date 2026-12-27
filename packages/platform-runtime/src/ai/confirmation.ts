@@ -106,6 +106,7 @@ export function createConfirmationStore(defaultTtlMs = 60_000, now: () => number
     issueTicket,
     consumeTicket,
     rejectTicket,
+    revokeAll: () => tickets.clear(),
     getTicket: (ticketId: string) => tickets.get(ticketId)
   };
 }

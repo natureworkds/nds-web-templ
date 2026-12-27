@@ -30,9 +30,9 @@ export function openTrustedLink(resources: NavigationResources, id: string, open
 }
 
 /** Host router stays the only route executor; Shell only supplies a validated target. */
-export function createHostNavigator(router: Router, resources: NavigationResources) {
+export function createHostNavigator(router: Router, resources: NavigationResources, authorize?: (target:NavTarget)=>boolean) {
   return async (target: NavTarget): Promise<boolean> => {
-    if(!isNavTarget(target)) return false;
+    if(!isNavTarget(target)||authorize&&!authorize(target)) return false;
     if(target.type==='external') return openTrustedLink(resources,target.linkId,target.open);
     const path=target.type==='iframe'
       ? resources.frames[target.resourceId] ? embeddedPath(target.resourceId) : undefined
@@ -40,6 +40,7 @@ export function createHostNavigator(router: Router, resources: NavigationResourc
     if(!path) return false;
     try {
       const failure=await router.push(path);
+      if(authorize)return router.currentRoute.value.fullPath===router.resolve(path).fullPath;
       return !failure||router.currentRoute.value.fullPath===router.resolve(path).fullPath;
     }catch{return false;}
   };

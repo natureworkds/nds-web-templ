@@ -7,9 +7,10 @@ import { setupCorePlugins } from '../plugins/core';
 import { useAuthStore } from '../stores/auth';
 import { useLayoutStore } from '../stores/layout';
 import { getRuntimeConfig } from '../config/runtime';
+import { isTabAuthorized } from '../router/access-navigation';
 import { installFrameOriginPolicy } from '../router/host-navigation';
 
-export default defineBoot(({ app }) => {
+export default defineBoot(({ app, router }) => {
   setupCorePlugins();
   app.use(TDesign);
   if (typeof document !== 'undefined') installFrameOriginPolicy(getRuntimeConfig().navigationResources);
@@ -17,11 +18,17 @@ export default defineBoot(({ app }) => {
   const pinia = getActivePinia();
   if (pinia) {
     const authStore = useAuthStore(pinia);
+    authStore.prepare(getRuntimeConfig().access);
     const layoutStore = useLayoutStore(pinia);
     // 挂载前同步应用初始主题，避免首屏明暗闪烁（FOUC）
-    const stopHydration = watch(() => authStore.sessionRevision, () => layoutStore.hydrateForUser(authStore.userId), { immediate: true, flush: 'sync' });
+    const stopHydration = watch(() => authStore.sessionRevision, () => layoutStore.hydrateForUser(authStore.profileUserId), { immediate: true, flush: 'sync' });
+    const stopTabs=watch(()=>authStore.sessionIdentity,()=>{layoutStore.openTabs=[];},{flush:'sync'});
+    const stopTabGrants=watch(()=>authStore.accessState,state=>{
+      if(state.status!=='loading')
+        layoutStore.openTabs=layoutStore.openTabs.filter(tab=>isTabAuthorized(tab,router,authStore.routeAllowed,authStore.resolve));
+    },{flush:'post'});
     app.onUnmount(() => {
-      stopHydration();
+      stopHydration();stopTabs();stopTabGrants();
       layoutStore.$dispose();
       if (typeof window !== 'undefined') {
         const root = window as unknown as Record<string, unknown>;

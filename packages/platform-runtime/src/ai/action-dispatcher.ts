@@ -308,6 +308,7 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
     requestAiAction,
     confirmAndExecute,
     rejectConfirmation: (ticketId: string) => confirmations.rejectTicket(ticketId),
+    revokeConfirmations: () => confirmations.revokeAll(),
     async dispatch<K extends keyof NdsActionRegistry>(
       name: K,
       input: NdsActionRegistry[K]['input'],

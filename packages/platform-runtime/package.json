@@ -1,6 +1,6 @@
 {
   "name": "@nds/platform-runtime",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "private": true,
   "license": "MIT",
   "description": "NDS 通用宿主插件事务、动作与上下文运行时",

@@ -39,7 +39,7 @@ async function setup(assetPolicy,handler) {
     URL.revokeObjectURL=function(url){window.__assetTrace.revoked.push(url);return revoke.call(this,url);};
   });
   if(assetPolicy)await context.route('**/config.js',r=>r.fulfill({contentType:'application/javascript',body:'window.__NDS_CFG__='+JSON.stringify({
-    origins:[{tag:'api',baseURL:origin+'/api/'}],requestDemo:false,allowedPluginOrigins:[origin],hostCapabilities:[],assetPolicy
+    origins:[{tag:'api',baseURL:origin+'/api/'}],requestDemo:false,access:{mode:'demo'},allowedPluginOrigins:[origin],hostCapabilities:[],assetPolicy
   })+';'}));
   await context.addCookies([{name:'synthetic_asset_cookie',value:'not-secret',domain:'assets.example.test',path:'/',sameSite:'None',secure:true}]);
   await context.route(host+'/**',async r=>{

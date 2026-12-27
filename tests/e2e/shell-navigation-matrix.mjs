@@ -60,7 +60,7 @@ async function runCase(browser,origin,product,layout,kind,rail,preset,brand,mode
   let page;
   try {
     await context.route('**/config.js',r=>r.fulfill({contentType:'application/javascript',body:'window.__NDS_CFG__='+JSON.stringify({
-      origins:[{tag:'api',baseURL:origin+'/api/'}],requestDemo:false,allowedPluginOrigins:[origin],hostCapabilities:[],
+      origins:[{tag:'api',baseURL:origin+'/api/'}],requestDemo:false,access:{mode:'demo'},allowedPluginOrigins:[origin],hostCapabilities:[],
       assetPolicy:{mode:'local'},navigationResources:resources
     })+';'}));
     await context.route(frameOrigin+'/**',async r=>{

@@ -21,7 +21,7 @@ const host=http.createServer(async(req,res)=>{
   const url=new URL(req.url,'http://127.0.0.1');requests.push({where:'host',url:req.url});
   if(url.pathname==='/portal/config.js'){
     res.setHeader('content-type','application/javascript');
-    res.end('window.__NDS_CFG__='+JSON.stringify({requestDemo:false,origins:[{tag:'api',baseURL:hostOrigin+'/api/'}],allowedPluginOrigins:[hostOrigin,remoteOrigin],hostCapabilities:[],assetPolicy:{mode:'local'}}));return;
+    res.end('window.__NDS_CFG__='+JSON.stringify({requestDemo:false,access:{mode:'demo'},origins:[{tag:'api',baseURL:hostOrigin+'/api/'}],allowedPluginOrigins:[hostOrigin,remoteOrigin],hostCapabilities:[],assetPolicy:{mode:'local'}}));return;
   }
   const file=path.join(app,'dist/spa',url.pathname.replace(/^\/portal\//,''));
   try{const bytes=await readFile(file);res.setHeader('content-type',mime[path.extname(file)]??'application/octet-stream');res.end(bytes);}

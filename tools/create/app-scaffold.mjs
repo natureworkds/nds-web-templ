@@ -153,6 +153,7 @@ patchedDependencies:
     path.join(root, 'public/config.js'),
     `window['__NDS_CFG__'] = {
   requestDemo: false,
+  access: { mode: 'demo' },
   origins: [{ tag: 'api', baseURL: window.location.origin + '/api/', authDomain: 'host-sso' }],
   allowedPluginOrigins: [window.location.origin],
   hostCapabilities: ['canvas-webgl', 'web-worker', 'storage-indexeddb'],

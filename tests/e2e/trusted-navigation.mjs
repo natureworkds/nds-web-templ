@@ -31,7 +31,7 @@ const resources={
 };
 const browser=await launchBrowser();
 const errors=[],observed={gis:0,redirect:0,xfo:0,blocked:0,help:0,same:0};
-const fullConfig=policy=>({origins:[{tag:'api',baseURL:origin+'/api/'}],requestDemo:false,allowedPluginOrigins:[origin],hostCapabilities:[],assetPolicy:{mode:'local'},navigationResources:policy});
+const fullConfig=policy=>({origins:[{tag:'api',baseURL:origin+'/api/'}],requestDemo:false,access:{mode:'demo'},allowedPluginOrigins:[origin],hostCapabilities:[],assetPolicy:{mode:'local'},navigationResources:policy});
 async function config(context,policy){
   await context.route('**/config.js',r=>r.fulfill({contentType:'application/javascript',body:'window.__NDS_CFG__='+JSON.stringify(fullConfig(policy))+';'}));
 }

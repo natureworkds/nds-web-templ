@@ -1,7 +1,7 @@
 import { defineRouter } from '#q-app';
 import { createMemoryHistory, createRouter, createWebHashHistory, createWebHistory, type RouteRecordRaw } from 'vue-router';
 import { ADMIN_BASE_ROUTES, EMBEDDED_ROUTE, CUSTOM_PORTAL_ROUTE } from './modules/paths';
-import { screenRoute, blankRoute, unsupportedShellRoute } from './modules/screen-routes';
+import { screenRoute, blankRoute, unsupportedShellRoute, accessDeniedRoute } from './modules/screen-routes';
 import { selectShell } from '../config/shell-selection';
 import { registerNdsRoutes } from './register';
 
@@ -16,7 +16,7 @@ export default defineRouter(() => {
   registerNdsRoutes(router, [
     ...redirects,
     { ...CUSTOM_PORTAL_ROUTE, component: unsupportedShellRoute.component!, meta: { shell: 'blank', shellId: 'portal', hidden: true } },
-    unsupportedShellRoute, screenRoute, blankRoute
+    unsupportedShellRoute, accessDeniedRoute, screenRoute, blankRoute
   ]);
   // Plugins can register Admin routes; product capability remains distinct from permission.
   router.beforeEach(to => {

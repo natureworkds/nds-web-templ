@@ -250,3 +250,19 @@ test('reentrant observer cannot publish stale permission or reattach stale pendi
   assert.equal(runtime.state.snapshot?.userId,'bob');
   assert.equal(runtime.can('map:admin'),false);
 });
+
+test('dispose revokes and aborts locally without logging out upstream; dead runtime cannot reauthorize',async()=>{
+  const response=defer<AccessSnapshot>();let logoutCalls=0;let signal:AbortSignal|undefined;
+  const runtime=createAccessRuntime(registry,adapter(s=>{signal=s;return response.promise;},async()=>{logoutCalls++;}));
+  const pending=runtime.refresh();
+  runtime.dispose();
+  assert.equal(signal?.aborted,true);
+  response.resolve(sample());
+  await pending;
+  await runtime.replaceAdapter(adapter(async()=>sample()));
+  await runtime.refresh();
+  await runtime.logout();
+  assert.equal(runtime.state.status,'anonymous');
+  assert.equal(runtime.can('map:admin'),false);
+  assert.equal(logoutCalls,0);
+});

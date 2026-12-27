@@ -1,6 +1,6 @@
 {
   "name": "@nds/access",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "private": true,
   "description": "NDS 产品无关授权快照、可信前端注册表与 Access 生命周期",
   "type": "module",

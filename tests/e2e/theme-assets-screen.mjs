@@ -14,7 +14,7 @@ try{
   await page.route('https://assets.example.test/**',async r=>{remote++;await r.abort();});
   await page.route('https://frames.example.test/**',async r=>{frames++;await r.abort();});
   await page.route('**/config.js',r=>r.fulfill({contentType:'application/javascript',body:'window.__NDS_CFG__='+JSON.stringify({
-    origins:[{tag:'api',baseURL:url+'/api/'}],requestDemo:false,
+    origins:[{tag:'api',baseURL:url+'/api/'}],requestDemo:false,access:{mode:'demo'},
     allowedPluginOrigins:[url],hostCapabilities:[],
     assetPolicy:{mode:'remote',version:'v1',baseURL:'https://assets.example.test/theme/',allowedOrigins:['https://assets.example.test'],resources:{
       'studio.color':{kind:'image',path:'color.svg',mime:'image/svg+xml'},

@@ -48,7 +48,7 @@ const hostServer = http.createServer(async (req, res) => {
   if (url.pathname === '/config.js') {
     res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
     res.end(`window.__NDS_CFG__ = {
-      requestDemo: false,
+      requestDemo: false, access: { mode: 'demo' },
       origins: [
         { tag: 'api', baseURL: 'http://127.0.0.1:19540/api/', authDomain: 'host-sso' },
         { tag: 'third-party', baseURL: 'http://127.0.0.1:19546/', authDomain: 'external-anon', allowAnonymous: true }
@@ -156,9 +156,19 @@ try {
   assert.match(await pageRemote.getByTestId('plugin-count-tag').innerText(), /Active Plugins:\s*0/);
 
   await pageRemote.getByTestId('load-remote-bundle-btn').click();
-  await pageRemote.waitForFunction(() =>
-    document.querySelector('[data-testid="remote-load-status"]')?.textContent?.startsWith('LOADED:demo-map@3.0.0')
-  );
+  try {
+    await pageRemote.waitForFunction(() =>
+      document.querySelector('[data-testid="remote-load-status"]')?.textContent?.startsWith('LOADED:demo-map@3.0.0')
+    );
+  } catch (error) {
+    console.error('Remote install diagnostic', await pageRemote.evaluate(() => ({
+      url:location.href, status:document.querySelector('[data-testid="remote-load-status"]')?.textContent ?? null,
+      active:[...(window.__NDS_PLUGIN_HOST__?.activeMap.keys()??[])],
+      auth:window.__NDS_AUTH_STORE__?.accessState?.status,
+      route:document.querySelector('#q-app')?.__vue_app__?.config.globalProperties.$router?.hasRoute('demo-map.view')
+    })), pageErrors);
+    throw error;
+  }
   await assertSameDemoMapBehavior(pageRemote, 'RemoteHotPlugMode');
   await pageRemote.close();
 

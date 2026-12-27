@@ -1,5 +1,5 @@
 import type { RouteRecordRaw } from 'vue-router';
-import { UNSUPPORTED_SHELL_ROUTE } from './paths';
+import { UNSUPPORTED_SHELL_ROUTE, ACCESS_DENIED_ROUTE_RECORD } from './paths';
 
 export const screenRoute: RouteRecordRaw = {
     path: '/screen/command',
@@ -29,4 +29,10 @@ export const unsupportedShellRoute: RouteRecordRaw = {
   ...UNSUPPORTED_SHELL_ROUTE,
   component: () => import('../../pages/unsupported-shell/index.vue'),
   meta: { title: '不支持的页面壳', shell: 'blank', hidden: true }
+};
+
+export const accessDeniedRoute: RouteRecordRaw = {
+  ...ACCESS_DENIED_ROUTE_RECORD,
+  component: () => import('../../pages/access-denied.vue'),
+  meta: { title: '访问受限', shell: 'blank', hidden: true }
 };
