@@ -1,0 +1,28 @@
+(node:915) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:theme:screen-domain /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/e2e/screen-product-domain.mjs
+
+(node:928) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "browser": "156.0.8078.4",
+  "rootScreen": true,
+  "adminStoreAbsent": true,
+  "modeToggle": true,
+  "counter": true,
+  "dialogDomain": true,
+  "plugin": {
+    "current": "screen",
+    "themeMode": "dark"
+  },
+  "knownRedirects": true,
+  "embeddedAdminRedirect": true,
+  "unsupportedCustomRejected": true,
+  "unknownBlank": true,
+  "backForward": true,
+  "themeOwner": true,
+  "studioRequests": 0,
+  "pageErrors": []
+}

@@ -1,0 +1,66 @@
+(node:359) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:shell:domains /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/e2e/hybrid-shell-domains.mjs
+
+(node:372) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "browser": "156.0.8078.4",
+  "admin": {
+    "shell": "admin",
+    "mode": "dark",
+    "side": "dark",
+    "brand": "#E34D59",
+    "css": 22668,
+    "styles": 1,
+    "mediaListeners": 1,
+    "savedMode": "auto",
+    "savedBrand": "#E34D59",
+    "draft": false
+  },
+  "screen": {
+    "shell": "screen",
+    "mode": "dark",
+    "side": "dark",
+    "brand": "#38BDF8",
+    "css": 0,
+    "styles": 1,
+    "mediaListeners": 0,
+    "savedMode": "auto",
+    "savedBrand": "#E34D59",
+    "draft": false
+  },
+  "blank": {
+    "shell": "blank",
+    "mode": "light",
+    "side": "light",
+    "brand": "#0052D9",
+    "css": 0,
+    "styles": 1,
+    "mediaListeners": 0,
+    "savedMode": "auto",
+    "savedBrand": "#E34D59",
+    "draft": false
+  },
+  "restored": {
+    "shell": "admin",
+    "mode": "dark",
+    "side": "dark",
+    "brand": "#E34D59",
+    "css": 22668,
+    "styles": 1,
+    "mediaListeners": 1,
+    "savedMode": "auto",
+    "savedBrand": "#E34D59",
+    "draft": false
+  },
+  "screenPopupScoped": true,
+  "interactiveSelect": true,
+  "closedDrawerPointerReleased": true,
+  "customLocalTokens": true,
+  "unknownShellDenied": true,
+  "dynamicPluginUnload": true,
+  "pageErrors": []
+}

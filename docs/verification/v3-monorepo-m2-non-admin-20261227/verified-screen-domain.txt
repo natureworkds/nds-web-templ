@@ -1,0 +1,23 @@
+(node:5336) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:theme:screen-domain /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/e2e/screen-product-domain.mjs
+
+(node:5349) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('screen-shell') to be visible[22m
+
+    at /workspace/scratch/5c844905133a/nds-migration/repo/tests/e2e/screen-product-domain.mjs:36:42 {
+  log: [ "  - waiting for getByTestId('screen-shell') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.
