@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 2026-12-27 · Monorepo M1-02 Runtime 门禁
+
+私有 `@nds/theme-runtime@1.0.0-rc.1` 已独立候选打包，产品提交 948e89e5；真实双标签事务11/11、新旧scope、失败与dispose；Runtime/Core 实际包消费、46单测/10治理、官方964、六布局89/74/80及20轮、M5-20净增0.16MiB、独立Admin/Screen与仓库外生成大屏均通过。两次稳定性夹具失败原始记录保留，保持精确断言第三轮完整实测通过。详见 [M1-02实测](../verification/v3-monorepo-m1-runtime-20261227.md) 与 [主题事务知识](../knowledge/v3-theme-runtime.md)。无Web Locks只承诺单标签，G1尚未达到，进入M1-03 Studio；未推送未发布。
+
 ## 2026-12-27 · Monorepo M1-01 Core 门禁
 
 纯 `@nds/theme-core@1.0.0-rc.1` 已独立候选打包，产品提交 14556035；Node22/24干净消费、24 Token/36文件基线摘要等价、42单测、10治理、完整官方964根Token/主题UI、六布局89/74/80与20轮、M5-20、仓库外生成/portal大屏实际通过，原动画竞态失败保留并定向复验24/24。详见 [M1-01实测](../verification/v3-monorepo-m1-core-20261227.md)。V1.4 增补 Shell 独立域。仅 M1-01完成，继续 M1-02 Runtime/双Tab，G1未达到，不推送不发布。

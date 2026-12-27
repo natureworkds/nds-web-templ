@@ -1,0 +1,30 @@
+(node:24) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:theme:runtime:transactions /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/e2e/theme-runtime-transactions.mjs
+
+(node:37) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS theme-then-layout
+PASS layout-then-theme
+PASS concurrent
+PASS preview-only fields never saved implicitly
+PASS real-UI conflict preserves draft
+{
+  "browser": "156.0.8078.4",
+  "cases": [
+    "theme-then-layout",
+    "layout-then-theme",
+    "concurrent",
+    "preview-only fields never saved implicitly",
+    "real-UI conflict preserves draft",
+    "account-switch pending lock",
+    "draft-close pending lock",
+    "setItem failure retains draft",
+    "getItem failure retains draft",
+    "fallback single-tab save/reset",
+    "owner dispose removes style and listener"
+  ],
+  "pageErrors": []
+}
