@@ -2,7 +2,7 @@
 
 ## 2026-12-27 · Monorepo 渐进式迁移（P0）
 
-按已确认的 [V1.2 实施方案](v3-monorepo-migration-plan.md) 与 [30 项任务/门禁台账](v3-monorepo-migration-ledger.csv) 逐步迁移，先主题、再 Shell、再独立发包验证、最后权限接入。新增本地优先、远程可选及失败降级资源契约。基线 f5560e61，独立候选工作树；G0 已通过：Linux 冻结安装、41 单测、10 治理、生产/插件构建、既有 M1–M4、官方/主题完整、六布局与产品矩阵、M5 20 轮，详见 [P0 实测](../verification/v3-monorepo-p0-20261227.md)。真实基线双标签覆盖反例登记 M1-02；先进入 M1-01 Core。未推送或发布。
+按已确认的 [V1.4 实施方案](v3-monorepo-migration-plan.md) 与 [30 项任务/门禁台账](v3-monorepo-migration-ledger.csv) 逐步迁移，先主题、再 Shell、再独立发包验证、最后权限接入。新增本地优先、远程可选及失败降级资源契约。基线 f5560e61，独立候选工作树；G0 已通过：Linux 冻结安装、41 单测、10 治理、生产/插件构建、既有 M1–M4、官方/主题完整、六布局与产品矩阵、M5 20 轮，详见 [P0 实测](../verification/v3-monorepo-p0-20261227.md)。真实基线双标签覆盖反例登记 M1-02；先进入 M1-01 Core。未推送或发布。
 
 ## 2026-12-26 · 主题文件与编辑事务
 
@@ -59,7 +59,7 @@
 | 顶部弹层 | 一级入口和弹层当前子项都填蓝 | top 及 mix-horizontal 顶栏 |
 | 混合分割 | 顶部一级与侧栏子项都填蓝 | 分割的 mix 和 mix-vertical。双列窄轨是本工程扩展，也保留独立的分组高亮 |
 
-[主题样式编译](../../src/theme/admin-css.ts)仅在后台运行时对两条通用选中规则排除未折叠侧栏里的展开项。保留原始预设、官方导出和路由状态。全局深色仍沿用本工程的强制深色侧栏策略。仓库根目录依次运行 `pnpm build` 和 `pnpm test:theme:stability`，由[父子状态断言](../../tests/e2e/admin-shell-parity.mjs)核对父项背景、子项激活、切换分组、折叠、分割和隐藏顶栏。
+[主题样式编译](../../packages/theme-core/src/admin-css.ts)仅在后台运行时对两条通用选中规则排除未折叠侧栏里的展开项。保留原始预设、官方导出和路由状态。全局深色仍沿用本工程的强制深色侧栏策略。仓库根目录依次运行 `pnpm build` 和 `pnpm test:theme:stability`，由[父子状态断言](../../tests/e2e/admin-shell-parity.mjs)核对父项背景、子项激活、切换分组、折叠、分割和隐藏顶栏。
 
 ## 2026-12-25 · 腾讯云一级菜单填充与自定义外壳
 

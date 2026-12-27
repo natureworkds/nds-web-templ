@@ -48,7 +48,7 @@ import {
   COMP_PADDING_LR_MAP,
   COMP_POPUP_PADDING_MAP,
   COMP_MARGIN_MAP
-} from '../../../theme/official/size-map';
+} from '@nds/theme-core/official';
 import { useStudio } from './use-studio';
 import SizeTokenPopup from './SizeTokenPopup.vue';
 import sizeImg from './size.svg';

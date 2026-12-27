@@ -1,5 +1,5 @@
 import { Color } from 'tvision-color';
-import { DEFAULT_STYLE_CONFIG, HEX_COLOR_RE, type ResolvedThemeMode } from '../config/style';
+import { DEFAULT_BRAND_COLOR, HEX_COLOR_RE, type ResolvedThemeMode } from './model.js';
 
 export interface BrandTokenMap {
   readonly brandColor: string;
@@ -16,7 +16,7 @@ export function generateBrandColorTokens(
 ): BrandTokenMap {
   const normalized = HEX_COLOR_RE.test(brandTheme.trim())
     ? brandTheme.trim().toUpperCase()
-    : DEFAULT_STYLE_CONFIG.brandTheme;
+    : DEFAULT_BRAND_COLOR;
 
   const isDark = resolvedMode === 'dark';
   const first = Color.getColorGradations({
@@ -59,4 +59,23 @@ export function generateBrandColorTokens(
     '--td-brand-color-light-hover': tokens['--td-brand-color-2']
   });
   return { brandColor, tokens };
+}
+
+export function buildThemeCssText(brandTheme: string, resolvedMode: ResolvedThemeMode): string {
+  const { tokens } = generateBrandColorTokens(brandTheme, resolvedMode);
+  const declarations = Object.entries(tokens)
+    .map(([key, value]) => `  ${key}: ${value};`)
+    .join('\n');
+  // 仅作用于非大屏壳，且选择器优先级高于 TDesign 默认 :root[theme-mode='light'|'dark']，确保动态换肤生效且不污染大屏
+  return [
+    `:root[theme-mode='${resolvedMode}']:not([data-active-shell='screen']),`,
+    `:root:not([data-active-shell='screen']) {`,
+    declarations,
+    '}'
+  ].join('\n');
+}
+
+/** Display conversion shares the same fixed colour algorithm as the compiler. */
+export function formatHexColor(hex: string, type: 'rgb' | 'hsv'): string {
+  return Color.colorTransform(hex, 'hex', type).join(',');
 }

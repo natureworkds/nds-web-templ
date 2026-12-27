@@ -1,5 +1,5 @@
-import type { AdminThemeProfile } from './admin-profile';
-import type { TokenMap } from './admin-compiler';
+import type { AdminThemeProfile } from './admin-profile.js';
+import type { TokenMap } from './admin-compiler.js';
 import extras from './official/preset-extras.json';
 
 type Rule = (typeof extras)['tencent-cloud']['rules'][number];

@@ -11,4 +11,4 @@
 
 不载入官方全局挂件、Web Component、第二份 Vue/TDesign 或官方 localStorage。升级时重新对照发行版、复跑四态计算值以及 UI 行为。
 
-升级流程见 [官方升级与产品域适配契约](../../../docs/knowledge/v3-theme-upstream-upgrade.md)。执行 pnpm theme:upstream 实际挂载 npm 发行包，独立提取 CSS 并核对完整 Token/规则；pnpm theme:upstream:candidate 仅生成候选，不自动采纳。
+升级流程见 [官方升级与产品域适配契约](https://github.com/natureworkds/nds-web-templ/blob/f5560e6127c351861888ee9299202ba17eba4a0a/docs/knowledge/v3-theme-upstream-upgrade.md)。执行 pnpm theme:upstream 实际挂载 npm 发行包，独立提取 CSS 并核对完整 Token/规则；pnpm theme:upstream:candidate 仅生成候选，不自动采纳。

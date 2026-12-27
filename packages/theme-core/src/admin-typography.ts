@@ -1,6 +1,6 @@
-import type { AdminThemeProfile } from './admin-profile';
-import type { TokenMap } from './admin-compiler';
-import { FONT_SIZE_TOKEN_LIST } from './official/font-map';
+import type { AdminThemeProfile } from './admin-profile.js';
+import type { TokenMap } from './admin-compiler.js';
+import { FONT_SIZE_TOKEN_LIST } from './official/font-map.js';
 
 function snapshot(tokens: TokenMap, prefix: 'font-size' | 'line-height') {
   return Object.fromEntries(

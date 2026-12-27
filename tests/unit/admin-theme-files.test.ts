@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ref } from 'vue';
 import { createAdminThemeState } from '../../src/theme/admin-state';
-import { ADMIN_THEME_JSON_LIMIT, defaultAdminTheme, presetAdminTheme } from '../../src/theme/admin-profile';
-import { createThemeImportGate, exportThemeFile } from '../../src/theme/admin-theme-files';
-import { exportAdminThemeCss, exportOfficialThemeCss } from '../../src/theme/admin-compiler';
+import { ADMIN_THEME_JSON_LIMIT, defaultAdminTheme, presetAdminTheme } from '@nds/theme-core';
+import { createThemeImportGate, exportThemeFile } from '@nds/theme-core';
+import { exportAdminThemeCss, exportOfficialThemeCss } from '@nds/theme-core';
 
 test('theme file export uses the specified saved or draft profile without mutating state', () => {
   const state = createAdminThemeState(ref('#0052D9'));

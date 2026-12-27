@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v2.1 | 2026-12-27 | 新增 theme-core，纯模型/官方编译、类型及 CSS/JSON 导出独立。 |
 | v2.0 | 2026-12-19 | 升级至 3.0.0 目录政策：新增 `packages/plugin-sdk`、`src/ai`，移除 2.x `src/ui-libs`、`src/enum`、`packages/color`、`packages/materials`。 |
 | v1.3 | 2026-12-04 | 明确候选身份留在工程自身README；真实overlay检出本仓链接不可复制后移除，保留通用目录职责。 |
 | v1.2 | 2026-11-26 | alpha.12沿用vendor/锁/生成器精确版本，SSE修复包不重打；本机SSR证据与templ SPA双UI分开记录。 |
@@ -44,7 +45,7 @@ nds-web-templ/
 | public/                                      | 原样部署的 favicon.svg、config.js 等；文件对访问者公开 | 部署配置和无需构建转换的资源；不放密钥         |
 | build/config、build/plugins                  | Quasar/Vite 构建辅助配置、路由扫描、UI 自动导入等      | 框架；不放业务 API                             |
 | config/                                      | 行数例外、提交、目录等工程治理配置                     | 工具；不同于 src/config 和 public/config.js    |
-| packages/                                    | 六个已有 workspace 公共包，见下表                      | 框架；不为每个业务域建包                       |
+| packages/                                    | Workspace 公共包，见下表                      | 框架；不为每个业务域建包                       |
 | tools/create/                                | 生成新宿主的工具                                       | 模板作者使用；生成后的业务工程可能没有 tools/  |
 | scripts/                                     | 类型之外的治理、UI、生产、生成器等检查脚本             | 工具；不被业务页面导入                         |
 | tests/、tests/e2e/                           | 单元/治理/生成器测试与浏览器场景                       | 测试；新业务测试按业务名归类                   |
@@ -67,9 +68,9 @@ patches 的逐项用途、Windows 故障原理、pnpm 安装注入链、只读�
 
 | packages 子目录 | 用途                         |
 | --------------- | ---------------------------- |
-| color           | 颜色与色板算法               |
+| theme-core      | 纯主题模型、官方映射及编译   |
 | hooks           | 不绑定具体业务的组合函数     |
-| materials       | 布局、滚动条、页签等展示材料 |
+| plugin-sdk      | 插件契约与类型护栏           |
 | scripts         | 工程 CLI 命令                |
 | uno-preset      | UnoCSS 规则预设              |
 | utils           | 跨工程可复用的公共工具       |

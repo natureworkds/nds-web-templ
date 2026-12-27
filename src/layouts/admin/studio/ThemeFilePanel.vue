@@ -48,7 +48,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ThemeFileKind } from '../../../theme/admin-theme-files';
+import type { ThemeFileKind } from '@nds/theme-core';
 defineProps<{ source: string; pending: boolean; busy: boolean; feedback: string }>();
 const emit = defineEmits<{ export: [kind: ThemeFileKind]; import: []; confirm: []; decline: [] }>();
 const exports = [

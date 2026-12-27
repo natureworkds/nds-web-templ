@@ -5,7 +5,7 @@ import {
   exportThemeFile,
   type ThemeFileKind,
   type ThemeImportResult
-} from '../../../theme/admin-theme-files';
+} from '@nds/theme-core';
 import { download } from './download';
 
 type PreparedImport = Extract<ThemeImportResult, { status: 'ready' }>;

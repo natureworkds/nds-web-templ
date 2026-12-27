@@ -1,14 +1,14 @@
-import type { ResolvedThemeMode } from '../config/style';
-import { adminThemeSchema, type AdminThemeProfile } from './admin-profile';
+import type { ResolvedThemeMode } from './model.js';
+import { adminThemeSchema, type AdminThemeProfile } from './admin-profile.js';
 import presetTokens from './admin-preset-tokens.json';
 import {
   brandAliases,
   generateBrandPalette,
   generateFunctionalPalette,
   generateNeutralPalette
-} from './official/palette';
-import { FONT_SIZE_TOKEN_LIST } from './official/font-map';
-import { extraRules, officialCss } from './admin-css';
+} from './official/palette.js';
+import { FONT_SIZE_TOKEN_LIST } from './official/font-map.js';
+import { extraRules, officialCss } from './admin-css.js';
 
 export type TokenMap = Record<string, string>;
 const SANS =

@@ -1,4 +1,4 @@
-import { resolveToken, type TokenMap } from './admin-compiler';
+import { resolveToken, type TokenMap } from './admin-compiler.js';
 
 /** Raw reference, resolved value and actual editor target are distinct.
  * A semantic literal edits itself; an alias edits the referenced base token. */

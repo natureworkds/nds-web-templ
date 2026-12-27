@@ -89,7 +89,7 @@
 <script setup lang="ts">
 import { computed, ref, nextTick, watch, onMounted, onUnmounted } from 'vue';
 import { useStudio } from './studio/use-studio';
-import type { AdminThemeProfile } from '../../theme/admin-profile';
+import type { AdminThemeProfile } from '@nds/theme-core';
 import DockIcon from './studio/DockIcon.vue';
 import paletteIcon from './studio/palette.svg';
 import adjustIcon from './studio/adjust.svg';

@@ -56,10 +56,10 @@ export async function createAppScaffold({ targetDir, name, basePath = '/', produ
   }
   copiedFiles += await copyTreeCounting(path.join(templateRoot, 'build'), path.join(root, 'build'));
   copiedFiles += await copyTreeCounting(path.join(templateRoot, 'src'), path.join(root, 'src'));
-  copiedFiles += await copyTreeCounting(
-    path.join(templateRoot, 'packages/plugin-sdk'),
-    path.join(root, 'packages/plugin-sdk')
-  );
+  // Until approved package publication, vend the same workspace source (M3 replaces this with versioned tarballs).
+  for (const pkg of ['plugin-sdk', 'theme-core']) {
+    copiedFiles += await copyTreeCounting(path.join(templateRoot, 'packages', pkg), path.join(root, 'packages', pkg));
+  }
 
   await writeFile(
     path.join(root, 'pnpm-workspace.yaml'),
@@ -89,17 +89,19 @@ patchedDependencies:
       pnpm: '>=10.29.2'
     },
     scripts: {
-      dev: 'quasar dev',
-      build: 'quasar build',
-      'build:plugin': 'vite build -c build/vite.plugin.config.ts && node build/scripts/emit-plugin-manifest.mjs',
+      'packages:build': 'pnpm --filter @nds/theme-core build',
+      dev: 'pnpm packages:build && quasar dev',
+      build: 'pnpm packages:build && quasar build',
+      'build:plugin': 'pnpm packages:build && vite build -c build/vite.plugin.config.ts && node build/scripts/emit-plugin-manifest.mjs',
       preview: 'vite preview --outDir dist/spa --host 127.0.0.1',
-      postinstall: 'quasar prepare --silent',
-      typecheck: 'vue-tsc --noEmit --skipLibCheck'
+      postinstall: 'pnpm packages:build && quasar prepare --silent',
+      typecheck: 'pnpm packages:build && vue-tsc --noEmit --skipLibCheck'
     },
     dependencies: {
       '@iconify/vue': '5.0.1',
       '@module-federation/runtime': '2.9.7',
       '@nds/plugin-sdk': 'workspace:*',
+      '@nds/theme-core': 'workspace:*',
       '@tdesign-vue-next/chat': '0.7.0',
       '@vueuse/core': '14.3.0',
       dayjs: '1.11.20',
@@ -110,7 +112,7 @@ patchedDependencies:
       'quasar-app-extension-nds-request-api': 'file:vendor/nds-request-api-3.0.0-rc.1.tgz',
       'tdesign-icons-vue-next': '^0.4.12',
       'tdesign-vue-next': '1.21.1',
-      'tvision-color': '^1.6.0',
+      'tvision-color': '1.6.0',
       vue: '3.5.34',
       'vue-i18n': '11.4.2',
       'vue-router': '5.0.7',

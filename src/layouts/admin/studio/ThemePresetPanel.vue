@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import type { AdminThemeProfile } from '../../../theme/admin-profile';
+import type { AdminThemeProfile } from '@nds/theme-core';
 import defaultIcon from './tdesign-original.svg';
 import tcloudIcon from './tencent-cloud.svg';
 import selectedIcon from './preset-selected.svg';

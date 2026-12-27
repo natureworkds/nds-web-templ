@@ -113,7 +113,7 @@ import { computed, inject, defineAsyncComponent, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { PluginHost } from '../../plugins/host/plugin-host';
 import { useLayoutStore } from '../../stores/layout';
-import { presetAdminTheme, type AdminThemeProfile } from '../../theme/admin-profile';
+import { presetAdminTheme, type AdminThemeProfile } from '@nds/theme-core';
 import AdminHeader from './AdminHeader.vue';
 import AdminSider from './AdminSider.vue';
 import AdminTabs from './AdminTabs.vue';

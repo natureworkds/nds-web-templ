@@ -5,7 +5,7 @@ import { openUpstreamWidget, settle, read } from './theme-upstream-widget.mjs';
 import { exportFromThemeFiles, closeThemeFiles } from './theme-file-dock.mjs';
 
 const require = createRequire(import.meta.url);
-const defaultTokens = JSON.parse(await readFile('src/theme/admin-preset-tokens.json', 'utf8'))['tdesign-default'];
+const defaultTokens = JSON.parse(await readFile('packages/theme-core/src/admin-preset-tokens.json', 'utf8'))['tdesign-default'];
 export async function verifyLiveUpstream(browser, page, { preset, tab, select }) {
   const official = await openUpstreamWidget(browser);
   const ref = official.page;

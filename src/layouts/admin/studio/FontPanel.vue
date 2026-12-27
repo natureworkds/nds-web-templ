@@ -88,9 +88,9 @@ import {
   FONT_SIZE_STEPS,
   FONT_SIZE_TOKEN_LIST,
   FONT_COLOR_TOKEN_MAP
-} from '../../../theme/official/font-map';
-import { editFontSize, editLineHeight } from '../../../theme/admin-typography';
-import type { AdminThemeProfile } from '../../../theme/admin-profile';
+} from '@nds/theme-core/official';
+import { editFontSize, editLineHeight } from '@nds/theme-core';
+import type { AdminThemeProfile } from '@nds/theme-core';
 import { useStudio } from './use-studio';
 import PresetSelector from './PresetSelector.vue';
 import ColorEditor from './ColorEditor.vue';

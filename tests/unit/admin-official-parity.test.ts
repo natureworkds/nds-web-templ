@@ -2,20 +2,21 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Color } from 'tvision-color';
 import {
+  formatHexColor,
   compileAdminTokens,
   resolveToken,
   exportAdminThemeCss,
   exportOfficialThemeCss
-} from '../../src/theme/admin-compiler';
-import { defaultAdminTheme, presetAdminTheme, parseAdminThemeJson } from '../../src/theme/admin-profile';
-import baseline from '../../src/theme/admin-preset-tokens.json';
-import { ALL_PRESET_COLORS } from '../../src/theme/official/color-preset';
-import { GRAY_TOKENS } from '../../src/theme/official/color-map';
-import { FONT_SIZE_STEPS, FONT_COLOR_TOKEN_MAP } from '../../src/theme/official/font-map';
-import { RADIUS_TOKEN_LIST, RADIUS_STEP_ARRAY } from '../../src/theme/official/radius-map';
-import { ShadowSelectDetail } from '../../src/theme/official/shadow-map';
-import { SIZE_TOKENS } from '../../src/theme/official/size-map';
-import { splitSelectors } from '../../src/theme/admin-css';
+} from '@nds/theme-core';
+import { defaultAdminTheme, presetAdminTheme, parseAdminThemeJson } from '@nds/theme-core';
+import baseline from '../../packages/theme-core/src/admin-preset-tokens.json';
+import { ALL_PRESET_COLORS } from '@nds/theme-core/official';
+import { GRAY_TOKENS } from '@nds/theme-core/official';
+import { FONT_SIZE_STEPS, FONT_COLOR_TOKEN_MAP } from '@nds/theme-core/official';
+import { RADIUS_TOKEN_LIST, RADIUS_STEP_ARRAY } from '@nds/theme-core/official';
+import { ShadowSelectDetail } from '@nds/theme-core/official';
+import { SIZE_TOKENS } from '@nds/theme-core/official';
+import { splitSelectors } from '../../packages/theme-core/src/admin-css';
 
 test('Official four preset root maps are exactly preserved, including mode-specific aliases', () => {
   for (const id of ['tdesign-default', 'tencent-cloud'] as const)
@@ -168,4 +169,10 @@ test('Strict legacy migration, scope-safe CSS and original export preserve disti
   assert.match(official, /\.dashboard-overview-card/);
   assert.match(official, /:root, :root\[theme-mode="light"\]/);
   assert.doesNotMatch(official, /data-active-shell/);
+});
+
+test('Core display conversion uses the frozen colour algorithm', () => {
+  for (const hex of ['#0894FA', '#0052D9', '#FFFFFF'])
+    for (const type of ['rgb', 'hsv'] as const)
+      assert.equal(formatHexColor(hex, type), Color.colorTransform(hex, 'hex', type).join(','));
 });

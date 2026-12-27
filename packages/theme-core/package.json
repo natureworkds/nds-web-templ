@@ -1,0 +1,45 @@
+{
+  "name": "@nds/theme-core",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "license": "MIT",
+  "description": "NDS TDesign 主题纯模型、Token 编译与导出",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./official": {
+      "types": "./dist/official.d.ts",
+      "import": "./dist/official.js"
+    },
+    "./model": {
+      "types": "./dist/model.d.ts",
+      "import": "./dist/model.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "src/admin-preset-LICENSE.txt",
+    "src/official/LICENSE.txt",
+    "src/official/SOURCE.md",
+    "src/official/upstream-lock.json"
+  ],
+  "scripts": {
+    "build": "node build.mjs && tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "zod": "3.24.4"
+  },
+  "devDependencies": {
+    "@types/node": "25.7.0",
+    "typescript": "6.0.3",
+    "esbuild": "0.27.7",
+    "tvision-color": "1.6.0"
+  }
+}

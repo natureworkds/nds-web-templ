@@ -5,7 +5,7 @@ import { openUpstreamWidget, selectUpstreamPreset, settle, read, setOfficialSize
 export async function verifyDefaultSize(browser, page, { preset, tab }) {
   const official = await openUpstreamWidget(browser);
   const ref = official.page;
-  const baseline = JSON.parse(await readFile('src/theme/admin-preset-tokens.json', 'utf8'))['tdesign-default'];
+  const baseline = JSON.parse(await readFile('packages/theme-core/src/admin-preset-tokens.json', 'utf8'))['tdesign-default'];
   try {
     await preset('tdesign-default');
     await tab('size');

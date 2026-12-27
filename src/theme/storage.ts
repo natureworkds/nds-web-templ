@@ -1,5 +1,5 @@
 import { DEFAULT_STYLE_CONFIG, HEX_COLOR_RE, type StyleConfig, type ThemeModePreference } from '../config/style';
-import { adminThemeSchema, defaultAdminTheme, type AdminThemeProfile } from './admin-profile';
+import { adminThemeSchema, defaultAdminTheme, type AdminThemeProfile } from '@nds/theme-core';
 import { LAYOUT_REGISTRY, type AdminLayoutMode } from '../layouts/admin/layout-registry';
 
 export interface ThemeStorageAdapter {

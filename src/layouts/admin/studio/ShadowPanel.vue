@@ -52,7 +52,7 @@ import {
   ShadowSelectDetail,
   ShadowTypeDetail,
   type ShadowTypeDetailItem
-} from '../../../theme/official/shadow-map';
+} from '@nds/theme-core/official';
 import { useStudio } from './use-studio';
 import PresetSelector from './PresetSelector.vue';
 import ColorEditor from './ColorEditor.vue';

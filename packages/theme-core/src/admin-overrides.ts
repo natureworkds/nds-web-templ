@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { FONT_COLOR_TOKEN_MAP, FONT_SIZE_TOKEN_LIST } from './official/font-map';
-import { RADIUS_TOKEN_LIST } from './official/radius-map';
-import { SIZE_TOKENS } from './official/size-map';
+import { FONT_COLOR_TOKEN_MAP, FONT_SIZE_TOKEN_LIST } from './official/font-map.js';
+import { RADIUS_TOKEN_LIST } from './official/radius-map.js';
+import { SIZE_TOKENS } from './official/size-map.js';
 
 const colorKeys = new Set([
   ...['brand', 'gray', 'success', 'error', 'warning'].flatMap(name =>

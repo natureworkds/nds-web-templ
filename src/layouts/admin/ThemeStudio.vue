@@ -47,8 +47,8 @@
 </template>
 <script setup lang="ts">
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue';
-import { defaultAdminTheme } from '../../theme/admin-profile';
-import { compileAdminTokens } from '../../theme/admin-compiler';
+import { defaultAdminTheme } from '@nds/theme-core';
+import { compileAdminTokens } from '@nds/theme-core';
 import { useStudio } from './studio/use-studio';
 import { THEME_STUDIO_WIDTH } from './studio/geometry';
 import ColorPanel from './studio/ColorPanel.vue';

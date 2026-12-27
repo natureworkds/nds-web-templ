@@ -1,5 +1,5 @@
 import { computed, ref, type Ref } from 'vue';
-import { adminThemeSchema, defaultAdminTheme, type AdminThemeProfile } from './admin-profile';
+import { adminThemeSchema, defaultAdminTheme, type AdminThemeProfile } from '@nds/theme-core';
 
 // Key order is not a theme change (notably after a JSON round trip).
 function profileKey(profile: AdminThemeProfile) {

@@ -32,7 +32,7 @@
 </template>
 <script setup lang="ts">
 import { computed } from 'vue';
-import { RADIUS_TOKEN_LIST, RADIUS_OPTIONS, RADIUS_STEP_ARRAY } from '../../../theme/official/radius-map';
+import { RADIUS_TOKEN_LIST, RADIUS_OPTIONS, RADIUS_STEP_ARRAY } from '@nds/theme-core/official';
 import { useStudio } from './use-studio';
 import PresetSelector from './PresetSelector.vue';
 const { value, setTokens } = useStudio();

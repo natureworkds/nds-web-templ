@@ -1,8 +1,8 @@
 import { computed } from 'vue';
 import { useLayoutStore } from '../../../stores/layout';
-import { compileAdminTokens } from '../../../theme/admin-compiler';
-import { describeAdminToken } from '../../../theme/admin-token-registry';
-import type { AdminThemeProfile } from '../../../theme/admin-profile';
+import { compileAdminTokens } from '@nds/theme-core';
+import { describeAdminToken } from '@nds/theme-core';
+import type { AdminThemeProfile } from '@nds/theme-core';
 
 export function useStudio() {
   const layout = useLayoutStore();

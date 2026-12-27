@@ -603,7 +603,7 @@
       "id": "MEM-0042",
       "fingerprint": "theme:browser:navigation-marker-url-observation-race",
       "causeStatus": "unknown",
-      "occurrences": 2,
+      "occurrences": 3,
       "status": "mitigated",
       "events": [
         {
@@ -613,8 +613,13 @@
         {
           "date": "2026-12-26",
           "evidence": "主题文件最终产物首次完整稳定性串行运行：89导航轨、74标签、官方尺寸、80品牌、配置及前三布局导航通过后，mix-vertical 隐藏顶栏路径仍被 Playwright page.url() 观察为 /workspace/workbench，目标 marker 显示 demo-dispatch，5s 超时。未确认产品根因。浏览器真实 location.pathname 是入口地址；校验改为读取实时 location 并保留匹配目标路径/可见页面/激活叶子的严格断言，若异常同时报告 history、vue route 与 Playwright 缓存观察和浏览器历史控制台告警。同一最终产物独立执行未完成段，mix-vertical 实际路径导航通过，未复现旧地址；不将缓存观察问题称为已确证根因。"
+        },
+        {
+          "date": "2026-12-27",
+          "evidence": "M1-01 完整主题稳定性实际 top 隐藏头部，location/history/router 全部为 /workspace/workbench，目标 /demo-dispatch/view，退出1；workspace 本身嵌入 dispatch widget 故 marker 可见不代表成功。后续同一浏览器对 G0 原版 Admin 12 轮、候选 Hybrid 12 轮定向复现；原版第7轮 pointerdown 落在 demo-dispatch，pointerup 落在 demo-map，click 落在 t-slide-down-enter-active 的 submenu 容器，未发生导航，11/12；候选12/12。真实复现出滑动动画移动点击目标的机制，尚不推断此前所有事件同根。 等待真实 TDesign 展开过渡结束后，原版和候选各12/12复验通过，完整同候选 theme:stability 再跑退出0，89/74/80、六布局、20轮均通过且零页错误。"
         }
-      ]
+      ],
+      "path": "errors/MEM-0042.md"
     },
     {
       "id": "MEM-0043",
@@ -743,6 +748,19 @@
         {
           "date": "2026-12-26",
           "evidence": "第三阶段 footer 预检默认和腾讯云浅色通过，立即切深色测得按钮中间色 rgb(28,126,255) vs 目标 rgb(38,132,255)；outline亦中间色。等待真实 CSSTransition 完成及双 rAF 后同一最终产物三态独立通过，保持实际 token 对照断言未放宽。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0053",
+      "fingerprint": "monorepo:pnpm:new-workspace-importer-offline-metadata-missing",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "新增 theme-core importer 后 pnpm install --lockfile-only --offline 因 @types/node@25.7.0 registry metadata cache 缺失报 ERR_PNPM_NO_OFFLINE_META。重新 prefer-offline 获取元数据，lockfile 仅增22行 root link 与新 importer，原依赖解析无变；冻结安装通过。保留第一次失败日志。"
         }
       ]
     }

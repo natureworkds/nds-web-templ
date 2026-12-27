@@ -1,6 +1,7 @@
 import { z } from 'zod';
-import { adminOverridesSchema } from './admin-overrides';
-import { FONT_SIZE_TOKEN_LIST } from './official/font-map';
+import { DEFAULT_BRAND_COLOR } from './model.js';
+import { adminOverridesSchema } from './admin-overrides.js';
+import { FONT_SIZE_TOKEN_LIST } from './official/font-map.js';
 
 const hex = z
   .string()
@@ -67,7 +68,7 @@ export const adminThemeSchema = z.union([
 export type AdminThemeProfile = z.output<typeof adminThemeSchema>;
 export const ADMIN_THEME_JSON_LIMIT = 64 * 1024;
 
-export function defaultAdminTheme(brandInput = '#0052D9'): AdminThemeProfile {
+export function defaultAdminTheme(brandInput = DEFAULT_BRAND_COLOR): AdminThemeProfile {
   return adminThemeSchema.parse({
     schemaVersion: 2,
     neutralBase: null,
@@ -94,6 +95,6 @@ export function presetAdminTheme(presetId: AdminThemeProfile['presetId']): Admin
 }
 
 export function parseAdminThemeJson(text: string): AdminThemeProfile {
-  if (text.length > ADMIN_THEME_JSON_LIMIT) throw new Error('主题配置文件超过 64 KiB');
+  if (new TextEncoder().encode(text).byteLength > ADMIN_THEME_JSON_LIMIT) throw new Error('主题配置文件超过 64 KiB');
   return adminThemeSchema.parse(JSON.parse(text));
 }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { compileAdminTokens, exportAdminThemeCss, resolveToken } from '../../src/theme/admin-compiler';
-import { defaultAdminTheme, parseAdminThemeJson, presetAdminTheme } from '../../src/theme/admin-profile';
+import { compileAdminTokens, exportAdminThemeCss, resolveToken } from '@nds/theme-core';
+import { defaultAdminTheme, parseAdminThemeJson, presetAdminTheme } from '@nds/theme-core';
 import { getDashboardChartPalette } from '../../src/theme/color';
 import { parseProductKind } from '../../src/config/product';
 
@@ -125,7 +125,7 @@ test('Profile storage: legacy records and atomic extension remain app/base/user 
 });
 
 test('Official typography actions preserve height on size edits and freeze explicit height results', async () => {
-  const { editFontSize, editLineHeight } = await import('../../src/theme/admin-typography');
+  const { editFontSize, editLineHeight } = await import('@nds/theme-core');
   const base = defaultAdminTheme();
   assert.equal(base.brandStrategy, 'retain-input');
   const patch = { '--td-font-size-body-medium': '15px' };
@@ -179,7 +179,7 @@ test('Official typography actions preserve height on size edits and freeze expli
 });
 
 test('Semantic token registry resolves active CSS rather than upstream static panel mapping', async () => {
-  const { describeAdminToken } = await import('../../src/theme/admin-token-registry');
+  const { describeAdminToken } = await import('@nds/theme-core');
   const tokens = compileAdminTokens(presetAdminTheme('tencent-cloud'), 'light');
   assert.equal(describeAdminToken(tokens, '--td-comp-paddingLR-xs').editTarget, '--td-size-3');
   assert.equal(describeAdminToken(tokens, '--td-comp-paddingLR-xs').value, '5px');

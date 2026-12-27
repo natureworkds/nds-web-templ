@@ -1,6 +1,6 @@
 # NDS v3 Monorepo 渐进式架构升级与实施方案
 
-**V1.2｜2026-12-27｜已确认实施方案（补充资源与外部导航契约）**
+**V1.4｜2026-12-27｜已确认实施方案（补充资源、外部导航、应用互为插件与 Shell 独立路由/主题域）**
 
 基线：natureworkds/nds-web-templ / feat/v3-rebuild / [f5560e6127c351861888ee9299202ba17eba4a0a](https://github.com/natureworkds/nds-web-templ/tree/f5560e6127c351861888ee9299202ba17eba4a0a)。
 
@@ -272,13 +272,33 @@ Host adapter 暂保留 router.getRoutes + plugin activeMap 转成 NavTree 的演
 
 #### M2-04 Screen/Blank 与独立构建
 
-Screen 保留 1920×1080 缩放、fluid HUD、固定暗色、专用弹层容器、ResizeObserver/资源释放。AI/返回 Admin 由应用命令或 slot 提供，不知道实现。Blank 最轻。为 Admin/Screen/Hybrid 实际 product entry 明确依赖；Screen-only 不引入 Admin Shell/Studio/Admin compiler，真实构建图与网络核验，避免静态 App imports 残留。普通 Vite/Vue 应用可直接用 admin/screen 子入口、模拟导航数据，根路径与 /portal 实测。
+Screen 保留 1920×1080 缩放、fluid HUD、固定暗色、专用弹层容器、ResizeObserver/资源释放。AI/返回 Admin 由应用命令或 slot 提供，不知道实现。Blank 最轻。为 Admin/Screen/Hybrid 实际 product entry 明确依赖；Screen-only 不引入 Admin Shell/Studio/Admin compiler，真实构建图与网络核验，避免静态 App imports 残留。普通 Vite/Vue 应用可直接用 admin/screen/blank 子入口，根路径与 /portal 实测。**不得让独立 Screen 或 Blank 依赖 Admin Store 或 Admin 包。**
+
+##### Shell 独立路由与主题域契约（V1.4）
+
+当前实现证据：`src/App.vue` 通过 route.meta.shell 选择 admin/screen/blank；`src/router/index.ts` 统一 Router 并执行产品能力 guard，`register.ts` 显式注册并检测重名/路径冲突。`AdminShell.vue` 过滤 screen/blank 路由，不把它们作为后台菜单。Screen 使用 `screen.less` 局部语义 Token 和根 dark 属性，并在切入时清空 Admin 动态 CSS；Blank 不含导航、采用基础 TDesign 样式。现存 `layoutStore` 同时管理这些域且 App 静态导入三壳，故视觉隔离不等于依赖隔离。
+
+**宿主拥有 Router，Shell 拥有呈现及域生命周期。** 公共路由引擎、路由注册/冲突、应用 basePath、深链和产品能力校验均保留在宿主；业务插件仅贡献路由定义和支持的 Shell 能力。路由先由宿主解析、校验 Shell/产品/插件所属关系，再选择对应壳；M4 在同一入口增加授权 guard，而不是通过菜单是否显示决定权限。切换/卸载失败有显式错误页或安全 fallback，不悄悄落入 Admin。
+
+| Shell | 自己的导航职责 | 自己的主题职责 |
+|---|---|---|
+| Admin | 六布局 NavTree、菜单切片、Tabs、面包屑、搜索 | Admin Runtime/Core 与可选 Studio；官方 TDesign Token + NDS Admin 域 |
+| Screen | 业务按钮、地图交互、命令栏、路由参数/主动导航；无 Admin Tabs/菜单状态 | Screen Runtime + screen.css；固定暗色、独立 --nds-screen-* 映射、浮层根和资源 |
+| Blank | 直接 URL/程序导航或宿主回调；无外壳菜单 | 基础 TDesign Token，宿主可提供只读明暗偏好；不读取 Admin Profile 或 Studio；保持既有视觉默认 |
+| Custom（扩展契约） | 宿主自定义导航/插槽；可完全无菜单 | 宿主注册的独立 Token/样式实现、局部弹层、资源和 dispose；不要求 Admin 或 Screen 主题 |
+
+最小设计为宿主显式装配表，而非新全局事件系统或独立第四套 SDK。保留已发布 SDK 的 `ShellType = 'admin' | 'screen' | 'blank'` 能力声明，首期不扩 ABI；宿主可用受控的可选 `shellId` 区分某能力下的实现（例如 capability=blank 的 portal 壳），由本地可信注册表选择其异步组件与主题适配器。产品入口公开支持的 capability/实现 ID，未声明/未知的 ID 默认拒绝，后端或远程插件不得给出任意组件 URL/代码或注册新的宿主壳。业务插件面向 capability 和公开上下文，不知道具体 Shell 组件。若未来确实需要第四业务能力，独立 SDK 版本/兼容 ADR 后再扩，不在 M2 盲目泛化。
+
+主题适配器使用共同的 activate/update/dispose 生命周期，但按域独立数据和样式实现/入口，不共享 Admin Store。宿主导航切换时释放上一域的 RAF、监听、弹层、远程资源和动态 CSS，激活目标域；同一宿主仅一个全局主题 owner，业务 CSS/Token 使用业务根作用域，不直接修改全局 :root。浮层和 Teleport 明确挂载到当前域。独立 Screen、Blank 及 minimal Custom 启动不安装/加载 Admin Shell、Studio 或 Admin 编译器；基础 TDesign 公共依赖仍可共用。Custom 仅提供最小注册例与扩展测试，不建设额外完整产品或独立发包。
+
+新增 M2-04/M2-05 硬门禁：独立 Admin / Screen / Blank 消费者及 minimal Custom（基于 Blank capability）分别启动，后三者在无 Admin 包入口的环境中验证，根路径与 /portal 深链及刷新、正常跳转/返回、浏览器前进后退、动态插件加载卸载、非法 Shell/未知实现拒绝、权限 adapter 接口与产品 capability；实际模块图/chunk/CSS/network 检查 Screen/Blank/Custom 无 Admin/Studio/编译数据依赖。Hybrid 在 Admin→Screen→Blank→Admin 往返，验证各域主题值、独立导航状态、旧草稿处置、浮层 owner、资源释放、无跨域污染；Custom 样例验证使用独立局部 Token 和路由，不套后台菜单。全量 M3 实际 pack 消费重验，M4 对不经过任何菜单的直接 URL 和操作单独做拒绝路径。
+
 
 #### M2-05 G2 布局矩阵
 
 六布局 × 两预设 × 明暗 × 折叠/固定/隐藏顶栏、split、四级菜单、rail 及 Logo、Tab 滚动与启禁用、窄屏和极端主题；沿用现有 89/80/74 等用例。动态插件、路由/菜单/search/breadcrumb、参数深链刷新/卸载/失败回退、设置及主题 UI 互斥；Screen/Blank/Hybrid 切换、浮层、图表、资源、主题草稿无污染。
 
-**G2**（含 M2-06 资源门禁）：独立消费者包实际可用、六布局三产品等价、Shell 不依赖根 src/真实 IAM/Studio、全部主题回归与插件行为不变。用户此时可看标准宿主预览；不以虚构权限通过遮挡未实现的 M4。
+**G2**（含 M2-06 资源门禁）：独立消费者包实际可用、六布局三产品等价、Screen/Blank 与最小 Custom 无 Admin 导入并通过独立路由/主题域门禁、Shell 不依赖根 src/真实 IAM/Studio、全部主题回归与插件行为不变。用户此时可看标准宿主预览；不以虚构权限通过遮挡未实现的 M4。
 
 ### M3 框架集成与独立发包验证
 
@@ -297,6 +317,16 @@ Screen 保留 1920×1080 缩放、fluid HUD、固定暗色、专用弹层容器�
 App scaffold 不再复制主题、布局与已发布公共包源码，仅生成应用薄壳、业务样例与确定性包依赖。Plugin scaffold 消费已验证 SDK 版本；未发布候选明确本地 tarball/vendored 模式，不能从不存在的 npm 版本安装。生成器的单独 manifest 从同一版本/兼容清单产生，明确 TDesign/Vue/色板/SDK/AE 组合、packageManager、stable appId、basePath，提供 lock 或可复现生成冻结流程。空目录才允许生成，拒绝覆盖非空目录。
 
 三种产品各自在仓库之外首次安装 + frozen 重装 + 类型 + build + 真实 /portal 深链刷新；明确指向生成项目 dist，不借主工程 node_modules/dist。第三方插件同样独立 build/manifest、entry/styles digest，真实 Host 远程加载/动作/路由/卸载/失败回滚、Host 不变。
+
+#### M3-04a App-as-a-Plugin 互为宿主与新系统组装（V1.3 用户重点）
+
+现有 src/plugin-export.ts 固定导出 demoMapPlugin，宿主静态 registry 使用同一实例定义；build 与 build:plugin 两种产物以及现有三模式行为已验证。生成器复制该示例，不能据此宣称任意两生成项目无需配置即可互装。M3 改为一个明确工程描述（稳定 appId/pluginId、独立 SemVer、业务路由/动作 namespace、服务标签/能力、依赖版本范围、业务入口），生成的独立宿主与插件导出引用同一业务实现。Manifest、remote container、实际导出 identity 必须一致，不只修改构建 env。插件不导出或二次启动独立应用的 Shell、Router、主题、IAM、AE；装入另一宿主时消费宿主 SDK/context 与已授权资源域，独立运行时仍用自身宿主。
+
+真实互装门禁（全部使用 tools/create 生成到仓外新空目录，非主工程 dist，验证固定包版本）：
+1. 生成 A（供水）/B（GIS），各自独立 install、冻结重装、types、build 与 build:plugin；检查名称和 Manifest/entry/styles/digest/依赖契约对应。
+2. A 加载 B、B 加载 A（两个独立宿主上下文），验证导航、真实页面、动作、请求 AE 域、主题继承、独立图标/字体资源、升级失败、卸载；宿主已有产物 hash 不变。
+3. 生成 C，运行时同时装配 A+B，不重建 C 来合并远程代码；清单由宿主配置、可信来源/完整性/兼容版本受控，页面和菜单、插件间动作及数据服务契约验证。互为宿主不同于在同一活动图中循环必需依赖，拒绝依赖环/冲突 ID、路由前缀、动作名称和不兼容版本；允许显式 optionalRequires 在安全条件下组合。
+4. 保留旧 SDK 兼容与真实预检、回滚、CSS/资源归属和无残留。前三阶段采用模拟授权 provider；M4 才追加真实权限授予与撤回，同时确保单宿主/插件共用统一 Access 快照，不接管外部应用登录或扩大 AE 认证域。
 
 #### M3-05 RC 与 G3
 对本地 tarball 先全量通过，保留固定 artifact digest。只在用户批准目标 registry/scope/账号后私服发布 RC，真实 registry 下载 bytes 与 release manifest 对照、消费者 frozen 安装。各包按 DAG 上传，同一组全部存在可用后才推广 dist-tag/兼容组清单，部分失败不宣称完成。
@@ -433,7 +463,7 @@ App scaffold 不再复制主题、布局与已发布公共包源码，仅生成�
 |---|---|
 | G0 | 工作区安全、基线版本与真实测试/历史例外保存、DAG 和范围明确 |
 | G1 | 主题三包 pack 可消费、官方零未批准漂移、旧数据与事务、双 Tab、Screen/六布局、独立 Vue、完整资源 |
-| G2 | Shell 可独立迭代/消费、六布局三产品与主题、动态导航/插件无回归、无 Host/权限反向依赖 |
+| G2 | Shell 可独立迭代/消费、六布局三产品与主题、Screen/Blank/Custom 最小独立入口、域路由/主题隔离、动态导航/插件无回归、无 Host/权限反向依赖 |
 | G3 | 现有包规范、独立版本、真实 tarball、独立应用+插件+生成器、完整产品/官方/资源回归、回退；私服实际发布须授权验证 |
 | G4 | 真实授权后端、路由菜单操作/数据拒绝、账号和租户隔离、所有前序门禁真实通过 |
 
@@ -491,7 +521,11 @@ App scaffold 不再复制主题、布局与已发布公共包源码，仅生成�
 - [Changesets 配置及 fixed/linked](https://github.com/changesets/changesets/blob/main/docs/guide/config.md)
 - [Changesets 版本与发布分离](https://github.com/changesets/changesets/blob/main/docs/guide/versioning-and-publishing.md)
 
-修订摘要：V1.2（2026-12-27）按用户关于 iframe/外部链接菜单的追问，增加 NavTarget 判别联合及 M2/M4 验收条件；不在 P0/M1 提前实现。
+修订摘要：V1.4（2026-12-27）经用户确认，统一宿主路由引擎、独立 Shell 导航/主题/生命周期，补充 M2-04/M2-05/G2 门禁与 M3 实际消费、M4 直接 URL 权限。保留三种现有 Shell，Custom 仅受控扩展契约及最小样例；不提前扩大 SDK ABI。
+
+V1.3（2026-12-27）根据用户关于生成工程彼此成为插件的问题，明确同一业务入口双产物、唯一标识、A↔B 与 C 运行时组装矩阵，纳入 M3-04/G3 以及最后权限门禁。
+
+V1.2（2026-12-27）按用户关于 iframe/外部链接菜单的追问，增加 NavTarget 判别联合及 M2/M4 验收条件；不在 P0/M1 提前实现。
 
 V1.1（2026-12-27）经用户确认，把统一资源契约、默认本地/可选远程与降级纳入 M1-05/M2-06/M3-06，Gate 同步新增验收。
 

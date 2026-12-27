@@ -113,7 +113,7 @@ test('M5 Scaffold: explicit screen product and invalid product rejected before w
     const result = await createAppScaffold({ targetDir: tmp, name: 'screen-app', productKind: 'screen' });
     assert.equal(result.productKind, 'screen');
     assert.match(await readFile(path.join(tmp, '.env'), 'utf8'), /VITE_NDS_PRODUCT_KIND=screen/);
-    assert.ok(await readFile(path.join(tmp, 'src/theme/admin-preset-tokens.json'), 'utf8'));
+    assert.ok(await readFile(path.join(tmp, 'packages/theme-core/src/admin-preset-tokens.json'), 'utf8'));
   } finally {
     await rm(tmp, { recursive: true, force: true });
   }

@@ -7,8 +7,8 @@ import { launchBrowser } from '../tests/browser-launch.mjs';
 import { openUpstreamWidget, readUpstreamStyles, selectUpstreamPreset } from '../tests/e2e/theme-upstream-widget.mjs';
 
 const require = createRequire(import.meta.url);
-const root = 'src/theme/official';
-const baseline = JSON.parse(await readFile('src/theme/admin-preset-tokens.json', 'utf8'));
+const root = 'packages/theme-core/src/official';
+const baseline = JSON.parse(await readFile('packages/theme-core/src/admin-preset-tokens.json', 'utf8'));
 const lock = JSON.parse(await readFile(root + '/upstream-lock.json', 'utf8'));
 const reportOnly = process.argv.includes('--candidate');
 const sourceArg = process.argv.indexOf('--source');

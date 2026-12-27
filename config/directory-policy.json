@@ -56,7 +56,8 @@
       "hooks": "通用组合函数",
       "scripts": "工程命令工具",
       "uno-preset": "UnoCSS 语义原子布局预设",
-      "utils": "公共工具"
+      "utils": "公共工具",
+      "theme-core": "@nds/theme-core 独立纯主题模型、官方基线与编译 SDK"
     }
   }
 }

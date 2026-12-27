@@ -1,7 +1,6 @@
 import type { AdminLayoutMode } from '../layouts/admin/layout-registry';
-
-export type ThemeModePreference = 'light' | 'dark' | 'auto';
-export type ResolvedThemeMode = 'light' | 'dark';
+import { DEFAULT_BRAND_COLOR, type ResolvedThemeMode, type ThemeModePreference } from '@nds/theme-core/model';
+export { type ResolvedThemeMode, type ThemeModePreference, HEX_COLOR_RE } from '@nds/theme-core/model';
 
 export interface StyleConfig {
   showFooter: boolean;
@@ -36,7 +35,7 @@ export const DEFAULT_STYLE_CONFIG: Readonly<StyleConfig> = {
   isHeaderFixed: true,
   isUseTabsRouter: false,
   showHeader: true,
-  brandTheme: '#0052D9'
+  brandTheme: DEFAULT_BRAND_COLOR
 };
 
 export interface ThemePresetItem {
@@ -63,5 +62,3 @@ export const NDS_BRAND_COLOR_PRESETS: readonly string[] = [
   '#ED49B4',
   '#834EC2'
 ];
-
-export const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;

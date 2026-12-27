@@ -90,11 +90,9 @@
 </template>
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { Color } from 'tvision-color';
-import { compileAdminTokens, resolveToken } from '../../../theme/admin-compiler';
+import { compileAdminTokens, resolveToken, formatHexColor } from '@nds/theme-core';
 import { FileCopyIcon } from 'tdesign-icons-vue-next';
-import { DEFAULT_COLORS, RECOMMEND_COLORS, SCENE_COLORS } from '../../../theme/official/color-preset';
-import { FUNCTION_TOKENS, type FunctionColorType } from '../../../theme/official/color-map';
+import { DEFAULT_COLORS, RECOMMEND_COLORS, SCENE_COLORS, FUNCTION_TOKENS, type FunctionColorType } from '@nds/theme-core/official';
 import { useStudio } from './use-studio';
 import ColorEditor from './ColorEditor.vue';
 import GradePalette from './GradePalette.vue';
@@ -118,7 +116,7 @@ function copy(value: string) {
   void navigator.clipboard.writeText(value).catch(() => undefined);
 }
 function format(type: 'rgb' | 'hsv') {
-  return Color.colorTransform(displayColor.value, 'hex', type).join(',');
+  return formatHexColor(displayColor.value, type);
 }
 function brand(hex: string) {
   moreVisible.value = false;

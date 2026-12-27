@@ -60,7 +60,7 @@ const preset = async id => {
 };
 const open = () => page.getByTestId('theme-studio-open').click();
 const tab = name => page.getByTestId('studio-tab-' + name).click();
-const baselineTokens = JSON.parse(await readFile('src/theme/admin-preset-tokens.json', 'utf8'));
+const baselineTokens = JSON.parse(await readFile('packages/theme-core/src/admin-preset-tokens.json', 'utf8'));
 const unionKeys = [...new Set(Object.values(baselineTokens).flatMap(m => Object.values(m).flatMap(Object.keys)))];
 const screenTokens = () =>
   page.evaluate(

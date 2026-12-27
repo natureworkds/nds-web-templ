@@ -1,5 +1,5 @@
-import { exportAdminThemeCss, exportOfficialThemeCss } from './admin-compiler';
-import { ADMIN_THEME_JSON_LIMIT, parseAdminThemeJson, type AdminThemeProfile } from './admin-profile';
+import { exportAdminThemeCss, exportOfficialThemeCss } from './admin-compiler.js';
+import { ADMIN_THEME_JSON_LIMIT, parseAdminThemeJson, type AdminThemeProfile } from './admin-profile.js';
 
 export type ThemeFileKind = 'official-css' | 'nds-css' | 'json';
 
@@ -48,7 +48,7 @@ export function createThemeImportGate(context: () => ImportContext) {
       value.brand === ticket.context.brand
     );
   }
-  async function read(file: Pick<File, 'size' | 'text'>): Promise<ThemeImportResult> {
+  async function read(file: { size: number; text(): Promise<string> }): Promise<ThemeImportResult> {
     const ticket = { id: ++generation, context: { ...context() } };
     try {
       if (!isCurrent(ticket)) return { status: 'stale' };

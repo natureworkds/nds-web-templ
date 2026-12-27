@@ -22,6 +22,14 @@ export async function expandSideGroup(page, key) {
     await group.locator(':scope > .t-menu__item').click();
   }
   await expect(group).toHaveClass(/t-is-opened/);
+  // The open class is set before the submenu's slide finishes. During the
+  // original click race the pointer pressed Dispatch but released Map as the
+  // expanding list moved; the click landed on the submenu container instead.
+  // Wait for real TDesign motion, including a sibling closing under mutex,
+  // without disabling animations, forcing clicks or relaxing route assertions.
+  const sider = page.getByTestId('admin-sider');
+  await sider.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  await expect(sider.locator('.t-slide-down-enter-active, .t-slide-down-leave-active')).toHaveCount(0);
 }
 
 // The live window location is the authoritative browser address; Playwright's

@@ -12,7 +12,7 @@
 - [tvision-color 1.6.0](https://www.npmjs.com/package/tvision-color/v/1.6.0)，精确固定共享算法。
 - [上游源码固定提交](https://github.com/Tencent/tdesign/tree/67926e56762fd90965f116495ec987fd23ca2144/packages/theme-generator)。发行包与源码是两个独立证据；不把源码 HEAD 自动认作发行版。
 
-`src/theme/official/upstream-lock.json` 锁定版本、JS/CSS SHA-256 与八份源码指纹；pnpm-lock 锁定依赖树。生成器不作为业务组件库或远程插件的 shared 依赖。
+`packages/theme-core/src/official/upstream-lock.json` 锁定版本、JS/CSS SHA-256 与八份源码指纹；pnpm-lock 锁定依赖树。生成器不作为业务组件库或远程插件的 shared 依赖。
 
 ## 每次升级怎么做
 

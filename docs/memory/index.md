@@ -1,5 +1,9 @@
 # 项目记忆
 
+2026-12-27 · MEM-0042 第三次，详见 [移动点击目标的真实复现及门禁](errors/MEM-0042.md)。WorkBench 包含 dispatch widget，marker 不证明路由成功；原版 trace 确认 slide 动画导致 pointerdown/up 落在不同菜单。等待真实展开结束再点击，路径与激活断言不放宽。原版/候选各12轮全部通过，同一候选完整稳定性复验退出0；状态缓解，历史根因仍不确定。
+
+2026-12-27 · MEM-0053：新增 workspace importer 的 offline lockfile 更新可能缺 registry 元数据，prefer-offline 后审查实际 lock diff，再冻结安装。
+
 2026-12-26 · MEM-0052：主题模式切换时应等真实按钮 CSS transition 完成后测量最终前景/边框/背景，不能直接比较动画中间色。
 
 2026-12-26 · MEM-0050/0051：[主题文件契约](../tasks/v3-theme-file-workflow-20261226.md)。联合返回状态使用独立辨别分支；品牌输入随官方色阶算法动态映射，导出检查应对照真实语义别名而非固定第7阶。
