@@ -1261,6 +1261,32 @@
           "evidence": "M3-04检查同一活动图：旧 resolvePluginOrder 只看候选节点和 activeVersionMap，能接受处于活动图 A←B 的 A升级 requires B，构成 A↔B 必需环。保留实际新单测同时断言旧版本映射算法放行，再用完整活动边和候选替换图拒绝，兼容版本变化检查，已有有意卸载导致的无关缺失依赖不阻断其他安装。需要真实宿主组合/升级负例继续验收。"
         }
       ]
+    },
+    {
+      "id": "MEM-0091",
+      "fingerprint": "plugin-host:style-link-rollback-preflight-partial-load",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-04源代码审查发现部分样式加载成功后下一个失败时留下 link，安装预检在既有回滚try之前可能留新样式。将所有新建link先纳入回滚列表、失败全移除；安装preflight异常亦清理本次styleEls。实际单测fake DOM两资源一成功一失败和实际host路由冲突均无残留，随后真实C远程partial CSS缺文件、冲突、升级失败及卸载检查本次data标记和所有对应来源stylesheet links均清零，旧插件仍活跃。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0092",
+      "fingerprint": "generated-composition:style-diagnostic-missing-helper",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-04添加无归属stylesheet link的浏览器强断言时，脚本字符串替换未插入remoteLinkCount函数，真实运行ReferenceError。留存日志；补齐函数，重新在同一不可变六项目dist测试通过，不归因产品。"
+        }
+      ]
     }
   ]
 }
