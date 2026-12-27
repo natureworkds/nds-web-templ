@@ -1,0 +1,16 @@
+(node:45) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 check:governance /workspace/scratch/5c844905133a/nds-migration/repo
+> node scripts/check-governance.mjs
+
+(node:58) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+治理检查：6 项拆分提示、0 项迁移基线、93 条错误记忆
+提示 packages/platform-runtime/src/ai/action-dispatcher.ts: 304 行，修改时评估职责
+提示 packages/platform-runtime/src/plugins/plugin-host.ts: 379 行，修改时评估职责
+提示 tests/e2e/theme-file-dock.mjs: 362 行，修改时评估职责
+提示 tests/theme-stability.e2e.mjs: 347 行，修改时评估职责
+提示 tests/theme-studio.e2e.mjs: 348 行，修改时评估职责
+提示 tests/unit/plugin-host-transaction.test.ts: 402 行，修改时评估职责
+治理硬门禁通过；提示不等于硬失败，语义审查仍需人工判断。

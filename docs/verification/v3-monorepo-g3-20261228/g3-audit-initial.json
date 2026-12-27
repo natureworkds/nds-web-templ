@@ -1,0 +1,95 @@
+{
+  "g3LocalAudit": true,
+  "sourceCommit": "2b1c2559d8a0d5fc3276958b7375e0dbe5694301",
+  "completedPrerequisites": 24,
+  "packages": [
+    "@nds/hooks",
+    "@nds/platform-runtime",
+    "@nds/plugin-sdk",
+    "@nds/shell",
+    "@nds/theme-core",
+    "@nds/theme-runtime",
+    "@nds/theme-studio",
+    "@nds/uno-preset",
+    "@nds/utils"
+  ],
+  "dependencyDag": {
+    "@nds/hooks": [],
+    "@nds/platform-runtime": [
+      "@nds/plugin-sdk"
+    ],
+    "@nds/plugin-sdk": [],
+    "@nds/shell": [],
+    "@nds/theme-core": [],
+    "@nds/theme-runtime": [
+      "@nds/theme-core"
+    ],
+    "@nds/theme-studio": [
+      "@nds/theme-core",
+      "@nds/theme-runtime"
+    ],
+    "@nds/uno-preset": [],
+    "@nds/utils": []
+  },
+  "dependencyOrder": [
+    "@nds/hooks",
+    "@nds/plugin-sdk",
+    "@nds/platform-runtime",
+    "@nds/shell",
+    "@nds/theme-core",
+    "@nds/theme-runtime",
+    "@nds/theme-studio",
+    "@nds/uno-preset",
+    "@nds/utils"
+  ],
+  "archiveAndSbomDigestVerified": true,
+  "productSourceUnchanged": true,
+  "generated": [
+    {
+      "key": "A",
+      "lockSha256": "1b09dadefdefa5381b5bd85a66e73bd8ff6664ef0f7a5391099fb38b46fb6633",
+      "hostFiles": 55,
+      "pluginFiles": 23
+    },
+    {
+      "key": "B",
+      "lockSha256": "1b09dadefdefa5381b5bd85a66e73bd8ff6664ef0f7a5391099fb38b46fb6633",
+      "hostFiles": 55,
+      "pluginFiles": 23
+    },
+    {
+      "key": "C",
+      "lockSha256": "1b09dadefdefa5381b5bd85a66e73bd8ff6664ef0f7a5391099fb38b46fb6633",
+      "hostFiles": 55,
+      "pluginFiles": 23
+    },
+    {
+      "key": "D",
+      "lockSha256": "1b09dadefdefa5381b5bd85a66e73bd8ff6664ef0f7a5391099fb38b46fb6633",
+      "hostFiles": 37,
+      "pluginFiles": 23
+    },
+    {
+      "key": "upgrade",
+      "lockSha256": "1b09dadefdefa5381b5bd85a66e73bd8ff6664ef0f7a5391099fb38b46fb6633",
+      "hostFiles": 0,
+      "pluginFiles": 23
+    },
+    {
+      "key": "collision",
+      "lockSha256": "1b09dadefdefa5381b5bd85a66e73bd8ff6664ef0f7a5391099fb38b46fb6633",
+      "hostFiles": 0,
+      "pluginFiles": 23
+    }
+  ],
+  "generatedLockIdentical": true,
+  "reciprocalHostsVerified": true,
+  "root100DeltaMiB": 0.63,
+  "composition100DeltaMiB": 1.33,
+  "resourceGeometryCases": 72,
+  "resourceFailuresFallback": 9,
+  "screenRemoteRequests": 0,
+  "registry": "unpublished-awaiting-explicit-approval",
+  "nativeMacWindows": "not-currently-verified",
+  "productionIam": "not-yet-integrated"
+}

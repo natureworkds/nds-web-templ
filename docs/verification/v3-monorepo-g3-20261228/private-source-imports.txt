@@ -1,0 +1,1 @@
+build/plugins/ui-audit.ts:5:const PROTECTED_DEEP_DIRS = ['/src/layouts/', '/src/pages/dashboard/', '/src/theme/', '/packages/shell/src/admin/'];
