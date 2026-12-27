@@ -1,0 +1,263 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:shell:navigation:matrix /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/e2e/shell-navigation-matrix.mjs
+
+(node:20) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Navigation matrix failed: {"product":"hybrid","layout":"mix-horizontal","preset":"tencent-cloud","mode":"light","header":true,"observed":{"frame":2,"link":1},"errors":[]}
+Navigation matrix hit evidence {"hit":[{"tag":"SPAN","cls":"t-menu__content","text":" 插件工作台 ","rect":[379,93.5,60,40],"visibility":"visible","display":"block","position":"static","zIndex":"auto","pointer":"auto"},{"tag":"LI","cls":"t-menu__item","text":" 插件工作台 ","rect":[337,96,136,35],"visibility":"visible","display":"flex","position":"relative","zIndex":"auto","pointer":"auto"},{"tag":"UL","cls":"t-menu__popup-wrapper t-menu__popup-overflow","text":" 深链接详情页  插件工作台 多级菜单","rect":[337,61,136,105],"visibility":"visible","display":"block","position":"static","zIndex":"auto","pointer":"auto"},{"tag":"DIV","cls":"t-popup__content t-menu__popup t-is-horizontal t-is-opened","text":" 深链接详情页  插件工作台 多级菜单","rect":[337,61,136,105],"visibility":"visible","display":"block","position":"relative","zIndex":"1000","pointer":"auto"},{"tag":"DIV","cls":"t-popup t-menu--light t-is-head-menu","text":" 深链接详情页  插件工作台 多级菜单","rect":[337,48,136,118],"visibility":"visible","display":"block","position":"absolute","zIndex":"5500","pointer":"auto"},{"tag":"SPAN","cls":"t-dropdown__item-text","text":"关闭当前","rect":[374,99,48,20],"visibility":"visible","display":"block","position":"static","zIndex":"auto","pointer":"auto"},{"tag":"LI","cls":"t-dropdown__item t-dropdown__item--theme-default t-dropdown__item","text":"关闭当前","rect":[364,93,68,32],"visibility":"visible","display":"flex","position":"static","zIndex":"auto","pointer":"auto"},{"tag":"DIV","cls":"","text":"关闭当前","rect":[364,93,68,32],"visibility":"visible","display":"block","position":"static","zIndex":"auto","pointer":"auto"}],"ancestors":[{"tag":"SPAN","cls":"t-dropdown__item-text","text":"关闭当前","rect":[374,99,48,20],"visibility":"visible","display":"block","position":"static","zIndex":"auto","pointer":"auto"},{"tag":"LI","cls":"t-dropdown__item t-dropdown__item--theme-default t-dropdown__item","text":"关闭当前","rect":[364,93,68,32],"visibility":"visible","display":"flex","position":"static","zIndex":"auto","pointer":"auto"},{"tag":"DIV","cls":"","text":"关闭当前","rect":[364,93,68,32],"visibility":"visible","display":"block","position":"static","zIndex":"auto","pointer":"auto"},{"tag":"DIV","cls":"t-dropdown__menu t-dropdown__menu--right","text":"关闭当前关闭左侧关闭右侧关闭其他","rect":[364,93,68,128],"visibility":"visible","display":"flex","position":"static","zIndex":"auto","pointer":"auto"},{"tag":"DIV","cls":"t-popup__content t-dropdown","text":"关闭当前关闭左侧关闭右侧关闭其他","rect":[363,92,70,130],"visibility":"visible","display":"block","position":"relative","zIndex":"auto","pointer":"auto"},{"tag":"DIV","cls":"t-popup","text":"关闭当前关闭左侧关闭右侧关闭其他","rect":[363,82,70,140],"visibility":"visible","display":"block","position":"absolute","zIndex":"5500","pointer":"auto"},{"tag":"DIV","cls":"","text":"关闭当前关闭左侧关闭右侧关闭其他","rect":[0,0,1440,0],"visibility":"visible","display":"block","position":"absolute","zIndex":"auto","pointer":"auto"},{"tag":"BODY","cls":"desktop no-touch body--light","text":"仪表盘工作台业务插件外部系统4operator-alice GIS 演示  帮助外链 ↗NDS Starter v3.0GIS 演示外部系统GIS 演示GIS ","rect":[0,0,1440,1033],"visibility":"visible","display":"block","position":"static","zIndex":"auto","pointer":"auto"},{"tag":"HTML","cls":"","text":"NDS Web Template  \n  \n  \n  \n:root[data-active-shell='admin'][theme-mode='light']","rect":[0,0,1440,1033],"visibility":"visible","display":"block","position":"static","zIndex":"auto","pointer":"auto"}],"popups":[{"tag":"DIV","cls":"t-popup t-menu--light t-is-head-menu","text":" GIS 演示  帮助外链 ↗","rect":[0,0,0,0],"visibility":"visible","display":"none","position":"static","zIndex":"5500","pointer":"auto"},{"tag":"DIV","cls":"t-popup","text":"关闭当前关闭左侧关闭右侧关闭其他","rect":[363,82,70,140],"visibility":"visible","display":"block","position":"absolute","zIndex":"5500","pointer":"auto"},{"tag":"DIV","cls":"t-popup t-menu--light t-is-head-menu","text":" 深链接详情页  插件工作台 多级菜单","rect":[337,48,136,118],"visibility":"visible","display":"block","position":"absolute","zIndex":"5500","pointer":"auto"}]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByText('关闭当前', { exact: true })[22m
+[2m    - locator resolved to <span class="t-dropdown__item-text">关闭当前</span>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    5 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <span class="t-dropdown__item-text">关闭其他</span> from <div>…</div> subtree intercepts pointer events[22m
+[2m  9 × retrying click action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <span class="t-menu__content">工作台</span> from <div id="q-app" data-v-app="">…</div> subtree intercepts pointer events[22m
+[2m  5 × retrying click action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <span class="t-dropdown__item-text">关闭其他</span> from <div>…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <span class="t-menu__content">工作台</span> from <div id="q-app" data-v-app="">…</div> subtree intercepts pointer events[22m
+[2m  15 × retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events[22m
+[2m  2 × retrying click action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <span class="t-menu__content">工作台</span> from <div id="q-app" data-v-app="">…</div> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events[22m
+[2m  2 × retrying click action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <span class="t-dropdown__item-text">关闭其他</span> from <div>…</div> subtree intercepts pointer events[22m
+[2m  3 × retrying click action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <span class="t-dropdown__item-text">关闭其他</span> from <div>…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+
+    at runCase (/workspace/scratch/5c844905133a/nds-migration/repo/tests/e2e/shell-navigation-matrix.mjs:113:47)
+    at async file:///workspace/scratch/5c844905133a/nds-migration/repo/tests/e2e/shell-navigation-matrix.mjs:148:24 {
+  log: [
+    "  - waiting for getByText('关闭当前', { exact: true })",
+    '    - locator resolved to <span class="t-dropdown__item-text">关闭当前</span>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    5 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 500ms',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <span class="t-dropdown__item-text">关闭其他</span> from <div>…</div> subtree intercepts pointer events',
+    '  9 × retrying click action',
+    '      - waiting 500ms',
+    '      - waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events',
+    '  - retrying click action',
+    '    - waiting 500ms',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <span class="t-menu__content">工作台</span> from <div id="q-app" data-v-app="">…</div> subtree intercepts pointer events',
+    '  5 × retrying click action',
+    '      - waiting 500ms',
+    '      - waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events',
+    '  - retrying click action',
+    '    - waiting 500ms',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <span class="t-dropdown__item-text">关闭其他</span> from <div>…</div> subtree intercepts pointer events',
+    '  - retrying click action',
+    '    - waiting 500ms',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events',
+    '  - retrying click action',
+    '    - waiting 500ms',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <span class="t-menu__content">工作台</span> from <div id="q-app" data-v-app="">…</div> subtree intercepts pointer events',
+    '  15 × retrying click action',
+    '       - waiting 500ms',
+    '       - waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events',
+    '  2 × retrying click action',
+    '      - waiting 500ms',
+    '      - waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <span class="t-menu__content">工作台</span> from <div id="q-app" data-v-app="">…</div> subtree intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 500ms',
+    '      - waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 500ms',
+    '      - waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <span class="t-menu__content">…</span> from <div>…</div> subtree intercepts pointer events',
+    '    - retrying click action',
+    ... 36 more items
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.

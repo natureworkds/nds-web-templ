@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 2026-12-28 · Monorepo M2-05 六布局与独立Shell联合矩阵
+
+产品提交 2e3bcc3。Hybrid及Admin 60/60组真实可信iframe/外链导航；实际普通Admin/Screen/Blank/Custom各root与portal、历史及刷新；混合水平右键遮挡经公开Popup层级修正，同一反例真实复验。66单测10治理、89/74/80/20、官方/资源/11事务、M5+0.23、Screen图31/1859、实际生成与原版回退通过，见 [M2-05实测](../verification/v3-monorepo-m2-joint-20261228.md)。16/30项，进入M2-06；G2未达、未推送发布。
+
 ## 2026-12-27 · Monorepo M2-04 独立Screen/Blank/Custom壳与主题域
 
 产品提交 7d53cdd。实际独立 Screen/Blank 包入口、单一主题owner；Custom可信本地实现，不扩SDK，未知壳拒绝。独立三包普通消费者/portal、Hybrid theme域往返、66单测10治理、89/74/80/20、官方/资源/11事务、M5+0.23、Screen图31/1859禁项0、四包NDS消费、独立生成与原版回退全部通过。两个弹层交互反例、独立Screen重名失败留证后修复复验，见 [M2-04实测](../verification/v3-monorepo-m2-non-admin-20261227.md)。15/30项，进入M2-05，G2未达；未推送发布。
