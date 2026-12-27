@@ -37,6 +37,7 @@ export const demoMapPlugin = defineNdsPlugin({
   actions: [
     {
       name: 'demo-map.flyTo',
+      permissions: ['map:read'],
       description: '定位地图到指定经纬度',
       risk: 'read',
       allowedCallers: ['user', 'plugin', 'ai'],

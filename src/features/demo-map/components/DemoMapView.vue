@@ -8,7 +8,7 @@
       当前坐标：{{ state.lng }}, {{ state.lat }}（Zoom {{ state.zoom }} / Caller: {{ state.lastCaller }}）
     </div>
     <div>
-      <t-button size="small" theme="danger" variant="outline" data-testid="unload-demo-map-btn" @click="unloadSelf">
+      <t-button size="small" theme="danger" variant="outline" v-if="canCapability('plugin:unload:demo-map')" data-testid="unload-demo-map-btn" @click="unloadSelf">
         安全卸载当前插件 (R18)
       </t-button>
     </div>
@@ -22,8 +22,9 @@ import { demoMapState } from '../state';
 
 const state = demoMapState;
 const host = inject<PluginHost>('nds-plugin-host');
+const canCapability=inject<(permission:string)=>boolean>('nds-capability',()=>true);
 
 function unloadSelf() {
-  void host?.unloadPlugin('demo-map');
+  if(canCapability('plugin:unload:demo-map'))void host?.unloadPlugin('demo-map');
 }
 </script>

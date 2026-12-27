@@ -17,6 +17,7 @@ export interface AdminShellState extends Readonly<AdminSettings> {
   readonly resolvedSidebarCompact: boolean;
   readonly layoutExt: Readonly<LayoutExtConfig>;
   readonly settingDrawerVisible: boolean;
+  readonly settingsEnabled?: boolean;
   readonly tabs: readonly OpenTabItem[];
   readonly persistenceCoordination?: 'origin-lock' | 'single-tab';
   readonly persistenceError?: string;

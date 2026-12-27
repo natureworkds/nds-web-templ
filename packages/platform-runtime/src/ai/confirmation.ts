@@ -1,3 +1,5 @@
+import { sanitizeValue } from './redaction.js';
+
 export interface ConfirmationTicket {
   readonly ticketId: string;
   readonly userId: string;
@@ -12,6 +14,8 @@ export interface ConfirmationTicket {
 
 interface StoredTicket extends ConfirmationTicket {
   consumed: boolean;
+  authorizationKey?:string;
+  canonicalInput:string;
 }
 
 function stableStringify(value: unknown): string {
@@ -21,9 +25,11 @@ function stableStringify(value: unknown): string {
   return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${stableStringify(v)}`).join(',')}}`;
 }
 
+export function canonicalParams(input:unknown):string{return stableStringify(input??null);}
+
 /** 确定性参数摘要（Fowler-Noll-Vo 64-bit 风格双 32 位哈希，浏览器与 Node 同步可用） */
 export function computeParamsHash(input: unknown): string {
-  const canonical = stableStringify(input ?? null);
+  const canonical = canonicalParams(input);
   let h1 = 0x811c9dc5;
   let h2 = 0x01000193;
   for (let i = 0; i < canonical.length; i += 1) {
@@ -44,10 +50,12 @@ export interface IssueTicketInput {
   instanceId: string;
   callId: string;
   ttlMs?: number;
+  authorizationKey?:string;
 }
 
 export interface ConsumeTicketCheck {
   userId: string;
+  authorizationKey?:string;
   action: string;
   input: unknown;
 }
@@ -67,12 +75,15 @@ export function createConfirmationStore(defaultTtlMs = 60_000, now: () => number
       instanceId: params.instanceId,
       callId: params.callId,
       paramsHash,
-      inputPreview: stableStringify(params.input ?? {}).slice(0, 240),
+      inputPreview: stableStringify(sanitizeValue(params.input??{},240)).slice(0,240),
+      canonicalInput:canonicalParams(params.input),
       expiresAt,
-      consumed: false
+      consumed: false,
+      ...(params.authorizationKey?{authorizationKey:params.authorizationKey}:{})
     };
     tickets.set(ticketId, stored);
-    return { ...stored };
+    const {authorizationKey:_sessionKey,canonicalInput:_input,consumed:_consumed,...ticket}=stored;
+    return ticket;
   }
 
   function consumeTicket(ticketId: string, check: ConsumeTicketCheck): ConfirmationTicket {
@@ -86,15 +97,17 @@ export function createConfirmationStore(defaultTtlMs = 60_000, now: () => number
     if (stored.userId !== check.userId) {
       throw new Error(`Confirmation user mismatch for ticket "${ticketId}"`);
     }
+    if(stored.authorizationKey!==check.authorizationKey)throw new Error('Confirmation authorization session mismatch');
     if (stored.action !== check.action) {
       throw new Error(`Confirmation action mismatch for ticket "${ticketId}"`);
     }
     const actualHash = computeParamsHash(check.input);
-    if (stored.paramsHash !== actualHash) {
+    if (stored.paramsHash !== actualHash||stored.canonicalInput!==canonicalParams(check.input)) {
       throw new Error(`Confirmation paramsHash mismatch (tampered input rejected) for ticket "${ticketId}"`);
     }
     stored.consumed = true;
-    return { ...stored };
+    const {authorizationKey:_sessionKey,canonicalInput:_input,consumed:_consumed,...ticket}=stored;
+    return ticket;
   }
 
   function rejectTicket(ticketId: string) {
@@ -107,7 +120,12 @@ export function createConfirmationStore(defaultTtlMs = 60_000, now: () => number
     consumeTicket,
     rejectTicket,
     revokeAll: () => tickets.clear(),
-    getTicket: (ticketId: string) => tickets.get(ticketId)
+    getTicket: (ticketId: string) => {
+      const stored=tickets.get(ticketId);
+      if(!stored)return undefined;
+      const {authorizationKey:_sessionKey,canonicalInput:_input,...ticket}=stored;
+      return ticket;
+    }
   };
 }
 

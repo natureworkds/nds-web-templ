@@ -6,7 +6,8 @@ import type {
   NdsActionRegistry,
   NdsPluginContext
 } from '@nds/plugin-sdk';
-import { computeParamsHash, createConfirmationStore, type ConfirmationTicket } from './confirmation.js';
+import { captureAuthorization, assertAuthorizationCurrent, guardedPluginContext, type AuthorizationProvider, type CapturedAuthorization } from './authorization.js';
+import { canonicalParams, createConfirmationStore, type ConfirmationTicket } from './confirmation.js';
 
 export interface ActionAuditRecord {
   readonly callId: string;
@@ -24,6 +25,7 @@ export interface ActionDispatcherOptions {
   isInstanceActive?: (ownerId: string, instanceId: string) => boolean;
   getPermissions?: () => readonly string[];
   getCurrentUserId?: () => string | undefined;
+  getAuthorization?: AuthorizationProvider;
   maxAuditLogs?: number;
   confirmationTtlMs?: number;
   now?: () => number;
@@ -48,12 +50,13 @@ interface RegisteredAction {
 }
 
 interface CompletedIdempotentEntry {
-  paramsHash: string;
+  instanceId:string;
+  canonicalInput: string;
   output: unknown;
 }
 
 interface InFlightIdempotentEntry {
-  paramsHash: string;
+  canonicalInput: string;
   promise: Promise<unknown>;
 }
 
@@ -96,9 +99,19 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
     for (const [name, entry] of registry.entries()) {
       if (entry.instanceId === instanceId) registry.delete(name);
     }
+    for(const [key,entry] of idempotencyCache)if(entry.instanceId===instanceId)idempotencyCache.delete(key);
   }
 
-  function validateTarget(name: string, input: unknown, caller: ActionCaller, expectedInstanceId?: string) {
+  function capture(userId?:string){
+    return captureAuthorization(options.getAuthorization,userId,()=>options.getCurrentUserId?.(),()=>options.getPermissions?.()??[]);
+  }
+  function assertCurrent(auth:CapturedAuthorization,target:RegisteredAction){
+    assertAuthorizationCurrent(auth,options.getAuthorization);
+    if(options.isInstanceActive&&!options.isInstanceActive(target.ownerId,target.instanceId))
+      throw new Error('Plugin instance is inactive');
+  }
+
+  function validateTarget(name: string, input: unknown, caller: ActionCaller, auth:CapturedAuthorization, expectedInstanceId?: string) {
     const target = registry.get(name);
     if (!target) throw new Error(`Action not found: ${name}`);
 
@@ -112,9 +125,12 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
     if (options.isInstanceActive && !options.isInstanceActive(target.ownerId, target.instanceId)) {
       throw new Error(`Plugin instance is inactive for action "${name}"`);
     }
-    const requiredPerms = target.spec.permissions ?? [];
+    if(caller==='ai'&&auth.session&&!auth.session.allowUnclassified&&!auth.permissions.includes('ai:open'))throw new Error('Missing AI permission');
+    const declared=target.spec.permissions??[];
+    const requiredPerms=declared.length?declared:
+      auth.session&&auth.session.allowUnclassified!==true?['action:'+name]:[];
     if (requiredPerms.length > 0) {
-      const owned = new Set(options.getPermissions?.() ?? []);
+      const owned = new Set(auth.permissions);
       const missing = requiredPerms.filter(p => !owned.has(p));
       if (missing.length > 0) {
         throw new Error(`Missing permissions [${missing.join(', ')}] for action "${name}"`);
@@ -132,17 +148,18 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
     parsedData: unknown,
     caller: ActionCaller,
     callId: string,
-    userId?: string
+    auth:CapturedAuthorization
   ): Promise<unknown> {
     const start = performance.now();
-    const effectiveUser = userId ?? options.getCurrentUserId?.() ?? 'anonymous';
-    const idemKey = `${effectiveUser}::${target.spec.name}::${target.instanceId}::${callId}`;
-    const paramsHash = computeParamsHash(parsedData);
+    assertCurrent(auth,target);
+    const effectiveUser=auth.userId;
+    const idemKey=JSON.stringify([auth.key,target.spec.name,target.instanceId,callId]);
+    const canonicalInput = canonicalParams(parsedData);
 
     if (target.spec.idempotent) {
       const completed = idempotencyCache.get(idemKey);
       if (completed) {
-        if (completed.paramsHash !== paramsHash) {
+        if (completed.canonicalInput !== canonicalInput) {
           throw new Error(`Idempotency conflict: callId "${callId}" reused with different parameters`);
         }
         recordAudit({
@@ -160,7 +177,7 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
 
       const inFlight = inFlightMap.get(idemKey);
       if (inFlight) {
-        if (inFlight.paramsHash !== paramsHash) {
+        if (inFlight.canonicalInput !== canonicalInput) {
           throw new Error(`Idempotency conflict: concurrent callId "${callId}" with different parameters`);
         }
         return inFlight.promise;
@@ -179,14 +196,17 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
       // always run finally() after insertion and never leave stale rejected entries.
       if (target.spec.idempotent) await Promise.resolve();
       try {
-        const rawOutput = await target.spec.handler(parsedData, target.ctx, callCtx);
+        assertCurrent(auth,target);
+        const context=auth.session?guardedPluginContext(target.ctx,()=>assertCurrent(auth,target)):target.ctx;
+        const rawOutput = await target.spec.handler(parsedData, context, callCtx);
+        assertCurrent(auth,target);
         const output = target.spec.outputSchema ? target.spec.outputSchema.parse(rawOutput) : rawOutput;
         if (target.spec.idempotent) {
           if (idempotencyCache.size >= 200) {
             const oldest = idempotencyCache.keys().next().value;
             if (oldest) idempotencyCache.delete(oldest);
           }
-          idempotencyCache.set(idemKey, { paramsHash, output });
+          idempotencyCache.set(idemKey, { instanceId:target.instanceId, canonicalInput, output });
         }
         recordAudit({
           callId,
@@ -219,7 +239,7 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
     })();
 
     if (target.spec.idempotent) {
-      inFlightMap.set(idemKey, { paramsHash, promise: runPromise });
+      inFlightMap.set(idemKey, { canonicalInput, promise: runPromise });
     }
     return runPromise;
   }
@@ -229,11 +249,12 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
     const callId = opts.callId ?? createCallId();
     const caller: ActionCaller = opts.caller ?? 'user';
     try {
-      const { target, parsedData } = validateTarget(name, input, caller, opts.expectedInstanceId);
+      const auth=capture(opts.userId);
+      const { target, parsedData } = validateTarget(name, input, caller, auth, opts.expectedInstanceId);
       if (target.spec.risk === 'dangerous' && caller === 'ai') {
         throw new Error(`Dangerous action "${name}" from AI requires human confirmation via requestAiAction()`);
       }
-      return await invokeValidated(target, parsedData, caller, callId, opts.userId);
+      return await invokeValidated(target, parsedData, caller, callId, auth);
     } catch (err) {
       const target = registry.get(name);
       recordAudit({
@@ -257,11 +278,12 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
     opts: Omit<DispatchOptions, 'caller'> = {}
   ): Promise<AiActionRequestResult<T>> {
     const callId = opts.callId ?? createCallId();
-    const userId = opts.userId ?? options.getCurrentUserId?.() ?? 'anonymous';
-    const { target, parsedData } = validateTarget(name, input, 'ai', opts.expectedInstanceId);
+    const auth=capture(opts.userId);
+    const { target, parsedData } = validateTarget(name, input, 'ai', auth, opts.expectedInstanceId);
     if (target.spec.risk === 'dangerous') {
       const ticket = confirmations.issueTicket({
-        userId,
+        userId:auth.userId,
+        ...(auth.session?{authorizationKey:auth.key}:{}),
         action: name,
         input: parsedData,
         ownerId: target.ownerId,
@@ -280,7 +302,7 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
       });
       return { status: 'requires_confirmation', ticket };
     }
-    const output = (await invokeValidated(target, parsedData, 'ai', callId, userId)) as T;
+    const output = (await invokeValidated(target, parsedData, 'ai', callId, auth)) as T;
     return { status: 'executed', output, callId };
   }
 
@@ -288,14 +310,15 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
     ticketId: string,
     params: { userId?: string; action: string; input: unknown }
   ): Promise<T> {
-    const userId = params.userId ?? options.getCurrentUserId?.() ?? 'anonymous';
+    const auth=capture(params.userId);
     const ticket = confirmations.consumeTicket(ticketId, {
-      userId,
+      userId:auth.userId,
+      ...(auth.session?{authorizationKey:auth.key}:{}),
       action: params.action,
       input: params.input
     });
-    const { target, parsedData } = validateTarget(ticket.action, params.input, 'ai', ticket.instanceId);
-    return (await invokeValidated(target, parsedData, 'ai', ticket.callId, ticket.userId)) as T;
+    const { target, parsedData } = validateTarget(ticket.action, params.input, 'ai', auth, ticket.instanceId);
+    return (await invokeValidated(target, parsedData, 'ai', ticket.callId, auth)) as T;
   }
 
   return {
@@ -309,6 +332,7 @@ export function createActionDispatcher(options: ActionDispatcherOptions = {}) {
     confirmAndExecute,
     rejectConfirmation: (ticketId: string) => confirmations.rejectTicket(ticketId),
     revokeConfirmations: () => confirmations.revokeAll(),
+    revokeAuthorization:()=>{confirmations.revokeAll();idempotencyCache.clear();},
     async dispatch<K extends keyof NdsActionRegistry>(
       name: K,
       input: NdsActionRegistry[K]['input'],

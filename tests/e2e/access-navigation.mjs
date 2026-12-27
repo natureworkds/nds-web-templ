@@ -14,7 +14,7 @@ const pageGrant=pageKey=>({kind:'page',pageKey});
 const frameGrant={kind:'iframe',resourceId:'gis'};
 const linkGrant={kind:'external',linkId:'help'};
 const base=()=>({
-  userId:'operator-alice',tenantId:'tenant-a',revision:'1',permissions:['map:read'],
+  userId:'operator-alice',tenantId:'tenant-a',revision:'1',permissions:['map:read','ui:settings'],
   routeGrants:[
     pageGrant('dashboard-base'),pageGrant('workspace-workbench'),pageGrant('workspace-detail'),
     pageGrant('demo-map:demo-map.view'),frameGrant,linkGrant
@@ -128,7 +128,7 @@ try{
   results.push('explicit Screen/Custom grants work, iframe grant does not grant external fallback');
   await go('/');await page.getByTestId('dashboard-base-page').waitFor();
   for(const layout of ['side','top','mix','dual-column','mix-vertical','mix-horizontal']){
-    await page.evaluate(l=>window.__NDS_LAYOUT_STORE__.applyStyleConfig({layout:l,showHeader:true,splitMenu:true},{immediate:true}),layout);
+    await page.evaluate(l=>document.querySelector('#q-app').__vue_app__.config.globalProperties.$pinia._s.get('nds-layout').applyStyleConfig({layout:l,showHeader:true,splitMenu:true},{immediate:true}),layout);
     await expect(page.getByTestId('admin-shell')).toHaveAttribute('data-layout-mode',layout);
     if(layout==='top'||layout==='mix-horizontal'){
       await page.getByTestId('top-submenu-backend-group').hover();
@@ -152,7 +152,7 @@ try{
     await push('/dashboard/base');await page.getByTestId('dashboard-base-page').waitFor();
     console.log('Managed layout verified',layout);
   }
-  await page.evaluate(()=>window.__NDS_LAYOUT_STORE__.applyStyleConfig({layout:'side'},{immediate:true}));
+  await page.evaluate(()=>document.querySelector('#q-app').__vue_app__.config.globalProperties.$pinia._s.get('nds-layout').applyStyleConfig({layout:'side'},{immediate:true}));
   await expect(page.getByTestId('admin-shell')).toHaveAttribute('data-layout-mode','side');
   results.push('same ordered authorized menu/search in all six Admin layouts');
   await expect(page.getByTestId('submenu-backend-group')).toBeVisible();
@@ -186,7 +186,7 @@ try{
   await expect(page.getByTestId('nav-item-backend-frame')).toHaveCount(0);
   await page.getByTestId('dashboard-base-page').waitFor();
   assert.equal(await has('demo-map.view'),false);
-  const tabs=await page.evaluate(()=>window.__NDS_LAYOUT_STORE__.openTabs.map(t=>t.path));
+  const tabs=await page.evaluate(()=>document.querySelector('#q-app').__vue_app__.config.globalProperties.$pinia._s.get('nds-layout').openTabs.map(t=>t.path));
   assert.deepEqual(tabs,['/dashboard/base']);
   assert.equal(await page.getByTestId('submenu-backend-group').count(),0);
   await push('/demo-map/view');await denied();
@@ -212,18 +212,18 @@ try{
   nextDelay=900;current=base();const before=observed.snapshot;
   await refresh();await expect.poll(()=>observed.snapshot).toBeGreaterThan(before);
   await page.evaluate(()=>sessionStorage.setItem('nds-access-token','synthetic-bob'));
-  current={...base(),userId:'operator-bob',tenantId:'tenant-b',revision:'4',permissions:[],routeGrants:[pageGrant('dashboard-base')],menus:[]};
+  current={...base(),userId:'operator-bob',tenantId:'tenant-b',revision:'4',permissions:['ui:settings'],routeGrants:[pageGrant('dashboard-base')],menus:[]};
   await refresh();
   await expect(page.getByTestId('header-user-btn')).toContainText('operator-bob');
   await pendingResponse;
   assert.equal(await has('demo-map.view'),false);
   await expect(page.getByTestId('submenu-backend-group')).toHaveCount(0);
   results.push('late captured old-tenant response cannot restore grants after account switch');
-  await page.evaluate(()=>window.__NDS_LAYOUT_STORE__.applyStyleConfig({layout:'top'},{immediate:true}));
+  await page.evaluate(()=>document.querySelector('#q-app').__vue_app__.config.globalProperties.$pinia._s.get('nds-layout').applyStyleConfig({layout:'top'},{immediate:true}));
   await expect(page.getByTestId('admin-shell')).toHaveAttribute('data-layout-mode','top');
   current={...current,tenantId:'tenant-c',revision:'5'};
   await refresh();
-  await expect.poll(()=>page.evaluate(()=>window.__NDS_LAYOUT_STORE__.activeUserId))
+  await expect.poll(()=>page.evaluate(()=>document.querySelector('#q-app').__vue_app__.config.globalProperties.$pinia._s.get('nds-layout').activeUserId))
     .toBe('managed:'+JSON.stringify(['tenant-c','operator-bob']));
   await expect(page.getByTestId('admin-shell')).toHaveAttribute('data-layout-mode','side');
   results.push('same user in a different tenant does not inherit prior layout storage');

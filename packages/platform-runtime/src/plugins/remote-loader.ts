@@ -64,8 +64,8 @@ export function validateRemoteManifestMeta(
   }
 }
 
-export async function verifyRemoteIntegrity(urlStr: string, expectedIntegrity: string): Promise<void> {
-  const res = await fetch(urlStr, { cache: 'no-store', redirect: 'error' });
+export async function verifyRemoteIntegrity(urlStr: string, expectedIntegrity: string, signal?:AbortSignal): Promise<void> {
+  const res = await fetch(urlStr, { cache: 'no-store', redirect: 'error', signal });
   if (!res.ok) throw new Error(`Failed to fetch remote entry (${res.status}): ${urlStr}`);
   const actual = await sha256Base64(await res.arrayBuffer());
   if (actual !== expectedIntegrity) {
@@ -76,10 +76,12 @@ export async function verifyRemoteIntegrity(urlStr: string, expectedIntegrity: s
 export async function loadFederatedRemotePlugin(
   manifest: RemotePluginManifest,
   allowedOrigins: readonly string[],
-  hostCapabilities: readonly string[]
+  hostCapabilities: readonly string[],
+  admission?:{signal?:AbortSignal;check:()=>void}
 ): Promise<NdsPlugin> {
   validateRemoteManifestMeta(manifest, allowedOrigins, hostCapabilities);
-  await verifyRemoteIntegrity(manifest.entry, manifest.integrity);
+  await verifyRemoteIntegrity(manifest.entry, manifest.integrity,admission?.signal);
+  admission?.check();
 
   const remoteName = manifest.remoteName || normalizeRemoteContainerName(manifest.id, manifest.version);
   const exposed = manifest.exposedModule || 'plugin';
@@ -91,6 +93,7 @@ export async function loadFederatedRemotePlugin(
   void mf;
 
   const mod = (await loadRemote(`${remoteName}/${exposed}`)) as { default?: NdsPlugin; plugin?: NdsPlugin } | null;
+  admission?.check();
   const plugin = mod?.default ?? mod?.plugin;
   if (!plugin || typeof plugin.id !== 'string') {
     throw new Error(`Remote ${remoteName}/${exposed} did not export a valid NdsPlugin`);

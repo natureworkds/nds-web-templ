@@ -1,7 +1,8 @@
 import { defineBoot } from '#q-app';
 import { getActivePinia } from 'pinia';
 import { watch } from 'vue';
-import { createHttp, getNdsRequest } from 'quasar-app-extension-nds-request-api';
+import { createScopedServiceClient } from './access-service';
+import { createCanDirective } from '../hooks/access';
 import { getRuntimeConfig } from '../config/runtime';
 import { createPluginHost } from '@nds/platform-runtime';
 import { staticPlugins } from '../plugins/registry';
@@ -12,35 +13,14 @@ import { createAccessCatalog } from '../router/access-catalog';
 import { deniedLocation, resolvePage } from '../router/access-navigation';
 import { productKind } from '../config/product';
 
-/**
- * 通过 nds-request-api-ae 受管运行时创建逻辑服务客户端（R07），
- * 统一复用 AE 的同域 SSO 认证、独立域隔离、超时与错误模型。
- */
-function createAeManagedServiceClient(serviceName: string) {
-  const deployment = getRuntimeConfig();
-  const origin = deployment.origins.find(o => o.tag === serviceName);
-  if (!origin) throw new Error(`Unknown logical service origin: "${serviceName}"`);
-  const authOption = origin.allowAnonymous ? { auth: 'none' as const } : {};
-  return {
-    origin,
-    get<T = unknown>(path: string): Promise<T> {
-      const normalized = path.startsWith('/') ? path : `/${path}`;
-      const client = createHttp(getNdsRequest());
-      return client.get<T>(normalized, { origin: serviceName, ...authOption });
-    },
-    post<T = unknown>(path: string, body?: unknown): Promise<T> {
-      const normalized = path.startsWith('/') ? path : `/${path}`;
-      const client = createHttp(getNdsRequest());
-      return client.post<T>(normalized, { origin: serviceName, json: body, ...authOption });
-    }
-  };
-}
-
 export default defineBoot(async ({ app, router }) => {
   const cfg = getRuntimeConfig();
   const pinia = getActivePinia();
   if (!pinia) throw new Error('Pinia instance must be initialized before plugins boot');
   const authStore = useAuthStore(pinia);
+  app.directive('can',createCanDirective(authStore.can));
+  app.provide('nds-can',authStore.can);
+  app.provide('nds-capability',authStore.canCapability);
   const shellState = useShellStateStore(pinia);
   const catalog=createAccessCatalog(router,cfg.navigationResources);
   app.provide('nds-access-catalog',catalog);
@@ -58,7 +38,7 @@ export default defineBoot(async ({ app, router }) => {
     pinia,
     allowedOrigins: cfg.allowedPluginOrigins,
     hostCapabilities: cfg.hostCapabilities,
-    getServiceClient: createAeManagedServiceClient,
+    getServiceClient: serviceName=>createScopedServiceClient(cfg,authStore.authorization,serviceName),
     getFallbackRoute: () => fallback(),
     canRegisterRoute: name=>!!resolvePage(name,catalog,authStore.resolve),
     validateRouteDefinitions:(pluginId,normalizedRoutes)=>catalog.validate([
@@ -67,6 +47,7 @@ export default defineBoot(async ({ app, router }) => {
     openAssistant: openAiAssistant,
     getPermissions: () => authStore.permissions,
     getCurrentUserId: () => authStore.userId,
+    getAuthorization:authStore.authorization,
     getShell: resolveActiveShell,
     getThemeMode: () => (resolveActiveShell() === 'screen' ? 'dark' : shellState.themeMode)
   });
@@ -94,7 +75,8 @@ export default defineBoot(async ({ app, router }) => {
   const removeGuard=router.beforeEach(authorizationGuard);
   const removeResolveGuard=router.beforeResolve(authorizationGuard);
   const stopState=watch(()=>authStore.accessState,(state,prior)=>{
-    if(state.epoch!==prior.epoch)host.actions.revokeConfirmations();
+    if(state.epoch!==prior.epoch)host.actions.revokeAuthorization();
+    if(state.status!=='loading')host.reconcileRemoteAuthorization();
     host.syncRouteAccess();
     if(state.status!=='ready'&&authStore.mode!=='demo')aiDrawerOpen.value=false;
     const current=router.currentRoute.value;

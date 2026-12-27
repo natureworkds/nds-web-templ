@@ -80,7 +80,7 @@
     </footer>
 
     <!-- Floating Settings trigger when header is hidden -->
-    <t-tooltip v-if="!state.showHeader" content="打开页面配置" placement="left">
+    <t-tooltip v-if="!state.showHeader && state.settingsEnabled!==false" content="打开页面配置" placement="left">
       <t-button
         theme="primary"
         shape="square"
@@ -96,7 +96,7 @@
     </t-tooltip>
 
     <slot name="theme-workbench" />
-    <SettingDrawer />
+    <SettingDrawer v-if="state.settingsEnabled!==false" />
   </div>
 </template>
 

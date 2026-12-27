@@ -1,4 +1,6 @@
+import { sanitizeValue } from './redaction.js';
 import type { AiContextProvider, NdsPluginContext } from '@nds/plugin-sdk';
+import { assertAuthorizationCurrent, captureAuthorization, capabilityAllowed, guardedPluginContext, type AuthorizationProvider } from './authorization.js';
 
 export interface ContextCollectOptions {
   timeoutMs?: number;
@@ -20,29 +22,6 @@ interface RegisteredProvider {
   ctx: NdsPluginContext;
 }
 
-const SENSITIVE_KEY_RE = /(?:token|password|passwd|secret|authorization|cookie|api[-_]?key|access[-_]?key|id[-_]?card|phone|mobile)/iu;
-const BEARER_VALUE_RE = /\bBearer\s+[A-Za-z0-9._~+/=-]+/giu;
-const CN_PHONE_RE = /\b1[3-9]\d{9}\b/gu;
-
-function sanitizeValue(value: unknown, maxItemChars: number, depth = 0): unknown {
-  if (depth > 4) return '[MAX_DEPTH]';
-  if (typeof value === 'string') {
-    const masked = value.replace(BEARER_VALUE_RE, 'Bearer [REDACTED]').replace(CN_PHONE_RE, '[REDACTED_PHONE]');
-    return masked.length > maxItemChars ? `${masked.slice(0, maxItemChars)}...[TRUNCATED]` : masked;
-  }
-  if (Array.isArray(value)) {
-    return value.slice(0, 30).map(item => sanitizeValue(item, maxItemChars, depth + 1));
-  }
-  if (value && typeof value === 'object') {
-    const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-      out[k] = SENSITIVE_KEY_RE.test(k) ? '[REDACTED]' : sanitizeValue(v, maxItemChars, depth + 1);
-    }
-    return out;
-  }
-  return value;
-}
-
 function filterAllowedKeys(
   raw: Record<string, unknown>,
   allowedKeys?: readonly string[]
@@ -51,12 +30,12 @@ function filterAllowedKeys(
   const set = new Set(allowedKeys);
   const filtered: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(raw)) {
-    if (set.has(k)) filtered[k] = v;
+    if(set.has(k))Object.defineProperty(filtered,k,{value:v,enumerable:true,configurable:true,writable:true});
   }
   return filtered;
 }
 
-export function createContextHub() {
+export function createContextHub(getAuthorization?:AuthorizationProvider) {
   const providers = new Map<string, RegisteredProvider>();
 
   function registerProvider(
@@ -88,40 +67,51 @@ export function createContextHub() {
     const timeoutMs = options.timeoutMs ?? 300;
     const maxItemChars = options.maxItemChars ?? 1024;
     const maxTotalChars = options.maxTotalChars ?? 8192;
+    const auth=captureAuthorization(getAuthorization,undefined,()=>undefined,()=>[]);
     const items: Record<string, Record<string, unknown>> = {};
     const timedOutIds: string[] = [];
 
-    const tasks = [...providers.values()].map(async entry => {
+    const tasks = [...providers.values()].filter(entry=>
+      !auth.session||auth.session.allowUnclassified===true||auth.permissions.includes('context:'+entry.provider.id)
+    ).map(async entry => {
       const controller = new AbortController();
       let timedOut = false;
+      const abortSession=()=>controller.abort();
+      auth.session?.signal?.addEventListener('abort',abortSession,{once:true});
       const timer = setTimeout(() => {
         timedOut = true;
         controller.abort();
       }, timeoutMs);
 
       try {
+        assertAuthorizationCurrent(auth,getAuthorization);
+        const ctx=auth.session?guardedPluginContext(entry.ctx,()=>assertAuthorizationCurrent(auth,getAuthorization)):entry.ctx;
         const result = await Promise.race([
-          Promise.resolve(entry.provider.getContext(entry.ctx, controller.signal)),
+          Promise.resolve(entry.provider.getContext(ctx, controller.signal)),
           new Promise<null>(resolve => {
             controller.signal.addEventListener('abort', () => resolve(null), { once: true });
           })
         ]);
         if (timedOut || controller.signal.aborted) {
-          timedOutIds.push(entry.provider.id);
+          if(timedOut)timedOutIds.push(entry.provider.id);
           return;
         }
+        assertAuthorizationCurrent(auth,getAuthorization);
+        if(providers.get(entry.provider.id)!==entry)return;
         if (result && typeof result === 'object') {
           const whitelisted = filterAllowedKeys(result, options.allowedKeys);
-          items[entry.provider.id] = sanitizeValue(whitelisted, maxItemChars) as Record<string, unknown>;
+          Object.defineProperty(items,entry.provider.id,{value:sanitizeValue(whitelisted,maxItemChars),enumerable:true,configurable:true,writable:true});
         }
       } catch {
         if (timedOut) timedOutIds.push(entry.provider.id);
       } finally {
         clearTimeout(timer);
+        auth.session?.signal?.removeEventListener('abort',abortSession);
       }
     });
 
     await Promise.all(tasks);
+    try{assertAuthorizationCurrent(auth,getAuthorization);}catch{return {items:{},timedOutIds:[],truncated:false};}
 
     // Total character budget truncation (R19)
     let truncated = false;
@@ -133,7 +123,7 @@ export function createContextHub() {
         truncated = true;
         break;
       }
-      budgeted[id] = payload;
+      Object.defineProperty(budgeted,id,{value:payload,enumerable:true,configurable:true,writable:true});
       used += serialized.length;
     }
 
@@ -144,7 +134,7 @@ export function createContextHub() {
     registerProvider,
     unregisterByInstance,
     collectContext,
-    listProviders: () => [...providers.keys()]
+    listProviders: () => [...providers.keys()].filter(id=>capabilityAllowed(getAuthorization,'context:'+id))
   };
 }
 

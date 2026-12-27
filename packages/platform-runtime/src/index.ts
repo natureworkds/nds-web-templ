@@ -3,3 +3,5 @@ export { createActionDispatcher, type ActionDispatcher, type ActionDispatcherOpt
 export { createBlockRegistry, type BlockRegistry } from './ai/block-registry.js';
 export { createContextHub, type ContextHub } from './ai/context-hub.js';
 export { createConfirmationStore, computeParamsHash, type ConfirmationTicket } from './ai/confirmation.js';
+
+export type { SessionAuthorization, AuthorizationProvider } from './ai/authorization.js';

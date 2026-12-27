@@ -35,7 +35,7 @@ export default defineBoot(({ app, router }) => {
         if (root.__NDS_LAYOUT_STORE__ === layoutStore) delete root.__NDS_LAYOUT_STORE__;
       }
     });
-    if (typeof window !== 'undefined') {
+    if (typeof window !== 'undefined'&&authStore.mode==='demo') {
       (window as unknown as Record<string, unknown>).__NDS_LAYOUT_STORE__ = layoutStore;
     }
   }

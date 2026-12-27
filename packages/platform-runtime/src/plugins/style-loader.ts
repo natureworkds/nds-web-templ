@@ -4,11 +4,13 @@ import { assertAllowedRemoteOrigin } from './remote-loader.js';
 export async function mountPluginStyles(
   manifest: RemotePluginManifest,
   instanceId: string,
-  allowedOrigins: readonly string[]
+  allowedOrigins: readonly string[],
+  signal?:AbortSignal
 ): Promise<HTMLLinkElement[]> {
   const created: HTMLLinkElement[] = [];
   try {
     for (const href of manifest.styles ?? []) {
+      signal?.throwIfAborted();
       assertAllowedRemoteOrigin(href, allowedOrigins);
       const link = document.createElement('link');
       link.rel = 'stylesheet';
@@ -17,8 +19,11 @@ export async function mountPluginStyles(
       link.dataset.ndsInstanceId = instanceId;
       created.push(link);
       await new Promise<void>((resolve, reject) => {
-        link.onload = () => resolve();
-        link.onerror = () => reject(new Error(`Failed to load plugin style: ${href}`));
+        const cleanup=()=>signal?.removeEventListener('abort',abort);
+        const abort=()=>{cleanup();reject(new Error('Plugin style authorization revoked'));};
+        link.onload = () => {cleanup();resolve();};
+        link.onerror = () => {cleanup();reject(new Error(`Failed to load plugin style: ${href}`));};
+        signal?.addEventListener('abort',abort,{once:true});
         document.head.appendChild(link);
       });
     }

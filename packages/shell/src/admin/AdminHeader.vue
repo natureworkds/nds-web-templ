@@ -113,7 +113,7 @@
         </t-button>
       </t-dropdown>
 
-      <t-tooltip content="页面配置">
+      <t-tooltip v-if="state.settingsEnabled!==false" content="页面配置">
         <t-button
           variant="text"
           shape="square"

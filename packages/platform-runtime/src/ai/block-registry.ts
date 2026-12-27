@@ -1,4 +1,5 @@
 import type { AiBlockSpec } from '@nds/plugin-sdk';
+import { capabilityAllowed, type AuthorizationProvider } from './authorization.js';
 
 export interface RegisteredBlock {
   spec: AiBlockSpec;
@@ -6,7 +7,7 @@ export interface RegisteredBlock {
   instanceId: string;
 }
 
-export function createBlockRegistry() {
+export function createBlockRegistry(getAuthorization?:AuthorizationProvider) {
   const blocks = new Map<string, RegisteredBlock>();
 
   function registerBlock(spec: AiBlockSpec, ownerId: string, instanceId: string): () => void {
@@ -28,10 +29,15 @@ export function createBlockRegistry() {
     }
   }
 
+  function canAccessBlock(blockType:string,instanceId?:string){
+    const block=blocks.get(blockType);
+    return !!block&&(!instanceId||block.instanceId===instanceId)&&capabilityAllowed(getAuthorization,'block:'+blockType);
+  }
+
   /** R21: 未声明 allowedActions 时默认拒绝触发任何动作 */
   function canTriggerAction(blockType: string, actionName: string): boolean {
     const entry = blocks.get(blockType);
-    if (!entry) return false;
+    if (!entry||!canAccessBlock(blockType)) return false;
     const allowed = entry.spec.allowedActions;
     if (!allowed || allowed.length === 0) return false;
     return allowed.includes(actionName);
@@ -41,6 +47,7 @@ export function createBlockRegistry() {
     registerBlock,
     unregisterByInstance,
     getBlock: (type: string) => blocks.get(type),
+    canAccessBlock,
     canTriggerAction,
     listBlocks: () => [...blocks.keys()]
   };

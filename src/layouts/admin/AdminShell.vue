@@ -3,11 +3,11 @@
     <slot />
     <template #theme-workbench>
       <component
-        :is="ThemeDock" v-if="ThemeDock && (auth.mode==='demo'||auth.accessState.status==='ready')" :editor-open="studioOpen"
+        :is="ThemeDock" v-if="ThemeDock && settingsEnabled" :editor-open="studioOpen"
         @open="studioOpen = !studioOpen" @preview="studioOpen = true" @preset="previewPreset"
-        @settings="layoutStore.setSettingDrawerVisible(true)"
+        @settings="actions.setSettingDrawerVisible(true)"
       />
-      <component :is="ThemeStudio" v-if="ThemeStudio && studioOpen && (auth.mode==='demo'||auth.accessState.status==='ready')" @close="studioOpen = false" />
+      <component :is="ThemeStudio" v-if="ThemeStudio && studioOpen && settingsEnabled" @close="studioOpen = false" />
     </template>
   </AdminShellView>
 </template>
@@ -65,9 +65,12 @@ const brandFontStyle = computed(() => brandFontLoaded.value ? {
 const host = inject<PluginHost>('nds-plugin-host');
 
 const studioOpen = ref(false);
+const settingsEnabled=computed(()=>auth.canCapability('ui:settings'));
+watch(settingsEnabled,enabled=>{if(!enabled){studioOpen.value=false;layoutStore.adminTheme.cancel();layoutStore.setSettingDrawerVisible(false);}}, {flush:'sync'});
 const ThemeDock =
   import.meta.env.VITE_NDS_PRODUCT_KIND === 'screen' ? null : defineAsyncComponent(() => import('./ThemeDock.vue'));
 function previewPreset(id: AdminThemeProfile['presetId']) {
+  if(!settingsEnabled.value)return;
   layoutStore.adminTheme.begin();
   layoutStore.adminTheme.change(presetAdminTheme(id));
   studioOpen.value = true;
@@ -128,7 +131,8 @@ const state = computed<AdminShellState>(() => {
     resolvedSideMode: layoutStore.resolvedSideMode,
     resolvedSidebarCompact: layoutStore.resolvedSidebarCompact,
     layoutExt: layoutStore.layoutExt,
-    settingDrawerVisible: layoutStore.settingDrawerVisible,
+    settingDrawerVisible: settingsEnabled.value&&layoutStore.settingDrawerVisible,
+    settingsEnabled:settingsEnabled.value,
     tabs: layoutStore.openTabs.filter(tabAllowed),
     persistenceCoordination: layoutStore.persistenceCoordination,
     persistenceError: layoutStore.persistenceError
@@ -164,22 +168,22 @@ const chrome = computed<AdminChrome>(() => ({
     help: { tooltip: '帮助文档（演示）', run: () => info('帮助文档：详见仓库 README 与 docs/development/') },
     language: { tooltip: '切换语言（演示）', run: () => info('多语言切换：当前为简体中文（zh-CN）') },
     ...(supportsScreen && auth.routeAllowed(router.resolve({name:'screen-command'})) ? { screen: { tooltip: '大屏壳', run: () => { void router.push({ name: 'screen-command' }); } } } : {}),
-    assistant: { tooltip: 'AI 助手', run: openAiAssistant }
+    ...(auth.canCapability('ai:open')?{assistant:{tooltip:'AI 助手',run:openAiAssistant}}:{})
   },
   brandColors: NDS_BRAND_COLOR_PRESETS,
   recommendedThemes: OFFICIAL_RECOMMENDED_THEMES
 }));
 const actions: AdminShellActions = {
-  setLayout: layoutStore.setLayout,
-  applyStyleConfig: layoutStore.applyStyleConfig,
-  setThemeMode: layoutStore.setThemeMode,
-  setBrandTheme: layoutStore.setBrandTheme,
-  setSettingDrawerVisible: layoutStore.setSettingDrawerVisible,
-  toggleSidebarCompact: layoutStore.toggleSidebarCompact,
+  setLayout: mode=>settingsEnabled.value?layoutStore.setLayout(mode):undefined,
+  applyStyleConfig: (patch,options)=>settingsEnabled.value?layoutStore.applyStyleConfig(patch,options):Promise.resolve(false),
+  setThemeMode: mode=>{if(settingsEnabled.value)return layoutStore.setThemeMode(mode);},
+  setBrandTheme: (color,immediate)=>settingsEnabled.value?layoutStore.setBrandTheme(color,immediate):undefined,
+  setSettingDrawerVisible: visible=>{if(!visible||settingsEnabled.value)layoutStore.setSettingDrawerVisible(visible);},
+  toggleSidebarCompact: ()=>{if(settingsEnabled.value)layoutStore.toggleSidebarCompact();},
   closeTab: layoutStore.closeTab,
   reorderTabs: tabs => { layoutStore.openTabs = tabs; },
-  exportStyleConfigJson: layoutStore.exportStyleConfigJson,
-  resetStyleConfig: layoutStore.resetStyleConfig
+  exportStyleConfigJson: ()=>settingsEnabled.value?layoutStore.exportStyleConfigJson():'',
+  resetStyleConfig: ()=>settingsEnabled.value?layoutStore.resetStyleConfig():Promise.resolve(false)
 };
 
 watch(

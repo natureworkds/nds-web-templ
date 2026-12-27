@@ -104,7 +104,8 @@
     "test:release:plan": "node --test tests/release-plan.test.mjs",
     "test:theme:resource-consumer": "node tests/theme-resource-consumer.mjs",
     "test:access:pack": "pnpm --filter @nds/access build && node tests/access-package.mjs",
-    "test:access:navigation": "node tests/e2e/access-navigation.mjs"
+    "test:access:navigation": "node tests/e2e/access-navigation.mjs",
+    "test:access:operations": "node tests/e2e/access-operations.mjs"
   },
   "dependencies": {
     "@iconify/vue": "5.0.1",

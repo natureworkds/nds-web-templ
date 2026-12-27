@@ -7,7 +7,7 @@ const basePath=process.env.NDS_ACCESS_BASE_PATH||'/';
 const {server,origin,appURL}=await serveProductDist(process.env.NDS_ACCESS_DIST||'dist/spa',basePath);
 const browser=await launchBrowser(),context=await browser.newContext({viewport:{width:1440,height:900}});
 const errors=[],requests=[],results=[];
-let granted=true, malformed=false, calls=0;
+let granted=true, malformed=false, calls=0, permissions=[];
 await context.addInitScript(()=>{
   if(window.top===window)sessionStorage.setItem('nds-access-token','screen-synthetic');
 });
@@ -20,7 +20,7 @@ await context.route(origin+'/api/access/snapshot',async r=>{
   calls++;
   assert.equal(r.request().headers().authorization,'Bearer screen-synthetic');
   await r.fulfill({contentType:'application/json',body:JSON.stringify({
-    userId:'screen-user',tenantId:'screen-tenant',revision:String(calls),permissions:[],menus:[],
+    userId:'screen-user',tenantId:'screen-tenant',revision:String(calls),permissions,menus:[],
     routeGrants:malformed?[{kind:'page',pageKey:'unknown'}]:granted?[{kind:'page',pageKey:'screen-command'}]:[]
   })});
 });
@@ -34,7 +34,21 @@ try{
   assert.equal(await page.evaluate(()=>typeof window.__NDS_AUTH_STORE__),'undefined');
   await go('/dashboard/base');await page.getByTestId('screen-shell').waitFor();
   assert.match(page.url(),/\/screen\/command$/);
-  results.push('explicit screen grant and product redirect; no Admin store');
+  assert.equal(await page.getByTestId('screen-mode-toggle').count(),0);
+  assert.equal(await page.getByTestId('screen-open-ai').count(),0);
+  permissions=['ui:settings','ai:open'];
+  await page.evaluate(()=>document.querySelector('#q-app').__vue_app__.config.globalProperties.$pinia._s.get('nds-auth').refresh());
+  await expect(page.getByTestId('screen-mode-toggle')).toBeVisible();
+  await page.getByTestId('screen-mode-toggle').click();
+  await expect(page.getByTestId('screen-shell')).toHaveAttribute('data-screen-mode','fluid-hud');
+  await page.getByTestId('screen-open-ai').click();
+  await expect(page.getByTestId('managed-ai-gateway-status')).toBeVisible();
+  permissions=[];
+  await page.evaluate(()=>document.querySelector('#q-app').__vue_app__.config.globalProperties.$pinia._s.get('nds-auth').refresh());
+  await expect(page.getByTestId('screen-open-ai')).toHaveCount(0);
+  await expect(page.getByTestId('screen-mode-toggle')).toHaveCount(0);
+  await expect(page.getByTestId('copilot-drawer')).toHaveCount(0);
+  results.push('explicit screen grant and product redirect; no Admin store; UI/AI grant and revoke');
   granted=false;
   await go('/screen/command');await page.getByTestId('access-denied-page').waitFor();
   assert.equal(await page.getByTestId('screen-shell').count(),0);

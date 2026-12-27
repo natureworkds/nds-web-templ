@@ -5,7 +5,7 @@
       <t-tag size="small" theme="primary" variant="light">Requires: demo-map</t-tag>
     </div>
     <div class="flex gap-2">
-      <t-button size="small" theme="primary" data-testid="demo-dispatch-flyto-btn" @click="dispatchFlyTo">
+      <t-button size="small" theme="primary" v-if="can('map:read')" data-testid="demo-dispatch-flyto-btn" @click="dispatchFlyTo">
         跨模块调度 demo-map.flyTo
       </t-button>
     </div>
@@ -15,10 +15,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { inject, ref } from 'vue';
 import { z } from 'zod';
 import { demoDispatchRuntime } from '../runtime';
 
+const can=inject<(permission:string)=>boolean>('nds-can',()=>true);
 const resultText = ref('IDLE');
 const eventText = ref('NONE');
 
@@ -28,12 +29,14 @@ demoDispatchRuntime.onMoved = payload => {
 
 async function dispatchFlyTo() {
   const ctx = demoDispatchRuntime.ctx;
-  if (!ctx) return;
-  const res = await ctx.actions.dispatchDynamic(
-    'demo-map.flyTo',
-    { lng: 121.47, lat: 31.23, zoom: 14 },
-    z.object({ success: z.boolean(), lng: z.number(), lat: z.number() })
-  );
-  resultText.value = JSON.stringify(res);
+  if (!ctx||!can('map:read')) return;
+  try{
+    const res = await ctx.actions.dispatchDynamic(
+      'demo-map.flyTo',
+      { lng: 121.47, lat: 31.23, zoom: 14 },
+      z.object({ success: z.boolean(), lng: z.number(), lat: z.number() })
+    );
+    resultText.value = JSON.stringify(res);
+  }catch{resultText.value='BLOCKED';}
 }
 </script>

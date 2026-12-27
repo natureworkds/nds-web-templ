@@ -1,12 +1,13 @@
 import { defineStore } from 'pinia';
 import { computed, ref, shallowRef } from 'vue';
 import { createAccessRuntime, type AccessRuntime, type AccessState, type AuthAdapter, type RouteGrant } from '@nds/access';
+import type { SessionAuthorization } from '@nds/platform-runtime';
 import type { AccessConfig } from '../config/access';
 import type { NavigationResources } from '../config/navigation-resources';
 import type { AccessCatalog } from '../router/access-catalog';
 import { isRouteAuthorized, type RouteIdentity } from '../router/access-navigation';
 import { createDemoAccessAdapter } from '../router/access-demo';
-import { createManagedAccessAdapter } from '../router/access-managed';
+import { createManagedAccessAdapter, readManagedCredential } from '../router/access-managed';
 
 const DEMO_USER_STORAGE_KEY = 'nds:demo-user-id';
 function readInitialDemoUserId(): string {
@@ -32,6 +33,10 @@ export const useAuthStore = defineStore('nds-auth', () => {
   let catalog:AccessCatalog|undefined;
   let adapter:AuthAdapter|undefined;
   let unsubscribe:(()=>void)|undefined;
+  let sessionController=new AbortController();
+  let scopeEpoch=-1;
+  let managedCredential:string|null=null;
+  const credentialCurrent=()=>mode.value!=='managed'||managedCredential===readManagedCredential();
 
   const userId = computed(()=>accessState.value.snapshot?.userId==='guest'&&mode.value==='demo'?'':accessState.value.snapshot?.userId??'');
   const permissions = computed(()=>accessState.value.snapshot?.permissions??[]);
@@ -56,14 +61,23 @@ export const useAuthStore = defineStore('nds-auth', () => {
     catalog=nextCatalog;
     unsubscribe?.();
     runtime?.dispose();
+    sessionController.abort();
+    scopeEpoch=-1;
+    managedCredential=null;
     prepare(config);
     adapter=config.mode==='demo'
       ?createDemoAccessAdapter(nextCatalog,resources,()=>({userId:demoUserId,permissions:demoPermissions,revision:demoRevision}))
       :config.mode==='managed'
-        ?createManagedAccessAdapter(config)
+        ?createManagedAccessAdapter(config,credential=>{managedCredential=credential;})
         :{async load(){throw new Error('No authorization adapter configured');},async logout(){}};
     runtime=createAccessRuntime(nextCatalog.registry,adapter);
     unsubscribe=runtime.subscribe(state=>{
+      if(state.epoch!==scopeEpoch){
+        sessionController.abort();
+        sessionController=new AbortController();
+        scopeEpoch=state.epoch;
+      }
+      if(state.status==='anonymous'||state.status==='error')sessionController.abort();
       // Managed authorization revocation also closes account-scoped theme/resources.
       if(mode.value==='managed'){
         const snap=state.snapshot;
@@ -93,13 +107,24 @@ export const useAuthStore = defineStore('nds-auth', () => {
     await runtime?.logout();
   }
   function dispose(){runtime?.dispose();unsubscribe?.();unsubscribe=undefined;runtime=undefined;adapter=undefined;}
-  function can(permission:string){void accessState.value;return runtime?.can(permission)??false;}
-  function resolve(grant:RouteGrant){void accessState.value;return runtime?.resolve(grant);}
+  function can(permission:string){void accessState.value;return credentialCurrent()&&(runtime?.can(permission)??false);}
+  /** Framework capabilities are explicitly available in the synthetic template mode only. */
+  function canCapability(permission:string){return mode.value==='demo'||can(permission);}
+  function authorization():SessionAuthorization|null{
+    const state=accessState.value;
+    if(state.status!=='ready'||sessionController.signal.aborted||!credentialCurrent())return null;
+    return {
+      epoch:state.epoch,userId:state.snapshot.userId,tenantId:state.snapshot.tenantId,
+      permissions:state.snapshot.permissions,signal:sessionController.signal,
+      allowUnclassified:mode.value==='demo'
+    };
+  }
+  function resolve(grant:RouteGrant){void accessState.value;return credentialCurrent()?runtime?.resolve(grant):undefined;}
 
   function routeAllowed(route:RouteIdentity){
     void accessState.value;
     return !!catalog&&isRouteAuthorized(route,catalog,resolve,mode.value==='demo');
   }
 
-  return {accessState,mode,userId,tenantId,profileUserId,sessionIdentity,sessionRevision,permissions,prepare,initialize,setSession,refresh,logout,dispose,can,resolve,routeAllowed};
+  return {accessState,mode,userId,tenantId,profileUserId,sessionIdentity,sessionRevision,permissions,prepare,initialize,setSession,refresh,logout,dispose,can,canCapability,authorization,resolve,routeAllowed};
 });

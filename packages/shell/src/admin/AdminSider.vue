@@ -98,7 +98,7 @@
               shape="square"
               aria-label="折叠或展开侧栏"
               class="nds-admin-collapse-button"
-              data-testid="sider-collapse-btn"
+              v-if="state.settingsEnabled!==false" data-testid="sider-collapse-btn"
               @click="ctx.actions.toggleSidebarCompact()"
             >
               <template #icon>

@@ -17,7 +17,7 @@
       </div>
 
       <!-- Real SSE Session Transport (R10/R19) -->
-      <div class="nds-card flex flex-col gap-2">
+      <div v-if="authStore.mode==='demo'" class="nds-card flex flex-col gap-2">
         <div class="flex flex-wrap gap-1.5">
           <t-button size="small" theme="primary" data-testid="copilot-send-chat" @click="sendChat('normal')">
             发起会话 + 工具调用
@@ -40,6 +40,7 @@
         </div>
       </div>
 
+      <div v-else data-testid="managed-ai-gateway-status">受管 AI 网关未配置</div>
       <!-- ContextHub redacted context preview (R19) -->
       <div class="nds-card flex flex-col gap-2">
         <div class="flex items-center justify-between">
@@ -55,7 +56,7 @@
       <div class="flex flex-col gap-2">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold">白名单动态卡片 (Generative UI)</span>
-          <t-button size="small" variant="outline" data-testid="copilot-spawn-card" @click="spawnMapCard">
+          <t-button size="small" variant="outline" v-if="authStore.canCapability('block:demo-map.card')" data-testid="copilot-spawn-card" @click="spawnMapCard">
             生成地图卡片
           </t-button>
         </div>
@@ -72,7 +73,7 @@
       <div class="flex flex-col gap-2">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold">高危动作确认流 (R06)</span>
-          <t-button size="small" theme="warning" variant="outline" data-testid="copilot-request-dangerous" @click="requestDangerousReset">
+          <t-button size="small" theme="warning" variant="outline" v-can="'map:admin'" data-testid="copilot-request-dangerous" @click="requestDangerousReset">
             触发高危重置
           </t-button>
         </div>
@@ -138,27 +139,39 @@ onMounted(async () => {
 });
 
 async function refreshContext() {
-  if (!host) return {};
-  const res = await host.contextHub.collectContext({
-    timeoutMs: 300,
-    allowedKeys: CONTEXT_WHITELIST
-  });
-  contextPreview.value = JSON.stringify(res.items, null, 2);
-  return res.items;
+  if (!host||!authStore.canCapability('ai:open')) return {};
+  const epoch=authStore.accessState.epoch;
+  try{
+    const res = await host.contextHub.collectContext({
+      timeoutMs: 300,
+      allowedKeys: CONTEXT_WHITELIST
+    });
+    if(epoch!==authStore.accessState.epoch)return {};
+    contextPreview.value = JSON.stringify(res.items, null, 2);
+    return res.items;
+  }catch{
+    if(epoch===authStore.accessState.epoch)contextPreview.value='当前会话上下文不可用';
+    return {};
+  }
 }
 
 async function sendChat(mode: 'normal' | 'slow' | 'fail') {
+  if(authStore.mode!=='demo'||!authStore.canCapability('ai:open'))return;
+  const epoch=authStore.accessState.epoch;
+  activeTransport?.abort();
   streamOutput.value = '';
   streamError.value = '';
   const sanitizedContext = await refreshContext();
+  if(epoch!==authStore.accessState.epoch)return;
   activeTransport = createChatTransportAdapter(resolveAiEndpoint());
   await activeTransport.send(
     { prompt: aiPresetPrompt.value || '检查地图态势', mode, context: sanitizedContext },
     {
       onChunk(delta) {
-        streamOutput.value += delta;
+        if(epoch===authStore.accessState.epoch)streamOutput.value += delta;
       },
       onToolCall(toolCall) {
+        if(epoch!==authStore.accessState.epoch)return;
         if (toolCall.type === 'spawn_block' && toolCall.blockType === 'demo-map.card') {
           spawnMapCard();
         } else if (toolCall.type === 'request_action' && toolCall.action === 'demo-map.resetAll') {
@@ -166,10 +179,10 @@ async function sendChat(mode: 'normal' | 'slow' | 'fail') {
         }
       },
       onDone() {
-        streamOutput.value += '\n[DONE]';
+        if(epoch===authStore.accessState.epoch)streamOutput.value += '\n[DONE]';
       },
       onError(msg) {
-        streamError.value = msg;
+        if(epoch===authStore.accessState.epoch)streamError.value = msg;
       }
     }
   );
@@ -180,6 +193,11 @@ function revokePending(){
   if(pendingTicket.value)host?.actions.rejectConfirmation(pendingTicket.value.ticketId);
   pendingTicket.value=null;
   pendingInput.value=null;
+  contextPreview.value='尚未采集';
+  streamOutput.value='';
+  streamError.value='';
+  confirmResult.value='';
+  if(authStore.mode!=='demo')historyCards.value=[];
 }
 watch(()=>authStore.accessState.epoch,revokePending,{flush:'sync'});
 onBeforeUnmount(revokePending);
@@ -190,7 +208,7 @@ function abortChat() {
 
 function spawnMapCard() {
   const inst = host?.activeMap.get('demo-map');
-  if (!inst) return;
+  if (!inst||!host?.blocks.canAccessBlock('demo-map.card',inst.instanceId)) return;
   historyCards.value.push({
     key: `card-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
     blockType: 'demo-map.card',
@@ -200,23 +218,24 @@ function spawnMapCard() {
 }
 
 async function requestDangerousReset() {
-  if (!host) return;
+  if (!host||!authStore.can('map:admin')) return;
   confirmResult.value = '';
   const input = { reason: 'operator-requested-reset' };
-  const res = await host.actions.requestAiAction('demo-map.resetAll', input, {
-    userId: authStore.userId
-  });
-  if (res.status === 'requires_confirmation') {
-    pendingTicket.value = res.ticket;
-    pendingInput.value = input;
-  }
+  const epoch=authStore.accessState.epoch;
+  try{
+    const res = await host.actions.requestAiAction('demo-map.resetAll', input);
+    if(epoch!==authStore.accessState.epoch)return;
+    if (res.status === 'requires_confirmation') {
+      pendingTicket.value = res.ticket;
+      pendingInput.value = input;
+    }
+  }catch(err){if(epoch===authStore.accessState.epoch)confirmResult.value='BLOCKED:'+String(err);}
 }
 
 async function approveTicket(ticket: ConfirmationTicket) {
   if (!host) return;
   try {
     const out = await host.actions.confirmAndExecute(ticket.ticketId, {
-      userId: authStore.userId,
       action: ticket.action,
       input: pendingInput.value
     });

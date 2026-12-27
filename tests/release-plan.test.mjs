@@ -81,6 +81,6 @@ test('SDK breaking candidate version exposes actual peer rewrite for human revie
   assert.equal(sdk.version,'4.0.0');
   assert.equal(platform.version,active(plan).find(r=>r.name===platform.name).newVersion);
   assert.equal(platform.peerDependencies['@nds/plugin-sdk'],'^4.0.0');
-  assert.equal(readJson(join(cwd,'packages/shell/package.json')).version,'1.0.0-rc.1');
+  assert.equal(readJson(join(cwd,'packages/shell/package.json')).version,readJson(join(repo,'packages/shell/package.json')).version);
   assert.equal(sh(cwd,'git',['tag']).trim(),'');
 });

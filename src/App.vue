@@ -3,7 +3,7 @@
     <router-view v-if="routeAllowed" />
     <div v-else role="status" data-testid="access-pending">正在校验访问权限</div>
   </component>
-  <LazyCopilotDrawer v-if="aiDrawerMounted && (auth.mode === 'demo' || routeAllowed)" />
+  <LazyCopilotDrawer v-if="aiDrawerMounted && auth.canCapability('ai:open') && (auth.mode === 'demo' || routeAllowed)" />
 </template>
 
 <script setup lang="ts">

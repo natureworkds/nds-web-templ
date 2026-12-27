@@ -142,3 +142,12 @@ console.log(access.resolve({ kind: 'page', pageKey: 'asset.detail' })) // 前端
 ## 8. 验收与交付
 
 普通开发：typecheck、项目真实build，检查路径和部署base。公共包变更使用包级Changeset；新产品运行独立首次/冻结安装、真实页面/菜单及刷新、主题文件事务，插件安装/卸载/失败回退；发布候选必须pack并对相同archive验收，不能再次重打包上传。G3证据包括真实九包、独立普通Vue、六生成工程、A↔B/C、20/100轮、六布局与两预设、双来源资源/坏内容降级、Screen构建图与原版回退。未来实际私服上传必须事先取得批准的目标registry、scope、版本、dist-tag，再验证下载SHA和冻结安装。候选必须保留验收同批真实 tgz 的 SHA，即使 pnpm 重打相同版本也可能因 JSON 字段顺序改变摘要。M4-02 十包候选、六工程和受控权限接口验收见对应阶段报告；当前未发布、未连接可用 Mac/Windows，不宣称跨平台或真实权限已通过。
+
+
+## 企业权限集成：操作与数据边界（M4-03）
+
+在受管 Access 快照的 `permissions` 中使用稳定业务权限码，禁止在业务组件内重复映射角色。菜单/route grant 只决定可达页面，并不授予页面操作或数据权限。普通组件使用宿主 `useAccess().can('asset:edit')` 或 `v-can="'asset:edit'"`，执行入口再次检查；独立插件使用宿主注入的 `nds-can` 显示权限，动作通过 SDK `permissions` 及宿主 dispatcher 执行，并不能依赖按钮隐藏。默认未分类动作要求 `action:<name>`，AI 另需 `ai:open`。设置（含主题）为 `ui:settings`，context、card、logical service 分别为 `context:<id>`、`block:<type>`、`service:<tag>`，远程插件装载需 `plugin:load` 和 `plugin:load:<id>`，卸载为 `plugin:unload:<id>`。这些码只是参考宿主的集成约定，企业可在服务端适配层映射到统一权限模型。
+
+插件通过 `ctx.getRequestClient(tag)` 获取 AE 受管逻辑客户端，不自行读 token/构造其他 origin 的请求。请求客户端只能在获取时的用户、租户及授权 epoch 使用；会话变化后必须重新取得客户端。服务端必须独立校验 bearer/会话、资源、数据范围、操作授权、幂等和高危操作，不接受前端的 userId 作为授权。由真实 IAM 提供的权限与业务数据权限不能用本地 mock 替代。受管模式不接受 query string 指定 AI 原始 SSE 地址；没有明确可信 AI 网关配置时，只展示已授权本地能力，不发送业务上下文至未经授权地址。
+
+远程业务装配采用“装载权 → 可信定义 → 页面授权”的两段准入。后台首先下发全局与指定插件的装载码，宿主核验已信任来源/manifest 后登记定义；随后由授权系统按可信插件清单提供已知 pageKey、操作权限和菜单，动态刷新生效。装载权不自动授予路由、操作或数据；撤销装载权时同步撤销该插件的页面授权。部署端应维护可信业务插件目录，禁止向未完成注册的宿主下发未知 pageKey，避免将目录同步问题误当业务授权成功。

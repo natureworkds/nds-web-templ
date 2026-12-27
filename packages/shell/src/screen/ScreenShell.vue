@@ -17,7 +17,7 @@
         class="nds-screen-command-bar"
         data-testid="screen-command-bar"
       >
-        <t-button size="small" variant="outline" data-testid="screen-mode-toggle" @click="toggleScreenMode">
+        <t-button v-if="modeSwitchEnabled!==false" size="small" variant="outline" data-testid="screen-mode-toggle" @click="toggleScreenMode">
           模式：{{ mode }}
         </t-button>
         <t-button v-if="onCommand" size="small" theme="primary" data-testid="screen-open-ai" @click="onCommand()">
@@ -43,7 +43,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { ScreenScaleMode } from '../screen';
-const props = defineProps<{ mode: ScreenScaleMode; onCommand?: () => void; onReturn?: () => void }>();
+const props = defineProps<{ mode: ScreenScaleMode; modeSwitchEnabled?: boolean; onCommand?: () => void; onReturn?: () => void }>();
 const emit = defineEmits<{ 'update:mode': [mode: ScreenScaleMode] }>();
 const DESIGN_WIDTH = 1920;
 const DESIGN_HEIGHT = 1080;
@@ -95,6 +95,7 @@ const stageStyle = computed(() => {
 });
 
 function toggleScreenMode() {
+  if(props.modeSwitchEnabled===false)return;
   emit('update:mode', props.mode === 'scale' ? 'fluid-hud' : 'scale');
 }
 </script>

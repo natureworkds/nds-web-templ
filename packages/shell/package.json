@@ -1,6 +1,6 @@
 {
   "name": "@nds/shell",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "private": true,
   "license": "MIT",
   "description": "NDS 六布局、纯导航契约及可组合 Shell",

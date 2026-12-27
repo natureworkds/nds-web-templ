@@ -2,6 +2,7 @@ import { computed, markRaw, reactive, ref, toRaw, shallowReactive, type App, typ
 import type { Pinia } from 'pinia';
 import { isNavigationFailure, NavigationFailureType, type Router, type RouteLocationRaw, type RouteRecordRaw } from 'vue-router';
 import type { AiContextProvider, NdsPlugin, NdsPluginContext, RemotePluginManifest, ShellType } from '@nds/plugin-sdk';
+import { assertAuthorizationCurrent, capabilityAllowed, captureAuthorization, type AuthorizationProvider } from '../ai/authorization.js';
 import { createActionDispatcher, type ActionDispatcher } from '../ai/action-dispatcher.js';
 import { createBlockRegistry, type BlockRegistry } from '../ai/block-registry.js';
 import { createContextHub, type ContextHub } from '../ai/context-hub.js';
@@ -13,6 +14,7 @@ import { extractPluginRouteInfo, registerVisiblePluginRoutes, visiblePluginRoute
 
 interface ActivePluginInstance {
   pluginId: string;
+  remotePrincipal?: string;
   instanceId: string;
   version: string;
   plugin: NdsPlugin;
@@ -41,6 +43,7 @@ export interface PluginHostDeps {
   getServiceClient?: (serviceName: string) => unknown;
   getPermissions?: () => readonly string[];
   getCurrentUserId?: () => string | undefined;
+  getAuthorization?: AuthorizationProvider;
   /** Optional host-provided route admission. Undefined keeps standalone runtime behavior. */
   canRegisterRoute?: (routeName:string) => boolean;
   validateRouteDefinitions?: (pluginId:string,routes:readonly RouteRecordRaw[])=>void;
@@ -52,6 +55,9 @@ export interface InstallOptions {
   assetsBase?: string;
   styleEls?: HTMLLinkElement[];
   requiredCapabilities?: readonly string[];
+  /** Internal admission check before committing an asynchronously fetched plugin. */
+  admit?: ()=>void;
+  remotePrincipal?: string;
 }
 
 export function createPluginHost(deps: PluginHostDeps) {
@@ -74,10 +80,11 @@ export function createPluginHost(deps: PluginHostDeps) {
   const actions: ActionDispatcher = createActionDispatcher({
     isInstanceActive,
     getPermissions: deps.getPermissions,
-    getCurrentUserId: deps.getCurrentUserId
+    getCurrentUserId: deps.getCurrentUserId,
+    getAuthorization:deps.getAuthorization
   });
-  const blocks: BlockRegistry = createBlockRegistry();
-  const contextHub: ContextHub = createContextHub();
+  const blocks: BlockRegistry = createBlockRegistry(deps.getAuthorization);
+  const contextHub: ContextHub = createContextHub(deps.getAuthorization);
 
   function getActiveVersionMap(): Map<string, string> {
     const map = new Map<string, string>();
@@ -91,13 +98,6 @@ export function createPluginHost(deps: PluginHostDeps) {
         inst.disposers[i]();
       } catch (err) {
         cleanupErrors.value.push(`dispose(${inst.pluginId}): ${(err as Error).message}`);
-      }
-    }
-    if (inst.plugin.deactivate) {
-      try {
-        await inst.plugin.deactivate();
-      } catch (err) {
-        cleanupErrors.value.push(`deactivate(${inst.pluginId}): ${(err as Error).message}`);
       }
     }
     actions.unregisterByInstance(inst.instanceId);
@@ -123,6 +123,13 @@ export function createPluginHost(deps: PluginHostDeps) {
       }
     }
     for (const el of inst.styleEls) el.remove();
+    if (inst.plugin.deactivate) {
+      try {
+        await inst.plugin.deactivate();
+      } catch (err) {
+        cleanupErrors.value.push(`deactivate(${inst.pluginId}): ${(err as Error).message}`);
+      }
+    }
   }
 
   /** Reconcile registered routes after a host Access epoch, retaining definition ownership. */
@@ -150,6 +157,7 @@ export function createPluginHost(deps: PluginHostDeps) {
     const styleEls = opts.styleEls ?? [];
     const { depCheck, normalizedRoutes } = (() => {
       try {
+        opts.admit?.();
         assertAcyclicActiveGraph([plugin], [...activeMap.values()].map(instance => instance.plugin));
         const depCheck = resolvePluginOrder([plugin], getActiveVersionMap());
         const normalizedRoutes = runPluginPreflight(
@@ -176,6 +184,17 @@ export function createPluginHost(deps: PluginHostDeps) {
     const instanceId = `${plugin.id}#${plugin.version}#${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     const disposers: Array<() => void> = [];
     const stagedProviders: AiContextProvider[] = [...(plugin.contextProviders ?? [])];
+    let staging=true,remoteContextValid=true;
+    if(opts.remotePrincipal!==undefined)disposers.push(()=>{remoteContextValid=false;});
+    function assertRemoteContext(){
+      if(opts.remotePrincipal===undefined)return;
+      if(!remoteContextValid||(!staging&&!isInstanceActive(plugin.id,instanceId)))throw new Error('Remote plugin instance is inactive');
+      if(staging)opts.admit?.();
+      const scope=deps.getAuthorization?.();
+      const principal=scope?JSON.stringify([scope.userId,scope.tenantId??null]):null;
+      if(principal!==opts.remotePrincipal||!capabilityAllowed(deps.getAuthorization,'plugin:load')||
+        !capabilityAllowed(deps.getAuthorization,'plugin:load:'+plugin.id))throw new Error('Remote plugin authorization changed');
+    }
     const ctx: NdsPluginContext = {
       instanceId,
       app: deps.app,
@@ -186,18 +205,21 @@ export function createPluginHost(deps: PluginHostDeps) {
         themeMode: computed(() => deps.getThemeMode?.() ?? 'light')
       },
       getRequestClient(serviceName: string) {
+        assertRemoteContext();
         if (!deps.getServiceClient) throw new Error(`No service client resolver configured for "${serviceName}"`);
         return deps.getServiceClient(serviceName) as never;
       },
       actions: {
-        dispatch: (name, input) => actions.dispatch(name, input, { caller: 'plugin' }),
-        dispatchDynamic: (name, input, schema) => actions.dispatchDynamic(name, input, schema, { caller: 'plugin' })
+        dispatch: (name, input) => {assertRemoteContext();return actions.dispatch(name, input, { caller: 'plugin' });},
+        dispatchDynamic: (name, input, schema) => {assertRemoteContext();return actions.dispatchDynamic(name, input, schema, { caller: 'plugin' });}
       },
       events: {
         emit(event, payload) {
+          assertRemoteContext();
           listeners.get(event)?.forEach(fn => fn(payload));
         },
         on(event, handler) {
+          assertRemoteContext();
           const set = listeners.get(event) ?? new Set();
           set.add(handler);
           listeners.set(event, set);
@@ -207,7 +229,7 @@ export function createPluginHost(deps: PluginHostDeps) {
         }
       },
       ai: {
-        openAssistant: presetPrompt => deps.openAssistant?.(presetPrompt),
+        openAssistant: presetPrompt => {assertRemoteContext();deps.openAssistant?.(presetPrompt);},
         provideContext: provider => stagedProviders.push(provider)
       },
       onDispose(fn) {
@@ -217,6 +239,7 @@ export function createPluginHost(deps: PluginHostDeps) {
 
     try {
       if (plugin.install) await plugin.install(ctx);
+      opts.admit?.();
     } catch (err) {
       for (let i = disposers.length - 1; i >= 0; i -= 1) {
         try { disposers[i](); } catch { /* ignore */ }
@@ -313,6 +336,7 @@ export function createPluginHost(deps: PluginHostDeps) {
 
       const next: ActivePluginInstance = {
         pluginId: plugin.id,
+        remotePrincipal:opts.remotePrincipal,
         instanceId,
         version: plugin.version,
         plugin,
@@ -329,6 +353,7 @@ export function createPluginHost(deps: PluginHostDeps) {
         disposers,
         readShell: () => ({ current: ctx.shell.current.value, themeMode: ctx.shell.themeMode.value })
       };
+      staging=false;
       activeMap.set(plugin.id, next);
       degradedWarnings.value.push(...depCheck.degradedWarnings);
 
@@ -359,32 +384,43 @@ export function createPluginHost(deps: PluginHostDeps) {
   }
 
   async function loadRemoteManifest(manifestUrl: string) {
+    const scope=captureAuthorization(deps.getAuthorization,undefined,()=>undefined,()=>[]);
+    const admit=(id?:string)=>{
+      assertAuthorizationCurrent(scope,deps.getAuthorization);
+      if(!capabilityAllowed(deps.getAuthorization,'plugin:load')||
+        (id&&!capabilityAllowed(deps.getAuthorization,'plugin:load:'+id)))throw new Error('Missing plugin load permission');
+    };
+    admit();
     const allowed = deps.allowedOrigins ?? [];
     const caps = deps.hostCapabilities ?? [];
     const location = assertAllowedRemoteOrigin(manifestUrl, allowed);
-    const res = await fetch(location.href, { cache: 'no-store', redirect: 'error' });
+    const res = await fetch(location.href, { cache: 'no-store', redirect: 'error', signal:scope.session?.signal });
     if (!res.ok) throw new Error(`Failed to fetch manifest (${res.status}): ${manifestUrl}`);
     const manifest = resolveRemoteManifestUrls((await res.json()) as RemotePluginManifest, location.href);
 
+    admit(manifest.id);
     // Pre-load admission gate BEFORE executing remote script or mounting CSS
     validateRemoteManifestMeta(manifest, allowed, caps);
     resolvePluginOrder([manifest], getActiveVersionMap());
     assertAcyclicActiveGraph([manifest], [...activeMap.values()].map(instance => instance.plugin));
 
     const tempId = `${manifest.id}#${manifest.version}#${Date.now()}`;
-    const plugin = await loadFederatedRemotePlugin(manifest, allowed, caps);
-    const styleEls = await mountPluginStyles(manifest, tempId, allowed);
+    const plugin = await loadFederatedRemotePlugin(manifest, allowed, caps,{signal:scope.session?.signal,check:()=>admit(manifest.id)});
+    admit(manifest.id);
+    const styleEls = await mountPluginStyles(manifest, tempId, allowed,scope.session?.signal);
     return installPlugin(
       {
         ...plugin,
         requires: plugin.requires ?? manifest.requires,
         optionalRequires: plugin.optionalRequires ?? manifest.optionalRequires
       },
-      { assetsBase: manifest.assetsBase, styleEls, requiredCapabilities: manifest.requiredHostCapabilities }
+      { assetsBase: manifest.assetsBase, styleEls, requiredCapabilities: manifest.requiredHostCapabilities,
+        admit:()=>admit(manifest.id),
+        remotePrincipal:scope.session&&!scope.session.allowUnclassified?JSON.stringify([scope.session.userId,scope.session.tenantId??null]):undefined }
     );
   }
 
-  async function unloadPlugin(pluginId: string, fallbackPath?: string): Promise<{ unloaded: boolean; reason?: string }> {
+  async function unloadInternal(pluginId: string, fallbackPath?: string): Promise<{ unloaded: boolean; reason?: string }> {
     const prev = activeMap.get(pluginId);
     if (!prev) return { unloaded: false, reason: 'not_found' };
 
@@ -408,13 +444,35 @@ export function createPluginHost(deps: PluginHostDeps) {
       }
     }
 
+    if(activeMap.get(pluginId)?.instanceId!==prev.instanceId)return {unloaded:false,reason:'instance_changed'};
     activeMap.delete(pluginId);
     await cleanupInstance(prev, false);
     return { unloaded: true };
   }
 
+  async function unloadPlugin(pluginId:string,fallbackPath?:string){
+    if(!capabilityAllowed(deps.getAuthorization,'plugin:unload:'+pluginId))
+      return {unloaded:false,reason:'permission_denied'};
+    return unloadInternal(pluginId,fallbackPath);
+  }
+
+  /** Session change or load-grant revocation removes managed remote instances immediately. */
+  function reconcileRemoteAuthorization(){
+    if(!deps.getAuthorization)return;
+    const scope=deps.getAuthorization();
+    const principal=scope?JSON.stringify([scope.userId,scope.tenantId??null]):null;
+    const allowed=(code:string)=>!!scope&&!scope.signal?.aborted&&(scope.allowUnclassified||scope.permissions.includes(code));
+    const revoked=[...activeMap].filter(([id,inst])=>inst.remotePrincipal!==undefined&&
+      (inst.remotePrincipal!==principal||!allowed('plugin:load')||!allowed('plugin:load:'+id)));
+    for(const [id,inst] of revoked){
+      // Cleanup unregisters all capabilities synchronously before awaiting deactivate.
+      void cleanupInstance(inst,false);
+      activeMap.delete(id);
+    }
+  }
+
   async function disposeAll() {
-    for (const id of [...activeMap.keys()]) await unloadPlugin(id);
+    for (const id of [...activeMap.keys()]) await unloadInternal(id);
   }
 
   return {
@@ -428,6 +486,7 @@ export function createPluginHost(deps: PluginHostDeps) {
     installPlugin,
     installBatch,
     syncRouteAccess,
+    reconcileRemoteAuthorization,
     loadRemoteManifest,
     unloadPlugin,
     disposeAll
