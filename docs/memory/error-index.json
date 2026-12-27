@@ -1118,6 +1118,58 @@
           "evidence": "M3-02独立实际普通宿主装配五个共享单例含TDesign时，skipLibCheck:false tsc 实际352条错误中350条来自 TDesign Vue Next1.21.1 声明（GlobalComponents/内部声明路径等），2条来自Icons0.4.12（JSX/CSS声明），宿主或平台运行时声明无该类诊断；保留完整原始失败。保留独立夹具严格负例，仅容许确证的两个固定UI依赖来源并记录计数；按工程一直使用的 skipLibCheck:true 继续实际用户代码类型及浏览器验收。另构建无TDesign的独立实际 Platform+SDK Zod3/4 原生消费，严格验证自身公共声明和正反类型例。不能将上游UI声明标为已严格修复。"
         }
       ]
+    },
+    {
+      "id": "MEM-0080",
+      "fingerprint": "release:changesets-status-since-omits-pending-change",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-03 首次实际 Changesets3.2.0 status --since HEAD 忽略未入 Git 的测试变更集，产生错误空计划，而版本命令读全部 changesets，实际计划/版本不一致，5项中3失败。保留首次日志。统一不传 since，以实际全量计划对应 version；无输出时只在确认无待审 Markdown 或 pre 状态才返回空，真实五类 fixture 验证。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0081",
+      "fingerprint": "release:fixed-dependent-changelog-expectation",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "真实 version 后固定组的联动 Runtime/Studio changelog 是 Updated dependencies 与 Core 实际版本，不是复制 Core 用户变更描述。保留测试不匹配原日志，改为核对每包实际新版本、Core 变更、从属包依赖更新；真实 Git HEAD/tag/remote 不变。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0082",
+      "fingerprint": "release:subprocess-stderr-masks-cli-diagnostic",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "真实混合忽略和公共变更集被 Changesets 拒绝，但子进程助手只返回 stderr 的代理实验性 warning，掩盖 stdout 拒绝原因，负例断言失败。改为同时保留 stdout/stderr/error，具体拒绝原因实测。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0083",
+      "fingerprint": "environment:npm-cache-home-unavailable",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "pnpm view 查询 CLI 发行元数据首次 npm 默认 cache /home/agent/.npm 无法创建 ENOENT；使用现有隔离 cache npm_config_cache=/tmp/nds-migration-npm-cache 后成功，保留原日志、不得修改用户 home。"
+        }
+      ]
     }
   ]
 }

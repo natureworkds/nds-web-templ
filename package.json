@@ -95,14 +95,20 @@
     "test:shell:navigation": "node tests/e2e/trusted-navigation.mjs",
     "test:shell:navigation:matrix": "node tests/e2e/shell-navigation-matrix.mjs",
     "test:shell:domains": "node tests/e2e/hybrid-shell-domains.mjs",
-    "test:shell:non-admin:pack": "pnpm packages:build && node tests/shell-non-admin-package.mjs"
+    "test:shell:non-admin:pack": "pnpm packages:build && node tests/shell-non-admin-package.mjs",
+    "release:plan": "node scripts/release-plan.mjs",
+    "packages:pack": "node scripts/release-pack.mjs",
+    "release:prepare": "node scripts/release-pack.mjs",
+    "release:publish": "node -e \"console.error('Registry publishing requires explicit approved package/version/registry and verified archive; this candidate does not publish.'); process.exit(1)\"",
+    "packages:check": "node scripts/release-verify.mjs",
+    "test:release:plan": "node --test tests/release-plan.test.mjs"
   },
   "dependencies": {
     "@iconify/vue": "5.0.1",
     "@module-federation/runtime": "2.9.7",
     "@nds/hooks": "workspace:*",
-    "@nds/plugin-sdk": "workspace:*",
     "@nds/platform-runtime": "workspace:*",
+    "@nds/plugin-sdk": "workspace:*",
     "@nds/shell": "workspace:*",
     "@nds/theme-core": "workspace:*",
     "@nds/theme-runtime": "workspace:*",
@@ -125,6 +131,7 @@
     "zod": "3.24.4"
   },
   "devDependencies": {
+    "@changesets/cli": "3.2.0",
     "@iconify/json": "2.2.472",
     "@module-federation/vite": "1.26.1",
     "@nds/scripts": "workspace:*",

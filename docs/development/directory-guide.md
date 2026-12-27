@@ -48,6 +48,7 @@ nds-web-templ/
 | build/config、build/plugins                  | Quasar/Vite 构建辅助配置、路由扫描、UI 自动导入等      | 框架；不放业务 API                             |
 | config/                                      | 行数例外、提交、目录等工程治理配置                     | 工具；不同于 src/config 和 public/config.js    |
 | packages/                                    | Workspace 公共包，见下表                      | 框架；不为每个业务域建包                       |
+| .changeset/                                  | 包级独立版本变更集配置                                 | 仅模板作者维护；不自动发布 registry                  |
 | tools/create/                                | 生成新宿主的工具                                       | 模板作者使用；生成后的业务工程可能没有 tools/  |
 | scripts/                                     | 类型之外的治理、UI、生产、生成器等检查脚本             | 工具；不被业务页面导入                         |
 | tests/、tests/e2e/                           | 单元/治理/生成器测试与浏览器场景                       | 测试；新业务测试按业务名归类                   |
