@@ -1,10 +1,40 @@
-# 生成器使用与边界
+# NDS v3 生成器使用与边界
 
 ## 修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
-| v1.0 | 2026-11-07 | 从本次实质修改起补记；生成器识别新boot入口、默认精确alpha.6和示例配置/基线，整套生成工程矩阵仍待复验。 |
+| v3.0 | 2026-12-28 | 仅使用 TDesign V3 路径；固定版本归档、独立应用与插件双产物、稳定应用/插件 ID。 |
+| v1.0 | 2026-11-07 | 历史 AE 双UI生成器，留存原分支适用说明。 |
+
+固定 Node22.22.2/pnpm10.29.2。当前候选未实际发布。生成前先使用 [独立包离线候选](../knowledge/v3-release-candidates.md) 流程取得真实的 compatibility.json、tgz 与 SBOM。不要以未经验证的 registry 版本或工作区源码充当公共包。
+
+```sh
+pnpm scaffold:app --dir ../water-app --name water-app --app-id water --plugin-id water-business --plugin-version 1.2.0 --product-kind hybrid --base-path /portal/ --candidate-dir /absolute/verified-candidate
+pnpm scaffold:plugin --dir ../gis-plugin --id gis-plugin --version 1.0.0 --candidate-dir /absolute/verified-candidate
+cd ../water-app
+pnpm install
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm build
+pnpm build:plugin
+```
+
+`tools/create/index.mjs`（create-nds）与 scaffold:app 使用同一个 V3 实现，支持相同参数；目录可以写为首个位置参数。candidate-dir 也可通过 NDS_PACKAGE_CANDIDATE 指向同一经过核对的不可变候选。生成前拒绝非空目录、源树内/祖先及路径逃逸；不自动初始化Git、推送或发布。首次安装形成该生成应用自己的锁，下一次使用 frozen-lockfile，生产构建从自身 node_modules 与 dist 进行，不依赖原模板。
+
+## 产品、版本与互装
+
+- product-kind 为 admin、screen、hybrid。Screen 独立构建不得含后台 Theme Studio 或 Admin 样式；路由/主题作用域使用对应壳。
+- app-id 用于部署主题/设置持久化，与展示名称分离；plugin-id 决定唯一 mountPrefix、动作和远程容器命名空间。两者不盲目从展示标题推导，后续升级保持稳定。
+- config/nds-app.json 是独立业务的唯一身份定义；生成工程静态 registry 和 src/plugin-export.ts 引用相同业务实现。独立应用 dist/spa，插件 dist/plugin（manifest、remoteEntry、资源）。远程加载时使用目标宿主提供的路由/Pinia/权限/AE服务与主题，不能启动另一套Shell。插件 ID 和 version 必须与 manifest/实际 export 一致。
+- 本期未发布，vendor/nds-packages 保存实际 tgz、SBOM 与 candidate.lock.json（来源 catalog、版本、指纹和兼容组合）。第三方只有其需要的SDK归档；应用用九包，与官方基础 UI/AE 固定组合。生成器不复制公共包的 src，不生成跨仓 link。
+- 远程部署使用 manifest 所在目录解析相对 entry、styles、assetsBase；宿主在真实配置中显式允许可信来源，并验完整性和版本契约。不要部署任意用户上传的脚本，也不要把真实凭据放进插件或 public/config.js。
+
+真实 registry 发包、环境授权、权限中心与实际 SSO 联调是后续独立门禁。
+
+## 历史参考（旧 AE 双 UI 分支，不适用于 V3 当前入口）
+
+以下为旧版说明，保留迁移追踪。不使用旧 --ui naive/antd 或 alpha 版本生成当前产品。旧 legacy-index.mjs 为历史保留。
 
 固定 Node 22.22.2、pnpm 10.29.2；在模板根目录安装依赖后执行：
 

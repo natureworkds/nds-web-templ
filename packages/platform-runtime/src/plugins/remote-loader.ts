@@ -28,6 +28,17 @@ export function assertAllowedRemoteOrigin(urlStr: string, allowedOrigins: readon
   return parsed;
 }
 
+export function resolveRemoteManifestUrls(manifest: RemotePluginManifest, manifestUrl: string): RemotePluginManifest {
+  // Relative deployment URLs are anchored to the fetched manifest, never the host route.
+  const resolve = (value: string) => new URL(value, manifestUrl).href;
+  return {
+    ...manifest,
+    entry: manifest.entry ? resolve(manifest.entry) : manifest.entry,
+    styles: manifest.styles?.map(resolve),
+    assetsBase: manifest.assetsBase ? resolve(manifest.assetsBase) : manifest.assetsBase
+  };
+}
+
 export function validateRemoteManifestMeta(
   manifest: RemotePluginManifest,
   allowedOrigins: readonly string[],
@@ -37,6 +48,7 @@ export function validateRemoteManifestMeta(
     throw new Error('Invalid remote plugin manifest: missing required fields');
   }
   assertAllowedRemoteOrigin(manifest.entry, allowedOrigins);
+  if (manifest.assetsBase) assertAllowedRemoteOrigin(manifest.assetsBase, allowedOrigins);
   for (const styleUrl of manifest.styles ?? []) {
     assertAllowedRemoteOrigin(styleUrl, allowedOrigins);
   }
@@ -53,7 +65,7 @@ export function validateRemoteManifestMeta(
 }
 
 export async function verifyRemoteIntegrity(urlStr: string, expectedIntegrity: string): Promise<void> {
-  const res = await fetch(urlStr, { cache: 'no-store' });
+  const res = await fetch(urlStr, { cache: 'no-store', redirect: 'error' });
   if (!res.ok) throw new Error(`Failed to fetch remote entry (${res.status}): ${urlStr}`);
   const actual = await sha256Base64(await res.arrayBuffer());
   if (actual !== expectedIntegrity) {

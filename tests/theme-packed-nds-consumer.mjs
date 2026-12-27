@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, readdir, realpath, writeFile, rm, copyFile } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, realpath, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import http from 'node:http';
@@ -19,33 +19,20 @@ const work=await mkdtemp(path.join(os.tmpdir(),'nds-packed-consumer-'));
 const app=path.join(work,'nds app');
 let browser,server;
 try{
-  const provided=process.env.NDS_PACKED_CANDIDATE;
-  const manifest=provided?JSON.parse(await readFile(path.join(provided,'compatibility.json'),'utf8')):undefined;
-  const packages=manifest?manifest.packages.map(p=>p.name.slice('@nds/'.length)):['theme-core','theme-runtime','theme-studio','shell','plugin-sdk','platform-runtime'];
+  const provided=process.env.NDS_PACKED_CANDIDATE || process.env.NDS_PACKAGE_CANDIDATE;
+  assert.ok(provided,'Set NDS_PACKAGE_CANDIDATE to verified archive catalog');
+  const manifest=JSON.parse(await readFile(path.join(provided,'compatibility.json'),'utf8'));
+  const packages=manifest.packages.map(p=>p.name.slice('@nds/'.length));
   const digest=async file=>createHash('sha256').update(await readFile(file)).digest('hex');
-  if(manifest){
-    for(const p of manifest.packages){
-      const source=path.join(provided,p.archive);
-      assert.equal(await digest(source),p.sha256);
-      await copyFile(source,path.join(work,p.archive));
-    }
-  }else for(const name of packages)run(repo,['--filter','@nds/'+name,'pack','--pack-destination',work]);
-  run(repo,['scaffold:app','--dir',app,'--name','packed-nds','--base-path','/portal/','--product-kind','hybrid']);
-  const files=await readdir(work);
+  run(repo,['scaffold:app','--dir',app,'--name','packed-nds','--base-path','/portal/','--product-kind','hybrid','--candidate-dir',provided]);
+  const vendor=path.join(app,'vendor/nds-packages');
+  assert.ok(!(await readdir(app)).includes('packages'));
   const pkg=JSON.parse(await readFile(path.join(app,'package.json'),'utf8'));
-  const overrides={};
-  // Replace the complete theme and Shell workspace sources with actual candidate archives in this disposable consumer.
-  for(const name of packages){
-    const file=files.find(f=>f.startsWith('nds-'+name+'-')&&f.endsWith('.tgz'));
-    assert.ok(file);const dep='@nds/'+name;
-    pkg.dependencies[dep]=overrides[dep]='file:../'+file;
-    await rm(path.join(app,'packages',name),{recursive:true,force:!!manifest});
+  for(const p of manifest.packages){
+    assert.equal(await digest(path.join(provided,p.archive)),p.sha256);
+    assert.equal(await digest(path.join(vendor,p.archive)),p.sha256);
+    assert.equal(pkg.dependencies[p.name],'file:vendor/nds-packages/'+p.archive);
   }
-  pkg.pnpm={...pkg.pnpm,overrides:{...pkg.pnpm?.overrides,...overrides}};
-  if(manifest)Object.assign(pkg.devDependencies,{'@unocss/core':'66.7.0','@unocss/preset-mini':'66.7.0','magic-string':'0.30.21','unconfig':'7.5.0'});
-  delete pkg.scripts['packages:build'];
-  for(const [k,v] of Object.entries(pkg.scripts))pkg.scripts[k]=v.replace(/^pnpm packages:build && /,'');
-  await writeFile(path.join(app,'package.json'),JSON.stringify(pkg,null,2));
   const install=['install','--prefer-offline'];
   if(process.env.NDS_TEST_PNPM_STORE)install.push('--store-dir',process.env.NDS_TEST_PNPM_STORE);
   run(app,install);
@@ -113,9 +100,9 @@ try{
   assert.deepEqual(errors,[]);
   if(manifest)for(const p of manifest.packages){
     assert.equal(await digest(path.join(provided,p.archive)),p.sha256);
-    assert.equal(await digest(path.join(work,p.archive)),p.sha256);
+    assert.equal(await digest(path.join(vendor,p.archive)),p.sha256);
   }
-  console.log(JSON.stringify({browser:browser.version(),archives:packages.length,providedCandidate:!!manifest,candidateSource:manifest?.sourceCommit,frozenReinstall:!!manifest,nativeFoundation:!!manifest,actualNdsConsumer:true,installedDistOnly:true,types:true,build:true,portal:true,packedShellNavigation:true,saveReload:true,screenRoundTrip:true,pageErrors:errors}));
+  console.log(JSON.stringify({browser:browser.version(),archives:packages.length,providedCandidate:!!manifest,candidateSource:manifest?.sourceCommit,frozenReinstall:!!manifest,nativeFoundation:!!manifest,actualNdsConsumer:true,installedDistOnly:true,noWorkspaceSource:true,types:true,build:true,portal:true,packedShellNavigation:true,saveReload:true,screenRoundTrip:true,pageErrors:errors}));
 }finally{
   if(browser)await browser.close();
   if(server)await new Promise(resolve=>server.close(resolve));

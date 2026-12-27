@@ -6,10 +6,14 @@ const [graphFile, dist] = process.argv.slice(2);
 assert.ok(graphFile && dist, 'Usage: node tests/theme-screen-graph.mjs <graph.json> <screen dist>');
 const { chunks } = JSON.parse(await readFile(graphFile, 'utf8'));
 assert.ok(Array.isArray(chunks) && chunks.length);
-const modules = chunks.flatMap(c => c.modules.filter(m => m.renderedLength > 0).map(m => ({ chunk: c.file, id: m.id })));
+const modules = chunks.flatMap(c => c.modules.filter(m => m.renderedLength > 0).map(m => ({
+  chunk:c.file, originalId:m.id,
+  id:m.id.replace(/^.*(?:^|\/)node_modules\/@nds\/([^/]+)\//,'packages/$1/')
+})));
 const forbidden = modules.filter(m => /(?:^|\/)(?:src\/(?:layouts\/admin\/|stores\/layout\.ts|boot\/app\.ts|pages\/(?:dashboard\/|home\/|workspace\/|embedded\/|custom-portal\/)|layouts\/custom\/|router\/host-navigation\.ts)|packages\/theme-studio\/|packages\/theme-runtime\/dist\/(?:admin|vue|editor-context|persistence|system-mode|assets-vue)\.js|packages\/theme-core\/dist\/|packages\/shell\/dist\/(?:layout|navigation|layout-controller|admin)\.js)/.test(m.id));
 const positives = ['src/ScreenApp.vue', 'src/boot/app-screen.ts', 'src/router/screen-index.ts', 'packages/theme-runtime/dist/screen.js', 'packages/shell/dist/screen.js', 'packages/shell/dist/blank.js', 'packages/platform-runtime/dist/plugins/plugin-host.js'];
-const missing = positives.filter(p => !modules.some(m => m.id === p || m.id.startsWith(p + '?')));
+const missing = positives.filter(p => !modules.some(m => (m.id === p || m.id.startsWith(p + '?')) &&
+  (!process.env.NDS_EXPECT_INSTALLED_PACKAGES || !p.startsWith('packages/') || /node_modules\/@nds\//.test(m.originalId))));
 const files = await readdir(path.join(dist,'assets'));
 const studioAssets = files.filter(f => /ThemeStudio|ThemeDock|ThemeFilePanel/i.test(f));
 const adminCss=[];

@@ -428,3 +428,14 @@ test('Review 88788b01-1: late commit failure restores overwritten actions, block
   assert.equal(await host.actions.dispatchDynamic('a.extra', {}, z.string()), 'b-ok');
   assert.ok(host.blocks.getBlock('a.extraCard'));
 });
+
+test('preflight failure disposes candidate styles without changing the host',async()=>{
+  const host=makeHost();let removed=0;
+  const link={remove(){removed++;}} as HTMLLinkElement;
+  await assert.rejects(host.installPlugin(defineNdsPlugin({
+    id:'style-conflict',version:'1.0.0',
+    routes:[{path:'/',name:'host-home',component:Dummy}]
+  }),{styleEls:[link]}),/Route name conflict/);
+  assert.equal(removed,1);
+  assert.equal(host.activeMap.has('style-conflict'),false);
+});

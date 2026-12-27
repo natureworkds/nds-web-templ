@@ -1,5 +1,5 @@
 import { gunzipSync } from 'node:zlib';
-export function inspectArtifact(compressed, expectedVersion) {
+export function inspectPackageArtifact(compressed, expectedName, expectedVersion) {
   const archive = gunzipSync(compressed),
     entries = new Map();
   for (let offset = 0; offset + 512 <= archive.length; ) {
@@ -23,8 +23,12 @@ export function inspectArtifact(compressed, expectedVersion) {
   const manifest = entries.get('package/package.json');
   if (!manifest) throw new Error('Missing npm package manifest');
   const pkg = JSON.parse(manifest.toString());
-  if (pkg.name !== 'quasar-app-extension-nds-request-api' || pkg.version !== expectedVersion)
-    throw new Error('AE tarball name/version does not match --ae-version');
+  if (pkg.name !== expectedName || pkg.version !== expectedVersion)
+    throw new Error('Tarball name/version mismatch: ' + expectedName + '@' + expectedVersion);
+  return { pkg, entries };
+}
+export function inspectArtifact(compressed, expectedVersion) {
+  const { pkg, entries } = inspectPackageArtifact(compressed, 'quasar-app-extension-nds-request-api', expectedVersion);
   for (const file of [
     'src/index.js',
     'src/install.js',

@@ -109,3 +109,38 @@ export function resolvePluginOrder<T extends DependencyNode>(
 
   return { ordered, degradedWarnings };
 }
+
+/** Validate transitive cycles including already active plugins when a new version
+ * replaces one node. Existing intentionally unloaded dependencies do not block unrelated installs. */
+export function assertAcyclicActiveGraph(proposed: readonly DependencyNode[], active: readonly DependencyNode[]): void {
+  const nodes = new Map(active.map(item => [item.id, item]));
+  const replacements = new Set<string>();
+  for (const item of proposed) {
+    if (replacements.has(item.id)) throw new Error(`Duplicate plugin id in batch: "${item.id}"`);
+    replacements.add(item.id);
+    nodes.set(item.id, item);
+  }
+  const visiting = new Set<string>();
+  const visited = new Set<string>();
+  function visit(id: string) {
+    if (visiting.has(id)) throw new Error(`Circular active plugin dependency detected: "${id}"`);
+    if (visited.has(id)) return;
+    visiting.add(id);
+    const item = nodes.get(id)!;
+    for (const [dep, range] of Object.entries(item.requires ?? {})) {
+      const target = nodes.get(dep);
+      if (!target) continue;
+      if (replacements.has(dep) && target.version && !satisfiesSemver(target.version, range)) {
+        throw new Error(`Incompatible required dependency "${dep}@${target.version}" for active plugin "${id}" (requires ${range})`);
+      }
+      visit(dep);
+    }
+    for (const [dep, range] of Object.entries(item.optionalRequires ?? {})) {
+      const target = nodes.get(dep);
+      if (target?.version && satisfiesSemver(target.version, range)) visit(dep);
+    }
+    visiting.delete(id);
+    visited.add(id);
+  }
+  for (const id of nodes.keys()) visit(id);
+}

@@ -61,8 +61,11 @@ try{
   if(process.env.NDS_TEST_PNPM_STORE)install.push('--store-dir',process.env.NDS_TEST_PNPM_STORE);
   run(app,install);
   run(app,['install','--frozen-lockfile','--offline',...(process.env.NDS_TEST_PNPM_STORE?['--store-dir',process.env.NDS_TEST_PNPM_STORE]:[])]);
-  const vendor=path.join(app,'vendor/plugin-sdk');
-  assert.ok((await readdir(vendor)).includes('dist'));assert.ok(!(await readdir(vendor)).includes('src'));
+  const vendor=path.join(app,'vendor/nds-packages');
+  const candidateLock=JSON.parse(await readFile(path.join(vendor,'candidate.lock.json'),'utf8'));
+  const sdkArchive=candidateLock.packages.find(p=>p.name==='@nds/plugin-sdk');
+  assert.equal(createHash('sha256').update(await readFile(path.join(vendor,sdkArchive.archive))).digest('hex'),sdkArchive.sha256);
+  assert.ok(!(await readdir(path.join(app,'vendor'))).includes('plugin-sdk'));
   const installed=await realpath(path.join(app,'node_modules/@nds/plugin-sdk'));
   assert.ok((await readdir(installed)).includes('dist')&&!(await readdir(installed)).includes('src'));
   run(app,['typecheck']);run(app,['build'],{NDS_PLUGIN_BASE:remoteOrigin+'/'});

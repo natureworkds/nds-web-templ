@@ -1,6 +1,9 @@
-import { access, cp, mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verifyTarget } from './target.mjs';
+import { SDK_PACKAGES, readCandidate, installCandidate, compatibilityVersion } from './candidate.mjs';
+import { parseV3Options, pluginHelp, isExactVersion } from './v3-options.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const templateRoot = path.resolve(__dirname, '../..');
@@ -11,24 +14,19 @@ function normalizeContainer(id, version) {
   return `${normId}__v${normVer}`;
 }
 
-export async function createPluginScaffold({ targetDir, id, version = '1.0.0', title, sdkSpec }) {
+export async function createPluginScaffold({ targetDir, id, version = '1.0.0', title, sdkSpec, candidateDir }) {
   if (!targetDir || !id) throw new Error('targetDir and id are required');
   if (!/^[a-z0-9][a-z0-9-]*$/u.test(id)) throw new Error('Plugin id must be lowercase kebab-case');
   const displayTitle = title || id;
-  const root = path.resolve(targetDir);
-  if (!sdkSpec) await access(path.join(templateRoot, 'packages/plugin-sdk/dist/index.js')).catch(() => { throw new Error('Build @nds/plugin-sdk first: pnpm --filter @nds/plugin-sdk build'); });
+  if(sdkSpec) throw new Error('Use --candidate-dir to select the verified SDK archive instead of an arbitrary sdk-spec.');
+  if(!isExactVersion(version)) throw new Error('Plugin version must be exact semver');
+  const root = await verifyTarget(path.resolve(targetDir), templateRoot);
+  const candidate=await readCandidate(candidateDir, SDK_PACKAGES);
   const dirs = ['src/components', 'src/ai-blocks', 'src/actions', 'playground', 'scripts'];
   await Promise.all(dirs.map(d => mkdir(path.join(root, d), { recursive: true })));
 
-  // Vendor @nds/plugin-sdk locally unless an external published sdkSpec is explicitly requested
-  const resolvedSdkSpec = sdkSpec || 'file:./vendor/plugin-sdk';
-  if (!sdkSpec) {
-    const sdkDest = path.join(root, 'vendor/plugin-sdk');
-    await mkdir(sdkDest, { recursive: true });
-    await cp(path.join(templateRoot, 'packages/plugin-sdk/package.json'), path.join(sdkDest, 'package.json'));
-    await cp(path.join(templateRoot, 'packages/plugin-sdk/dist'), path.join(sdkDest, 'dist'), { recursive: true });
-    for (const file of ['README.md', 'LICENSE']) await cp(path.join(templateRoot, 'packages/plugin-sdk', file), path.join(sdkDest, file));
-  }
+  const sdkSpecs=await installCandidate(root,candidate);
+  const resolvedSdkSpec=sdkSpecs['@nds/plugin-sdk'];
 
   const pkg = {
     name: `@nds-plugin/${id}`,
@@ -57,12 +55,12 @@ export async function createPluginScaffold({ targetDir, id, version = '1.0.0', t
       '@module-federation/vite': '1.26.1',
       '@nds/plugin-sdk': resolvedSdkSpec,
       '@vitejs/plugin-vue': '6.0.6',
-      pinia: '3.0.4',
-      'tdesign-vue-next': '1.21.1',
+      pinia: compatibilityVersion(candidate, 'pinia'),
+      'tdesign-vue-next': compatibilityVersion(candidate, 'tdesign-vue-next'),
       typescript: '6.0.3',
       vite: '8.3.4',
-      vue: '3.5.34',
-      'vue-router': '5.0.7',
+      vue: compatibilityVersion(candidate, 'vue'),
+      'vue-router': compatibilityVersion(candidate, 'vue-router'),
       zod: '3.24.4'
     },
     pnpm: {
@@ -139,7 +137,7 @@ import type { AiActionSpec } from '@nds/plugin-sdk';
 
 export const pingAction: AiActionSpec = {
   name: '${id}.ping',
-  description: '${displayTitle} health probe',
+  description: ${JSON.stringify(displayTitle+' health probe')},
   risk: 'read',
   allowedCallers: ['user', 'plugin', 'ai'],
   inputSchema: z.object({ echo: z.string() }),
@@ -159,7 +157,7 @@ import { pingAction } from './actions';
 
 const MainView = defineComponent({
   name: 'PluginMainView',
-  setup: () => () => h('div', { class: 'nds-card', 'data-testid': '${id}-view' }, '${displayTitle} (${id}@${version})')
+  setup: () => () => h('div', { class: 'nds-card', 'data-testid': '${id}-view' }, ${JSON.stringify(displayTitle+' ('+id+'@'+version+')')})
 });
 
 export default defineNdsPlugin({
@@ -167,7 +165,7 @@ export default defineNdsPlugin({
   version: '${version}',
   shells: ['admin', 'screen'],
   mountPrefix: '/${id}',
-  routes: [{ path: 'view', name: '${id}.view', component: MainView, meta: { title: '${displayTitle}', shell: 'admin' } }],
+  routes: [{ path: 'view', name: '${id}.view', component: MainView, meta: { title: ${JSON.stringify(displayTitle)}, shell: 'admin' } }],
   actions: [pingAction]
 });
 `
@@ -201,7 +199,7 @@ await writeFile('dist/manifest.json', JSON.stringify(manifest, null, 2) + '\\n')
 
   await writeFile(
     path.join(root, 'playground/index.html'),
-    `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8" /><title>${displayTitle} Playground</title></head><body><div id="app"></div></body></html>\n`
+    `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8" /><title>${displayTitle.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')} Playground</title></head><body><div id="app"></div></body></html>\n`
   );
 
   await writeFile(
@@ -220,17 +218,7 @@ await writeFile('dist/manifest.json', JSON.stringify(manifest, null, 2) + '\\n')
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2);
-  const opt = (flag, fallback) => {
-    const i = args.indexOf(flag);
-    return i >= 0 ? args[i + 1] : fallback;
-  };
-  const result = await createPluginScaffold({
-    targetDir: opt('--dir', ''),
-    id: opt('--id', ''),
-    version: opt('--version', '1.0.0'),
-    title: opt('--title', ''),
-    sdkSpec: opt('--sdk-spec', '')
-  });
-  console.log('Created 3.0 plugin scaffold:', result);
+  const options=parseV3Options(process.argv.slice(2),'plugin');
+  if(options.help)console.log(pluginHelp);
+  else console.log('Created 3.0 plugin scaffold:',await createPluginScaffold(options));
 }

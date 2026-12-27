@@ -55,9 +55,11 @@ pnpm test:m5:stress:ci       # M5 CI: 20 轮动态装卸压测
 pnpm test:m5:stress:release  # M5 发版前: 10 轮预热 + 100 轮动态装卸无内存泄漏压测
 
 # 3.0 脚手架：一键创建独立插件或新应用骨架
-pnpm scaffold:plugin --dir ../nds-plugin-demo --id demo-gis --version 1.0.0 --title "GIS 插件"
-pnpm scaffold:app --dir ../my-portal --name my-portal --base-path /portal
+pnpm scaffold:plugin --dir ../nds-plugin-demo --id demo-gis --version 1.0.0 --title "GIS 插件" --candidate-dir /path/to/verified-candidate
+pnpm scaffold:app --dir ../my-portal --name my-portal --base-path /portal --candidate-dir /path/to/verified-candidate
 ```
+
+候选目录由已审批的本地 `pnpm release:prepare` 生成，具体流程见 [V3 生成器指南](docs/development/generator.md)。未发布候选不尝试 registry、不复制公共源码。
 
 ## 4. 验收状态与尚未验证边界
 

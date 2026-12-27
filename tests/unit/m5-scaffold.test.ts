@@ -1,10 +1,16 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, rm, cp, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import test from 'node:test';
+import test, { before, after } from 'node:test';
+import { scaffoldUnitCandidate } from '../scaffold-unit-candidate.mjs';
+import { createHash } from 'node:crypto';
 import { createAppScaffold } from '../../tools/create/app-scaffold.mjs';
 import { createPluginScaffold } from '../../tools/create/plugin-scaffold.mjs';
+let fixture: Awaited<ReturnType<typeof scaffoldUnitCandidate>>;
+before(async()=>{fixture=await scaffoldUnitCandidate();});
+after(async()=>{await fixture?.dispose();});
+const candidateDir=()=>fixture.directory;
 
 test('M5 Scaffold: creates standard 3.0 plugin repo with peerDependencies, ADR-0003 container name, and plugin-skill.md', async () => {
   const tmp = await mkdtemp(path.join(os.tmpdir(), 'nds-m5-plugin-'));
@@ -13,7 +19,7 @@ test('M5 Scaffold: creates standard 3.0 plugin repo with peerDependencies, ADR-0
       targetDir: tmp,
       id: 'map-gis',
       version: '1.2.0',
-      title: 'GIS 地图插件'
+      title: 'GIS 地图插件', candidateDir: candidateDir()
     });
     assert.equal(out.remoteName, 'map_gis__v1_2_0');
 
@@ -27,14 +33,17 @@ test('M5 Scaffold: creates standard 3.0 plugin repo with peerDependencies, ADR-0
     assert.ok(pkg.peerDependencies['@nds/plugin-sdk']);
     assert.ok(pkg.devDependencies.vite);
     assert.ok(pkg.devDependencies['@module-federation/vite']);
-    assert.equal(pkg.devDependencies['@nds/plugin-sdk'], 'file:./vendor/plugin-sdk');
-
-    const vendoredSdkPkg = JSON.parse(await readFile(path.join(tmp, 'vendor/plugin-sdk/package.json'), 'utf8'));
-    assert.equal(vendoredSdkPkg.name, '@nds/plugin-sdk');
+    assert.match(pkg.devDependencies['@nds/plugin-sdk'], /^file:vendor\/nds-packages\/nds-plugin-sdk-3\.0\.0\.tgz$/);
+    const lock=JSON.parse(await readFile(path.join(tmp,'vendor/nds-packages/candidate.lock.json'),'utf8'));
+    assert.deepEqual(lock.packages.map((p:{name:string})=>p.name),['@nds/plugin-sdk']);
+    const bytes=await readFile(path.join(tmp,'vendor/nds-packages',lock.packages[0].archive));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),lock.packages[0].sha256);
+    assert.ok(!(await readdir(path.join(tmp,'vendor'))).includes('plugin-sdk'));
 
     const viteCfg = await readFile(path.join(tmp, 'vite.config.ts'), 'utf8');
     assert.match(viteCfg, /name:\s*'map_gis__v1_2_0'/);
     assert.match(viteCfg, /singleton:\s*true/);
+    assert.doesNotMatch(viteCfg,/candidate\.mjs|target\.mjs|v3-options\.mjs/);
 
     const skillMd = await readFile(path.join(tmp, 'plugin-skill.md'), 'utf8');
     assert.match(skillMd, /map-gis\.ping/);
@@ -47,7 +56,7 @@ test('M5 Scaffold: creates 3.0 app scaffold for both root path and subpath witho
   const tmpRoot = await mkdtemp(path.join(os.tmpdir(), 'nds-m5-app-root-'));
   const tmpSub = await mkdtemp(path.join(os.tmpdir(), 'nds-m5-app-sub-'));
   try {
-    const rootApp = await createAppScaffold({ targetDir: tmpRoot, name: 'portal-root', basePath: '/' });
+    const rootApp = await createAppScaffold({ targetDir: tmpRoot, name: 'portal-root', basePath: '/', candidateDir: candidateDir() });
     assert.equal(rootApp.basePath, '/');
     assert.equal(rootApp.productKind, 'hybrid');
     const envRoot = await readFile(path.join(tmpRoot, '.env'), 'utf8');
@@ -58,7 +67,7 @@ test('M5 Scaffold: creates 3.0 app scaffold for both root path and subpath witho
       targetDir: tmpSub,
       name: 'portal-sub',
       basePath: '/admin-v3',
-      productKind: 'admin'
+      productKind: 'admin', candidateDir: candidateDir(), appId: 'stable-sub', pluginVersion: '1.2.3'
     });
     assert.equal(subApp.basePath, '/admin-v3/');
     assert.equal(subApp.productKind, 'admin');
@@ -70,7 +79,14 @@ test('M5 Scaffold: creates 3.0 app scaffold for both root path and subpath witho
     // Verify real app entry, host runtime, features, patch, workspace & plugin build scripts exist in generated app
     const pkgSub = JSON.parse(await readFile(path.join(tmpSub, 'package.json'), 'utf8'));
     assert.equal(pkgSub.packageManager, 'pnpm@10.29.2');
-    assert.equal(pkgSub.dependencies['@nds/plugin-sdk'], 'workspace:*');
+    assert.match(pkgSub.dependencies['@nds/plugin-sdk'], /^file:vendor\/nds-packages\//);
+    assert.equal(pkgSub.version,'1.2.3');
+    const descriptor=JSON.parse(await readFile(path.join(tmpSub,'config/nds-app.json'),'utf8'));
+    assert.equal(descriptor.appId,'stable-sub');assert.equal(descriptor.pluginId,'stable-sub-business');
+    assert.equal(descriptor.version,'1.2.3');assert.equal(descriptor.routeShell,'admin');
+    assert.ok(!(await readdir(tmpSub)).includes('packages'));
+    assert.match(await readFile(path.join(tmpSub,'src/plugin-export.ts'),'utf8'),/generatedBusinessPlugin/);
+    assert.match(await readFile(path.join(tmpSub,'src/plugins/registry.ts'),'utf8'),/generatedBusinessPlugin/);
     assert.equal(
       pkgSub.dependencies['quasar-app-extension-nds-request-api'],
       'file:vendor/nds-request-api-3.0.0-rc.1.tgz'
@@ -110,18 +126,33 @@ test('M5 Scaffold: explicit screen product and invalid product rejected before w
       /Product kind/
     );
     assert.deepEqual(await readdir(tmp), []);
-    const result = await createAppScaffold({ targetDir: tmp, name: 'screen-app', productKind: 'screen' });
+    const result = await createAppScaffold({ targetDir: tmp, name: 'screen-app', productKind: 'screen', candidateDir: candidateDir() });
     assert.equal(result.productKind, 'screen');
     assert.match(await readFile(path.join(tmp, '.env'), 'utf8'), /VITE_NDS_PRODUCT_KIND=screen/);
     assert.match(await readFile(path.join(tmp, '.env'), 'utf8'), /VITE_APP_ID=screen-app/);
-    assert.ok(await readFile(path.join(tmp, 'packages/theme-core/src/admin-preset-tokens.json'), 'utf8'));
-    assert.ok(await readFile(path.join(tmp, 'packages/theme-runtime/src/screen.ts'), 'utf8'));
-    assert.ok(await readFile(path.join(tmp, 'packages/theme-studio/src/ThemeStudio.vue'), 'utf8'));
-    const studioTsConfig = JSON.parse(await readFile(path.join(tmp, 'packages/theme-studio/tsconfig.json'), 'utf8'));
-    assert.equal(studioTsConfig.extends, undefined);
-    const studioBuildTsConfig = JSON.parse(await readFile(path.join(tmp, 'packages/theme-studio/tsconfig.build.json'), 'utf8'));
-    assert.equal(studioBuildTsConfig.extends, './tsconfig.json');
+    assert.ok(!(await readdir(tmp)).includes('packages'));
+    const lock=JSON.parse(await readFile(path.join(tmp,'vendor/nds-packages/candidate.lock.json'),'utf8'));
+    assert.equal(lock.packages.length,9);
+    const descriptor=JSON.parse(await readFile(path.join(tmp,'config/nds-app.json'),'utf8'));
+    assert.deepEqual(descriptor.shells,['screen']);
+    assert.equal(descriptor.routeShell,'screen');
   } finally {
     await rm(tmp, { recursive: true, force: true });
   }
+});
+
+test('M3 Scaffold: reject occupied targets, reserved identity and altered archive before writes',async()=>{
+  const root=await mkdtemp(path.join(os.tmpdir(),'nds-scaffold-negative-'));
+  try{
+    const occupied=path.join(root,'occupied');await writeFile(path.join(root,'keep.txt'),'original');
+    await assert.rejects(createAppScaffold({targetDir:root,name:'occupied',candidateDir:candidateDir()}),/not empty/);
+    assert.equal(await readFile(path.join(root,'keep.txt'),'utf8'),'original');
+    await assert.rejects(createAppScaffold({targetDir:occupied,name:'reserved',pluginId:'demo-map',candidateDir:candidateDir()}),/reserved/);
+    const bad=path.join(root,'bad-candidate');await cp(candidateDir(),bad,{recursive:true});
+    const manifest=JSON.parse(await readFile(path.join(bad,'compatibility.json'),'utf8'));
+    const sdk=manifest.packages.find((p:{name:string})=>p.name==='@nds/plugin-sdk');
+    await writeFile(path.join(bad,sdk.archive),'tampered');
+    await assert.rejects(createPluginScaffold({targetDir:occupied,id:'corrupt',candidateDir:bad}),/digest mismatch/);
+    assert.deepEqual((await readdir(root)).sort(),['bad-candidate','keep.txt']);
+  }finally{await rm(root,{recursive:true,force:true});}
 });

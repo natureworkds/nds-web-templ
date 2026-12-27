@@ -1235,6 +1235,32 @@
           "evidence": "M3-03完整稳定性修正paint后在切换一级导航名称的reload后失败，独立原全功能控制日志3轮两失败。明确实际证据：reload前UI showRailTitle=true而同一operator-alice根路径持久记录仍false、无persistenceError；reload后UI及记录false。另一次durable true则刷新通过。已有Web Locks异步事务先乐观赋值，测试仅等待DOM不足以保证提交；新增实际当前账号唯一storage record=true且无错误的严格等待，再保持原刷新、导航、注销和跨账号断言。真实5次完整89几何+控件/刷新/账号全通过，其中3次UI true时durable false，真实写入后才reload。未更改产品存储或绕过锁；未承诺在浏览器强制终止尚在进行的写入时也持久化，保留负证据。"
         }
       ]
+    },
+    {
+      "id": "MEM-0089",
+      "fingerprint": "remote-manifest:relative-entry-resolved-on-host-route",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-04真实生成 water 独立宿主与插件 manifest 默认 ./remoteEntry.js，候选v3旧Platform实际请求宿主 /portal/dashboard/remoteEntry.js（而非远程 manifest 目录），返回SPA HTML导致完整性不匹配。原日志 relative-manifest-initial。新增统一在 fetch 目标 manifest URL 上解析 entry/styles/assetsBase，然后全部来源白名单校验，拒绝自动redirect，保留原实际完整性和SDK identity。纯函数正负2项通过，后续必须用新真实Platform归档、生成宿主及真实相对远程互装验证。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0090",
+      "fingerprint": "plugin-host:active-cycle-upgrade-graph",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-04检查同一活动图：旧 resolvePluginOrder 只看候选节点和 activeVersionMap，能接受处于活动图 A←B 的 A升级 requires B，构成 A↔B 必需环。保留实际新单测同时断言旧版本映射算法放行，再用完整活动边和候选替换图拒绝，兼容版本变化检查，已有有意卸载导致的无关缺失依赖不阻断其他安装。需要真实宿主组合/升级负例继续验收。"
+        }
+      ]
     }
   ]
 }

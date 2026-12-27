@@ -1,12 +1,17 @@
 import { cp, mkdir, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verifyTarget } from './target.mjs';
+import { APP_PACKAGES, readCandidate, installCandidate, compatibilityVersion } from './candidate.mjs';
+import { appDescriptor, writeAppBusiness } from './app-business.mjs';
+import { parseV3Options, appHelp, isExactVersion } from './v3-options.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const templateRoot = path.resolve(__dirname, '../..');
 
 function normalizeBasePath(raw) {
   if (!raw || raw === '/') return '/';
+  if (!raw.startsWith('/') || /[?#\\\s]|\.\./.test(raw)) throw new Error('Invalid absolute deployment base path');
   const trimmed = raw.replace(/^\/+|\/+$/g, '');
   return `/${trimmed}/`;
 }
@@ -29,13 +34,17 @@ async function copyTreeCounting(src, dest, skipNames = new Set(['node_modules', 
   return count;
 }
 
-export async function createAppScaffold({ targetDir, name, basePath = '/', productKind = 'hybrid' }) {
+export async function createAppScaffold({ targetDir, name, basePath = '/', productKind = 'hybrid', candidateDir, appId = name, pluginVersion = '1.0.0', pluginId }) {
   if (!targetDir || !name) throw new Error('targetDir and name are required');
   if (!/^[a-z0-9][a-z0-9-]*$/u.test(name)) throw new Error('App name must be lowercase kebab-case');
   if (!['admin', 'screen', 'hybrid'].includes(productKind))
     throw new Error('Product kind must be admin, screen or hybrid');
-  const root = path.resolve(targetDir);
+  if (!/^[a-z0-9][a-z0-9-]*$/u.test(appId)) throw new Error('App id must be lowercase kebab-case');
+  if (!isExactVersion(pluginVersion)) throw new Error('Plugin version must be exact semver');
+  const root = await verifyTarget(path.resolve(targetDir), templateRoot);
   const normalizedBase = normalizeBasePath(basePath);
+  const descriptor=appDescriptor({name,appId,pluginId,pluginVersion,productKind});
+  const candidate = await readCandidate(candidateDir, APP_PACKAGES);
   const dirs = ['public', 'config', 'patches', 'vendor'];
   await Promise.all(dirs.map(d => mkdir(path.join(root, d), { recursive: true })));
 
@@ -56,22 +65,19 @@ export async function createAppScaffold({ targetDir, name, basePath = '/', produ
   }
   copiedFiles += await copyTreeCounting(path.join(templateRoot, 'build'), path.join(root, 'build'));
   copiedFiles += await copyTreeCounting(path.join(templateRoot, 'src'), path.join(root, 'src'));
-  // Until approved package publication, vend the same workspace source (M3 replaces this with versioned tarballs).
-  for (const pkg of ['plugin-sdk', 'platform-runtime', 'theme-core', 'theme-runtime', 'theme-studio', 'shell']) {
-    copiedFiles += await copyTreeCounting(path.join(templateRoot, 'packages', pkg), path.join(root, 'packages', pkg));
-  }
+  const packageSpecs = await installCandidate(root, candidate);
+  await writeAppBusiness(root,descriptor);
 
   await writeFile(
     path.join(root, 'pnpm-workspace.yaml'),
-    `packages:
-  - 'packages/*'
+    `packages: []
 onlyBuiltDependencies:
   - '@parcel/watcher'
   - esbuild
   - lightningcss
   - rolldown
 shamefullyHoist: true
-linkWorkspacePackages: true
+linkWorkspacePackages: false
 
 patchedDependencies:
   '@quasar/app-vite@3.10.2': patches/@quasar__app-vite@3.10.2.patch
@@ -80,7 +86,7 @@ patchedDependencies:
 
   const pkg = {
     name,
-    version: '1.0.0',
+    version: descriptor.version,
     private: true,
     type: 'module',
     packageManager: 'pnpm@10.29.2',
@@ -89,37 +95,31 @@ patchedDependencies:
       pnpm: '>=10.29.2'
     },
     scripts: {
-      'packages:build': 'pnpm --filter @nds/plugin-sdk build && pnpm --filter @nds/platform-runtime build && pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build && pnpm --filter @nds/theme-studio build && pnpm --filter @nds/shell build',
-      dev: 'pnpm packages:build && quasar dev',
-      build: 'pnpm packages:build && quasar build',
-      'build:plugin': 'pnpm packages:build && vite build -c build/vite.plugin.config.ts && node build/scripts/emit-plugin-manifest.mjs',
+      dev: 'quasar dev',
+      build: 'quasar build',
+      'build:plugin': 'vite build -c build/vite.plugin.config.ts && node build/scripts/emit-plugin-manifest.mjs',
       preview: 'vite preview --outDir dist/spa --host 127.0.0.1',
-      postinstall: 'pnpm packages:build && quasar prepare --silent',
-      typecheck: 'pnpm packages:build && vue-tsc --noEmit --skipLibCheck'
+      postinstall: 'quasar prepare --silent',
+      typecheck: 'vue-tsc --noEmit --skipLibCheck'
     },
     dependencies: {
+      ...packageSpecs,
       '@iconify/vue': '5.0.1',
-      '@module-federation/runtime': '2.9.7',
-      '@nds/plugin-sdk': 'workspace:*',
-      '@nds/platform-runtime': 'workspace:*',
-      '@nds/theme-core': 'workspace:*',
-      '@nds/theme-runtime': 'workspace:*',
-      '@nds/theme-studio': 'workspace:*',
-      '@nds/shell': 'workspace:*',
+      '@module-federation/runtime': compatibilityVersion(candidate, '@module-federation/runtime'),
       '@tdesign-vue-next/chat': '0.7.0',
       '@vueuse/core': '14.3.0',
       dayjs: '1.11.20',
       echarts: '^6.1.0',
       nprogress: '0.2.0',
-      pinia: '3.0.4',
+      pinia: compatibilityVersion(candidate, 'pinia'),
       quasar: '2.35.0',
       'quasar-app-extension-nds-request-api': 'file:vendor/nds-request-api-3.0.0-rc.1.tgz',
-      'tdesign-icons-vue-next': '^0.4.12',
-      'tdesign-vue-next': '1.21.1',
-      'tvision-color': '1.6.0',
-      vue: '3.5.34',
+      'tdesign-icons-vue-next': compatibilityVersion(candidate, 'tdesign-icons-vue-next'),
+      'tdesign-vue-next': compatibilityVersion(candidate, 'tdesign-vue-next'),
+      'tvision-color': compatibilityVersion(candidate, 'tvision-color'),
+      vue: compatibilityVersion(candidate, 'vue'),
       'vue-i18n': '11.4.2',
-      'vue-router': '5.0.7',
+      'vue-router': compatibilityVersion(candidate, 'vue-router'),
       zod: '3.24.4'
     },
     devDependencies: {
@@ -131,18 +131,23 @@ patchedDependencies:
       '@vitejs/plugin-vue': '6.0.6',
       less: '4.3.0',
       typescript: '6.0.3',
-      unocss: '^66.6.8',
+      unocss: '66.7.0',
+      '@unocss/core': '66.7.0',
+      '@unocss/preset-mini': '66.7.0',
+      'magic-string': '0.30.21',
+      unconfig: '7.5.0',
       'unplugin-icons': '23.0.1',
       'unplugin-vue-components': '32.0.0',
       vite: '8.3.4',
       'vue-tsc': '3.2.8'
-    }
+    },
+    pnpm: { overrides: packageSpecs }
   };
 
   await writeFile(path.join(root, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');
   await writeFile(
     path.join(root, '.env'),
-    `VITE_BASE_URL=${normalizedBase}\nVITE_APP_TITLE=${name}\nVITE_APP_ID=${name}\nVITE_ROUTER_HISTORY_MODE=history\nVITE_NDS_PRODUCT_KIND=${productKind}\n`
+    `VITE_BASE_URL=${normalizedBase}\nVITE_APP_TITLE=${name}\nVITE_APP_ID=${appId}\nVITE_ROUTER_HISTORY_MODE=history\nVITE_NDS_PRODUCT_KIND=${productKind}\n`
   );
   await writeFile(
     path.join(root, 'public/config.js'),
@@ -162,6 +167,9 @@ patchedDependencies:
 
 基于 \`nds-web-templ 3.0\` 生成的 TDesign + AI 原生应用工程。
 
+- 包来源：已验证未发布候选，见 vendor/nds-packages/candidate.lock.json。
+- 应用 ID：${appId}；插件 ID：${descriptor.pluginId}；版本：${descriptor.version}
+- 业务入口与插件导出共享 config/nds-app.json + src/features/generated-business。
 - 部署路径：\`${normalizedBase}\`
 - 产品形态：${productKind}（通过 VITE_NDS_PRODUCT_KIND 配置）
 - 独立应用构建：\`pnpm build\`
@@ -169,20 +177,13 @@ patchedDependencies:
 `
   );
 
-  return { root, name, basePath: normalizedBase, productKind, copiedFiles };
+  return { root, name, appId, pluginId:descriptor.pluginId, version:descriptor.version, basePath: normalizedBase, productKind, copiedFiles };
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2);
-  const opt = (flag, fallback) => {
-    const i = args.indexOf(flag);
-    return i >= 0 ? args[i + 1] : fallback;
-  };
-  const result = await createAppScaffold({
-    targetDir: opt('--dir', ''),
-    name: opt('--name', ''),
-    basePath: opt('--base-path', '/'),
-    productKind: opt('--product-kind', 'hybrid')
-  });
-  console.log('Created 3.0 app scaffold:', result);
+export async function runAppScaffoldCli(args) {
+  const options=parseV3Options(args,'app');
+  if(options.help){console.log(appHelp);return;}
+  const result=await createAppScaffold(options);
+  console.log('Created 3.0 app scaffold:',result);
 }
+if (process.argv[1] === fileURLToPath(import.meta.url)) await runAppScaffoldCli(process.argv.slice(2));

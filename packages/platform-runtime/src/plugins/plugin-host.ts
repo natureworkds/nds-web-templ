@@ -5,9 +5,9 @@ import type { AiContextProvider, NdsPlugin, NdsPluginContext, RemotePluginManife
 import { createActionDispatcher, type ActionDispatcher } from '../ai/action-dispatcher.js';
 import { createBlockRegistry, type BlockRegistry } from '../ai/block-registry.js';
 import { createContextHub, type ContextHub } from '../ai/context-hub.js';
-import { resolvePluginOrder } from './dependency-graph.js';
+import { assertAcyclicActiveGraph, resolvePluginOrder } from './dependency-graph.js';
 import { runPluginPreflight } from './preflight.js';
-import { assertAllowedRemoteOrigin, loadFederatedRemotePlugin, validateRemoteManifestMeta } from './remote-loader.js';
+import { assertAllowedRemoteOrigin, loadFederatedRemotePlugin, resolveRemoteManifestUrls, validateRemoteManifestMeta } from './remote-loader.js';
 import { mountPluginStyles } from './style-loader.js';
 
 interface ActivePluginInstance {
@@ -130,26 +130,34 @@ export function createPluginHost(deps: PluginHostDeps) {
   }
 
   async function installPlugin(plugin: NdsPlugin, opts: InstallOptions = {}) {
-    const depCheck = resolvePluginOrder([plugin], getActiveVersionMap());
-    const normalizedRoutes = runPluginPreflight(
-      plugin,
-      deps.router,
-      {
-        routeNameOwners,
-        routePathOwners,
-        actionOwners,
-        blockOwners,
-        slotOwners: slotPluginOwners,
-        hostCapabilities: deps.hostCapabilities ?? []
-      },
-      opts.requiredCapabilities
-    );
+    const styleEls = opts.styleEls ?? [];
+    const { depCheck, normalizedRoutes } = (() => {
+      try {
+        assertAcyclicActiveGraph([plugin], [...activeMap.values()].map(instance => instance.plugin));
+        const depCheck = resolvePluginOrder([plugin], getActiveVersionMap());
+        const normalizedRoutes = runPluginPreflight(
+          plugin,
+          deps.router,
+          {
+            routeNameOwners,
+            routePathOwners,
+            actionOwners,
+            blockOwners,
+            slotOwners: slotPluginOwners,
+            hostCapabilities: deps.hostCapabilities ?? []
+          },
+          opts.requiredCapabilities
+        );
+        return { depCheck, normalizedRoutes };
+      } catch (error) {
+        styleEls.forEach(el => el.remove());
+        throw error;
+      }
+    })();
 
     const instanceId = `${plugin.id}#${plugin.version}#${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     const disposers: Array<() => void> = [];
     const stagedProviders: AiContextProvider[] = [...(plugin.contextProviders ?? [])];
-    const styleEls = opts.styleEls ?? [];
-
     const ctx: NdsPluginContext = {
       instanceId,
       app: deps.app,
@@ -317,6 +325,7 @@ export function createPluginHost(deps: PluginHostDeps) {
   }
 
   async function installBatch(plugins: readonly NdsPlugin[]) {
+    assertAcyclicActiveGraph(plugins, [...activeMap.values()].map(instance => instance.plugin));
     const { ordered, degradedWarnings: warnings } = resolvePluginOrder(plugins, getActiveVersionMap());
     const installed: ActivePluginInstance[] = [];
     for (const plugin of ordered) {
@@ -329,14 +338,15 @@ export function createPluginHost(deps: PluginHostDeps) {
   async function loadRemoteManifest(manifestUrl: string) {
     const allowed = deps.allowedOrigins ?? [];
     const caps = deps.hostCapabilities ?? [];
-    assertAllowedRemoteOrigin(manifestUrl, allowed);
-    const res = await fetch(manifestUrl, { cache: 'no-store' });
+    const location = assertAllowedRemoteOrigin(manifestUrl, allowed);
+    const res = await fetch(location.href, { cache: 'no-store', redirect: 'error' });
     if (!res.ok) throw new Error(`Failed to fetch manifest (${res.status}): ${manifestUrl}`);
-    const manifest = (await res.json()) as RemotePluginManifest;
+    const manifest = resolveRemoteManifestUrls((await res.json()) as RemotePluginManifest, location.href);
 
     // Pre-load admission gate BEFORE executing remote script or mounting CSS
     validateRemoteManifestMeta(manifest, allowed, caps);
     resolvePluginOrder([manifest], getActiveVersionMap());
+    assertAcyclicActiveGraph([manifest], [...activeMap.values()].map(instance => instance.plugin));
 
     const tempId = `${manifest.id}#${manifest.version}#${Date.now()}`;
     const plugin = await loadFederatedRemotePlugin(manifest, allowed, caps);
