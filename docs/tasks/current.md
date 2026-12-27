@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 2026-12-28 · Monorepo M3-01 五基础包标准化
+
+产品提交 873aa73。utils/hooks/uno-preset/scripts/plugin-sdk 实际ESM和声明、无hoist五archive消费、SDK双Zod/双Node、私有作者CLI关闭旧全仓release、生成第三方插件真实装卸、5包NDS、66单测10治理、72/60/完整主题、Screen及新生成冻结回退通过。锁仅五importer变动；Uno 上游严格声明限制和一次未复现导航原日志保留。见 [M3-01实测](../verification/v3-monorepo-m3-foundation-20261228.md)。19/30项，进入M3-02，未发布、未推送。
+
 ## 2026-12-28 · Monorepo G2 主题与Shell独立综合验收
 
 最终产品 c26972e，M2-01至M2-06独立包/视觉/主题/路由/资源/插件等全部门禁通过。四包实际出口及Shell边界复核、9实际宿主截图，详见 [G2综合报告](../verification/v3-monorepo-g2-20261228.md)。18/30项（60%），G2通过，进入M3-01。权限仍demo，未推送发布。

@@ -1,0 +1,35 @@
+(node:42) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:54) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+soybean-admin/2.2.0
+
+Usage:
+  $ soybean-admin <command> [options]
+
+Commands:
+  cleanup            delete dirs: node_modules, dist, etc.
+  update-pkg         update package.json dependencies versions
+  git-commit         git commit, generate commit message which match Conventional Commits standard
+  git-commit-verify  verify git commit message, make sure it match Conventional Commits standard
+  changelog          generate changelog
+  release            legacy whole-repository release (disabled; use reviewed package release plan)
+  gen-route          generate route
+
+For more info, run any command with the `--help` flag:
+  $ soybean-admin cleanup --help
+  $ soybean-admin update-pkg --help
+  $ soybean-admin git-commit --help
+  $ soybean-admin git-commit-verify --help
+  $ soybean-admin changelog --help
+  $ soybean-admin release --help
+  $ soybean-admin gen-route --help
+
+Options:
+  -v, --version            Display version number
+  -e, --execute [command]  Execute additional command after bumping and before git commit. Defaults to 'npx soy changelog'
+  -p, --push               Indicates whether to push the git commit and tag
+  -t, --total              Generate changelog by total tags
+  -c, --cleanupDir <dir>   The glob pattern of dirs to cleanup, If not set, it will use the default value, Multiple values use "," to separate them
+  -l, --lang <lang>        display lang of cli (default: en-us)
+  -h, --help               Display this message

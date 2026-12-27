@@ -1,0 +1,38 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:foundation:generated-plugin /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/foundation-generated-plugin.mjs
+
+(node:19) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "browser": "156.0.8078.4",
+  "actualScaffold": true,
+  "initialAndFrozenInstall": true,
+  "compiledVendoredSdk": true,
+  "types": true,
+  "independentBuild": true,
+  "manifestIntegrity": true,
+  "incompatibleRangePreEntryRejected": true,
+  "remoteRoute": true,
+  "ping": true,
+  "activeUnload": true,
+  "hostFiles": 57,
+  "hostBytesUnchanged": true,
+  "requests": [
+    "/bad-manifest.json",
+    "/manifest.json",
+    "/remoteEntry.js",
+    "/remoteEntry.js",
+    "/assets/dist-BbInwPC0.js",
+    "/assets/helpers-DPOvqhzg.js",
+    "/assets/vite-preload-helper-D9AkMp-K.js",
+    "/assets/utils-B5k77JV5.js",
+    "/assets/_virtual_mf-localSharedImportMap___mfe_internal__foundation_gis__v1_0_0__mf_owner__1-G_71BrQY.js",
+    "/assets/src-CO8dG-14.js",
+    "/assets/_virtual_mf___mfe_internal__foundation_gis__v1_0_0__mf_owner__173522763227615__loadShare__shared-DRFLbdun.js",
+    "/assets/lib-D8Mb20In.js"
+  ],
+  "pageErrors": []
+}

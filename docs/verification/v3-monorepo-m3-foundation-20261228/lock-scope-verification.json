@@ -1,0 +1,12 @@
+{
+  "changedImporters": [
+    "packages/hooks",
+    "packages/plugin-sdk",
+    "packages/scripts",
+    "packages/uno-preset",
+    "packages/utils"
+  ],
+  "snapshotGraphByteIdentical": true,
+  "beforeSha256": "edf0b833c2687a9abb860fca86b4283454c700a7e7eb9ed85f4161014180fbbc",
+  "afterSha256": "5e6098276344210a1e2209395a501e9ab443af21f0df93d82bded12af769f827"
+}

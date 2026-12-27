@@ -1,0 +1,35 @@
+(node:18) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Scope: all 11 workspace projects
+Lockfile is up to date, resolution step is skipped
+Packages: -4
+----
+(node:18) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ WARN  Failed to create bin at /workspace/scratch/5c844905133a/nds-migration/repo/node_modules/.bin/sa. ENOENT: no such file or directory, open '/workspace/scratch/5c844905133a/nds-migration/repo/node_modules/@nds/scripts/dist/bin.js'
+
+ WARN  Failed to create bin at /workspace/scratch/5c844905133a/nds-migration/repo/node_modules/.bin/sa. ENOENT: no such file or directory, open '/workspace/scratch/5c844905133a/nds-migration/repo/node_modules/@nds/scripts/dist/bin.js'
+. postinstall$ pnpm packages:build && quasar prepare --silent
+. postinstall: (node:32) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: > nds-web-templ@3.0.0 packages:build /workspace/scratch/5c844905133a/nds-migration/repo
+. postinstall: > pnpm --filter @nds/utils build && pnpm --filter @nds/hooks build && pnpm --filter @nds/uno-preset build && pnpm --filter @nds/scripts build && pnpm --filter @nds/plugin-sdk build && pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build && pnpm --filter @nds/theme-studio build && pnpm --filter @nds/shell build
+. postinstall: (node:50) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: > @nds/utils@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/utils
+. postinstall: > node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+. postinstall: (node:68) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: (node:89) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: > @nds/hooks@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/hooks
+. postinstall: > node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+. postinstall: (node:107) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: src/use-svg-icon-render.ts(9,25): error TS4060: Return type of exported function has or is using private name 'IconConfig'.
+. postinstall: /workspace/scratch/5c844905133a/nds-migration/repo/packages/hooks:
+. postinstall:  ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @nds/hooks@2.2.0 build: `node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json`
+. postinstall: Exit status 1
+. postinstall:  ELIFECYCLE  Command failed with exit code 1.
+. postinstall: Failed
+ ELIFECYCLE  Command failed with exit code 1.
