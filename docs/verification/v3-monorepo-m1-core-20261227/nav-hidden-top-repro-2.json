@@ -1,0 +1,99 @@
+{
+  "browser": "156.0.8078.4",
+  "verdict": [
+    {
+      "label": "baseline-admin",
+      "rounds": 12,
+      "passed": 11,
+      "errors": [],
+      "failures": [
+        {
+          "round": 7,
+          "seen": [
+            "/workspace/workbench"
+          ],
+          "error": "TimeoutError: page.waitForFunction: Timeout 5000ms exceeded.",
+          "diagnostics": {
+            "path": "/workspace/workbench",
+            "router": "/workspace/workbench",
+            "history": "/workspace/workbench",
+            "log": [
+              {
+                "kind": "pointerdown",
+                "testid": "submenu-workspace",
+                "cls": "t-menu__item"
+              },
+              {
+                "kind": "pointerup",
+                "testid": "submenu-workspace",
+                "cls": "t-menu__item"
+              },
+              {
+                "kind": "click",
+                "testid": "submenu-workspace",
+                "cls": "t-menu__item"
+              },
+              {
+                "kind": "pointerdown",
+                "testid": "nav-item-workspace-workbench",
+                "cls": "t-menu__content"
+              },
+              {
+                "kind": "pointerup",
+                "testid": "nav-item-workspace-workbench",
+                "cls": "t-menu__content"
+              },
+              {
+                "kind": "click",
+                "testid": "nav-item-workspace-workbench",
+                "cls": "t-menu__content"
+              },
+              {
+                "kind": "route",
+                "to": "/workspace/workbench",
+                "from": "/dashboard/base"
+              },
+              {
+                "kind": "pointerdown",
+                "testid": "submenu-plugins",
+                "cls": "t-menu__item"
+              },
+              {
+                "kind": "pointerup",
+                "testid": "submenu-plugins",
+                "cls": "t-menu__item"
+              },
+              {
+                "kind": "click",
+                "testid": "submenu-plugins",
+                "cls": "t-menu__item"
+              },
+              {
+                "kind": "pointerdown",
+                "testid": "nav-item-demo-dispatch.view",
+                "cls": "t-menu__content"
+              },
+              {
+                "kind": "pointerup",
+                "testid": "nav-item-demo-map.view",
+                "cls": "t-menu__content"
+              },
+              {
+                "kind": "click",
+                "testid": "submenu-plugins",
+                "cls": "t-menu__sub t-is-opened t-slide-down-enter-active t-slide-down-enter-to"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "candidate-hybrid",
+      "rounds": 12,
+      "passed": 12,
+      "errors": [],
+      "failures": []
+    }
+  ]
+}

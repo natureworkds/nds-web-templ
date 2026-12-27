@@ -1,0 +1,19 @@
+{
+  "browser": "156.0.8078.4",
+  "verdict": [
+    {
+      "label": "baseline-admin",
+      "rounds": 12,
+      "passed": 12,
+      "errors": [],
+      "failures": []
+    },
+    {
+      "label": "candidate-hybrid",
+      "rounds": 12,
+      "passed": 12,
+      "errors": [],
+      "failures": []
+    }
+  ]
+}
