@@ -25,6 +25,12 @@ async function geometry(page) {
             getComputedStyle(node.querySelector('svg') ?? node).color
           ]
         : null;
+    const activeRail = buttons.find(el => el.getAttribute('aria-current') === 'true');
+    const activeSide = rows.find(row => row.classList.contains('t-is-active') && row.querySelector('svg[data-admin-menu-icon="workspace-workbench"]'));
+    const paintAnimations = [activeRail, activeSide].map(node =>
+      node?.getAnimations({ subtree: true }).filter(animation =>
+        ['running', 'pending'].includes(animation.playState) || animation.pending
+      ).map(animation => ({ property: animation.transitionProperty ?? animation.animationName, currentTime: animation.currentTime })) ?? []);
     const moduleTitle = document.querySelector('.admin-module-title');
     return {
       marks: nodes('[data-testid=admin-brand-mark]').map(el => el.dataset.brandVariant),
@@ -50,16 +56,11 @@ async function geometry(page) {
         };
       }),
       visibleLabels: nodes('.admin-rail-label').map(el => el.textContent.trim()),
-      railPaint: paint(buttons.find(el => el.getAttribute('aria-current') === 'true')),
+      railPaint: paint(activeRail),
+      paintAnimations,
       // Collapsed TDesign items render through a tooltip trigger, which may not forward the testid.
       // Locate the actual active leaf row by its still-rendered semantic SVG key.
-      sidePaint: paint(
-        rows.find(
-          row =>
-            row.classList.contains('t-is-active') &&
-            row.querySelector('svg[data-admin-menu-icon="workspace-workbench"]')
-        )
-      ),
+      sidePaint: paint(activeSide),
       moduleTitleFits: !moduleTitle || moduleTitle.scrollWidth <= moduleTitle.clientWidth,
       selected: buttons
         .filter(el => el.getAttribute('aria-current') === 'true')
@@ -70,7 +71,7 @@ async function geometry(page) {
   });
 }
 
-export async function verifyAdminRailGeometry(browser, url) {
+export async function verifyAdminRailGeometry(browser, url, { geometryOnly = false } = {}) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const errors = [],
     records = [];
@@ -104,12 +105,19 @@ export async function verifyAdminRailGeometry(browser, url) {
     const label = JSON.stringify(params);
     if (dual) {
       await expect(id('rail-item-workspace')).toHaveAttribute('aria-current', 'true');
-      let last;
+      let last, loggedTransition = false;
       try {
         await expect
           .poll(
             async () => {
               last = await geometry(page);
+              const paintEqual = last.railPaint !== null && last.sidePaint !== null &&
+                JSON.stringify(last.railPaint) === JSON.stringify(last.sidePaint);
+              const paintSettled = last.paintAnimations.every(animations => animations.length === 0);
+              if (paintEqual && !paintSettled && !loggedTransition) {
+                loggedTransition = true;
+                console.log('Rail paint equality during active transition', JSON.stringify({ params, paint: last.railPaint, animations: last.paintAnimations }));
+              }
               return {
                 geometry:
                   last.rail.length === 3 &&
@@ -117,16 +125,14 @@ export async function verifyAdminRailGeometry(browser, url) {
                   last.rail.every(
                     ([y, h], i) => Math.abs(y - last.side[i][0]) < 0.1 && Math.abs(h - last.side[i][1]) < 0.1
                   ),
-                paint:
-                  last.railPaint !== null &&
-                  last.sidePaint !== null &&
-                  JSON.stringify(last.railPaint) === JSON.stringify(last.sidePaint),
+                paint: paintEqual,
+                paintSettled,
                 heading: last.moduleTitleFits
               };
             },
             { message: 'rail and official menu geometry, paint and heading fit ' + label }
           )
-          .toEqual({ geometry: true, paint: true, heading: true });
+          .toEqual({ geometry: true, paint: true, paintSettled: true, heading: true });
       } catch (error) {
         console.error('Rail geometry failure evidence', JSON.stringify({ params, last }));
         throw error;
@@ -151,6 +157,8 @@ export async function verifyAdminRailGeometry(browser, url) {
         assert.ok(icon.className.split(' ').includes('t-icon-' + groups[icon.key][1]), label);
       }
       assert.equal(g.visibleLabels.length, params.showRailTitle ? 3 : 0, label);
+      if (JSON.stringify(g.railPaint) !== JSON.stringify(g.sidePaint)) console.error('Rail post-poll paint evidence', JSON.stringify({ params, g }));
+      assert.ok(g.paintAnimations.every(animations => animations.length === 0), label + ' actual paint settled');
       assert.deepEqual(g.railPaint, g.sidePaint, label + ' official active paint');
       await expect(id('admin-sider').locator('svg[data-admin-menu-icon="workspace-detail"]')).toHaveClass(
         /t-icon-file/
@@ -238,6 +246,7 @@ export async function verifyAdminRailGeometry(browser, url) {
     await id('rail-item-plugins').hover();
     await expect(page.locator('.t-popup__content').filter({ hasText: '业务插件' })).toBeVisible();
     await page.mouse.move(1000, 500);
+    if (geometryOnly) { assert.deepEqual(errors, []); console.log('Admin rail geometry-only', JSON.stringify({cases:records.length,errors})); return; }
     // Actual controls, persistence, keyboard navigation and dynamic module context.
     // Geometry setup above is deliberately preview-only. Persist the intended initial
     // layout explicitly; the rail-title action must not implicitly save unrelated preview fields.
@@ -249,8 +258,23 @@ export async function verifyAdminRailGeometry(browser, url) {
     await id('switch-rail-title').click();
     await page.keyboard.press('Escape');
     await expect(id('rail-item-workspace').locator('.admin-rail-label')).toBeVisible();
+    const persistedTitle = () => page.evaluate(() => {
+      const store = window.__NDS_LAYOUT_STORE__;
+      const keys = Object.keys(localStorage).filter(key => key.startsWith('nds:theme:') && key.endsWith(':__root__:' + store.activeUserId));
+      return { visual: store.showRailTitle, errors: store.persistenceError, records: keys.map(key => ({ key, showRailTitle: JSON.parse(localStorage.getItem(key)).showRailTitle })) };
+    });
+    // An optimistic UI update precedes the Web Locks transaction. Reload only
+    // after the actual current-account record is committed, not just visible.
+    const beforeReload = await persistedTitle();
+    console.log('Rail title before durable wait', JSON.stringify(beforeReload));
+    await expect.poll(async () => {
+      const state = await persistedTitle();
+      return { visual: state.visual, error: state.errors, records: state.records.map(record => record.showRailTitle) };
+    }, {message:'rail title committed to current scoped browser record'}).toEqual({visual:true,error:'',records:[true]});
+    console.log('Rail title committed before reload', JSON.stringify(await persistedTitle()));
     await page.reload();
-    await expect(id('rail-item-workspace').locator('.admin-rail-label')).toBeVisible();
+    try { await expect(id('rail-item-workspace').locator('.admin-rail-label')).toBeVisible(); }
+    catch (error) { console.error('Rail title after reload', JSON.stringify(await persistedTitle())); throw error; }
     await id('rail-item-plugins').focus();
     await page.keyboard.press('Enter');
     await expect(id('rail-item-plugins')).toHaveAttribute('aria-current', 'true');

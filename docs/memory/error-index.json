@@ -1209,6 +1209,32 @@
           "evidence": "M3-03全量真实推荐色蔷薇红点击被拦截/目标消失，独立原候选10轮×12快速选色实际118成功、1轮文旅紫超时；真实 pointer trace 前一弹层仍在leave时重hover，选色位置命中后台文本。等待上一弹层完整关闭的对照15×12=180全过。仅去 destroy-on-close 的实测20轮204成功、6轮失败；仅改show延迟0且保留destroy候选前三轮失败后停止，保留原始输出及130。固定官方TDesign1.21.1内部默认show250/hide150、v-if销毁及afterLeave，联合将静态推荐色弹层保留至Studio owner卸载并立即reopen（show0/hide150），保留hover和选色显式关闭，不降低实际点击及颜色断言。新候选6轮72及20轮240快速点击共312全过，每轮真实离开隐藏/重开/关闭Studio后弹层DOM0、页面错误0。与旧MEM0027遮挡问题区分。继续完整产品、重新实际pack及消费。"
         }
       ]
+    },
+    {
+      "id": "MEM-0087",
+      "fingerprint": "rail-paint:premature-equality-during-css-transition",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-03最终候选原完整稳定性在Tencent light/独立dark双列首次失败，第二个getComputedStyle样本rail rgb(0,92,230) 与official rgb(0,83,219)不同；此前一次相等即放行未要求transition结束。诊断原产品未复现同一失败，独立全函数夹具的控件持久化子项另有超时（原因未核实），保留该日志且明确geometry-only专项不代替全功能。增加 actual getAnimations 对两个活动行和子树，要求无running/pending才接受原几何/paint严格相等；第二次采样仍断言动画已结束。真实5×89=445几何全过，在实际Tencent dark自定义独立双列观测到相等时rail background-color transition currentTime149.92ms尚未结束，证实原门禁过早放行可能性；不修改任何产品色值、CSS、时间或相等断言，继续完整原控制流复验。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0088",
+      "fingerprint": "rail-title:reload-before-web-lock-durable-commit",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-03完整稳定性修正paint后在切换一级导航名称的reload后失败，独立原全功能控制日志3轮两失败。明确实际证据：reload前UI showRailTitle=true而同一operator-alice根路径持久记录仍false、无persistenceError；reload后UI及记录false。另一次durable true则刷新通过。已有Web Locks异步事务先乐观赋值，测试仅等待DOM不足以保证提交；新增实际当前账号唯一storage record=true且无错误的严格等待，再保持原刷新、导航、注销和跨账号断言。真实5次完整89几何+控件/刷新/账号全通过，其中3次UI true时durable false，真实写入后才reload。未更改产品存储或绕过锁；未承诺在浏览器强制终止尚在进行的写入时也持久化，保留负证据。"
+        }
+      ]
     }
   ]
 }
