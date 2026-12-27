@@ -1,14 +1,35 @@
 {
   "name": "@nds/uno-preset",
   "version": "2.2.0",
-  "typesVersions": {
-    "*": {
-      "*": [
-        "./src/*"
-      ]
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     }
   },
-  "exports": {
-    ".": "./src/index.ts"
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "peerDependencies": {
+    "@unocss/core": "^66.7.0",
+    "@unocss/preset-mini": "^66.7.0",
+    "magic-string": "^0.30.21",
+    "unconfig": "^7.5.0"
+  },
+  "devDependencies": {
+    "@unocss/core": "66.7.0",
+    "@unocss/preset-mini": "66.7.0",
+    "typescript": "6.0.3",
+    "magic-string": "0.30.21",
+    "unconfig": "7.5.0"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json"
   }
 }

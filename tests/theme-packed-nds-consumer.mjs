@@ -18,7 +18,7 @@ const work=await mkdtemp(path.join(os.tmpdir(),'nds-packed-consumer-'));
 const app=path.join(work,'nds app');
 let browser,server;
 try{
-  const packages=['theme-core','theme-runtime','theme-studio','shell'];
+  const packages=['theme-core','theme-runtime','theme-studio','shell','plugin-sdk'];
   for(const name of packages)run(repo,['--filter','@nds/'+name,'pack','--pack-destination',work]);
   run(repo,['scaffold:app','--dir',app,'--name','packed-nds','--base-path','/portal/','--product-kind','hybrid']);
   const files=await readdir(work);

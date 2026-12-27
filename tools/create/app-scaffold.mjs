@@ -89,7 +89,7 @@ patchedDependencies:
       pnpm: '>=10.29.2'
     },
     scripts: {
-      'packages:build': 'pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build && pnpm --filter @nds/theme-studio build && pnpm --filter @nds/shell build',
+      'packages:build': 'pnpm --filter @nds/plugin-sdk build && pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build && pnpm --filter @nds/theme-studio build && pnpm --filter @nds/shell build',
       dev: 'pnpm packages:build && quasar dev',
       build: 'pnpm packages:build && quasar build',
       'build:plugin': 'pnpm packages:build && vite build -c build/vite.plugin.config.ts && node build/scripts/emit-plugin-manifest.mjs',

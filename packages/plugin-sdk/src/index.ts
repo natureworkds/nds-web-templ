@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import type { NdsPlugin } from './types';
+import type { NdsPlugin } from './types.js';
 
-export * from './types';
+export * from './types.js';
 
 /** 内置无返回值指令动作 Schema，降低 dispatchDynamic 样板代码（R23） */
 export const VoidOutputSchema = z.void();

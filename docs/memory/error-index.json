@@ -902,12 +902,16 @@
       "id": "MEM-0064",
       "fingerprint": "monorepo:lockfile-only-existing-peer-transitive-drift",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "mitigated",
       "events": [
         {
           "date": "2026-12-27",
           "evidence": "M2-02仅给 Shell 添加已锁 Vue 3.5.34 可选 peer/dev，pnpm --lockfile-only 实际将既有 source-map-js 1.2.1、postcss 8.5.15、nanoid 3.3.12 从存量图移除并统一到其他已知版本。保留初始解析 diff/诊断日志，不接受非本任务的依赖漂移；基于已验收 lock 精确追加 Shell Vue importer 的3行，所有其他解析保持原样，执行最终 frozen install 与完整复测。 最终精确冻结安装、类型、33项最终命令及全量真实回归均退出0，最终diff确实仅3行。"
+        },
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-01 五包真实依赖声明调整后，pnpm lockfile-only offline 虽 exit0，但改写已有 picomatch/source-map-js/postcss/tinyglobby/yaml 等已验收传递依赖；另有已移除 bumpp/colord 的合理裁剪。保留原始解算锁及diff，不接受不相关漂移。只合并五个明确 importer block，原 packages/snapshots 精确保持，暂留不再引用的旧快照以保守隔离；最终 frozen install 实际通过，root 其余 importer 无变化。后续单独审查清理未使用快照，不混入本次基础包改造。"
         }
       ]
     },
@@ -1003,6 +1007,71 @@
         {
           "date": "2026-12-28",
           "evidence": "M2-06 新增实际资源几何矩阵，初次和未经更新的重复测试因 Chromium computed color 字符串 rgb(255, 255, 255) 与 rgba(255, 255, 255, 1) 不同而断言失败，实为完全相同的四通道值，非产品差异。保留两次真实原始失败和重复原因，等待有限 CSS transitions 完成并精确比较 RGBA 四个数字（rgb 隐含 alpha=1，不放宽其他颜色或几何断言）。产品代码不变，实际 rgba-shell-assets exit0，36组几何、颜色、资源降级、账号释放均通过。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0072",
+      "fingerprint": "package:declaration-private-function-local-type",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-01首次真实 frozen install 的 @nds/hooks tsc declaration emit 报 TS4060 useSvgIconRender 导出返回类型引用函数内私有 IconConfig。将同一结构的 IconConfig 移至模块层并作为类型公开，运行逻辑不变；实际 frozen install-retry 退出0。原失败保留。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0073",
+      "fingerprint": "package:workspace-bin-before-compiled-dist",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-01首次冻结安装时 pnpm 在 postinstall 编译前创建 sa bin，指向尚不存在的 dist/bin.js，实际 ENOENT warning。改为随源码交付的稳定可执行 Node ESM 薄 launcher bin.mjs（无需 tsx），只加载已编译 CLI 实现，安装先建立 wrapper、postinstall再编译。实际冻结安装复验通过，真实 sa --help/--version 通过。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0074",
+      "fingerprint": "package:node-esm-commonjs-named-enquirer-export",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-01 TypeScript 新编译 Node ESM CLI 在实际 sa --help 失败：enquirer CJS 动态 getter prompt 不能作为 Node ESM named export 解析。改用公开 default CJS interoperability import Enquirer 后调用 Enquirer.prompt，实际 CLI build/help/version 退出0，不依赖 tsx 或 bundler 隐式 interop。原失败保留。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0075",
+      "fingerprint": "package:uno-core-unconfig-upstream-declaration-gap",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-01 五个真实 archive 无hoist消费中，Uno 66.7.0 的发布 @unocss/core/dist/index.d.mts 引用 unconfig 和 magic-string，却在其 manifest 中仅为开发依赖。独立 consumer strict tsc 实际 TS2307 unconfig。保留原始失败，在保留原包的隔离夹具显式增加 unconfig7.5.0、magic-string0.30.21 后，缺模块已解决，暴露 unconfig 发布 dist/index.d.mts 第8行未定义 Args 的 TS2304。保留第二原始失败；不改外部声明、不假造 Args、不缩减原 Preset<Theme> 公共返回类型。为兼容的 Uno 组合补充显式类型 peer 和固定 dev 版本；保留已验收锁的存量图。独立测试须保留明确严格负例，仅允许这一条上游 TS2304，再按框架现有 skipLibCheck:true 验证消费代码（含负类型断言）与实际生成CSS；严格上游声明问题仍未修复，升级时复测。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0076",
+      "fingerprint": "navigation:iframe-tab-close-transient-after-click",
+      "causeStatus": "unknown",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-01完整回归首先 Hybrid domain 通过；可信导航真实 GIS iframe/刷新/右键关闭当前点击已完成，但等待 dashboard-base-page 30秒超时（verified-navigation exit1）。保留实际原失败。只增强测试诊断（记录原生 pointerdown/up/click/contextmenu、当前路由、Tab、页面错误，支持指定已验收旧dist），原点击和断言不改、不强制、不扩大超时。相同当前实际生产产物串行独立12/12次全部通过、原M2-06严格候选4/4次通过，未复现，不声称已确认原因或改产品修复。继续最终全布局矩阵及完整回归，若再次出现优先读取新命中证据。"
         }
       ]
     }

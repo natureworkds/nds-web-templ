@@ -1,9 +1,9 @@
 import path from 'node:path';
 import { readFileSync } from 'node:fs';
-import { prompt } from 'enquirer';
-import { execCommand } from '../shared';
-import { locales } from '../locales';
-import type { Lang } from '../locales';
+import Enquirer from 'enquirer';
+import { execCommand } from '../shared/index.js';
+import { locales } from '../locales/index.js';
+import type { Lang } from '../locales/index.js';
 
 interface PromptObject {
   types: string;
@@ -53,7 +53,7 @@ export async function gitCommit(lang: Lang = 'en-us') {
   let result: PromptObject;
 
   try {
-    result = await prompt<PromptObject>([
+    result = await Enquirer.prompt<PromptObject>([
       {
         name: 'types',
         type: 'select',

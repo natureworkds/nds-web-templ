@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { z } from 'zod';
-import { createMockPluginContext } from '../../packages/plugin-sdk/src/testing/index.ts';
+import { createMockPluginContext } from '@nds/plugin-sdk/testing';
 import { createActionDispatcher } from '../../src/ai/action-dispatcher.ts';
 import { createBlockRegistry } from '../../src/ai/block-registry.ts';
 import { createContextHub } from '../../src/ai/context-hub.ts';

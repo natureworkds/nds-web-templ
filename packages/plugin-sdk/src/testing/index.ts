@@ -1,6 +1,6 @@
 import { computed, ref, type App } from 'vue';
 import type { Pinia } from 'pinia';
-import type { AiContextProvider, NdsPluginContext, ShellType } from '../types';
+import type { AiContextProvider, NdsPluginContext, ShellType } from '../types.js';
 
 export interface MockPluginContextOptions {
   instanceId?: string;

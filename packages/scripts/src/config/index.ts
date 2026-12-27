@@ -1,6 +1,6 @@
 import process from 'node:process';
 import { loadConfig } from 'c12';
-import type { CliOption } from '../types';
+import type { CliOption } from '../types/index.js';
 
 const defaultOptions: CliOption = {
   cwd: process.cwd(),

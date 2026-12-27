@@ -2,7 +2,7 @@ import process from 'node:process';
 import path from 'node:path';
 import { writeFile } from 'node:fs/promises';
 import { existsSync, mkdirSync } from 'node:fs';
-import { prompt } from 'enquirer';
+import Enquirer from 'enquirer';
 import { green, red } from 'kolorist';
 
 interface PromptObject {
@@ -13,7 +13,7 @@ interface PromptObject {
 
 /** generate route */
 export async function generateRoute() {
-  const result = await prompt<PromptObject>([
+  const result = await Enquirer.prompt<PromptObject>([
     {
       name: 'routeName',
       type: 'text',
@@ -29,7 +29,7 @@ export async function generateRoute() {
   ]);
 
   if (result.addRouteParams) {
-    const answers = await prompt<PromptObject>({
+    const answers = await Enquirer.prompt<PromptObject>({
       name: 'routeParams',
       type: 'text',
       message: 'please enter route params',

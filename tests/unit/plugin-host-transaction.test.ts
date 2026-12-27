@@ -4,7 +4,7 @@ import { createPinia } from 'pinia';
 import { createApp } from 'vue';
 import { createMemoryHistory, createRouter } from 'vue-router';
 import { z } from 'zod';
-import { defineNdsPlugin } from '../../packages/plugin-sdk/src/index.ts';
+import { defineNdsPlugin } from '@nds/plugin-sdk';
 import { resolvePluginOrder } from '../../src/plugins/host/dependency-graph.ts';
 import { createPluginHost } from '../../src/plugins/host/plugin-host.ts';
 import { assertAllowedRemoteOrigin, validateRemoteManifestMeta } from '../../src/plugins/host/remote-loader.ts';

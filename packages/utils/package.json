@@ -2,24 +2,32 @@
   "name": "@nds/utils",
   "version": "2.2.0",
   "sideEffects": false,
-  "typesVersions": {
-    "*": {
-      "*": [
-        "./src/*"
-      ]
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     }
   },
-  "exports": {
-    ".": "./src/index.ts"
-  },
   "dependencies": {
-    "colord": "2.9.3",
     "crypto-js": "4.2.0",
     "klona": "2.0.6",
     "localforage": "1.10.0",
     "nanoid": "5.1.11"
   },
   "devDependencies": {
-    "@types/crypto-js": "4.2.2"
+    "@types/crypto-js": "4.2.2",
+    "typescript": "6.0.3"
+  },
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json"
   }
 }

@@ -1,17 +1,31 @@
 {
   "name": "@nds/hooks",
   "version": "2.2.0",
-  "typesVersions": {
-    "*": {
-      "*": [
-        "./src/*"
-      ]
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     }
   },
-  "exports": {
-    ".": "./src/index.ts"
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "peerDependencies": {
+    "vue": "^3.5.34",
+    "@vueuse/core": "^14.3.0"
   },
-  "dependencies": {
-    "@nds/utils": "workspace:*"
+  "devDependencies": {
+    "vue": "3.5.34",
+    "@vueuse/core": "14.3.0",
+    "typescript": "6.0.3"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json"
   }
 }

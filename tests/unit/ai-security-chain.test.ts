@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { z } from 'zod';
-import { createMockPluginContext } from '../../packages/plugin-sdk/src/testing/index.ts';
+import { createMockPluginContext } from '@nds/plugin-sdk/testing';
 import { createActionDispatcher } from '../../src/ai/action-dispatcher.ts';
 
 test('M4 Security Chain: dangerous AI action requires confirmation ticket and rejects forged/tampered/wrong-user/expired/replayed tickets', async () => {

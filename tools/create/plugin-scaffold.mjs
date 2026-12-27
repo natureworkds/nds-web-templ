@@ -1,4 +1,4 @@
-import { cp, mkdir, writeFile } from 'node:fs/promises';
+import { access, cp, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,6 +16,7 @@ export async function createPluginScaffold({ targetDir, id, version = '1.0.0', t
   if (!/^[a-z0-9][a-z0-9-]*$/u.test(id)) throw new Error('Plugin id must be lowercase kebab-case');
   const displayTitle = title || id;
   const root = path.resolve(targetDir);
+  if (!sdkSpec) await access(path.join(templateRoot, 'packages/plugin-sdk/dist/index.js')).catch(() => { throw new Error('Build @nds/plugin-sdk first: pnpm --filter @nds/plugin-sdk build'); });
   const dirs = ['src/components', 'src/ai-blocks', 'src/actions', 'playground', 'scripts'];
   await Promise.all(dirs.map(d => mkdir(path.join(root, d), { recursive: true })));
 
@@ -25,7 +26,8 @@ export async function createPluginScaffold({ targetDir, id, version = '1.0.0', t
     const sdkDest = path.join(root, 'vendor/plugin-sdk');
     await mkdir(sdkDest, { recursive: true });
     await cp(path.join(templateRoot, 'packages/plugin-sdk/package.json'), path.join(sdkDest, 'package.json'));
-    await cp(path.join(templateRoot, 'packages/plugin-sdk/src'), path.join(sdkDest, 'src'), { recursive: true });
+    await cp(path.join(templateRoot, 'packages/plugin-sdk/dist'), path.join(sdkDest, 'dist'), { recursive: true });
+    for (const file of ['README.md', 'LICENSE']) await cp(path.join(templateRoot, 'packages/plugin-sdk', file), path.join(sdkDest, file));
   }
 
   const pkg = {

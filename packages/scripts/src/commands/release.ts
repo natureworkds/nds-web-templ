@@ -1,12 +1,4 @@
-import { versionBump } from 'bumpp';
-
-export async function release(execute = 'pnpm sa changelog', push = true) {
-  await versionBump({
-    files: ['**/package.json', '!**/node_modules'],
-    execute,
-    all: true,
-    tag: true,
-    commit: 'chore(projects): release v%s',
-    push
-  });
+/** Keep the legacy CLI command fail-closed while package release is migrated. */
+export async function release(_execute?: string, _push?: boolean): Promise<never> {
+  throw new Error('Legacy monorepo-wide release is disabled. Use the reviewed package-specific release plan.');
 }

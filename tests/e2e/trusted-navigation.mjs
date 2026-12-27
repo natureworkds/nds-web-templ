@@ -6,7 +6,7 @@ import { expect } from '@playwright/test';
 import { launchBrowser } from '../browser-launch.mjs';
 import { expandSideGroup } from '../admin-navigation.mjs';
 
-const dist=path.resolve('dist/spa');
+const dist=path.resolve(process.env.NDS_TRUSTED_NAV_DIST||'dist/spa');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json'};
 const server=http.createServer(async(req,res)=>{
   const url=new URL(req.url,'http://127.0.0.1');
@@ -68,9 +68,24 @@ try{
   await page.reload({waitUntil:'networkidle'});
   await expect(page.frameLocator('[data-testid=embedded-iframe]').getByTestId('frame-content')).toHaveText('gis');
   assert.ok(observed.gis>countBeforeReload,'reload must actually request registered frame');
-  await page.getByTestId('admin-tab-frame:gis').click({button:'right'});
-  await page.getByText('关闭当前',{exact:true}).click();
-  await page.getByTestId('dashboard-base-page').waitFor();
+  await page.evaluate(()=>{
+    window.__ndsTabClickTrace=[];
+    for(const event of ['pointerdown','pointerup','click','contextmenu'])document.addEventListener(event,e=>{
+      const el=e.target;
+      window.__ndsTabClickTrace.push({event,button:e.button,target:el?.tagName,cls:String(el?.className),text:el?.textContent?.slice(0,42),x:e.clientX,y:e.clientY});
+    },{capture:true});
+  });
+  try{
+    await page.getByTestId('admin-tab-frame:gis').click({button:'right'});
+    await page.getByText('关闭当前',{exact:true}).click();
+    await page.getByTestId('dashboard-base-page').waitFor();
+  }catch(error){
+    console.error('Trusted navigation close evidence',JSON.stringify(await page.evaluate(()=>({
+      trace:window.__ndsTabClickTrace,url:location.href,route:document.querySelector('#q-app')?.__vue_app__?.config.globalProperties.$route?.fullPath,
+      tabs:window.__NDS_LAYOUT_STORE__?.openTabs,body:document.body.innerText.slice(0,500)
+    }))),JSON.stringify(errors));
+    throw error;
+  }
   assert.equal(await page.getByTestId('embedded-iframe').count(),0);
   assert.equal(await page.getByTestId('admin-tab-frame:gis').count(),0);
 

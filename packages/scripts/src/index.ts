@@ -1,9 +1,10 @@
 import { cac } from 'cac';
 import { blue, lightGreen } from 'kolorist';
-import { version } from '../package.json';
-import { cleanup, genChangelog, generateRoute, gitCommit, gitCommitVerify, release, updatePkg } from './commands';
-import { loadCliOptions } from './config';
-import type { Lang } from './locales';
+import { createRequire } from 'node:module';
+const { version } = createRequire(import.meta.url)('@nds/scripts/package.json') as { version: string };
+import { cleanup, genChangelog, generateRoute, gitCommit, gitCommitVerify, release, updatePkg } from './commands/index.js';
+import { loadCliOptions } from './config/index.js';
+import type { Lang } from './locales/index.js';
 
 type Command = 'cleanup' | 'update-pkg' | 'git-commit' | 'git-commit-verify' | 'changelog' | 'release' | 'gen-route';
 
@@ -12,9 +13,9 @@ type CommandAction<A extends object> = (args?: A) => Promise<void> | void;
 type CommandWithAction<A extends object = object> = Record<Command, { desc: string; action: CommandAction<A> }>;
 
 interface CommandArg {
-  /** Execute additional command after bumping and before git commit. Defaults to 'pnpm sa changelog' */
+  /** Legacy release flag, intentionally not executed. */
   execute?: string;
-  /** Indicates whether to push the git commit and tag. Defaults to true */
+  /** Legacy flag; monorepo-wide release is disabled. */
   push?: boolean;
   /** Generate changelog by total tags */
   total?: boolean;
@@ -86,7 +87,7 @@ export async function setupCli() {
       }
     },
     release: {
-      desc: 'release: update version, generate changelog, commit code',
+      desc: 'legacy whole-repository release (disabled; use reviewed package release plan)',
       action: async args => {
         await release(args?.execute, args?.push);
       }
@@ -105,5 +106,3 @@ export async function setupCli() {
 
   cli.parse();
 }
-
-setupCli();
