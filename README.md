@@ -4,6 +4,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v3.5 | 2026-12-28 | M4-03 本地验收完成；真实 IAM 联调按项目负责人决定暂缓，明确发布边界。 |
 | v3.4 | 2026-12-28 | 新增独立 Access 与宿主授权路由；缺少 access 配置默认关闭。 |
 | v3.3 | 2026-12-26 | 主题文件和编辑事务职责拆分，导入草稿确认与工具条扩展。 |
 | v3.2 | 2026-12-24 | 对齐官方 Web 主题生成器 1.3.0，全量五类参数、v2配置与双CSS导出。 |
@@ -36,7 +37,7 @@ pnpm check:governance    # 仓库目录政策、文件行数与文档链接硬�
 
 ### 授权配置（M4）
 
-模板演示的 public/config.js 明确设置 `access: { mode: 'demo' }`，仅用于合成用户和样例功能。旧部署如果缺少 access 字段，默认不开放业务路由；真实系统应接入受管 AE AuthAdapter，不能将演示模式作为生产认证。菜单、直接路径和操作码是独立授权维度；见[独立 Access 授权契约](docs/knowledge/v3-access-contract.md)。实际 IAM 联调尚未完成。
+模板演示的 public/config.js 明确设置 `access: { mode: 'demo' }`，仅用于合成用户和样例功能。旧部署如果缺少 access 字段，默认不开放业务路由；真实系统应接入受管 AE AuthAdapter，不能将演示模式作为生产认证。菜单、直接路径和操作码是独立授权维度；见[独立 Access 授权契约](docs/knowledge/v3-access-contract.md)。**实际 IAM 联调尚未完成，自 2026-12-28 暂缓。** 当前只完成本地受控模拟授权与操作/数据拒绝链验证（M4-03），并非真实后端鉴权或生产授权通过。M4-04 与 G4 未验收（累计 28/30）。恢复联调时参见[真实 IAM 联调准备清单](docs/development/v3-iam-integration-checklist.md)。
 
 ### 中后台主题设计
 
@@ -75,7 +76,8 @@ pnpm scaffold:app --dir ../my-portal --name my-portal --base-path /portal --cand
   - [M3 多 Shell 与 6 布局实测](docs/verification/v3-m3-multi-shell-and-layouts-20261220.md)
   - [M4 AI 安全链联合验收](docs/verification/v3-m4-ai-runtime-security-20261220.md)
   - [M5 发布基线与 100 轮压测报告](docs/verification/v3-m5-release-baseline-20261220.md)
-- **尚未验证**：Windows 原生平台构建与浏览器全套回归（含 100 轮压测）、真实托管 CI 与公开发布门禁。
+- **最新 Monorepo 候选（Linux 云端、v9）**：本地 M4-03 已验收，44/44 最终门禁、95 单测、6 个独立生成工程及 100 轮压测通过，见 [M4-03 验收报告](docs/verification/v3-monorepo-m4-access-operations-20261228.md)。旧 macOS 基线不能替代当前候选的原生平台验收。
+- **尚未验证**：真实 IAM 联调（已明确暂缓）、企业生产操作与数据权限、M4-04/G4；当前候选原生 Mac/Windows 完整验收、真实托管 CI 与实际 registry 发布。不将 Git 源码分支推送作为生产发布或最终验收证明。
 
 ## 5. 文档与协作入口
 
