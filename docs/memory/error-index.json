@@ -902,7 +902,7 @@
       "id": "MEM-0064",
       "fingerprint": "monorepo:lockfile-only-existing-peer-transitive-drift",
       "causeStatus": "confirmed",
-      "occurrences": 2,
+      "occurrences": 3,
       "status": "mitigated",
       "events": [
         {
@@ -912,8 +912,13 @@
         {
           "date": "2026-12-28",
           "evidence": "M3-01 五包真实依赖声明调整后，pnpm lockfile-only offline 虽 exit0，但改写已有 picomatch/source-map-js/postcss/tinyglobby/yaml 等已验收传递依赖；另有已移除 bumpp/colord 的合理裁剪。保留原始解算锁及diff，不接受不相关漂移。只合并五个明确 importer block，原 packages/snapshots 精确保持，暂留不再引用的旧快照以保守隔离；最终 frozen install 实际通过，root 其余 importer 无变化。后续单独审查清理未使用快照，不混入本次基础包改造。"
+        },
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-02 新增 Platform Runtime 使用既有全部锁定依赖时，offline lock-only exit0 再次改写 packages/snapshots，非本次所需。保留未筛选锁/diff，仅采纳 root 平台包 link 与 Platform importer 共27行，原依赖图保持；新增 verify-lock-scope.mjs 防复发硬核对，详细记录 errors/MEM-0064.md。"
         }
-      ]
+      ],
+      "path": "errors/MEM-0064.md"
     },
     {
       "id": "MEM-0065",
@@ -1072,6 +1077,45 @@
         {
           "date": "2026-12-28",
           "evidence": "M3-01完整回归首先 Hybrid domain 通过；可信导航真实 GIS iframe/刷新/右键关闭当前点击已完成，但等待 dashboard-base-page 30秒超时（verified-navigation exit1）。保留实际原失败。只增强测试诊断（记录原生 pointerdown/up/click/contextmenu、当前路由、Tab、页面错误，支持指定已验收旧dist），原点击和断言不改、不强制、不扩大超时。相同当前实际生产产物串行独立12/12次全部通过、原M2-06严格候选4/4次通过，未复现，不声称已确认原因或改产品修复。继续最终全布局矩阵及完整回归，若再次出现优先读取新命中证据。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0077",
+      "fingerprint": "platform:declaration-inferred-cross-module-private-record",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-02 提取通用宿主后首次实际 tsc emit declaration TS4058：createPluginHost 返回 blocks 的 getBlock 引用另模块私有 RegisteredBlock。第一次仅局部标注 ActionDispatcher/BlockRegistry/ContextHub 仍实际 TS4058；保留两次失败。将原有相同结构的 RegisteredBlock 命名为模块内可导出的类型（不增加公开入口或运行逻辑），实际 platform-declaration-retry build exit0；同时保留清晰的子运行时类型标注。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0078",
+      "fingerprint": "testing:tmpfs-inode-exhaustion-isolated-package-fixtures",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-02真实仓外普通宿主首次安装报 ERR_PNPM_ENOSPC，df -h /tmp 仍1.8G可用但 df -i 实测仅116 inode、100%已用。多轮已完成生成工程的 node_modules 累积。只删除5个本任务早期一次性生成验收工程的安装依赖目录（保留源码/lock/dist、原始日志及已交付bundle），实际/tmp可用inode恢复440829；另将后续独立fixture的TMPDIR指向空间充足的cloud scratch独立目录，不清理用户工作区或Git。原失败与df原始证据保留，等待重新真实安装与浏览器验证。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0079",
+      "fingerprint": "testing:tdesign-third-party-strict-declaration-diagnostics",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-02独立实际普通宿主装配五个共享单例含TDesign时，skipLibCheck:false tsc 实际352条错误中350条来自 TDesign Vue Next1.21.1 声明（GlobalComponents/内部声明路径等），2条来自Icons0.4.12（JSX/CSS声明），宿主或平台运行时声明无该类诊断；保留完整原始失败。保留独立夹具严格负例，仅容许确证的两个固定UI依赖来源并记录计数；按工程一直使用的 skipLibCheck:true 继续实际用户代码类型及浏览器验收。另构建无TDesign的独立实际 Platform+SDK Zod3/4 原生消费，严格验证自身公共声明和正反类型例。不能将上游UI声明标为已严格修复。"
         }
       ]
     }

@@ -13,9 +13,9 @@
 - **分支**：`feat/v3-rebuild`。
 - **验证环境**：macOS（arm64）、Node `v22.22.2`、pnpm `10.29.2`、本机 Chrome（Playwright `@playwright/test@1.64.1`）。
 - **关键实现**：
-  - 依赖拓扑与防环引擎：[src/plugins/host/dependency-graph.ts](../../src/plugins/host/dependency-graph.ts)（Kahn 拓扑排序、环路拒绝、`requires` 缺失原子拒绝、`optionalRequires` 优雅降级，R22）；
-  - 跨插件冲突预检：[src/plugins/host/preflight.ts](../../src/plugins/host/preflight.ts)（路由 `name`/`path`、动作、卡片、槽位跨插件冲突预检，放行同 `pluginId` 升级进入 Shadow Staging，R08）；
-  - 事务化 `PluginHost`：[src/plugins/host/plugin-host.ts](../../src/plugins/host/plugin-host.ts)（Shadow Staging 暂存安装、失败 LIFO 逆序回滚保旧实例、原子交接与双键异步清理，R08/R12）；
+  - 依赖拓扑与防环引擎：[src/plugins/host/dependency-graph.ts](../../packages/platform-runtime/src/plugins/dependency-graph.ts)（Kahn 拓扑排序、环路拒绝、`requires` 缺失原子拒绝、`optionalRequires` 优雅降级，R22）；
+  - 跨插件冲突预检：[src/plugins/host/preflight.ts](../../packages/platform-runtime/src/plugins/preflight.ts)（路由 `name`/`path`、动作、卡片、槽位跨插件冲突预检，放行同 `pluginId` 升级进入 Shadow Staging，R08）；
+  - 事务化 `PluginHost`：[src/plugins/host/plugin-host.ts](../../packages/platform-runtime/src/plugins/plugin-host.ts)（Shadow Staging 暂存安装、失败 LIFO 逆序回滚保旧实例、原子交接与双键异步清理，R08/R12）；
   - 双构建能力：[build/vite.plugin.config.ts](../../build/vite.plugin.config.ts)、[build/scripts/emit-plugin-manifest.mjs](../../build/scripts/emit-plugin-manifest.mjs) 与 [src/plugin-export.ts](../../src/plugin-export.ts)（`pnpm build` 产独立 SPA、`pnpm build:plugin` 产带真实 SHA-256 `integrity` 的远程插件包与 `manifest.json`，R16）；
   - 无壳示例业务域：`src/features/demo-map/` 与 `src/features/demo-dispatch/`（全链路命名空间前缀、零直接互相 import、通过 `ctx.actions.dispatchDynamic` 与 `ctx.events` 联动）。
 

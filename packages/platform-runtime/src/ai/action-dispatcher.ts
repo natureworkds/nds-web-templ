@@ -6,7 +6,7 @@ import type {
   NdsActionRegistry,
   NdsPluginContext
 } from '@nds/plugin-sdk';
-import { computeParamsHash, createConfirmationStore, type ConfirmationTicket } from './confirmation';
+import { computeParamsHash, createConfirmationStore, type ConfirmationTicket } from './confirmation.js';
 
 export interface ActionAuditRecord {
   readonly callId: string;

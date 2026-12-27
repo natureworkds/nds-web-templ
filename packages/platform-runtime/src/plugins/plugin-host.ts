@@ -1,15 +1,14 @@
 import { computed, markRaw, reactive, ref, shallowReactive, type App, type Component } from 'vue';
 import type { Pinia } from 'pinia';
-import { isNavigationFailure, NavigationFailureType, type Router, type RouteRecordRaw } from 'vue-router';
+import { isNavigationFailure, NavigationFailureType, type Router, type RouteLocationRaw, type RouteRecordRaw } from 'vue-router';
 import type { AiContextProvider, NdsPlugin, NdsPluginContext, RemotePluginManifest, ShellType } from '@nds/plugin-sdk';
-import { createActionDispatcher } from '../../ai/action-dispatcher';
-import { createBlockRegistry } from '../../ai/block-registry';
-import { createContextHub } from '../../ai/context-hub';
-import { openAiAssistant } from '../../ai/entry';
-import { resolvePluginOrder } from './dependency-graph';
-import { runPluginPreflight } from './preflight';
-import { assertAllowedRemoteOrigin, loadFederatedRemotePlugin, validateRemoteManifestMeta } from './remote-loader';
-import { mountPluginStyles } from './style-loader';
+import { createActionDispatcher, type ActionDispatcher } from '../ai/action-dispatcher.js';
+import { createBlockRegistry, type BlockRegistry } from '../ai/block-registry.js';
+import { createContextHub, type ContextHub } from '../ai/context-hub.js';
+import { resolvePluginOrder } from './dependency-graph.js';
+import { runPluginPreflight } from './preflight.js';
+import { assertAllowedRemoteOrigin, loadFederatedRemotePlugin, validateRemoteManifestMeta } from './remote-loader.js';
+import { mountPluginStyles } from './style-loader.js';
 
 interface ActivePluginInstance {
   pluginId: string;
@@ -33,6 +32,8 @@ export interface PluginHostDeps {
   router: Router;
   pinia: Pinia;
   getShell?: () => ShellType;
+  getFallbackRoute?: () => RouteLocationRaw;
+  openAssistant?: (presetPrompt?: string) => void;
   getThemeMode?: () => 'light' | 'dark';
   getServiceClient?: (serviceName: string) => unknown;
   getPermissions?: () => readonly string[];
@@ -64,13 +65,13 @@ export function createPluginHost(deps: PluginHostDeps) {
   const isInstanceActive = (ownerId: string, instanceId: string) =>
     activeMap.get(ownerId)?.instanceId === instanceId;
 
-  const actions = createActionDispatcher({
+  const actions: ActionDispatcher = createActionDispatcher({
     isInstanceActive,
     getPermissions: deps.getPermissions,
     getCurrentUserId: deps.getCurrentUserId
   });
-  const blocks = createBlockRegistry();
-  const contextHub = createContextHub();
+  const blocks: BlockRegistry = createBlockRegistry();
+  const contextHub: ContextHub = createContextHub();
 
   function getActiveVersionMap(): Map<string, string> {
     const map = new Map<string, string>();
@@ -180,7 +181,7 @@ export function createPluginHost(deps: PluginHostDeps) {
         }
       },
       ai: {
-        openAssistant: openAiAssistant,
+        openAssistant: presetPrompt => deps.openAssistant?.(presetPrompt),
         provideContext: provider => stagedProviders.push(provider)
       },
       onDispose(fn) {
@@ -362,7 +363,7 @@ export function createPluginHost(deps: PluginHostDeps) {
 
     if (isActiveOnPlugin) {
       const target =
-        fallbackPath ?? (deps.router.hasRoute('dashboard-base') ? { name: 'dashboard-base' } : '/');
+        fallbackPath ?? deps.getFallbackRoute?.() ?? '/';
       const navFailure = await deps.router.push(target);
       const afterRoute = deps.router.currentRoute.value;
       const afterName = afterRoute?.name ? String(afterRoute.name) : '';

@@ -16,7 +16,7 @@
   - 声明式 6 布局矩阵：[src/layouts/admin/layout-registry.ts](../../src/layouts/admin/layout-registry.ts) 与纯函数菜单切片器 [src/layouts/admin/use-menu-slicer.ts](../../src/layouts/admin/use-menu-slicer.ts)（`side`、`top`、`mix`、`dual-column`、`mix-vertical`、`mix-horizontal` 一次性交付，R14）；
   - 纯净 `AdminShell`：[src/layouts/admin/AdminShell.vue](../../src/layouts/admin/AdminShell.vue)（外层纯 Flex/UnoCSS 骨架、语义双列窄轨 + `<t-tooltip>`、经 `ui-audit.ts` 实测零 `:deep(.t-*)` 私有类覆写）；
   - 双模式大屏壳：[src/layouts/screen/ScreenShell.vue](../../src/layouts/screen/ScreenShell.vue) 与 [src/theme/screen.less](../../src/theme/screen.less)（`scale` 1920×1080 等比缩放 / `fluid-hud` 物理像素铺满、`theme-mode="dark" data-shell="screen"`、函数式 `attach` 弹层挂载容器，R13）；
-  - 活跃页面卸载安全防护：[src/plugins/host/plugin-host.ts](../../src/plugins/host/plugin-host.ts)（卸载活跃插件先安全导航至兜底路由 `/`，离开守卫取消时中止卸载不销毁资源，R18）。
+  - 活跃页面卸载安全防护：[src/plugins/host/plugin-host.ts](../../packages/platform-runtime/src/plugins/plugin-host.ts)（卸载活跃插件先安全导航至兜底路由 `/`，离开守卫取消时中止卸载不销毁资源，R18）。
 
 ## 2. 复现命令与预期结果
 

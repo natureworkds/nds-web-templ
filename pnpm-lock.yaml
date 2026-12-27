@@ -25,6 +25,9 @@ importers:
       '@nds/plugin-sdk':
         specifier: workspace:*
         version: link:packages/plugin-sdk
+      '@nds/platform-runtime':
+        specifier: workspace:*
+        version: link:packages/platform-runtime
       '@nds/shell':
         specifier: workspace:*
         version: link:packages/shell
@@ -182,6 +185,30 @@ importers:
       vue:
         specifier: 3.5.34
         version: 3.5.34(typescript@6.0.3)
+
+  packages/platform-runtime:
+    devDependencies:
+      '@module-federation/runtime':
+        specifier: 2.9.7
+        version: 2.9.7
+      '@nds/plugin-sdk':
+        specifier: workspace:*
+        version: link:../plugin-sdk
+      pinia:
+        specifier: 3.0.4
+        version: 3.0.4(typescript@6.0.3)(vue@3.5.34(typescript@6.0.3))
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+      vue:
+        specifier: 3.5.34
+        version: 3.5.34(typescript@6.0.3)
+      vue-router:
+        specifier: 5.0.7
+        version: 5.0.7(@vue/compiler-sfc@3.5.34)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.34(typescript@6.0.3)))(vue@3.5.34(typescript@6.0.3))
+      zod:
+        specifier: 3.24.4
+        version: 3.24.4
 
   packages/plugin-sdk:
     devDependencies:

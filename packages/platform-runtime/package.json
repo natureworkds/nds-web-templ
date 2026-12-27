@@ -1,0 +1,43 @@
+{
+  "name": "@nds/platform-runtime",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "license": "MIT",
+  "description": "NDS 通用宿主插件事务、动作与上下文运行时",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./routing": {
+      "types": "./dist/routing.d.ts",
+      "import": "./dist/routing.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json"
+  },
+  "peerDependencies": {
+    "@module-federation/runtime": "2.9.7",
+    "@nds/plugin-sdk": "^3.0.0",
+    "vue": "^3.5.34",
+    "pinia": "^3.0.4",
+    "vue-router": "^5.0.7",
+    "zod": "^3.24.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "@module-federation/runtime": "2.9.7",
+    "@nds/plugin-sdk": "workspace:*",
+    "vue": "3.5.34",
+    "pinia": "3.0.4",
+    "vue-router": "5.0.7",
+    "zod": "3.24.4",
+    "typescript": "6.0.3"
+  }
+}

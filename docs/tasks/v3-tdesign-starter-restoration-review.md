@@ -8,7 +8,7 @@
 
 1. **顶栏空间与交互。** 已接受扩展入口默认可见。验收时检查窄屏下搜索框、图标与用户菜单无重叠，纯图标按钮有可访问名称及 Tooltip。
 2. **P0 · 默认路由切换破坏验收。** 第 26、63–77 行将工作台迁走并要求原有能力零回归。当前 [base.ts 第 4–14 行](../../src/router/modules/base.ts#L4-L14)把工作台绑定到根路径，[layout.ts 第 19–25、52–55 行](../../src/stores/layout.ts#L19-L55)固定首页标签。只改页面会让根路径、标签与测试的语义分离。
-3. **P0 · 换肤范围不一致。** 第 40–42 行按根节点注入主题，[现有布局状态第 19–40 行](../../src/stores/layout.ts#L19-L40)只接受明暗两态，[插件上下文第 158 行](../../src/plugins/host/plugin-host.ts#L158)未收到回调时回退 light，[启动配置第 39–48 行](../../src/boot/plugins.ts#L39-L48)没有传入 getThemeMode，而 [ScreenShell 第 5 行](../../src/layouts/screen/ScreenShell.vue#L5)固定 dark。仅更新 CSS 时，插件读值、弹层、图表与实际画面可能不一致。
+3. **P0 · 换肤范围不一致。** 第 40–42 行按根节点注入主题，[现有布局状态第 19–40 行](../../src/stores/layout.ts#L19-L40)只接受明暗两态，[插件上下文第 158 行](../../packages/platform-runtime/src/plugins/plugin-host.ts)未收到回调时回退 light，[启动配置第 39–48 行](../../src/boot/plugins.ts#L39-L48)没有传入 getThemeMode，而 [ScreenShell 第 5 行](../../src/layouts/screen/ScreenShell.vue#L5)固定 dark。仅更新 CSS 时，插件读值、弹层、图表与实际画面可能不一致。
 
 ## 二、已确认的产品决策
 

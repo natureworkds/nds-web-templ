@@ -15,7 +15,7 @@
 <script setup lang="ts">
 import { computed, inject, defineAsyncComponent, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import type { PluginHost } from '../../plugins/host/plugin-host';
+import type { PluginHost } from '@nds/platform-runtime';
 import { useLayoutStore } from '../../stores/layout';
 import { presetAdminTheme, type AdminThemeProfile } from '@nds/theme-core';
 import { provideThemeEditorSession } from '@nds/theme-runtime/vue';

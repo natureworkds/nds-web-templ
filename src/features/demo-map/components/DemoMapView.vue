@@ -17,7 +17,7 @@
 
 <script setup lang="ts">
 import { inject } from 'vue';
-import type { PluginHost } from '../../../plugins/host/plugin-host';
+import type { PluginHost } from '@nds/platform-runtime';
 import { demoMapState } from '../state';
 
 const state = demoMapState;

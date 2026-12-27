@@ -21,7 +21,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ConfirmationTicket } from '../confirmation';
+import type { ConfirmationTicket } from '@nds/platform-runtime';
 
 defineProps<{
   ticket: ConfirmationTicket;

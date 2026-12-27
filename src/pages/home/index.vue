@@ -52,7 +52,7 @@
 import { computed, inject, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { getRuntimeConfig } from '../../config/runtime';
-import type { PluginHost } from '../../plugins/host/plugin-host';
+import type { PluginHost } from '@nds/platform-runtime';
 import { useLayoutStore } from '../../stores/layout';
 
 const router = useRouter();

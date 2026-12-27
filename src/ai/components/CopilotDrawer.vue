@@ -91,9 +91,9 @@
 <script setup lang="ts">
 import { computed, inject, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
-import type { PluginHost } from '../../plugins/host/plugin-host';
+import type { PluginHost } from '@nds/platform-runtime';
 import { useAuthStore } from '../../stores/auth';
-import type { ConfirmationTicket } from '../confirmation';
+import type { ConfirmationTicket } from '@nds/platform-runtime';
 import { createChatTransportAdapter, ensureChatEngineLoaded } from '../engine';
 import { aiDrawerOpen, aiPresetPrompt } from '../entry';
 import { getScreenPopupRoot } from '@nds/shell/screen';

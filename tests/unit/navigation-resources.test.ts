@@ -5,7 +5,7 @@ import type { NdsPlugin } from '@nds/plugin-sdk';
 import { parseNavigationResources, EMPTY_NAVIGATION_RESOURCES } from '../../src/config/navigation-resources.ts';
 import { createHostNavigator, resourceMenuItems, currentFrame, embeddedPath, frameMenuKey } from '../../src/router/host-navigation.ts';
 import { EMBEDDED_ROUTE_NAME } from '../../src/router/modules/paths.ts';
-import { runPluginPreflight } from '../../src/plugins/host/preflight.ts';
+import { runPluginPreflight } from '../../packages/platform-runtime/src/plugins/preflight.ts';
 
 const base='http://127.0.0.1:8080/portal/';
 const raw=()=>({

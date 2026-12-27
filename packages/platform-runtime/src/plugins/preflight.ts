@@ -1,6 +1,6 @@
 import type { Router, RouteRecordRaw } from 'vue-router';
 import type { NdsPlugin } from '@nds/plugin-sdk';
-import { RESERVED_HOST_ROUTE_PREFIX } from '../../router/modules/paths';
+import { RESERVED_HOST_ROUTE_PREFIX } from '../routing.js';
 
 export interface ResourceOwnershipSnapshot {
   routeNameOwners: ReadonlyMap<string, string>;

@@ -5,10 +5,10 @@ import { createApp } from 'vue';
 import { createMemoryHistory, createRouter } from 'vue-router';
 import { z } from 'zod';
 import { defineNdsPlugin } from '@nds/plugin-sdk';
-import { resolvePluginOrder } from '../../src/plugins/host/dependency-graph.ts';
-import { createPluginHost } from '../../src/plugins/host/plugin-host.ts';
-import { assertAllowedRemoteOrigin, validateRemoteManifestMeta } from '../../src/plugins/host/remote-loader.ts';
-import { satisfiesSemver } from '../../src/plugins/host/semver.ts';
+import { resolvePluginOrder } from '../../packages/platform-runtime/src/plugins/dependency-graph.ts';
+import { createPluginHost } from '@nds/platform-runtime';
+import { assertAllowedRemoteOrigin, validateRemoteManifestMeta } from '../../packages/platform-runtime/src/plugins/remote-loader.ts';
+import { satisfiesSemver } from '../../packages/platform-runtime/src/plugins/semver.ts';
 
 const Dummy = { template: '<div />' };
 

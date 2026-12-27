@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v2.3 | 2026-12-28 | M3-02：通用宿主运行时（插件事务、动作确认、上下文与资源预检）移入独立 platform-runtime；Quasar 应用保留装配、UI、真实服务适配。 |
 | v2.2 | 2026-12-27 | 新增 shell，六布局能力和纯导航契约独立。 |
 | v2.1 | 2026-12-27 | 新增 theme-core，纯模型/官方编译、类型及 CSS/JSON 导出独立。 |
 | v2.0 | 2026-12-19 | 升级至 3.0.0 目录政策：新增 `packages/plugin-sdk`、`src/ai`，移除 2.x `src/ui-libs`、`src/enum`、`packages/color`、`packages/materials`。 |
@@ -72,9 +73,10 @@ patches 的逐项用途、Windows 故障原理、pnpm 安装注入链、只读�
 | theme-core      | 纯主题模型、官方映射及编译   |
 | theme-runtime   | 独立主题域生命周期、Vue 事务与存储协调 |
 | theme-studio    | 可选主题工作室、工具条、编译后样式与图标 |
-| shell           | 六布局能力表、纯导航类型与菜单切片；后续通用壳 |
+| shell           | 六布局、纯导航、布局控制器与独立 Admin/Screen/Blank Shell |
 | hooks           | 不绑定具体业务的组合函数     |
 | plugin-sdk      | 插件契约与类型护栏           |
+| platform-runtime | 通用插件宿主、远程准入与可撤销事务、动作确认和上下文 |
 | scripts         | 工程 CLI 命令                |
 | uno-preset      | UnoCSS 规则预设              |
 | utils           | 跨工程可复用的公共工具       |
@@ -97,7 +99,8 @@ workspace 包不反向导入宿主 src。只有出现稳定的跨工程使用需
 | api/ | nds-api按source生成的函数/模型/门面 | 生成；用pull/apply或generate维护，业务不手写DTO补泛型 |
 | boot/                                | runtime-config、app、AE客户端boot、Uno等初始化入口 | **框架**；按启动依赖顺序维护，不塞入某个页面的数据加载            |
 | config/                              | 部署 API 配置加载、校验和错误展示                   | **框架**；业务请求参数放业务域，不混成部署配置                    |
-| plugins/                             | dayjs、i18n、图标、反馈、进度等应用级第三方能力装配 | **框架**；不是所有“插件”或业务 helper 的收纳箱                    |
+| plugins/                             | 预装业务插件清单与应用级基础能力装配 | **框架**；通用宿主事务位于 @nds/platform-runtime |
+| ai/ | AI入口、引擎和助手组件，由宿主连接通用运行时 | **框架**；UI不进入平台运行时包 |
 | theme/、styles/                      | 共享主题、全局样式                                  | **框架**；仅一个页面使用的样式留在对应组件                        |
 | locales/                             | 国际化配置、语言词条                                | 按既有结构添加业务词条，不在页面硬编码多语言分支                  |
 | assets/imgs、assets/svg-icon         | 经构建处理的共享图片与 SVG                          | 共用资源在这里；业务私有资源放业务域 assets                       |
@@ -167,3 +170,7 @@ docs/architecture 放交互图和源码导读；development 放操作规范；de
 ## alpha.10验证的职责边界
 
 继续沿用src/api、src/nds-request.config.ts和AE自动boot；本轮只换同归档依赖、锁和生成器精确版本，9个API文件不手改。既有请求演示页负责真实双UI四模式，迟到认证/堆快照放AE仓库隔离探针，不新增产品测试路由。vendor旧归档保留；生成器默认10为本地未发布候选，使用外部工程时提供对应tarball，不能当作已发布npm版本。
+
+### M3-02 通用宿主边界
+
+通用插件事务、动作确认、卡片/上下文注册和可信清单预检集中于 `packages/platform-runtime`，应用通过 `@nds/platform-runtime` 公开入口装配；`src/boot/plugins.ts` 仅组装宿主 Router/Pinia、主题域、授权快照、AE逻辑服务、回退与助手命令。业务插件只依靠 SDK，不引入平台运行时，避免重复宿主。

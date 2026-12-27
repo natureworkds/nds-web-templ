@@ -36,7 +36,7 @@
 
 <script setup lang="ts">
 import { computed, defineAsyncComponent, inject, onErrorCaptured, provide, ref } from 'vue';
-import type { PluginHost } from '../../plugins/host/plugin-host';
+import type { PluginHost } from '@nds/platform-runtime';
 
 const props = defineProps<{
   blockType: string;

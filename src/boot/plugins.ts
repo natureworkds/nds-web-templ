@@ -2,10 +2,11 @@ import { defineBoot } from '#q-app';
 import { getActivePinia } from 'pinia';
 import { createHttp, getNdsRequest } from 'quasar-app-extension-nds-request-api';
 import { getRuntimeConfig } from '../config/runtime';
-import { createPluginHost } from '../plugins/host/plugin-host';
+import { createPluginHost } from '@nds/platform-runtime';
 import { staticPlugins } from '../plugins/registry';
 import { useAuthStore } from '../stores/auth';
 import { useShellStateStore } from '../stores/shell';
+import { openAiAssistant } from '../ai/entry';
 
 /**
  * 通过 nds-request-api-ae 受管运行时创建逻辑服务客户端（R07），
@@ -52,6 +53,8 @@ export default defineBoot(async ({ app, router }) => {
     allowedOrigins: cfg.allowedPluginOrigins,
     hostCapabilities: cfg.hostCapabilities,
     getServiceClient: createAeManagedServiceClient,
+    getFallbackRoute: () => router.hasRoute('dashboard-base') ? { name: 'dashboard-base' } : '/',
+    openAssistant: openAiAssistant,
     getPermissions: () => authStore.permissions,
     getCurrentUserId: () => authStore.userId,
     getShell: resolveActiveShell,

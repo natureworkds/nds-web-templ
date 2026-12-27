@@ -162,3 +162,5 @@ e6181d7/01c0e1f9已推送；同alpha.13的Safari隔离11组/21次UI均通过（7
 - [生成器与验收经验](generator-and-validation.md)
 
 - [历史清理与来源辨别](../verification/history-cleanup.md)：保留提交脉络、核对新旧标识、阻止未清理历史回流；备份不能公开。
+
+2026-12-28 · [通用平台运行时与宿主装配](v3-platform-runtime.md)：普通Vue/NDS两类宿主、同一插件事务及五共享单例。

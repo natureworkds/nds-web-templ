@@ -1,4 +1,4 @@
-import { satisfiesSemver } from './semver';
+import { satisfiesSemver } from './semver.js';
 
 export interface DependencyNode {
   id: string;

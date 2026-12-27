@@ -5,7 +5,7 @@ import {
   type NdsPlugin,
   type RemotePluginManifest
 } from '@nds/plugin-sdk';
-import { satisfiesSemver } from './semver';
+import { satisfiesSemver } from './semver.js';
 
 async function sha256Base64(buffer: ArrayBuffer): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', buffer);

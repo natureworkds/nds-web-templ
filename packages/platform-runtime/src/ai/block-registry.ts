@@ -1,6 +1,6 @@
 import type { AiBlockSpec } from '@nds/plugin-sdk';
 
-interface RegisteredBlock {
+export interface RegisteredBlock {
   spec: AiBlockSpec;
   ownerId: string;
   instanceId: string;

@@ -1,5 +1,5 @@
 import type { RemotePluginManifest } from '@nds/plugin-sdk';
-import { assertAllowedRemoteOrigin } from './remote-loader';
+import { assertAllowedRemoteOrigin } from './remote-loader.js';
 
 export async function mountPluginStyles(
   manifest: RemotePluginManifest,

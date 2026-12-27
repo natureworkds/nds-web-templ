@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtemp, readFile, readdir, realpath, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
@@ -51,6 +51,12 @@ try{
   });
   const remoteOrigin=await listen(remote);
   run(repo,['scaffold:plugin','--dir',app,'--id',id,'--version',version,'--title','Foundation GIS']);
+  // Instrument only this generated test fixture to compare the host's actual federation shares.
+  const entry=path.join(app,'src/index.ts'),source=await readFile(entry,'utf8');
+  const probe=source.replace('defineComponent, h','defineComponent, h, ref').replace('import { defineNdsPlugin }','import { defineNdsPlugin, SDK_RUNTIME_IDENTITY }')
+    .replace("import { pingAction } from './actions';","import { pingAction } from './actions';\nimport { createPinia } from 'pinia';\nimport { createRouter } from 'vue-router';\nimport TDesign from 'tdesign-vue-next';")
+    .replace("  actions: [pingAction]","  install(ctx) {\n    const w=window as unknown as Record<string, unknown>;\n    w.__NDS_REMOTE_SDK_PROBE__={sdk:SDK_RUNTIME_IDENTITY,vue:ref,pinia:createPinia,router:createRouter,tdesign:TDesign,actualPinia:ctx.pinia};\n    ctx.onDispose(()=>delete w.__NDS_REMOTE_SDK_PROBE__);\n  },\n  actions: [pingAction]");
+  assert.notEqual(source,probe);await writeFile(entry,probe);
   const install=['install','--prefer-offline'];
   if(process.env.NDS_TEST_PNPM_STORE)install.push('--store-dir',process.env.NDS_TEST_PNPM_STORE);
   run(app,install);
@@ -82,19 +88,37 @@ try{
   assert.equal(requests.filter(u=>u?.includes('remoteEntry.js')).length,0);
   const loaded=await page.evaluate(async url=>{const r=await window.__NDS_PLUGIN_HOST__.loadRemoteManifest(url);return {id:r.instance.pluginId,version:r.instance.plugin.version};},remoteOrigin+'/manifest.json');
   assert.deepEqual(loaded,{id,version});
+  const shared=await page.evaluate(async()=>{
+    const instances=window.__FEDERATION__?.__INSTANCES__||[];
+    const mf=instances.find(i=>i.name==='nds_web_templ_host'||i.options?.name==='nds_web_templ_host');
+    if(!mf)throw Error('No actual NDS host federation instance: '+instances.map(i=>i.name).join(','));
+    const names=['@nds/plugin-sdk','vue','pinia','vue-router','tdesign-vue-next'],modules={};
+    for(const name of names){
+      const factory=await mf.loadShare(name);
+      if(!factory)throw Error('No shared provider: '+name);
+      modules[name]=factory();
+    }
+    const p=window.__NDS_REMOTE_SDK_PROBE__;
+    return {sdk:modules[names[0]].SDK_RUNTIME_IDENTITY===p.sdk,vue:modules[names[1]].ref===p.vue,
+      pinia:modules[names[2]].createPinia===p.pinia,router:modules[names[3]].createRouter===p.router,
+      tdesign:(modules[names[4]].default||modules[names[4]])===p.tdesign,actualPinia:modules[names[2]].getActivePinia()===p.actualPinia};
+  });
+  console.log('Actual NDS shared runtime identity',JSON.stringify(shared));
+  assert.deepEqual(shared,{sdk:true,vue:true,pinia:true,router:true,tdesign:true,actualPinia:true});
   await expandSideGroup(page,'plugins');await page.getByTestId('nav-item-'+id+'.view').click();
   await page.getByTestId(id+'-view').waitFor();assert.match(page.url(),new RegExp('/'+id+'/view$'));
   const action=await page.evaluate(async name=>window.__NDS_PLUGIN_HOST__.actions.requestAiAction(name,{echo:'SDK ABI'}),id+'.ping');
   assert.deepEqual(action.output,{pong:'SDK ABI'});
   const unloaded=await page.evaluate(id=>window.__NDS_PLUGIN_HOST__.unloadPlugin(id),id);
   assert.equal(unloaded.unloaded,true);await page.getByTestId('dashboard-base-page').waitFor();
+  assert.equal(await page.evaluate(()=>window.__NDS_REMOTE_SDK_PROBE__===undefined),true);
   await expandSideGroup(page,'plugins');
   assert.equal(await page.getByTestId('nav-item-'+id+'.view').count(),0);
   assert.equal(await page.evaluate(id=>window.__NDS_PLUGIN_HOST__.activeMap.has(id),id),false);
   assert.deepEqual(await hashTree(hostDir),before,'host dist must remain unchanged');
   assert.deepEqual(errors,[]);
   success=true;
-  console.log(JSON.stringify({browser:browser.version(),actualScaffold:true,initialAndFrozenInstall:true,compiledVendoredSdk:true,types:true,independentBuild:true,manifestIntegrity:true,incompatibleRangePreEntryRejected:true,remoteRoute:true,ping:true,activeUnload:true,hostFiles:Object.keys(before).length,hostBytesUnchanged:true,requests,pageErrors:errors},null,2));
+  console.log(JSON.stringify({browser:browser.version(),actualScaffold:true,initialAndFrozenInstall:true,compiledVendoredSdk:true,types:true,independentBuild:true,manifestIntegrity:true,incompatibleRangePreEntryRejected:true,remoteRoute:true,ping:true,shared,activeUnload:true,hostFiles:Object.keys(before).length,hostBytesUnchanged:true,requests,pageErrors:errors},null,2));
 }finally{
   if(browser)await browser.close();if(host)await new Promise(r=>host.close(r));if(remote)await new Promise(r=>remote.close(r));
   if(success||!process.env.NDS_KEEP_FAILED_CONSUMER)await rm(work,{recursive:true,force:true});else console.log('Failed generated fixture retained',work);

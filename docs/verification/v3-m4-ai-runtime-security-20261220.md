@@ -13,8 +13,8 @@
 - **分支**：`feat/v3-rebuild`。
 - **验证环境**：macOS（arm64）、Node `v22.22.2`、pnpm `10.29.2`、本机 Chrome（Playwright `@playwright/test@1.64.1`）。
 - **关键实现**：
-  - 高危确认票据与参数摘要绑定：[src/ai/confirmation.ts](../../src/ai/confirmation.ts)（签发一次性 `ConfirmationTicket` 绑定 `(userId, action, paramsHash, instanceId, callId, expiresAt)`，防伪造、篡改、跨用户、过期与重放，R06/R20）；
-  - 二次校验与 `callId` 幂等去重：[src/ai/action-dispatcher.ts](../../src/ai/action-dispatcher.ts)（人工确认执行前二次校验权限与 `instanceId` 存活；`idempotent: true` 动作相同 `callId` 重放直接返回缓存结果不重复执行）；
+  - 高危确认票据与参数摘要绑定：[src/ai/confirmation.ts](../../packages/platform-runtime/src/ai/confirmation.ts)（签发一次性 `ConfirmationTicket` 绑定 `(userId, action, paramsHash, instanceId, callId, expiresAt)`，防伪造、篡改、跨用户、过期与重放，R06/R20）；
+  - 二次校验与 `callId` 幂等去重：[src/ai/action-dispatcher.ts](../../packages/platform-runtime/src/ai/action-dispatcher.ts)（人工确认执行前二次校验权限与 `instanceId` 存活；`idempotent: true` 动作相同 `callId` 重放直接返回缓存结果不重复执行）；
   - 白名单卡片与失效占位：[src/ai/components/AiBlockRenderer.vue](../../src/ai/components/AiBlockRenderer.vue)、[src/ai/components/ConfirmCard.vue](../../src/ai/components/ConfirmCard.vue) 与 [src/ai/components/CopilotDrawer.vue](../../src/ai/components/CopilotDrawer.vue)（卡片按钮经 `BlockRegistry.canTriggerAction` 拦截越权；所属插件卸载/热更或渲染异常时自动降级为“组件已停用/不可用”，且通过 `aiDrawerMounted` 在首次按需加载后保留历史对话流，R10/R21）。
 
 ## 2. 复现命令与预期结果

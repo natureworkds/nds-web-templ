@@ -57,7 +57,7 @@ export async function createAppScaffold({ targetDir, name, basePath = '/', produ
   copiedFiles += await copyTreeCounting(path.join(templateRoot, 'build'), path.join(root, 'build'));
   copiedFiles += await copyTreeCounting(path.join(templateRoot, 'src'), path.join(root, 'src'));
   // Until approved package publication, vend the same workspace source (M3 replaces this with versioned tarballs).
-  for (const pkg of ['plugin-sdk', 'theme-core', 'theme-runtime', 'theme-studio', 'shell']) {
+  for (const pkg of ['plugin-sdk', 'platform-runtime', 'theme-core', 'theme-runtime', 'theme-studio', 'shell']) {
     copiedFiles += await copyTreeCounting(path.join(templateRoot, 'packages', pkg), path.join(root, 'packages', pkg));
   }
 
@@ -89,7 +89,7 @@ patchedDependencies:
       pnpm: '>=10.29.2'
     },
     scripts: {
-      'packages:build': 'pnpm --filter @nds/plugin-sdk build && pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build && pnpm --filter @nds/theme-studio build && pnpm --filter @nds/shell build',
+      'packages:build': 'pnpm --filter @nds/plugin-sdk build && pnpm --filter @nds/platform-runtime build && pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build && pnpm --filter @nds/theme-studio build && pnpm --filter @nds/shell build',
       dev: 'pnpm packages:build && quasar dev',
       build: 'pnpm packages:build && quasar build',
       'build:plugin': 'pnpm packages:build && vite build -c build/vite.plugin.config.ts && node build/scripts/emit-plugin-manifest.mjs',
@@ -101,6 +101,7 @@ patchedDependencies:
       '@iconify/vue': '5.0.1',
       '@module-federation/runtime': '2.9.7',
       '@nds/plugin-sdk': 'workspace:*',
+      '@nds/platform-runtime': 'workspace:*',
       '@nds/theme-core': 'workspace:*',
       '@nds/theme-runtime': 'workspace:*',
       '@nds/theme-studio': 'workspace:*',

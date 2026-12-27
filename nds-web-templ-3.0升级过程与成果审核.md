@@ -27,11 +27,11 @@ git log 显示六次提交次序符合计划。M0 先于 M1 提交，不能从�
 
 用 Vue Router 内存路由和 createPluginHost 安装 c@1.0.0，注册 c.old。升级到 1.1.0，依次注册 c.one 和路径为 `:broken(` 的无效路由。第二条报 Unfinished custom RegExp。实际活动版本仍为 1.0.0，路由列表只剩 c.one。旧路由丢失，新路由残留。
 
-[plugin-host.ts 第 169–199 行](./src/plugins/host/plugin-host.ts#L169-L199)只捕获 install 失败，随后先移除旧路由再逐个添加新路由。建议将提交阶段纳入可撤销范围，逐项保存撤销句柄。回归要求失败前后旧页面、动作、槽位、样式一致，候选实例无残留。再测旧实例 deactivate 抛错，避免已切换成功却按失败清理新样式。
+[plugin-host.ts 第 169–199 行](./packages/platform-runtime/src/plugins/plugin-host.ts)只捕获 install 失败，随后先移除旧路由再逐个添加新路由。建议将提交阶段纳入可撤销范围，逐项保存撤销句柄。回归要求失败前后旧页面、动作、槽位、样式一致，候选实例无残留。再测旧实例 deactivate 抛错，避免已切换成功却按失败清理新样式。
 
 ### P0 · 远程准入及版本兼容未落实
 
-安装 a@1.0.0，再安装声明 requires.a 为 ^9.0.0 的 b，实测 b 仍激活。[dependency-graph.ts 第 17–55 行](./src/plugins/host/dependency-graph.ts#L17-L55)只比较 ID。[plugin-host.ts 第 255–279 行](./src/plugins/host/plugin-host.ts#L255-L279)先加载模块与 CSS，之后才进入能力预检。未见 sdkRange 判定或导出 id/version 与清单的比对。[remote-loader.ts 第 12–24、34–48 行](./src/plugins/host/remote-loader.ts#L12-L48)在来源列表为空时不限制来源，摘要检查请求与模块加载分开。默认 public/config.js 第 15 行已配置同源，不能将空配置分支当成默认部署。
+安装 a@1.0.0，再安装声明 requires.a 为 ^9.0.0 的 b，实测 b 仍激活。[dependency-graph.ts 第 17–55 行](./packages/platform-runtime/src/plugins/dependency-graph.ts)只比较 ID。[plugin-host.ts 第 255–279 行](./packages/platform-runtime/src/plugins/plugin-host.ts)先加载模块与 CSS，之后才进入能力预检。未见 sdkRange 判定或导出 id/version 与清单的比对。[remote-loader.ts 第 12–24、34–48 行](./packages/platform-runtime/src/plugins/remote-loader.ts)在来源列表为空时不限制来源，摘要检查请求与模块加载分开。默认 public/config.js 第 15 行已配置同源，不能将空配置分支当成默认部署。
 
 先校验来源、清单、SDK、依赖版本、能力，再加载模块。明确已校验内容和实际执行资源的一致性保障。验收要求不兼容时不执行远程入口，无样式残留。可选依赖不满足时给出降级状态。
 
@@ -47,7 +47,7 @@ git log 显示六次提交次序符合计划。M0 先于 M1 提交，不能从�
 
 ### P0 · 同一调用并发执行两次
 
-注册 idempotent 为 true 的本地只读动作，处理器计数并等待 10ms。并发两次 dispatch，输入均为 hello，callId 均为 same。实测返回两次 hello，处理器计数 2。[action-dispatcher.ts 第 122–151 行](./src/ai/action-dispatcher.ts#L122-L151)在等待处理器结束后才缓存结果。建议按身份、动作、实例和调用标识管理在途请求，拒绝同键不同参数。另验服务端断流重放只产生一次业务结果。未通过前维持方案第 314 行的 AI 写入限制。此测试没有操作真实业务数据。
+注册 idempotent 为 true 的本地只读动作，处理器计数并等待 10ms。并发两次 dispatch，输入均为 hello，callId 均为 same。实测返回两次 hello，处理器计数 2。[action-dispatcher.ts 第 122–151 行](./packages/platform-runtime/src/ai/action-dispatcher.ts)在等待处理器结束后才缓存结果。建议按身份、动作、实例和调用标识管理在途请求，拒绝同键不同参数。另验服务端断流重放只产生一次业务结果。未通过前维持方案第 314 行的 AI 写入限制。此测试没有操作真实业务数据。
 
 ### 发布阻断 · 应用脚手架与 CI
 

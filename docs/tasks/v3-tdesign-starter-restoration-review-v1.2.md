@@ -8,7 +8,7 @@
 
 1. **范围冲突已解决（第 7、19–25、75–85、98 行）。** 用户确认 B，以[上轮实测基线](./v3-tdesign-starter-restoration-review.md#L30-L43)核对仪表盘内容区，接受第二节列明的产品差异。
 2. **布局标识冲突（第 61、75 行）。** 存储使用 double-column、top-mix 时，与[现有类型](../../src/layouts/admin/layout-registry.ts#L1-L7)和[M3 断言](../../tests/m3-layouts.e2e.mjs#L59-L60)的 dual-column、mix-vertical 不一致。保留现有六个键，缩略图、存储与渲染共用注册表。混合垂直需要一级顶栏导航，见[布局矩阵第 51–57 行](../../src/layouts/admin/layout-registry.ts#L51-L57)。逐项测试选择、刷新和菜单激活。
-3. **大屏与插件主题不一致（第 68–71 行）。** 后台浅色时进入固定暗色大屏，单独传入后台 resolvedMode 会让插件仍读到浅色。[插件宿主第 156–159 行](../../src/plugins/host/plugin-host.ts#L156-L159)还需要 getShell，[启动文件第 39–48 行](../../src/boot/plugins.ts#L39-L48)尚未提供。建议两个回调都依据当前路由，screen 返回 dark，后台返回 resolvedMode。限定品牌变量作用域并验证弹层。用浅色自定义品牌 → 大屏 → 返回后台验证插件读值、实际颜色及偏好恢复。
+3. **大屏与插件主题不一致（第 68–71 行）。** 后台浅色时进入固定暗色大屏，单独传入后台 resolvedMode 会让插件仍读到浅色。[插件宿主第 156–159 行](../../packages/platform-runtime/src/plugins/plugin-host.ts)还需要 getShell，[启动文件第 39–48 行](../../src/boot/plugins.ts#L39-L48)尚未提供。建议两个回调都依据当前路由，screen 返回 dark，后台返回 resolvedMode。限定品牌变量作用域并验证弹层。用浅色自定义品牌 → 大屏 → 返回后台验证插件读值、实际颜色及偏好恢复。
 
 ## 二、已确认的验收范围 B
 
