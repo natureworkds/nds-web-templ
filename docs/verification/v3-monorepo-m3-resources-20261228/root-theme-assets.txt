@@ -1,0 +1,34 @@
+(node:563) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:theme:assets /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/e2e/theme-assets.mjs
+
+(node:576) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Scope cancellation evidence {"requests":1,"created":0,"revoked":0}
+{
+  "browser": "156.0.8078.4",
+  "base": "/",
+  "defaultRemoteRequests": 0,
+  "remoteRequests": 11,
+  "credentialFree": true,
+  "redirectBlocked": true,
+  "verifiedImages": 2,
+  "remoteFontLoadedAndRemoved": true,
+  "fontFallback": true,
+  "failures": [
+    "studio.dock-adjust network",
+    "studio.dock-setting size-limit",
+    "studio.dock-recover network",
+    "studio.dock-download integrity",
+    "studio.font network",
+    "studio.shadow invalid-content",
+    "studio.radius invalid-content",
+    "studio.size timeout-or-cancelled",
+    "font.brand integrity"
+  ],
+  "scopeCancelled": true,
+  "invalidPolicyLocalFallback": true,
+  "pageErrors": []
+}

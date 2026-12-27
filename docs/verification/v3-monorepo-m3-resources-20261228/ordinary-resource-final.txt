@@ -1,0 +1,161 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:theme:resource-consumer /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/theme-resource-consumer.mjs
+
+(node:20) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Exact candidate archive {"name":"@nds/theme-core","version":"1.0.0-rc.1","sha256":"f7f18349efb22209ba7fc340fb56602739c52708ab1911407ee3453161e13ece","sourceCommit":"2b1c2559d8a0d5fc3276958b7375e0dbe5694301"}
+Exact candidate archive {"name":"@nds/theme-runtime","version":"1.0.0-rc.1","sha256":"d810406f143ff5fe6ddefa3c0732f10a6e39ddc2dc1e22435853050d00727399","sourceCommit":"2b1c2559d8a0d5fc3276958b7375e0dbe5694301"}
+{
+  "browser": "156.0.8078.4",
+  "plainVueVite": true,
+  "installedArchivesOnly": true,
+  "candidateSource": "2b1c2559d8a0d5fc3276958b7375e0dbe5694301",
+  "firstFrozenTypesBuild": true,
+  "base": "/portal/",
+  "localFirst": true,
+  "sameOriginHttp": true,
+  "externalHttps": true,
+  "oneRequestPerSemanticScope": true,
+  "versionCacheIsolation": true,
+  "remoteFontLoadedRemoved": true,
+  "credentialFree": true,
+  "blockedRedirectDestinationRequests": 0,
+  "failures": [
+    {
+      "version": "cors",
+      "reason": "network"
+    },
+    {
+      "version": "missing",
+      "reason": "network"
+    },
+    {
+      "version": "redirect",
+      "reason": "network"
+    },
+    {
+      "version": "timeout",
+      "reason": "timeout-or-cancelled"
+    },
+    {
+      "version": "offline",
+      "reason": "network"
+    },
+    {
+      "version": "mime",
+      "reason": "invalid-content"
+    },
+    {
+      "version": "unsafe",
+      "reason": "invalid-content"
+    },
+    {
+      "version": "integrity",
+      "reason": "integrity"
+    },
+    {
+      "version": "size",
+      "reason": "size-limit"
+    }
+  ],
+  "invalidPolicyFallback": true,
+  "scopeReleased": true,
+  "lateAccountResponseCancelled": true,
+  "allBlobUrlsReleased": true,
+  "requests": [
+    {
+      "source": "same-origin",
+      "path": "/portal/cdn/v1/logo.svg",
+      "auth": false,
+      "cookie": false
+    },
+    {
+      "source": "same-origin",
+      "path": "/portal/cdn/v1/brand.woff2",
+      "auth": false,
+      "cookie": false
+    },
+    {
+      "source": "same-origin",
+      "path": "/portal/cdn/v2/logo.svg",
+      "auth": false,
+      "cookie": false
+    },
+    {
+      "source": "cdn",
+      "path": "/theme/valid/logo.svg",
+      "auth": false,
+      "cookie": false
+    },
+    {
+      "source": "cdn",
+      "path": "/theme/late/logo.svg",
+      "auth": false,
+      "cookie": false
+    },
+    {
+      "source": "cdn",
+      "path": "/theme/late/logo.svg",
+      "auth": false,
+      "cookie": false
+    },
+    {
+      "source": "cdn",
+      "path": "/theme/cors/logo.svg",
+      "auth": false,
+      "cookie": false
+    },
+    {
+      "source": "cdn",
+      "path": "/theme/missing/logo.svg",
+      "auth": false,
+      "cookie": false
+    },
+    {
+      "source": "cdn",
+      "path": "/theme/redirect/logo.svg",
+      "auth": false,
+      "cookie": false
+    },
+    {
+      "source": "cdn",
+      "path": "/theme/timeout/logo.svg",
+      "auth": false,
+      "cookie": false
+    },
+    {
+      "source": "cdn",
+      "path": "/theme/offline/logo.svg",
+      "auth": false,
+      "cookie": false
+    },
+    {
+      "source": "cdn",
+      "path": "/theme/mime/logo.svg",
+      "auth": false,
+      "cookie": false
+    },
+    {
+      "source": "cdn",
+      "path": "/theme/unsafe/logo.svg",
+      "auth": false,
+      "cookie": false
+    },
+    {
+      "source": "cdn",
+      "path": "/theme/integrity/logo.svg",
+      "auth": false,
+      "cookie": false
+    },
+    {
+      "source": "cdn",
+      "path": "/theme/size/logo.svg",
+      "auth": false,
+      "cookie": false
+    }
+  ],
+  "pageErrors": []
+}
