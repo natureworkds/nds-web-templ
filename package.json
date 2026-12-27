@@ -78,7 +78,7 @@
     "theme:upstream:candidate": "node scripts/theme-upstream.mjs --candidate",
     "typecheck": "pnpm packages:build && vue-tsc --noEmit --skipLibCheck",
     "typecheck:sdk": "tsc -p packages/plugin-sdk/tsconfig.json --noEmit",
-    "packages:build": "pnpm --filter @nds/utils build && pnpm --filter @nds/hooks build && pnpm --filter @nds/uno-preset build && pnpm --filter @nds/scripts build && pnpm --filter @nds/plugin-sdk build && pnpm --filter @nds/platform-runtime build && pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build && pnpm --filter @nds/theme-studio build && pnpm --filter @nds/shell build",
+    "packages:build": "pnpm --filter @nds/utils build && pnpm --filter @nds/hooks build && pnpm --filter @nds/uno-preset build && pnpm --filter @nds/scripts build && pnpm --filter @nds/plugin-sdk build && pnpm --filter @nds/platform-runtime build && pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build && pnpm --filter @nds/theme-studio build && pnpm --filter @nds/shell build && pnpm --filter @nds/access build",
     "test:theme:core:pack": "pnpm packages:build && node tests/theme-core-package.mjs",
     "test:theme:runtime:transactions": "node tests/e2e/theme-runtime-transactions.mjs",
     "test:theme:runtime:pack": "pnpm packages:build && node tests/theme-runtime-package.mjs",
@@ -102,7 +102,8 @@
     "release:publish": "node -e \"console.error('Registry publishing requires explicit approved package/version/registry and verified archive; this candidate does not publish.'); process.exit(1)\"",
     "packages:check": "node scripts/release-verify.mjs",
     "test:release:plan": "node --test tests/release-plan.test.mjs",
-    "test:theme:resource-consumer": "node tests/theme-resource-consumer.mjs"
+    "test:theme:resource-consumer": "node tests/theme-resource-consumer.mjs",
+    "test:access:pack": "pnpm --filter @nds/access build && node tests/access-package.mjs"
   },
   "dependencies": {
     "@iconify/vue": "5.0.1",
@@ -135,6 +136,7 @@
     "@changesets/cli": "3.2.0",
     "@iconify/json": "2.2.472",
     "@module-federation/vite": "1.26.1",
+    "@nds/access": "workspace:*",
     "@nds/scripts": "workspace:*",
     "@nds/uno-preset": "workspace:*",
     "@playwright/test": "1.64.1",

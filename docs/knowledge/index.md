@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-28 · [独立 Access 授权契约](v3-access-contract.md)：稳定 ID、不可变快照、可替换 Adapter、统一 epoch 与 fail-closed，真实 IAM 尚未接入。
+
 2026-12-28 · [G3框架接入与开发实践](../development/v3-framework-consumer-guide.md)：最新九包候选、独立产品、主题/壳、三方互装、资源和发布限制。
 
 2026-12-28 · [V3 固定包生成器与互装契约](../development/generator.md)：真实候选归档、同一业务双产物、稳定身份、相对远程manifest与宿主域隔离。

@@ -7,6 +7,6 @@
   "access": "restricted",
   "baseBranch": "feat/v3-rebuild",
   "updateInternalDependencies": "patch",
-  "ignore": ["@nds/scripts", "@nds/create"],
+  "ignore": ["@nds/scripts", "@nds/create", "@nds/access"],
   "privatePackages": { "version": true, "tag": false }
 }

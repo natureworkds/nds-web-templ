@@ -10,7 +10,7 @@ const repo = resolve(import.meta.dirname, '..');
 function fixture(t) {
   const cwd = mkdtempSync(join(tmpdir(), 'nds-release-plan-test-'));
   t.after(()=>rmSync(cwd,{recursive:true,force:true}));
-  const copies = ['package.json','pnpm-workspace.yaml','.changeset/config.json','.changeset/README.md','packages/scripts/package.json','tools/create/package.json',
+  const copies = ['package.json','pnpm-workspace.yaml','.changeset/config.json','.changeset/README.md','packages/scripts/package.json','packages/access/package.json','tools/create/package.json',
     ...publicPackages(repo).map(p=>p.path.slice(repo.length+1)+'/package.json')];
   for(const f of copies){ const target=join(cwd,f);mkdirSync(dirname(target),{recursive:true});copyFileSync(join(repo,f),target); }
   symlinkSync(join(repo,'node_modules'),join(cwd,'node_modules'),'dir');
@@ -47,6 +47,12 @@ test('author tool is outside release set',t=>{
   const cwd=fixture(t);change(cwd,'@nds/scripts');assert.deepEqual(names(releasePlan(cwd)),[]);
   writeFileSync(join(cwd,'.changeset/verified-test.md'),'---\n"@nds/scripts": patch\n"@nds/utils": patch\n---\n\nMixed change.\n');
   assert.throws(()=>releasePlan(cwd),/ignored|skip/i);
+});
+test('M4 access candidate stays out of G3 release catalog until host integration',t=>{
+  const cwd=fixture(t);
+  assert.ok(!publicPackages(cwd).some(p=>p.manifest.name==='@nds/access'));
+  change(cwd,'@nds/access');
+  assert.deepEqual(names(releasePlan(cwd)),[]);
 });
 test('real Changesets version only in disposable fixture updates fixed group and changelog; no commit, tag, remote',t=>{
   const cwd=fixture(t);change(cwd,'@nds/theme-core');const plan=releasePlan(cwd);

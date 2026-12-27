@@ -62,7 +62,8 @@
       "theme-core": "@nds/theme-core 独立纯主题模型、官方基线与编译 SDK",
       "theme-runtime": "@nds/theme-runtime 独立主题域生命周期、Vue 事务与存储协调",
       "theme-studio": "@nds/theme-studio 可选主题工作室、工具条与主题文件 UI",
-      "shell": "@nds/shell 六布局纯能力表与导航契约；后续通用 Shell"
+      "shell": "@nds/shell 六布局纯能力表与导航契约；后续通用 Shell",
+      "access": "@nds/access 产品无关授权快照、可信页面/资源注册表与授权生命周期"
     }
   }
 }

@@ -9,6 +9,7 @@
 | v2.3 | 2026-12-28 | M3-02：通用宿主运行时（插件事务、动作确认、上下文与资源预检）移入独立 platform-runtime；Quasar 应用保留装配、UI、真实服务适配。 |
 | v2.2 | 2026-12-27 | 新增 shell，六布局能力和纯导航契约独立。 |
 | v2.1 | 2026-12-27 | 新增 theme-core，纯模型/官方编译、类型及 CSS/JSON 导出独立。 |
+| v2.1 | 2026-12-28 | 登记独立 Access 权限契约候选；主题/Shell 不依赖 IAM。 |
 | v2.0 | 2026-12-19 | 升级至 3.0.0 目录政策：新增 `packages/plugin-sdk`、`src/ai`，移除 2.x `src/ui-libs`、`src/enum`、`packages/color`、`packages/materials`。 |
 | v1.3 | 2026-12-04 | 明确候选身份留在工程自身README；真实overlay检出本仓链接不可复制后移除，保留通用目录职责。 |
 | v1.2 | 2026-11-26 | alpha.12沿用vendor/锁/生成器精确版本，SSE修复包不重打；本机SSR证据与templ SPA双UI分开记录。 |
@@ -74,6 +75,7 @@ patches 的逐项用途、Windows 故障原理、pnpm 安装注入链、只读�
 | theme-core      | 纯主题模型、官方映射及编译   |
 | theme-runtime   | 独立主题域生命周期、Vue 事务与存储协调 |
 | theme-studio    | 可选主题工作室、工具条、编译后样式与图标 |
+| access          | 产品无关的授权快照、可信注册与生命周期（M4 候选） |
 | shell           | 六布局、纯导航、布局控制器与独立 Admin/Screen/Blank Shell |
 | hooks           | 不绑定具体业务的组合函数     |
 | plugin-sdk      | 插件契约与类型护栏           |
