@@ -28,7 +28,15 @@
       "types": "./dist/persistence.d.ts",
       "import": "./dist/persistence.js"
     },
-    "./screen.css": "./screen.css"
+    "./screen.css": "./screen.css",
+    "./assets": {
+      "types": "./dist/assets.d.ts",
+      "import": "./dist/assets.js"
+    },
+    "./assets-vue": {
+      "types": "./dist/assets-vue.d.ts",
+      "import": "./dist/assets-vue.js"
+    }
   },
   "files": [
     "dist",

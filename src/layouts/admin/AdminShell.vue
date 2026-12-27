@@ -4,6 +4,7 @@
     data-shell="admin"
     :data-admin-preset="layoutStore.adminTheme.effective.presetId"
     :data-layout-mode="layoutStore.layout"
+    :style="brandFontStyle"
     data-testid="admin-shell"
   >
     <!-- Full-width Header (top / mix / mix-horizontal) -->
@@ -116,6 +117,9 @@ import type { PluginHost } from '../../plugins/host/plugin-host';
 import { useLayoutStore } from '../../stores/layout';
 import { presetAdminTheme, type AdminThemeProfile } from '@nds/theme-core';
 import { provideThemeEditorSession } from '@nds/theme-runtime/vue';
+import { provideThemeAssetScope } from '@nds/theme-runtime/assets-vue';
+import { REMOTE_BRAND_FONT } from '@nds/theme-runtime/assets';
+import { getRuntimeConfig } from '../../config/runtime';
 import AdminHeader from './AdminHeader.vue';
 import AdminSider from './AdminSider.vue';
 import AdminTabs from './AdminTabs.vue';
@@ -127,6 +131,13 @@ const route = useRoute();
 const router = useRouter();
 const layoutStore = useLayoutStore();
 provideThemeEditorSession(layoutStore);
+const { brandFontLoaded } = provideThemeAssetScope(getRuntimeConfig().assetPolicy,
+  () => layoutStore.activeShell === 'admin' ? layoutStore.activeUserId : null,
+  { onFailure: (id, reason) => console.warn('Theme asset fallback', id, reason) });
+const brandFontStyle = computed(() => brandFontLoaded.value ? {
+  '--td-font-family': '"' + REMOTE_BRAND_FONT + '", var(--nds-system-font-family)',
+  fontFamily: 'var(--td-font-family)'
+} : undefined);
 const host = inject<PluginHost>('nds-plugin-host');
 
 const studioOpen = ref(false);

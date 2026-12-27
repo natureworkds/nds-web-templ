@@ -13,5 +13,6 @@ window['__NDS_CFG__'] = {
     }
   ],
   allowedPluginOrigins: [window.location.origin],
-  hostCapabilities: ['canvas-webgl', 'web-worker', 'storage-indexeddb']
+  hostCapabilities: ['canvas-webgl', 'web-worker', 'storage-indexeddb'],
+  assetPolicy: { mode: 'local' }
 };

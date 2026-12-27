@@ -33,7 +33,7 @@ export async function loadRuntimeConfig(): Promise<void> {
     );
     document.head.append(script);
   });
-  config = parseDeploymentConfig(window['__NDS_CFG__']);
+  config = parseDeploymentConfig(window['__NDS_CFG__'], new URL(import.meta.env.BASE_URL, window.location.origin).href);
 }
 export function showConfigurationError(error: unknown): void {
   const panel = document.createElement('main');

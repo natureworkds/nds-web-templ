@@ -1,3 +1,4 @@
+import { parseAssetPolicy, LOCAL_ASSET_POLICY, type AssetPolicy } from '@nds/theme-runtime/assets';
 import type { OriginConfig } from 'quasar-app-extension-nds-request-api';
 
 export interface DeploymentOriginConfig extends OriginConfig {
@@ -11,9 +12,10 @@ export interface DeploymentConfig {
   readonly requestDemo: boolean;
   readonly allowedPluginOrigins: readonly string[];
   readonly hostCapabilities: readonly string[];
+  readonly assetPolicy: AssetPolicy;
 }
 
-const ALLOWED_ROOT_KEYS = new Set(['origins', 'requestDemo', 'allowedPluginOrigins', 'hostCapabilities']);
+const ALLOWED_ROOT_KEYS = new Set(['origins', 'requestDemo', 'allowedPluginOrigins', 'hostCapabilities', 'assetPolicy']);
 const ALLOWED_ORIGIN_KEYS = new Set([
   'tag',
   'baseURL',
@@ -27,7 +29,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
-export function parseDeploymentConfig(value: unknown): DeploymentConfig {
+export function parseDeploymentConfig(value: unknown, applicationBaseURL = window.location.origin + '/'): DeploymentConfig {
   if (!isRecord(value) || Object.keys(value).some(key => !ALLOWED_ROOT_KEYS.has(key))) {
     throw new Error('config.js contains unsupported root keys');
   }
@@ -78,10 +80,17 @@ export function parseDeploymentConfig(value: unknown): DeploymentConfig {
     ? value.hostCapabilities.filter((v): v is string => typeof v === 'string')
     : ['canvas-webgl', 'web-worker', 'storage-indexeddb'];
 
+  // Optional assets are not an application startup dependency. Reject invalid remote policy,
+  // log a redacted diagnostic, and retain the complete local resource set.
+  let assetPolicy = LOCAL_ASSET_POLICY;
+  try { assetPolicy = parseAssetPolicy(value.assetPolicy, applicationBaseURL); }
+  catch { console.warn('Invalid assetPolicy; using local theme resources'); }
+
   return Object.freeze({
     origins: Object.freeze(origins),
     requestDemo: value.requestDemo === true,
     allowedPluginOrigins: Object.freeze(allowedPluginOrigins),
-    hostCapabilities: Object.freeze(hostCapabilities)
+    hostCapabilities: Object.freeze(hostCapabilities),
+    assetPolicy
   });
 }

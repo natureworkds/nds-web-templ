@@ -47,7 +47,7 @@
         data-testid="studio-preset-open"
         @click="setPanel(panel === 'preset' ? null : 'preset')"
       >
-        <DockIcon :src="paletteIcon" />
+        <DockIcon asset-id="studio.dock-palette" :src="paletteIcon" />
         <span v-if="panel === 'preset'">{{ profile.presetId === 'tencent-cloud' ? '腾讯云' : '默认主题' }}</span>
       </button>
       <button
@@ -59,11 +59,11 @@
         data-testid="theme-studio-open"
         @click="openEditor"
       >
-        <DockIcon :src="adjustIcon" />
+        <DockIcon asset-id="studio.dock-adjust" :src="adjustIcon" />
         <span v-if="panel === null">主参数调节</span>
       </button>
       <button type="button" title="页面配置" aria-label="页面配置" @click="openSettings">
-        <DockIcon :src="settingIcon" />
+        <DockIcon asset-id="studio.dock-setting" :src="settingIcon" />
       </button>
       <button
         ref="fileTrigger"
@@ -76,11 +76,11 @@
         :aria-controls="panel === 'files' ? 'nds-theme-files' : undefined"
         @click="setPanel(panel === 'files' ? null : 'files')"
       >
-        <DockIcon :src="downloadIcon" />
+        <DockIcon asset-id="studio.dock-download" :src="downloadIcon" />
         <span v-if="panel === 'files'">主题文件</span>
       </button>
       <t-popconfirm content="恢复默认主题？打开预览后可保存或取消。" @confirm="choosePreset('tdesign-default')">
-        <button type="button" aria-label="恢复默认主题" title="恢复默认主题"><DockIcon :src="recoverIcon" /></button>
+        <button type="button" aria-label="恢复默认主题" title="恢复默认主题"><DockIcon asset-id="studio.dock-recover" :src="recoverIcon" /></button>
       </t-popconfirm>
       <button class="dock-grip" type="button" aria-label="拖动工具条" title="拖动工具条">⠿</button>
     </div>

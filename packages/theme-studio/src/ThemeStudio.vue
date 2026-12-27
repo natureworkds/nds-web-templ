@@ -18,7 +18,7 @@
           :data-testid="'studio-tab-' + tab.key"
           @click="category = tab.key"
         >
-          <img :src="tab.icon" alt="" />
+          <AssetImage :asset-id="'studio.' + tab.key" :src="tab.icon" alt="" />
           {{ tab.label }}
         </button>
       </nav>
@@ -51,6 +51,7 @@ import { computed, ref, onMounted, onBeforeUnmount } from 'vue';
 import { defaultAdminTheme } from '@nds/theme-core';
 import { compileAdminTokens } from '@nds/theme-core';
 import { useStudio } from './studio/use-studio';
+import AssetImage from './studio/AssetImage.vue';
 import { THEME_STUDIO_WIDTH } from './studio/geometry';
 import ColorPanel from './studio/ColorPanel.vue';
 import FontPanel from './studio/FontPanel.vue';

@@ -84,7 +84,8 @@
     "test:theme:runtime:pack": "pnpm packages:build && node tests/theme-runtime-package.mjs",
     "test:theme:studio:pack": "pnpm packages:build && node tests/theme-studio-package.mjs",
     "test:theme:screen-domain": "node tests/e2e/screen-product-domain.mjs",
-    "test:theme:nds:pack": "pnpm packages:build && node tests/theme-packed-nds-consumer.mjs"
+    "test:theme:nds:pack": "pnpm packages:build && node tests/theme-packed-nds-consumer.mjs",
+    "test:theme:assets": "node tests/e2e/theme-assets.mjs"
   },
   "dependencies": {
     "@iconify/vue": "5.0.1",

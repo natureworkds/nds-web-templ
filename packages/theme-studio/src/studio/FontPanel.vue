@@ -32,7 +32,7 @@
       />
     </div>
     <h4>行高</h4>
-    <img class="official-diagram" :src="lineHeightImg" alt="行高示意" />
+    <AssetImage class="official-diagram" asset-id="studio.font-line-height" :src="lineHeightImg" alt="行高示意" />
     <t-radio-group :value="lineType" @change="switchLine">
       <t-radio-button value="plus">固定行高</t-radio-button>
       <t-radio-button value="time">递增倍数</t-radio-button>
@@ -61,7 +61,7 @@
       <span>{{ value(item.label) }} / {{ value(item.label.replace('font-size', 'line-height')) }}</span>
     </div>
     <h4>文字颜色</h4>
-    <img class="official-diagram" :src="fontColorImg" alt="文字颜色示意" />
+    <AssetImage class="official-diagram" asset-id="studio.font-color" :src="fontColorImg" alt="文字颜色示意" />
     <div v-for="item in FONT_COLOR_TOKEN_MAP" :key="item.name" class="token-row">
       <ColorEditor :value="value(item.name)" :label="item.name" alpha @change="setTokens({ [item.name]: $event })" />
       <code>
@@ -82,6 +82,7 @@
   </section>
 </template>
 <script setup lang="ts">
+import AssetImage from './AssetImage.vue';
 import { computed, ref } from 'vue';
 import {
   FONT_SIZE_OPTIONS,

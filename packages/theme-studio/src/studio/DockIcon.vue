@@ -1,8 +1,10 @@
 <template>
-  <span class="dock-icon" aria-hidden="true" :style="{ '--nds-dock-icon-mask': 'url(' + JSON.stringify(src) + ')' }" />
+  <span class="dock-icon" aria-hidden="true" :style="{ '--nds-dock-icon-mask': 'url(' + JSON.stringify(resolved) + ')' }" />
 </template>
 <script setup lang="ts">
-defineProps<{ src: string }>();
+import { useThemeAssetUrl } from '@nds/theme-runtime/assets-vue';
+const props = defineProps<{ assetId: string; src: string }>();
+const { src: resolved } = useThemeAssetUrl(() => props.assetId, () => props.src);
 </script>
 <style scoped>
 /* SVG as an external image cannot inherit button color. Reuse its official silhouette. */

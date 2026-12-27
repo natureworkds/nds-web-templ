@@ -12,8 +12,8 @@
         @click="emit('select', item.id)"
       >
         <span class="preset-swatch" :style="{ backgroundColor: item.color }">
-          <img class="preset-logo" :src="item.icon" alt="" />
-          <img v-if="selected === item.id" class="preset-selected" :src="selectedIcon" alt="" />
+          <AssetImage class="preset-logo" :asset-id="'studio.preset-' + item.id" :src="item.icon" alt="" />
+          <AssetImage v-if="selected === item.id" class="preset-selected" asset-id="studio.preset-selected" :src="selectedIcon" alt="" />
         </span>
         <span class="preset-label">{{ item.label }}</span>
       </button>
@@ -22,6 +22,7 @@
 </template>
 
 <script setup lang="ts">
+import AssetImage from './AssetImage.vue';
 import type { AdminThemeProfile } from '@nds/theme-core';
 import defaultIcon from './tdesign-original.svg';
 import tcloudIcon from './tencent-cloud.svg';
