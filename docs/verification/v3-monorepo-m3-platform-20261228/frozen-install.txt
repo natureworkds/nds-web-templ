@@ -1,0 +1,59 @@
+(node:18) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Scope: all 12 workspace projects
+Lockfile is up to date, resolution step is skipped
+Already up to date
+(node:18) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+dependencies:
++ @nds/platform-runtime 1.0.0-rc.1 <- packages/platform-runtime
+
+. postinstall$ pnpm packages:build && quasar prepare --silent
+. postinstall: (node:32) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: > nds-web-templ@3.0.0 packages:build /workspace/scratch/5c844905133a/nds-migration/repo
+. postinstall: > pnpm --filter @nds/utils build && pnpm --filter @nds/hooks build && pnpm --filter @nds/uno-preset build && pnpm --filter @nds/scripts build && pnpm --filter @nds/plugin-sdk build && pnpm --filter @nds/platform-runtime build && pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build && pnpm --filter @nds/theme-studio build && pnpm --filter @nds/shell build
+. postinstall: (node:50) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: > @nds/utils@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/utils
+. postinstall: > node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+. postinstall: (node:68) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: (node:89) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: > @nds/hooks@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/hooks
+. postinstall: > node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+. postinstall: (node:107) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: (node:128) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: > @nds/uno-preset@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/uno-preset
+. postinstall: > node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+. postinstall: (node:146) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: (node:167) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: > @nds/scripts@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/scripts
+. postinstall: > node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+. postinstall: (node:185) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: (node:206) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: > @nds/plugin-sdk@3.0.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/plugin-sdk
+. postinstall: > node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+. postinstall: (node:224) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: (node:245) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: > @nds/platform-runtime@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/platform-runtime
+. postinstall: > node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+. postinstall: (node:263) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+. postinstall: (Use `node --trace-warnings ...` to show where the warning was created)
+. postinstall: src/plugins/plugin-host.ts(51,17): error TS4058: Return type of exported function has or is using name 'RegisteredBlock' from external module "/workspace/scratch/5c844905133a/nds-migration/repo/packages/platform-runtime/src/ai/block-registry" but cannot be named.
+. postinstall: /workspace/scratch/5c844905133a/nds-migration/repo/packages/platform-runtime:
+. postinstall:  ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @nds/platform-runtime@1.0.0-rc.1 build: `node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json`
+. postinstall: Exit status 1
+. postinstall:  ELIFECYCLE  Command failed with exit code 1.
+. postinstall: Failed
+ ELIFECYCLE  Command failed with exit code 1.

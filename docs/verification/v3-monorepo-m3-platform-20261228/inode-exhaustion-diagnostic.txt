@@ -1,0 +1,17 @@
+Before cleanup: disposable generated fixtures only, packages/code/dist/locks preserved.
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           4.9G  3.2G  1.8G  65% /tmp
+Filesystem      Inodes   IUsed IFree IUse% Mounted on
+tmpfs          1275806 1275690   116  100% /tmp
+Removing generated installed dependencies only: /tmp/nds-m1-assets-screen.zVGyME/screen app/node_modules
+Removing generated installed dependencies only: /tmp/nds-m2-04-screen.8zZPme/screen app/node_modules
+Removing generated installed dependencies only: /tmp/nds-m2-05-screen.81XxrX/screen app/node_modules
+Removing generated installed dependencies only: /tmp/nds-m2-06-screen.qbf8Un/screen app/node_modules
+Removing generated installed dependencies only: /tmp/nds-m3-01-screen.5YBWDh/screen app/node_modules
+After cleanup:
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           4.9G  3.1G  1.9G  63% /tmp
+Filesystem      Inodes  IUsed  IFree IUse% Mounted on
+tmpfs          1275806 834977 440829   66% /tmp
+Filesystem      Inodes  IUsed   IFree IUse% Mounted on
+/dev/vdb       1310720 198155 1112565   16% /workspace/scratch/5c844905133a

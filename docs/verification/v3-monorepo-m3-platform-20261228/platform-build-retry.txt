@@ -1,0 +1,12 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/platform-runtime@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/platform-runtime
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:20) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+src/plugins/plugin-host.ts(51,17): error TS4058: Return type of exported function has or is using name 'RegisteredBlock' from external module "/workspace/scratch/5c844905133a/nds-migration/repo/packages/platform-runtime/src/ai/block-registry" but cannot be named.
+/workspace/scratch/5c844905133a/nds-migration/repo/packages/platform-runtime:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @nds/platform-runtime@1.0.0-rc.1 build: `node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json`
+Exit status 1

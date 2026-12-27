@@ -1,0 +1,762 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:platform:pack /workspace/scratch/5c844905133a/nds-migration/repo
+> pnpm packages:build && node tests/platform-runtime-consumer.mjs
+
+(node:20) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 packages:build /workspace/scratch/5c844905133a/nds-migration/repo
+> pnpm --filter @nds/utils build && pnpm --filter @nds/hooks build && pnpm --filter @nds/uno-preset build && pnpm --filter @nds/scripts build && pnpm --filter @nds/plugin-sdk build && pnpm --filter @nds/platform-runtime build && pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build && pnpm --filter @nds/theme-studio build && pnpm --filter @nds/shell build
+
+(node:38) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/utils@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/utils
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:56) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:77) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/hooks@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/hooks
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:95) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:116) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/uno-preset@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/uno-preset
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:134) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:155) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/scripts@2.2.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/scripts
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:173) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:194) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/plugin-sdk@3.0.0 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/plugin-sdk
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:212) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:233) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/platform-runtime@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/platform-runtime
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:251) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:272) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/theme-core@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/theme-core
+> node build.mjs && tsc -p tsconfig.build.json
+
+(node:290) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:328) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/theme-runtime@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/theme-runtime
+> tsc -p tsconfig.build.json
+
+(node:359) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/theme-studio@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/theme-studio
+> vite build && vue-tsc -p tsconfig.build.json
+
+(node:377) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v8.3.4 building client environment for production...
+transforming...
+(node:377) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✓ 72 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/dock.css                        5.65 kB │ gzip:  1.61 kB
+dist/editor.css                      7.29 kB │ gzip:  1.86 kB
+dist/chunks/AssetImage-BjkT9nPc.js   1.57 kB │ gzip:  0.82 kB
+dist/dock.js                        30.87 kB │ gzip: 10.71 kB
+dist/editor.js                      75.23 kB │ gzip: 19.58 kB
+
+✓ built in 1.35s
+(node:434) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/shell@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/shell
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json && vite build && vue-tsc -p tsconfig.ui.json
+
+(node:452) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:473) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v8.3.4 building client environment for production...
+transforming...
+(node:473) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:473) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:473) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:473) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:473) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✓ 39 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/blank.css                                      0.16 kB │ gzip:  0.14 kB
+dist/screen.css                                     0.60 kB │ gzip:  0.35 kB
+dist/admin.css                                     10.96 kB │ gzip:  2.45 kB
+dist/chunks/_plugin-vue_export-helper-B3ysoDQm.js   0.16 kB │ gzip:  0.15 kB
+dist/blank.js                                       0.41 kB │ gzip:  0.30 kB
+dist/screen.js                                      3.32 kB │ gzip:  1.46 kB
+dist/admin.js                                      41.60 kB │ gzip: 11.52 kB
+
+✓ built in 1.52s
+(node:533) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Failed platform fixture retained /workspace/scratch/5c844905133a/test-tmp/nds-platform-consumer-yLm6Jn
+file:///workspace/scratch/5c844905133a/nds-migration/repo/tests/platform-runtime-consumer.mjs:19
+  if(r.status!==0)throw Error([args.join(' '),r.stdout,r.stderr].join('\n'));
+                        ^
+
+Error: exec tsc -p tsconfig.json
+node_modules/.pnpm/tdesign-icons-vue-next@0.4.12_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-icons-vue-next/lib/global-config.d.ts(1,36): error TS2503: Cannot find namespace 'JSX'.
+node_modules/.pnpm/tdesign-icons-vue-next@0.4.12_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-icons-vue-next/lib/style/css.d.ts(1,8): error TS2882: Cannot find module or type declarations for side-effect import of './index.css'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/affix/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/affix/index.d.ts(34,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/affix/index.d.ts(103,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/alert/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/alert/index.d.ts(46,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/alert/index.d.ts(137,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/anchor/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/anchor/index.d.ts(26,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/anchor/index.d.ts(73,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/anchor/index.d.ts(98,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/anchor/index.d.ts(155,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/anchor/index.d.ts(170,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/anchor/index.d.ts(207,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/auto-complete/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/auto-complete/index.d.ts(74,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/auto-complete/index.d.ts(221,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/auto-complete/index.d.ts(226,205): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/auto-complete/index.d.ts(243,184): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/avatar/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/avatar/index.d.ts(26,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/avatar/index.d.ts(75,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/avatar/index.d.ts(99,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/avatar/index.d.ts(154,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/back-top/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/back-top/index.d.ts(29,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/back-top/index.d.ts(86,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/badge/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/badge/index.d.ts(48,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/badge/index.d.ts(143,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/breadcrumb/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/breadcrumb/index.d.ts(25,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/breadcrumb/index.d.ts(72,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/breadcrumb/index.d.ts(114,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/breadcrumb/index.d.ts(205,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/button/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/button/index.d.ts(79,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/button/index.d.ts(236,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/calendar/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/calendar/index.d.ts(77,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/calendar/index.d.ts(230,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/card/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/card/index.d.ts(92,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/card/index.d.ts(275,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/cascader/index.d.ts(3,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/cascader/index.d.ts(190,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/cascader/index.d.ts(565,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/cascader/index.d.ts(749,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/cascader/index.d.ts(1124,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/cascader/type.d.ts(100,26): error TS2344: Type 'CascaderOption' does not satisfy the constraint 'TreeOptionData'.
+  Type 'CascaderOption' is not assignable to type '{ children?: boolean | TreeOptionData<string | number | bigint>[] | undefined; label?: string | ((h: { <K extends keyof HTMLElementTagNameMap>(type: K, children?: RawChildren | undefined): VNode<...>; <K extends keyof HTMLElementTagNameMap>(type: K, props?: (VNodeProps & ... 2 more ... & HTMLElementEventHandler) | ....'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/cascader/type.d.ts(105,26): error TS2344: Type 'T' does not satisfy the constraint 'TreeOptionData'.
+  Type 'T' is not assignable to type '{ children?: boolean | TreeOptionData<string | number | bigint>[] | undefined; label?: string | ((h: { <K extends keyof HTMLElementTagNameMap>(type: K, children?: RawChildren | undefined): VNode<...>; <K extends keyof HTMLElementTagNameMap>(type: K, props?: (VNodeProps & ... 2 more ... & HTMLElementEventHandler) | ....'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/cascader/type.d.ts(106,25): error TS2344: Type 'T' does not satisfy the constraint 'TreeOptionData'.
+  Type 'T' is not assignable to type '{ children?: boolean | TreeOptionData<string | number | bigint>[] | undefined; label?: string | ((h: { <K extends keyof HTMLElementTagNameMap>(type: K, children?: RawChildren | undefined): VNode<...>; <K extends keyof HTMLElementTagNameMap>(type: K, props?: (VNodeProps & ... 2 more ... & HTMLElementEventHandler) | ....'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/checkbox/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/checkbox/index.d.ts(63,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/checkbox/index.d.ts(186,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/checkbox/index.d.ts(231,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/checkbox/index.d.ts(328,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/collapse/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/collapse/index.d.ts(29,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/collapse/index.d.ts(84,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/collapse/index.d.ts(99,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/collapse/index.d.ts(136,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/color-picker/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/color-picker/index.d.ts(68,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/color-picker/index.d.ts(201,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/color-picker/index.d.ts(286,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/color-picker/index.d.ts(463,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/comment/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/comment/index.d.ts(28,205): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/comment/index.d.ts(83,184): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/config-provider/index.d.ts(9,205): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/config-provider/index.d.ts(28,184): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/date-picker/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/date-picker/index.d.ts(157,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/date-picker/index.d.ts(460,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/date-picker/index.d.ts(529,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/date-picker/index.d.ts(674,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/date-picker/index.d.ts(823,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/date-picker/index.d.ts(1128,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/date-picker/index.d.ts(1198,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/date-picker/index.d.ts(1345,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/descriptions/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/descriptions/index.d.ts(27,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/descriptions/index.d.ts(78,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/descriptions/index.d.ts(96,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/descriptions/index.d.ts(139,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/dialog/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/dialog/index.d.ts(120,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/dialog/index.d.ts(359,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/dialog/index.d.ts(471,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/dialog/index.d.ts(704,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/divider/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/divider/index.d.ts(31,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/divider/index.d.ts(92,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/drawer/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/drawer/index.d.ts(105,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/drawer/index.d.ts(314,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/dropdown/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/dropdown/index.d.ts(34,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/dropdown/index.d.ts(97,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/dropdown/index.d.ts(137,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/dropdown/index.d.ts(224,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/dropdown/index.d.ts(283,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/dropdown/index.d.ts(408,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/empty/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/empty/index.d.ts(17,22): error TS2344: Type '{ TImage: { new (...args: any[]): CreateComponentPublicInstanceWithMixins<Readonly<ExtractPropTypes<{ onClick: FunctionConstructor; alt: { type: StringConstructor; default: string; }; error: { type: PropType<string | ((h: { ...; }) => SlotReturnValue) | undefined>; }; ... 14 more ...; onLoad: PropType<...>; }>> & Re...' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type '{ TImage: { new (...args: any[]): CreateComponentPublicInstanceWithMixins<Readonly<ExtractPropTypes<{ onClick: FunctionConstructor; alt: { type: StringConstructor; default: string; }; error: { type: PropType<string | ((h: { ...; }) => SlotReturnValue) | undefined>; }; ... 14 more ...; onLoad: PropType<...>; }>> & Re...'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/empty/index.d.ts(262,20): error TS2344: Type '{ TImage: { new (...args: any[]): CreateComponentPublicInstanceWithMixins<Readonly<ExtractPropTypes<{ onClick: FunctionConstructor; alt: { type: StringConstructor; default: string; }; error: { type: PropType<string | ((h: { ...; }) => SlotReturnValue) | undefined>; }; ... 14 more ...; onLoad: PropType<...>; }>> & Re...' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type '{ TImage: { new (...args: any[]): CreateComponentPublicInstanceWithMixins<Readonly<ExtractPropTypes<{ onClick: FunctionConstructor; alt: { type: StringConstructor; default: string; }; error: { type: PropType<string | ((h: { ...; }) => SlotReturnValue) | undefined>; }; ... 14 more ...; onLoad: PropType<...>; }>> & Re...'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/form/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/form/index.d.ts(93,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/form/index.d.ts(276,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/form/index.d.ts(333,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/form/index.d.ts(454,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/grid/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/grid/index.d.ts(33,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/grid/index.d.ts(96,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/grid/index.d.ts(151,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/grid/index.d.ts(268,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/grid/index.d.ts(297,26): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/grid/index.d.ts(360,24): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/grid/index.d.ts(415,26): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/grid/index.d.ts(532,24): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/guide/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/guide/index.d.ts(63,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/guide/index.d.ts(186,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/icon/index.d.ts(27,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/icon/index.d.ts(88,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/image-viewer/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/image-viewer/index.d.ts(95,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/image-viewer/index.d.ts(284,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/image/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/image/index.d.ts(72,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/image/index.d.ts(215,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/input-adornment/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/input-adornment/index.d.ts(13,275): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/input-adornment/index.d.ts(38,254): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/input-number/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/input-number/index.d.ts(71,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/input-number/index.d.ts(212,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/input/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/input/index.d.ts(5,47): error TS2344: Type '((value: InputValue, context: { e: FocusEvent; }) => void) | undefined' does not satisfy the constraint '(...args: any) => any'.
+  Type 'undefined' is not assignable to type '(...args: any) => any'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/input/index.d.ts(6,48): error TS2344: Type '((value: InputValue, context: { e: FocusEvent; }) => void) | undefined' does not satisfy the constraint '(...args: any) => any'.
+  Type 'undefined' is not assignable to type '(...args: any) => any'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/input/index.d.ts(143,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/input/index.d.ts(420,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/input/index.d.ts(426,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/input/index.d.ts(445,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/layout/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/layout/index.d.ts(16,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/layout/index.d.ts(41,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/layout/index.d.ts(43,290): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/layout/index.d.ts(54,232): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/layout/index.d.ts(63,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/layout/index.d.ts(88,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/layout/index.d.ts(97,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/layout/index.d.ts(122,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/layout/index.d.ts(131,205): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/layout/index.d.ts(156,184): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/link/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/link/index.d.ts(61,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/link/index.d.ts(182,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/list/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/list/index.d.ts(30,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/list/index.d.ts(85,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/list/index.d.ts(97,205): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/list/index.d.ts(128,184): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/list/index.d.ts(143,205): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/list/index.d.ts(180,184): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/loading/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/loading/index.d.ts(65,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/loading/index.d.ts(188,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/menu/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/menu/index.d.ts(64,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/menu/index.d.ts(185,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/menu/index.d.ts(232,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/menu/index.d.ts(333,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/menu/index.d.ts(346,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/menu/index.d.ts(379,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/menu/index.d.ts(405,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/menu/index.d.ts(464,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/menu/index.d.ts(470,205): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/menu/index.d.ts(489,184): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/message/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/message/index.d.ts(38,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/message/index.d.ts(111,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/notification/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/notification/index.d.ts(47,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/notification/index.d.ts(138,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/notification/plugin.d.ts(3,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/pagination/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/pagination/index.d.ts(57,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/pagination/index.d.ts(168,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/pagination/index.d.ts(202,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/pagination/index.d.ts(277,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/popconfirm/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/popconfirm/index.d.ts(70,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/popconfirm/index.d.ts(209,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/popup/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/popup/index.d.ts(82,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/popup/index.d.ts(245,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/progress/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/progress/index.d.ts(46,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/progress/index.d.ts(137,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/qrcode/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/qrcode/index.d.ts(65,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/qrcode/index.d.ts(194,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/radio/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/radio/index.d.ts(51,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/radio/index.d.ts(150,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/radio/index.d.ts(214,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/radio/index.d.ts(349,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/radio/index.d.ts(395,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/radio/index.d.ts(494,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/range-input/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/range-input/index.d.ts(92,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/range-input/index.d.ts(273,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/range-input/index.d.ts(297,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/range-input/index.d.ts(352,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/rate/index.d.ts(1,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/rate/index.d.ts(61,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/rate/index.d.ts(186,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/scrollbar/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/scrollbar/index.d.ts(50,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/scrollbar/index.d.ts(151,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/select-input/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/select-input/index.d.ts(96,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/select-input/index.d.ts(287,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/select/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/select/index.d.ts(4,59): error TS2344: Type 'T' does not satisfy the constraint 'SelectOption'.
+  Type 'T' is not assignable to type 'SelectOptionGroup'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/select/index.d.ts(121,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/select/index.d.ts(358,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/select/index.d.ts(399,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/select/index.d.ts(488,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/select/index.d.ts(500,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/select/index.d.ts(531,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/skeleton/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/skeleton/index.d.ts(39,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/skeleton/index.d.ts(116,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/slider/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/slider/index.d.ts(74,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/slider/index.d.ts(221,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/slider/index.d.ts(254,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/slider/index.d.ts(327,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/space/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/space/index.d.ts(30,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/space/index.d.ts(89,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/split/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/split/index.d.ts(39,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/split/index.d.ts(114,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/split/index.d.ts(132,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/split/index.d.ts(175,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/statistic/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/statistic/index.d.ts(59,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/statistic/index.d.ts(176,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/steps/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/steps/index.d.ts(55,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/steps/index.d.ts(162,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/steps/index.d.ts(197,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/steps/index.d.ts(274,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/sticky-tool/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/sticky-tool/index.d.ts(57,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/sticky-tool/index.d.ts(168,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/sticky-tool/index.d.ts(206,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/sticky-tool/index.d.ts(289,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/swiper/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/swiper/index.d.ts(81,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/swiper/index.d.ts(242,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/swiper/index.d.ts(338,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/swiper/index.d.ts(537,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/switch/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/switch/index.d.ts(48,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/switch/index.d.ts(143,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/index.d.ts(3,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/index.d.ts(112,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/index.d.ts(329,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/index.d.ts(653,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/index.d.ts(1308,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/index.d.ts(1493,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/index.d.ts(1870,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/index.d.ts(2194,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/index.d.ts(2849,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/type.d.ts(367,23): error TS2344: Type 'T' does not satisfy the constraint 'TableRowData'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/type.d.ts(375,23): error TS2344: Type 'T' does not satisfy the constraint 'TableRowData'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/type.d.ts(395,30): error TS2344: Type 'T' does not satisfy the constraint 'TableRowData'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/type.d.ts(395,50): error TS2344: Type 'T' does not satisfy the constraint 'TableRowData'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/type.d.ts(424,37): error TS2344: Type 'T' does not satisfy the constraint 'TableRowData'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/type.d.ts(447,27): error TS2344: Type 'T' does not satisfy the constraint 'TableRowData'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/type.d.ts(485,26): error TS2344: Type 'T' does not satisfy the constraint 'TableRowData'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/type.d.ts(504,29): error TS2344: Type 'T' does not satisfy the constraint 'TableRowData'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/table/type.d.ts(511,29): error TS2344: Type 'T' does not satisfy the constraint 'TableRowData'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tabs/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tabs/index.d.ts(62,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tabs/index.d.ts(183,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tabs/index.d.ts(216,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tabs/index.d.ts(289,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tag-input/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tag-input/index.d.ts(95,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tag-input/index.d.ts(284,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tag/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tag/index.d.ts(62,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tag/index.d.ts(181,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tag/index.d.ts(204,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tag/index.d.ts(257,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tag/index.d.ts(288,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tag/index.d.ts(357,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/textarea/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/textarea/index.d.ts(59,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/textarea/index.d.ts(176,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/time-picker/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/time-picker/index.d.ts(112,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/time-picker/index.d.ts(331,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/time-picker/index.d.ts(426,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/time-picker/index.d.ts(623,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/time-picker/index.d.ts(679,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/time-picker/index.d.ts(798,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/timeline/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/timeline/index.d.ts(34,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/timeline/index.d.ts(101,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/timeline/index.d.ts(129,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/timeline/index.d.ts(192,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tooltip/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tooltip/index.d.ts(93,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tooltip/index.d.ts(278,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/transfer/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/transfer/index.d.ts(101,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/transfer/index.d.ts(304,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tree-select/index.d.ts(1,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tree-select/index.d.ts(91,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tree-select/index.d.ts(276,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tree-select/type.d.ts(76,25): error TS2344: Type 'DataOption' does not satisfy the constraint 'TreeOptionData'.
+  Type 'DataOption' is not assignable to type '{ children?: boolean | TreeOptionData<string | number | bigint>[] | undefined; label?: string | ((h: { <K extends keyof HTMLElementTagNameMap>(type: K, children?: RawChildren | undefined): VNode<...>; <K extends keyof HTMLElementTagNameMap>(type: K, props?: (VNodeProps & ... 2 more ... & HTMLElementEventHandler) | ....'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tree/index.d.ts(1,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tree/index.d.ts(211,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tree/index.d.ts(638,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tree/utils/adapt.d.ts(7,63): error TS2307: Cannot find module '@tdesign/shared-hooks' or its corresponding type declarations.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tree/utils/adapt.d.ts(13,43): error TS2307: Cannot find module '@tdesign/shared-hooks' or its corresponding type declarations.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tree/utils/adapt.d.ts(14,31): error TS2307: Cannot find module '@tdesign/shared-hooks' or its corresponding type declarations.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tree/utils/adapt.d.ts(15,29): error TS2307: Cannot find module '@tdesign/shared-hooks' or its corresponding type declarations.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tree/utils/adapt.d.ts(16,37): error TS2307: Cannot find module '@tdesign/shared-hooks' or its corresponding type declarations.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/tree/utils/adapt.d.ts(61,244): error TS2307: Cannot find module '@tdesign/shared-hooks' or its corresponding type declarations.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/typography/index.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/typography/index.d.ts(4,290): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/typography/index.d.ts(15,232): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/typography/index.d.ts(58,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/typography/index.d.ts(151,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/typography/index.d.ts(172,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/typography/index.d.ts(221,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/typography/index.d.ts(241,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/typography/index.d.ts(288,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/upload/index.d.ts(1,8): error TS2882: Cannot find module or type declarations for side-effect import of './style'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/upload/index.d.ts(130,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/upload/index.d.ts(393,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/watermark/index.d.ts(70,22): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+node_modules/.pnpm/tdesign-vue-next@1.21.1_vue@3.5.34_typescript@6.0.3_/node_modules/tdesign-vue-next/es/watermark/index.d.ts(215,20): error TS2344: Type 'GlobalComponents' does not satisfy the constraint 'Record<string, Component<any, any, any, ComputedOptions, MethodOptions, {}, any>>'.
+  Index signature for type 'string' is missing in type 'GlobalComponents'.
+
+(node:794) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+    at run (file:///workspace/scratch/5c844905133a/nds-migration/repo/tests/platform-runtime-consumer.mjs:19:25)
+    at file:///workspace/scratch/5c844905133a/nds-migration/repo/tests/platform-runtime-consumer.mjs:106:3
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.

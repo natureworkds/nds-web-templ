@@ -1,0 +1,468 @@
+{
+  "changedImporters": [
+    ".",
+    "packages/platform-runtime"
+  ],
+  "expected": [
+    ".",
+    "packages/platform-runtime"
+  ],
+  "preambleEqual": true,
+  "graphByteIdentical": false,
+  "beforeSha256": "5e6098276344210a1e2209395a501e9ab443af21f0df93d82bded12af769f827",
+  "afterSha256": "c3ad7a2b7906e856350917e5daf108f60849e1702873e2258e08c08f34001f5a"
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Transitive package/snapshot graph changed: review separately
++ actual - expected
+... Skipped lines
+
+  '\n' +
+    'packages:\n' +
+    '\n' +
+    "  '@antfu/install-pkg@1.1.0':\n" +
+    '    resolution: {integrity: sha512-MGQsmw10ZyI+EJo45CdSER4zEb+p31LpDAFp2Z3gkSd1yqVZGi0Ebx++YTEMonJy4oChEMLsxZ64j8FH6sSqtQ==}\n' +
+...
+    '\n' +
++   "  '@codemirror/lint@"... 315037 more characters
+-   "  '@codemirror/lint@"... 313132 more characters
+
+    at file:///workspace/scratch/5c844905133a/nds-migration/repo/scripts/verify-lock-scope.mjs:27:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '\n' +
+    'packages:\n' +
+    '\n' +
+    "  '@antfu/install-pkg@1.1.0':\n" +
+    '    resolution: {integrity: sha512-MGQsmw10ZyI+EJo45CdSER4zEb+p31LpDAFp2Z3gkSd1yqVZGi0Ebx++YTEMonJy4oChEMLsxZ64j8FH6sSqtQ==}\n' +
+    '\n' +
+    "  '@babel/code-frame@7.29.0':\n" +
+    '    resolution: {integrity: sha512-9NhCeYjq9+3uxgdtp20LSiJXJvN0FeCtNGpJxuMFZ1Kv3cWUNb6DOhJwUvcVCzKGR66cw4njwM6hrJLqgOwbcw==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/compat-data@7.29.3':\n" +
+    '    resolution: {integrity: sha512-LIVqM46zQWZhj17qA8wb4nW/ixr2y1Nw+r1etiAWgRM6U1IqP+LNhL1yg440jYZR72jCWcWbLWzIosH+uP1fqg==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/core@7.29.0':\n" +
+    '    resolution: {integrity: sha512-CGOfOJqWjg2qW/Mb6zNsDm+u5vFQ8DxXfbM09z69p5Z6+mE1ikP2jUXw+j42Pf1XTYED2Rni5f95npYeuwMDQA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/generator@7.29.1':\n" +
+    '    resolution: {integrity: sha512-qsaF+9Qcm2Qv8SRIMMscAvG4O3lJ0F1GuMo5HR/Bp02LopNgnZBC/EkbevHFeGs4ls/oPz9v+Bsmzbkbe+0dUw==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/generator@8.0.0-rc.5':\n" +
+    '    resolution: {integrity: sha512-nFZPWz3FHIS7y6rMIVoa/WBwjdutfIaRJIBQjzn+t3RnecZoRNlGmGcyR2wb0T/IgSd50Kz/6dG8/LvMCRunjg==}\n' +
+    '    engines: {node: ^22.18.0 || >=24.11.0}\n' +
+    '\n' +
+    "  '@babel/helper-annotate-as-pure@7.27.3':\n" +
+    '    resolution: {integrity: sha512-fXSwMQqitTGeHLBC08Eq5yXz2m37E4pJX1qAU1+2cNedz/ifv/bVXft90VeSav5nFO61EcNgwr0aJxbyPaWBPg==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-compilation-targets@7.28.6':\n" +
+    '    resolution: {integrity: sha512-JYtls3hqi15fcx5GaSNL7SCTJ2MNmjrkHXg4FSpOA/grxK8KwyZ5bubHsCq8FXCkua6xhuaaBit+3b7+VZRfcA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-create-class-features-plugin@7.29.3':\n" +
+    '    resolution: {integrity: sha512-RpLYy2sb51oNLjuu1iD3bwBqCBWUzjO0ocp+iaCP/lJtb2CPLcnC2Fftw+4sAzaMELGeWTgExSKADbdo0GFVzA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0\n" +
+    '\n' +
+    "  '@babel/helper-globals@7.28.0':\n" +
+    '    resolution: {integrity: sha512-+W6cISkXFa1jXsDEdYA8HeevQT/FULhxzR99pxphltZcVaugps53THCeiWA8SguxxpSp3gKPiuYfSWopkLQ4hw==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-member-expression-to-functions@7.28.5':\n" +
+    '    resolution: {integrity: sha512-cwM7SBRZcPCLgl8a7cY0soT1SptSzAlMH39vwiRpOQkJlh53r5hdHwLSCZpQdVLT39sZt+CRpNwYG4Y2v77atg==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-module-imports@7.28.6':\n" +
+    '    resolution: {integrity: sha512-l5XkZK7r7wa9LucGw9LwZyyCUscb4x37JWTPz7swwFE/0FMQAGpiWUZn8u9DzkSBWEcK25jmvubfpw2dnAMdbw==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-module-transforms@7.28.6':\n" +
+    '    resolution: {integrity: sha512-67oXFAYr2cDLDVGLXTEABjdBJZ6drElUSI7WKp70NrpyISso3plG9SAGEF6y7zbha/wOzUByWWTJvEDVNIUGcA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0\n" +
+    '\n' +
+    "  '@babel/helper-optimise-call-expression@7.27.1':\n" +
+    '    resolution: {integrity: sha512-URMGH08NzYFhubNSGJrpUEphGKQwMQYBySzat5cAByY1/YgIRkULnIy3tAMeszlL/so2HbeilYloUmSpd7GdVw==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-plugin-utils@7.28.6':\n" +
+    '    resolution: {integrity: sha512-S9gzZ/bz83GRysI7gAD4wPT/AI3uCnY+9xn+Mx/KPs2JwHJIz1W8PZkg2cqyt3RNOBM8ejcXhV6y8Og7ly/Dug==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-replace-supers@7.28.6':\n" +
+    '    resolution: {integrity: sha512-mq8e+laIk94/yFec3DxSjCRD2Z0TAjhVbEJY3UQrlwVo15Lmt7C2wAUbK4bjnTs4APkwsYLTahXRraQXhb1WCg==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0\n" +
+    '\n' +
+    "  '@babel/helper-skip-transparent-expression-wrappers@7.27.1':\n" +
+    '    resolution: {integrity: sha512-Tub4ZKEXqbPjXgWLl2+3JpQAYBJ8+ikpQ2Ocj/q/r0LwE3UhENh7EUabyHjz2kCEsrRY83ew2DQdHluuiDQFzg==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-string-parser@7.27.1':\n" +
+    '    resolution: {integrity: sha512-qMlSxKbpRlAridDExk92nSobyDdpPijUq2DW6oDnUqd0iOGxmQjyqhMIihI9+zv4LPyZdRje2cavWPbCbWm3eA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-string-parser@8.0.0-rc.5':\n" +
+    '    resolution: {integrity: sha512-sN7R8rBvDurfaziNfDEIjIntlazmlkCDGO4SNl2RJ3wRCn+QxspLV7hzYAE8WWVd2joVuT8sUxeePdLp2idI1A==}\n' +
+    '    engines: {node: ^22.18.0 || >=24.11.0}\n' +
+    '\n' +
+    "  '@babel/helper-validator-identifier@7.28.5':\n" +
+    '    resolution: {integrity: sha512-qSs4ifwzKJSV39ucNjsvc6WVHs6b7S03sOh2OcHF9UHfVPqWWALUsNUVzhSBiItjRZoLHx7nIarVjqKVusUZ1Q==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-validator-identifier@8.0.0-rc.5':\n" +
+    '    resolution: {integrity: sha512-ehJDxHvtbZ85RtX/L2fi0h9AGsBNqB5Euv1EB8RMAvGYvD+2X+QbpzzOpbklnNXO+WSZJNOaetw2BBj27xsWVg==}\n' +
+    '    engines: {node: ^22.18.0 || >=24.11.0}\n' +
+    '\n' +
+    "  '@babel/helper-validator-option@7.27.1':\n" +
+    '    resolution: {integrity: sha512-YvjJow9FxbhFFKDSuFnVCe2WxXk1zWc22fFePVNEaWJEu8IrZVlda6N0uHwzZrUM1il7NC9Mlp4MaJYbYd9JSg==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helpers@7.29.2':\n" +
+    '    resolution: {integrity: sha512-HoGuUs4sCZNezVEKdVcwqmZN8GoHirLUcLaYVNBK2J0DadGtdcqgr3BCbvH8+XUo4NGjNl3VOtSjEKNzqfFgKw==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/parser@7.29.3':\n" +
+    '    resolution: {integrity: sha512-b3ctpQwp+PROvU/cttc4OYl4MzfJUWy6FZg+PMXfzmt/+39iHVF0sDfqay8TQM3JA2EUOyKcFZt75jWriQijsA==}\n' +
+    "    engines: {node: '>=6.0.0'}\n" +
+    '    hasBin: true\n' +
+    '\n' +
+    "  '@babel/parser@8.0.0-rc.5':\n" +
+    '    resolution: {integrity: sha512-/Mfg83rK3+jsRbl4Vbd0jqxc6M1A1/WNFtgrowRM1unEsD3XcNnrBdMM0JWakd0/RN9lseQKwPduW1TiEwKOlQ==}\n' +
+    '    engines: {node: ^22.18.0 || >=24.11.0}\n' +
+    '    hasBin: true\n' +
+    '\n' +
+    "  '@babel/plugin-proposal-decorators@7.29.0':\n" +
+    '    resolution: {integrity: sha512-CVBVv3VY/XRMxRYq5dwr2DS7/MvqPm23cOCjbwNnVrfOqcWlnefua1uUs0sjdKOGjvPUG633o07uWzJq4oI6dA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0-0\n" +
+    '\n' +
+    "  '@babel/plugin-syntax-decorators@7.28.6':\n" +
+    '    resolution: {integrity: sha512-71EYI0ONURHJBL4rSFXnITXqXrrY8q4P0q006DPfN+Rk+ASM+++IBXem/ruokgBZR8YNEWZ8R6B+rCb8VcUTqA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0-0\n" +
+    '\n' +
+    "  '@babel/plugin-syntax-import-attributes@7.28.6':\n" +
+    '    resolution: {integrity: sha512-jiLC0ma9XkQT3TKJ9uYvlakm66Pamywo+qwL+oL8HJOvc6TWdZXVfhqJr8CCzbSGUAbDOzlGHJC1U+vRfLQDvw==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0-0\n" +
+    '\n' +
+    "  '@babel/plugin-syntax-import-meta@7.10.4':\n" +
+    '    resolution: {integrity: sha512-Yqfm+XDx0+Prh3VSeEQCPU81yC+JWZ2pDPFSS4ZdpfZhp4MkFMaDC1UqseovEKwSUpnIL7+vK+Clp7bfh0iD7g==}\n' +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0-0\n" +
+    '\n' +
+    "  '@babel/plugin-syntax-jsx@7.28.6':\n" +
+    '    resolution: {integrity: sha512-wgEmr06G6sIpqr8YDwA2dSRTE3bJ+V0IfpzfSY3Lfgd7YWOaAdlykvJi13ZKBt8cZHfgH1IXN+CL656W3uUa4w==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0-0\n" +
+    '\n' +
+    "  '@babel/plugin-syntax-typescript@7.28.6':\n" +
+    '    resolution: {integrity: sha512-+nDNmQye7nlnuuHDboPbGm00Vqg3oO8niRRL27/4LYHUsHYh0zJ1xWOz0uRwNFmM1Avzk8wZbc6rdiYhomzv/A==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0-0\n" +
+    '\n' +
+    "  '@babel/plugin-transform-typescript@7.28.6':\n" +
+    '    resolution: {integrity: sha512-0YWL2RFxOqEm9Efk5PvreamxPME8OyY0wM5wh5lHjF+VtVhdneCWGzZeSqzOfiobVqQaNCd2z0tQvnI9DaPWPw==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0-0\n" +
+    '\n' +
+    "  '@babel/runtime-corejs3@7.18.9':\n" +
+    '    resolution: {integrity: sha512-qZEWeccZCrHA2Au4/X05QW5CMdm4VjUDCrGq5gf1ZDcM4hRqreKrtwAn7yci9zfgAS9apvnsFXiGBHBAxZdK9A==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/runtime@7.29.10':\n" +
+    '    resolution: {integrity: sha512-NpugTzbKgGrNe45Ui32cN8vCFFMxVtP/9rtfwv0nP5FRDAjvYBxJcLVpYA9mr1jxP6cnIT7x9LUzuDTbWYYNRA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/template@7.28.6':\n" +
+    '    resolution: {integrity: sha512-YA6Ma2KsCdGb+WC6UpBVFJGXL58MDA6oyONbjyF/+5sBgxY/dwkhLogbMT2GXXyU84/IhRw/2D1Os1B/giz+BQ==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/traverse@7.29.0':\n" +
+    '    resolution: {integrity: sha512-4HPiQr0X7+waHfyXPZpWPfWL/J7dcN1mx9gL6WdQVMbPnF3+ZhSMs8tCxN7oHddJE9fhNE7+lxdnlyemKfJRuA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/types@7.29.0':\n" +
+    '    resolution: {integrity: sha512-LwdZHpScM4Qz8Xw2iKSzS+cfglZzJGvofQICy7W7v4caru4EaAmyUuO6BGrbyQ2mYV11W0U8j5mBhd14dd3B0A==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/types@8.0.0-rc.5':\n" +
+    '    resolution: {integrity: sha512-JeSVu/m8x/zpp4CLjYHVNXuhEyOkhPXuxM8YOXjh6L4LlvQNKuUNOTo5KdBuKAcTDHw8DquToTaEkhsBqPXOaA==}\n' +
+    '    engines: {node: ^22.18.0 || >=24.11.0}\n' +
+    '\n' +
+    "  '@braintree/sanitize-url@7.1.2':\n" +
+    '    resolution: {integrity: sha512-jigsZK+sMF/cuiB7sERuo9V7N9jx+dhmHHnQyDSVdpZwVutaBu7WvNYqMDLSgFgfB30n452TP3vjDAvFC973mA==}\n' +
+    '\n' +
+    "  '@bufbuild/protobuf@2.16.0':\n" +
+    '    resolution: {integrity: sha512-FWa0sPlqYGJgpTs6OxBRcL/AW4JT0OIO+W1ajerluoTVh8CV0B7XM1qsNCRgnkSCkRCgOICKHRQlY17jrsm0+Q==}\n' +
+    '\n' +
+    "  '@chevrotain/types@11.1.2':\n" +
+    '    resolution: {integrity: sha512-U+HFai5+zmJCkK86QsaJtoITlboZHBqrVketcO2ROv865xfCMSFpELQoz1GkX5GzME8pTa+3kbKrZHQtI0gdbw==}\n' +
+    '\n' +
+    "  '@clack/core@1.5.1':\n" +
+    '    resolution: {integrity: sha512-iHTrHA8MtVuLl2TfZySmcKv1qO2PoyC9Z7pfSDozEuV5vtY3/wcOPKJXlqJ5Oq2Cx5DDGQGAMVx6HZfRRoVEbQ==}\n' +
+    "    engines: {node: '>= 20.12.0'}\n" +
+    '\n' +
+    "  '@clack/prompts@1.8.1':\n" +
+    '    resolution: {integrity: sha512-dlT1m5e/0yUL0kRNcQn7yGLVThkgbB0Ga/1AmfDDC/8ik6AIiSf2QLQO2zPYvefsHP0aFgxO93cVLCCfDp7kzQ==}\n' +
+    "    engines: {node: '>= 20.12.0'}\n" +
+    '\n' +
+    "  '@codemirror/autocomplete@6.20.4':\n" +
+    '    resolution: {integrity: sha512-yF8RhOf2SXlg00+qtupzLhrglcas61boqaONiNcbPIebHCpJocpqTBA6dyrtUrQO47hqyTdeob/3XnYilT7TaQ==}\n' +
+    '\n' +
+    "  '@codemirror/commands@6.11.2':\n" +
+    '    resolution: {integrity: sha512-NbH6Q9lmcXvf9s5/mMJIwL2Hjl2NEdsN/dDlezGnaFOQgNZ59dT7ndKUf21/PIjJacD/Ti2Ifi4TsBkO6WHvsg==}\n' +
+    '\n' +
+    "  '@codemirror/lang-css@6.3.1':\n" +
+    '    resolution: {integrity: sha512-kr5fwBGiGtmz6l0LSJIbno9QrifNMUusivHbnA1H6Dmqy4HZFte3UAICix1VuKo0lMPKQr2rqB+0BkKi/S3Ejg==}\n' +
+    '\n' +
+    "  '@codemirror/lang-html@6.4.12':\n" +
+    '    resolution: {integrity: sha512-pw2ReWKUqSkbvh76RAT4NYxiogRu+PWkR2ukAwO9uOgrm8uipkzjtKKtNpyeAQwHOqxEeSvAXZ6vr3AfyB9y/w==}\n' +
+    '\n' +
+    "  '@codemirror/lang-javascript@6.2.5':\n" +
+    '    resolution: {integrity: sha512-zD4e5mS+50htS7F+TYjBPsiIFGanfVqg4HyUz6WNFikgOPf2BgKlx+TQedI1w6n/IqRBVBbBWmGFdLB/7uxO4A==}\n' +
+    '\n' +
+    "  '@codemirror/lang-markdown@6.5.3':\n" +
+    '    resolution: {integrity: sha512-gNfFYi5jS6JkWD5kLW3cXB3g2uMYec9wzjYurMLDHeB0P2Ppc/Qe8UtDv7EBR5BzPQbkaW3/50+7qLtS//1Pqw==}\n' +
+    '\n' +
+    "  '@codemirror/language@6.13.1':\n" +
+    '    resolution: {integrity: sha512-zfvU2r3TyylQLMj/te+5CnQ0rSqZi8B1oTCBbQkagcLW4Xc6imab6qN+pEJhsuNOLaJqiRyBXp9UhWA1DhVvDw==}\n' +
+    '\n' +
+    "  '@codemirror/lint@"... 315037 more characters,
+  expected: '\n' +
+    'packages:\n' +
+    '\n' +
+    "  '@antfu/install-pkg@1.1.0':\n" +
+    '    resolution: {integrity: sha512-MGQsmw10ZyI+EJo45CdSER4zEb+p31LpDAFp2Z3gkSd1yqVZGi0Ebx++YTEMonJy4oChEMLsxZ64j8FH6sSqtQ==}\n' +
+    '\n' +
+    "  '@babel/code-frame@7.29.0':\n" +
+    '    resolution: {integrity: sha512-9NhCeYjq9+3uxgdtp20LSiJXJvN0FeCtNGpJxuMFZ1Kv3cWUNb6DOhJwUvcVCzKGR66cw4njwM6hrJLqgOwbcw==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/compat-data@7.29.3':\n" +
+    '    resolution: {integrity: sha512-LIVqM46zQWZhj17qA8wb4nW/ixr2y1Nw+r1etiAWgRM6U1IqP+LNhL1yg440jYZR72jCWcWbLWzIosH+uP1fqg==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/core@7.29.0':\n" +
+    '    resolution: {integrity: sha512-CGOfOJqWjg2qW/Mb6zNsDm+u5vFQ8DxXfbM09z69p5Z6+mE1ikP2jUXw+j42Pf1XTYED2Rni5f95npYeuwMDQA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/generator@7.29.1':\n" +
+    '    resolution: {integrity: sha512-qsaF+9Qcm2Qv8SRIMMscAvG4O3lJ0F1GuMo5HR/Bp02LopNgnZBC/EkbevHFeGs4ls/oPz9v+Bsmzbkbe+0dUw==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/generator@8.0.0-rc.5':\n" +
+    '    resolution: {integrity: sha512-nFZPWz3FHIS7y6rMIVoa/WBwjdutfIaRJIBQjzn+t3RnecZoRNlGmGcyR2wb0T/IgSd50Kz/6dG8/LvMCRunjg==}\n' +
+    '    engines: {node: ^22.18.0 || >=24.11.0}\n' +
+    '\n' +
+    "  '@babel/helper-annotate-as-pure@7.27.3':\n" +
+    '    resolution: {integrity: sha512-fXSwMQqitTGeHLBC08Eq5yXz2m37E4pJX1qAU1+2cNedz/ifv/bVXft90VeSav5nFO61EcNgwr0aJxbyPaWBPg==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-compilation-targets@7.28.6':\n" +
+    '    resolution: {integrity: sha512-JYtls3hqi15fcx5GaSNL7SCTJ2MNmjrkHXg4FSpOA/grxK8KwyZ5bubHsCq8FXCkua6xhuaaBit+3b7+VZRfcA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-create-class-features-plugin@7.29.3':\n" +
+    '    resolution: {integrity: sha512-RpLYy2sb51oNLjuu1iD3bwBqCBWUzjO0ocp+iaCP/lJtb2CPLcnC2Fftw+4sAzaMELGeWTgExSKADbdo0GFVzA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0\n" +
+    '\n' +
+    "  '@babel/helper-globals@7.28.0':\n" +
+    '    resolution: {integrity: sha512-+W6cISkXFa1jXsDEdYA8HeevQT/FULhxzR99pxphltZcVaugps53THCeiWA8SguxxpSp3gKPiuYfSWopkLQ4hw==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-member-expression-to-functions@7.28.5':\n" +
+    '    resolution: {integrity: sha512-cwM7SBRZcPCLgl8a7cY0soT1SptSzAlMH39vwiRpOQkJlh53r5hdHwLSCZpQdVLT39sZt+CRpNwYG4Y2v77atg==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-module-imports@7.28.6':\n" +
+    '    resolution: {integrity: sha512-l5XkZK7r7wa9LucGw9LwZyyCUscb4x37JWTPz7swwFE/0FMQAGpiWUZn8u9DzkSBWEcK25jmvubfpw2dnAMdbw==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-module-transforms@7.28.6':\n" +
+    '    resolution: {integrity: sha512-67oXFAYr2cDLDVGLXTEABjdBJZ6drElUSI7WKp70NrpyISso3plG9SAGEF6y7zbha/wOzUByWWTJvEDVNIUGcA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0\n" +
+    '\n' +
+    "  '@babel/helper-optimise-call-expression@7.27.1':\n" +
+    '    resolution: {integrity: sha512-URMGH08NzYFhubNSGJrpUEphGKQwMQYBySzat5cAByY1/YgIRkULnIy3tAMeszlL/so2HbeilYloUmSpd7GdVw==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-plugin-utils@7.28.6':\n" +
+    '    resolution: {integrity: sha512-S9gzZ/bz83GRysI7gAD4wPT/AI3uCnY+9xn+Mx/KPs2JwHJIz1W8PZkg2cqyt3RNOBM8ejcXhV6y8Og7ly/Dug==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-replace-supers@7.28.6':\n" +
+    '    resolution: {integrity: sha512-mq8e+laIk94/yFec3DxSjCRD2Z0TAjhVbEJY3UQrlwVo15Lmt7C2wAUbK4bjnTs4APkwsYLTahXRraQXhb1WCg==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0\n" +
+    '\n' +
+    "  '@babel/helper-skip-transparent-expression-wrappers@7.27.1':\n" +
+    '    resolution: {integrity: sha512-Tub4ZKEXqbPjXgWLl2+3JpQAYBJ8+ikpQ2Ocj/q/r0LwE3UhENh7EUabyHjz2kCEsrRY83ew2DQdHluuiDQFzg==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-string-parser@7.27.1':\n" +
+    '    resolution: {integrity: sha512-qMlSxKbpRlAridDExk92nSobyDdpPijUq2DW6oDnUqd0iOGxmQjyqhMIihI9+zv4LPyZdRje2cavWPbCbWm3eA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-string-parser@8.0.0-rc.5':\n" +
+    '    resolution: {integrity: sha512-sN7R8rBvDurfaziNfDEIjIntlazmlkCDGO4SNl2RJ3wRCn+QxspLV7hzYAE8WWVd2joVuT8sUxeePdLp2idI1A==}\n' +
+    '    engines: {node: ^22.18.0 || >=24.11.0}\n' +
+    '\n' +
+    "  '@babel/helper-validator-identifier@7.28.5':\n" +
+    '    resolution: {integrity: sha512-qSs4ifwzKJSV39ucNjsvc6WVHs6b7S03sOh2OcHF9UHfVPqWWALUsNUVzhSBiItjRZoLHx7nIarVjqKVusUZ1Q==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helper-validator-identifier@8.0.0-rc.5':\n" +
+    '    resolution: {integrity: sha512-ehJDxHvtbZ85RtX/L2fi0h9AGsBNqB5Euv1EB8RMAvGYvD+2X+QbpzzOpbklnNXO+WSZJNOaetw2BBj27xsWVg==}\n' +
+    '    engines: {node: ^22.18.0 || >=24.11.0}\n' +
+    '\n' +
+    "  '@babel/helper-validator-option@7.27.1':\n" +
+    '    resolution: {integrity: sha512-YvjJow9FxbhFFKDSuFnVCe2WxXk1zWc22fFePVNEaWJEu8IrZVlda6N0uHwzZrUM1il7NC9Mlp4MaJYbYd9JSg==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/helpers@7.29.2':\n" +
+    '    resolution: {integrity: sha512-HoGuUs4sCZNezVEKdVcwqmZN8GoHirLUcLaYVNBK2J0DadGtdcqgr3BCbvH8+XUo4NGjNl3VOtSjEKNzqfFgKw==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/parser@7.29.3':\n" +
+    '    resolution: {integrity: sha512-b3ctpQwp+PROvU/cttc4OYl4MzfJUWy6FZg+PMXfzmt/+39iHVF0sDfqay8TQM3JA2EUOyKcFZt75jWriQijsA==}\n' +
+    "    engines: {node: '>=6.0.0'}\n" +
+    '    hasBin: true\n' +
+    '\n' +
+    "  '@babel/parser@8.0.0-rc.5':\n" +
+    '    resolution: {integrity: sha512-/Mfg83rK3+jsRbl4Vbd0jqxc6M1A1/WNFtgrowRM1unEsD3XcNnrBdMM0JWakd0/RN9lseQKwPduW1TiEwKOlQ==}\n' +
+    '    engines: {node: ^22.18.0 || >=24.11.0}\n' +
+    '    hasBin: true\n' +
+    '\n' +
+    "  '@babel/plugin-proposal-decorators@7.29.0':\n" +
+    '    resolution: {integrity: sha512-CVBVv3VY/XRMxRYq5dwr2DS7/MvqPm23cOCjbwNnVrfOqcWlnefua1uUs0sjdKOGjvPUG633o07uWzJq4oI6dA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0-0\n" +
+    '\n' +
+    "  '@babel/plugin-syntax-decorators@7.28.6':\n" +
+    '    resolution: {integrity: sha512-71EYI0ONURHJBL4rSFXnITXqXrrY8q4P0q006DPfN+Rk+ASM+++IBXem/ruokgBZR8YNEWZ8R6B+rCb8VcUTqA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0-0\n" +
+    '\n' +
+    "  '@babel/plugin-syntax-import-attributes@7.28.6':\n" +
+    '    resolution: {integrity: sha512-jiLC0ma9XkQT3TKJ9uYvlakm66Pamywo+qwL+oL8HJOvc6TWdZXVfhqJr8CCzbSGUAbDOzlGHJC1U+vRfLQDvw==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0-0\n" +
+    '\n' +
+    "  '@babel/plugin-syntax-import-meta@7.10.4':\n" +
+    '    resolution: {integrity: sha512-Yqfm+XDx0+Prh3VSeEQCPU81yC+JWZ2pDPFSS4ZdpfZhp4MkFMaDC1UqseovEKwSUpnIL7+vK+Clp7bfh0iD7g==}\n' +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0-0\n" +
+    '\n' +
+    "  '@babel/plugin-syntax-jsx@7.28.6':\n" +
+    '    resolution: {integrity: sha512-wgEmr06G6sIpqr8YDwA2dSRTE3bJ+V0IfpzfSY3Lfgd7YWOaAdlykvJi13ZKBt8cZHfgH1IXN+CL656W3uUa4w==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0-0\n" +
+    '\n' +
+    "  '@babel/plugin-syntax-typescript@7.28.6':\n" +
+    '    resolution: {integrity: sha512-+nDNmQye7nlnuuHDboPbGm00Vqg3oO8niRRL27/4LYHUsHYh0zJ1xWOz0uRwNFmM1Avzk8wZbc6rdiYhomzv/A==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0-0\n" +
+    '\n' +
+    "  '@babel/plugin-transform-typescript@7.28.6':\n" +
+    '    resolution: {integrity: sha512-0YWL2RFxOqEm9Efk5PvreamxPME8OyY0wM5wh5lHjF+VtVhdneCWGzZeSqzOfiobVqQaNCd2z0tQvnI9DaPWPw==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '    peerDependencies:\n' +
+    "      '@babel/core': ^7.0.0-0\n" +
+    '\n' +
+    "  '@babel/runtime-corejs3@7.18.9':\n" +
+    '    resolution: {integrity: sha512-qZEWeccZCrHA2Au4/X05QW5CMdm4VjUDCrGq5gf1ZDcM4hRqreKrtwAn7yci9zfgAS9apvnsFXiGBHBAxZdK9A==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/runtime@7.29.10':\n" +
+    '    resolution: {integrity: sha512-NpugTzbKgGrNe45Ui32cN8vCFFMxVtP/9rtfwv0nP5FRDAjvYBxJcLVpYA9mr1jxP6cnIT7x9LUzuDTbWYYNRA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/template@7.28.6':\n" +
+    '    resolution: {integrity: sha512-YA6Ma2KsCdGb+WC6UpBVFJGXL58MDA6oyONbjyF/+5sBgxY/dwkhLogbMT2GXXyU84/IhRw/2D1Os1B/giz+BQ==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/traverse@7.29.0':\n" +
+    '    resolution: {integrity: sha512-4HPiQr0X7+waHfyXPZpWPfWL/J7dcN1mx9gL6WdQVMbPnF3+ZhSMs8tCxN7oHddJE9fhNE7+lxdnlyemKfJRuA==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/types@7.29.0':\n" +
+    '    resolution: {integrity: sha512-LwdZHpScM4Qz8Xw2iKSzS+cfglZzJGvofQICy7W7v4caru4EaAmyUuO6BGrbyQ2mYV11W0U8j5mBhd14dd3B0A==}\n' +
+    "    engines: {node: '>=6.9.0'}\n" +
+    '\n' +
+    "  '@babel/types@8.0.0-rc.5':\n" +
+    '    resolution: {integrity: sha512-JeSVu/m8x/zpp4CLjYHVNXuhEyOkhPXuxM8YOXjh6L4LlvQNKuUNOTo5KdBuKAcTDHw8DquToTaEkhsBqPXOaA==}\n' +
+    '    engines: {node: ^22.18.0 || >=24.11.0}\n' +
+    '\n' +
+    "  '@braintree/sanitize-url@7.1.2':\n" +
+    '    resolution: {integrity: sha512-jigsZK+sMF/cuiB7sERuo9V7N9jx+dhmHHnQyDSVdpZwVutaBu7WvNYqMDLSgFgfB30n452TP3vjDAvFC973mA==}\n' +
+    '\n' +
+    "  '@bufbuild/protobuf@2.16.0':\n" +
+    '    resolution: {integrity: sha512-FWa0sPlqYGJgpTs6OxBRcL/AW4JT0OIO+W1ajerluoTVh8CV0B7XM1qsNCRgnkSCkRCgOICKHRQlY17jrsm0+Q==}\n' +
+    '\n' +
+    "  '@chevrotain/types@11.1.2':\n" +
+    '    resolution: {integrity: sha512-U+HFai5+zmJCkK86QsaJtoITlboZHBqrVketcO2ROv865xfCMSFpELQoz1GkX5GzME8pTa+3kbKrZHQtI0gdbw==}\n' +
+    '\n' +
+    "  '@clack/core@1.5.1':\n" +
+    '    resolution: {integrity: sha512-iHTrHA8MtVuLl2TfZySmcKv1qO2PoyC9Z7pfSDozEuV5vtY3/wcOPKJXlqJ5Oq2Cx5DDGQGAMVx6HZfRRoVEbQ==}\n' +
+    "    engines: {node: '>= 20.12.0'}\n" +
+    '\n' +
+    "  '@clack/prompts@1.8.1':\n" +
+    '    resolution: {integrity: sha512-dlT1m5e/0yUL0kRNcQn7yGLVThkgbB0Ga/1AmfDDC/8ik6AIiSf2QLQO2zPYvefsHP0aFgxO93cVLCCfDp7kzQ==}\n' +
+    "    engines: {node: '>= 20.12.0'}\n" +
+    '\n' +
+    "  '@codemirror/autocomplete@6.20.4':\n" +
+    '    resolution: {integrity: sha512-yF8RhOf2SXlg00+qtupzLhrglcas61boqaONiNcbPIebHCpJocpqTBA6dyrtUrQO47hqyTdeob/3XnYilT7TaQ==}\n' +
+    '\n' +
+    "  '@codemirror/commands@6.11.2':\n" +
+    '    resolution: {integrity: sha512-NbH6Q9lmcXvf9s5/mMJIwL2Hjl2NEdsN/dDlezGnaFOQgNZ59dT7ndKUf21/PIjJacD/Ti2Ifi4TsBkO6WHvsg==}\n' +
+    '\n' +
+    "  '@codemirror/lang-css@6.3.1':\n" +
+    '    resolution: {integrity: sha512-kr5fwBGiGtmz6l0LSJIbno9QrifNMUusivHbnA1H6Dmqy4HZFte3UAICix1VuKo0lMPKQr2rqB+0BkKi/S3Ejg==}\n' +
+    '\n' +
+    "  '@codemirror/lang-html@6.4.12':\n" +
+    '    resolution: {integrity: sha512-pw2ReWKUqSkbvh76RAT4NYxiogRu+PWkR2ukAwO9uOgrm8uipkzjtKKtNpyeAQwHOqxEeSvAXZ6vr3AfyB9y/w==}\n' +
+    '\n' +
+    "  '@codemirror/lang-javascript@6.2.5':\n" +
+    '    resolution: {integrity: sha512-zD4e5mS+50htS7F+TYjBPsiIFGanfVqg4HyUz6WNFikgOPf2BgKlx+TQedI1w6n/IqRBVBbBWmGFdLB/7uxO4A==}\n' +
+    '\n' +
+    "  '@codemirror/lang-markdown@6.5.3':\n" +
+    '    resolution: {integrity: sha512-gNfFYi5jS6JkWD5kLW3cXB3g2uMYec9wzjYurMLDHeB0P2Ppc/Qe8UtDv7EBR5BzPQbkaW3/50+7qLtS//1Pqw==}\n' +
+    '\n' +
+    "  '@codemirror/language@6.13.1':\n" +
+    '    resolution: {integrity: sha512-zfvU2r3TyylQLMj/te+5CnQ0rSqZi8B1oTCBbQkagcLW4Xc6imab6qN+pEJhsuNOLaJqiRyBXp9UhWA1DhVvDw==}\n' +
+    '\n' +
+    "  '@codemirror/lint@"... 313132 more characters,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
