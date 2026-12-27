@@ -1,0 +1,13 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Admin rail geometry-only {"cases":89,"errors":[]}
+{"round":1,"pass":true}
+Admin rail geometry-only {"cases":89,"errors":[]}
+{"round":2,"pass":true}
+Rail paint equality during active transition {"params":{"preset":"tencent-cloud","mode":"dark","layout":"dual-column","showHeader":true,"isSidebarCompact":true,"showRailTitle":true,"custom":true},"paint":["rgb(38, 132, 255)","rgb(255, 255, 255)","rgb(255, 255, 255)"],"animations":[[{"property":"background-color","currentTime":149.91999999837714}],[]]}
+Admin rail geometry-only {"cases":89,"errors":[]}
+{"round":3,"pass":true}
+Admin rail geometry-only {"cases":89,"errors":[]}
+{"round":4,"pass":true}
+Admin rail geometry-only {"cases":89,"errors":[]}
+{"round":5,"pass":true}

@@ -1,0 +1,30 @@
+(node:4767) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:theme:products /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/theme-products.e2e.mjs
+
+(node:4780) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "browser": "156.0.8078.4",
+  "result": {
+    "screen": {
+      "studioAssets": [],
+      "studioLoaded": false,
+      "finalUrl": "/screen/command",
+      "pageErrors": []
+    },
+    "admin": {
+      "studioAssets": [
+        "ThemeDock-BV2pdTjn.css",
+        "ThemeDock-zEAkvSiZ.js",
+        "ThemeStudio-1B3KQjGJ.js",
+        "ThemeStudio-bCdK5mm1.css"
+      ],
+      "studioLoaded": true,
+      "finalUrl": "/dashboard/base",
+      "pageErrors": []
+    }
+  }
+}

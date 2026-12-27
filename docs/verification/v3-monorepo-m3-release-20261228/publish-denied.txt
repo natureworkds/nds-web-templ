@@ -1,0 +1,8 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 release:publish /workspace/scratch/5c844905133a/nds-migration/repo
+> node -e "console.error('Registry publishing requires explicit approved package/version/registry and verified archive; this candidate does not publish.'); process.exit(1)"
+
+Registry publishing requires explicit approved package/version/registry and verified archive; this candidate does not publish.
+ ELIFECYCLE  Command failed with exit code 1.

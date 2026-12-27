@@ -1,0 +1,35 @@
+(node:2972) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:theme:stability /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/theme-stability.e2e.mjs
+
+(node:2985) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"preset":"tencent-cloud","mode":"light","sideMode":"dark","layout":"dual-column","showHeader":true,"isSidebarCompact":false,"showRailTitle":false} official active paint
++ actual - expected
+
+  [
++   'rgb(0, 92, 230)',
+-   'rgb(0, 83, 219)',
+    'rgb(255, 255, 255)',
+    'rgb(255, 255, 255)'
+  ]
+
+    at check (file:///workspace/scratch/5c844905133a/nds-migration/repo/tests/e2e/admin-rail-geometry.mjs:154:14)
+    at async verifyAdminRailGeometry (file:///workspace/scratch/5c844905133a/nds-migration/repo/tests/e2e/admin-rail-geometry.mjs:201:11)
+    at async file:///workspace/scratch/5c844905133a/nds-migration/repo/tests/theme-stability.e2e.mjs:49:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [ 'rgb(0, 92, 230)', 'rgb(255, 255, 255)', 'rgb(255, 255, 255)' ],
+  expected: [ 'rgb(0, 83, 219)', 'rgb(255, 255, 255)', 'rgb(255, 255, 255)' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.

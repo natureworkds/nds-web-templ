@@ -1,0 +1,33 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"round":1,"preset":"tdesign-default","pass":true}
+{"round":1,"preset":"tencent-cloud","pass":true}
+{"round":2,"preset":"tdesign-default","pass":true}
+{"round":2,"preset":"tencent-cloud","pass":true}
+{"round":3,"preset":"tdesign-default","pass":true}
+{"round":3,"preset":"tencent-cloud","pass":true}
+{"round":4,"preset":"tdesign-default","pass":true}
+{"round":4,"preset":"tencent-cloud","pass":true}
+{"round":5,"preset":"tdesign-default","pass":true}
+{"round":5,"preset":"tencent-cloud","pass":true}
+{"round":6,"preset":"tdesign-default","pass":true}
+{"round":6,"preset":"tencent-cloud","pass":true}
+{"round":7,"preset":"tdesign-default","pass":true}
+{"round":7,"preset":"tencent-cloud","pass":true}
+{"round":8,"preset":"tdesign-default","pass":true}
+{"round":8,"preset":"tencent-cloud","pass":true}
+{"round":9,"preset":"tdesign-default","pass":true}
+{"round":9,"preset":"tencent-cloud","pass":true}
+{"round":10,"preset":"tdesign-default","pass":true}
+{"round":10,"preset":"tencent-cloud","pass":true}
+{"round":11,"preset":"tdesign-default","pass":true}
+{"round":11,"preset":"tencent-cloud","pass":true}
+{"round":12,"preset":"tdesign-default","pass":true}
+{"round":12,"preset":"tencent-cloud","pass":true}
+{"round":13,"preset":"tdesign-default","pass":true}
+{"round":13,"preset":"tencent-cloud","pass":true}
+{"round":14,"preset":"tdesign-default","pass":true}
+{"round":14,"preset":"tencent-cloud","pass":true}
+{"round":15,"preset":"tdesign-default","pass":true}
+{"round":15,"preset":"tencent-cloud","pass":true}
+{"rounds":15,"cases":30,"failures":0}

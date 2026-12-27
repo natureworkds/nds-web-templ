@@ -1,0 +1,14 @@
+{
+  "allNineArchiveByteIdentical": true,
+  "archiveSha256": {
+    "@nds/hooks": "125159bcd89e65114628c1d99cbf2cddd58b53db1ad4a8eb2c22efaaed586403",
+    "@nds/platform-runtime": "e23b00a2e9502e2272ac132c33e9fcd31ef7a7c8ba42b375bf9bedaa36fe8ee7",
+    "@nds/plugin-sdk": "c40c660bb606bf8520da40d5250c6f5f022898702cafd4e5ccab87ab58a56658",
+    "@nds/shell": "8eb0f4d341ae19dcd2b109c01f2956426013c0873c37c85278cdce7e0cbf2985",
+    "@nds/theme-core": "f7f18349efb22209ba7fc340fb56602739c52708ab1911407ee3453161e13ece",
+    "@nds/theme-runtime": "d810406f143ff5fe6ddefa3c0732f10a6e39ddc2dc1e22435853050d00727399",
+    "@nds/theme-studio": "fcd547ab397de019e7aa2569f5f2be582c5c3eeb3ae49a640ef4cb5323fe2386",
+    "@nds/uno-preset": "1c98864672b3cac45de4a4cbe1d39b52572b24ccbc238ea2b0cf58b77244bca0",
+    "@nds/utils": "7815861ee13446a567642a7dd0a54a6178423810d89f1e8e1ecea1ce816d849b"
+  }
+}

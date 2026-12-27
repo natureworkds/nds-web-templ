@@ -1,0 +1,66 @@
+(node:2467) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:theme:studio /workspace/scratch/5c844905133a/nds-migration/repo
+> node scripts/theme-upstream.mjs && node tests/theme-studio.e2e.mjs
+
+(node:2480) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "counts": {
+    "tdesign-default": {
+      "light": 243,
+      "dark": 243
+    },
+    "tencent-cloud": {
+      "light": 237,
+      "dark": 241
+    }
+  },
+  "membershipNegativeControl": true,
+  "rootDifferences": 0,
+  "extraRuleDifferences": 0,
+  "versionChanges": [],
+  "sourceDifferences": [],
+  "screenKeysChecked": 8,
+  "missingScreenKeys": [],
+  "output": "test-results/theme-upstream"
+}
+(node:2565) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Official integrated preset dock parity passed: 28 cases plus keyboard, drag, save/cancel/reload
+Theme file dock passed: 54 geometry cases; saved/draft export, invalid/oversize, confirmation, undo, account isolation, save/reload, keyboard, drag
+Live official parity passed: fresh profile
+Live official parity passed: retain input #0894FA
+Live official parity passed: font size only
+Live official parity passed: explicit multiplier
+Live official parity passed: font after explicit height
+Live official parity passed: reapply fixed height
+Live official parity passed: radius preset
+Live official parity passed: shadow preset
+Live official component computed style passed
+Live official CSS download passed
+NDS CSS download passed
+Live official and NDS CSS round-trip passed
+Live official default size passed
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: official slider reached the requested value
+
+'3px' !== '17px'
+
+    at setOfficialSize (file:///workspace/scratch/5c844905133a/nds-migration/repo/packages/theme-core/tools/upstream-widget.mjs:128:10)
+    at async verifyTencentSize (file:///workspace/scratch/5c844905133a/nds-migration/repo/tests/e2e/theme-upstream-tencent.mjs:80:5)
+    at async file:///workspace/scratch/5c844905133a/nds-migration/repo/tests/theme-studio.e2e.mjs:135:23 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '3px',
+  expected: '17px',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.

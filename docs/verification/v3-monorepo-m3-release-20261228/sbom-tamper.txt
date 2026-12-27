@@ -1,0 +1,33 @@
+(node:109) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 packages:check /workspace/scratch/5c844905133a/nds-migration/repo
+> node scripts/release-verify.mjs /workspace/scratch/5c844905133a/test-tmp/nds-candidate-negative.rRVPZc/sbom /workspace/scratch/5c844905133a/nds-evidence/M3-03/candidate-evidence-snapshot-v2.tsv
+
+(node:122) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: SBOM fingerprint mismatch @nds/utils
++ actual - expected
+
++ '6d63797ae917ea289b03917391b48b6d89a4543503521c6de0ae7f5a465b2f74'
+- '15e3328e8a03dede1d1bf8f066faf2844e71df004365cd85d4a71be2b9aec726'
+
+    at file:///workspace/scratch/5c844905133a/nds-migration/repo/scripts/release-verify.mjs:31:10
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '6d63797ae917ea289b03917391b48b6d89a4543503521c6de0ae7f5a465b2f74',
+  expected: '15e3328e8a03dede1d1bf8f066faf2844e71df004365cd85d4a71be2b9aec726',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.

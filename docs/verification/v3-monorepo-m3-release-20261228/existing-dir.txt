@@ -1,0 +1,28 @@
+(node:259) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 release:prepare /workspace/scratch/5c844905133a/nds-migration/repo
+> node scripts/release-pack.mjs /workspace/scratch/5c844905133a/nds-evidence/M3-03/candidate-archives-v2 /workspace/scratch/5c844905133a/nds-evidence/M3-03/candidate-evidence-snapshot-v2.tsv
+
+(node:272) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Output directory already exists; do not overwrite archives
+    at file:///workspace/scratch/5c844905133a/nds-migration/repo/scripts/release-pack.mjs:18:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.

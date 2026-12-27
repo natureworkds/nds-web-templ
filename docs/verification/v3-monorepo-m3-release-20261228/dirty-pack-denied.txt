@@ -1,0 +1,59 @@
+(node:30) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 packages:pack /workspace/scratch/5c844905133a/nds-migration/repo
+> node scripts/release-pack.mjs /workspace/scratch/5c844905133a/test-tmp/nds-dirty-pack-negative /workspace/scratch/5c844905133a/nds-evidence/M3-03/exits.tsv
+
+(node:43) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Commit reviewed source before creating immutable candidates
++ actual - expected
+
++ 'M config/directory-policy.json\n' +
++   ' M docs/development/directory-guide.md\n' +
++   ' M docs/knowledge/index.md\n' +
++   ' M docs/memory/error-index.json\n' +
++   ' M package.json\n' +
++   ' M pnpm-lock.yaml\n' +
++   '?? .changeset/\n' +
++   '?? docs/knowledge/v3-release-candidates.md\n' +
++   '?? scripts/release-pack.mjs\n' +
++   '?? scripts/release-plan.mjs\n' +
++   '?? scripts/release-policy.mjs\n' +
++   '?? scripts/release-sbom.mjs\n' +
++   '?? scripts/release-verify.mjs\n' +
++   '?? tests/release-plan.test.mjs'
+- ''
+
+    at file:///workspace/scratch/5c844905133a/nds-migration/repo/scripts/release-pack.mjs:16:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'M config/directory-policy.json\n' +
+    ' M docs/development/directory-guide.md\n' +
+    ' M docs/knowledge/index.md\n' +
+    ' M docs/memory/error-index.json\n' +
+    ' M package.json\n' +
+    ' M pnpm-lock.yaml\n' +
+    '?? .changeset/\n' +
+    '?? docs/knowledge/v3-release-candidates.md\n' +
+    '?? scripts/release-pack.mjs\n' +
+    '?? scripts/release-plan.mjs\n' +
+    '?? scripts/release-policy.mjs\n' +
+    '?? scripts/release-sbom.mjs\n' +
+    '?? scripts/release-verify.mjs\n' +
+    '?? tests/release-plan.test.mjs',
+  expected: '',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.

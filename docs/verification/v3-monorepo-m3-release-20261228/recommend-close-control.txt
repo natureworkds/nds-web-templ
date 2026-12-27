@@ -1,0 +1,18 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"round":1,"pass":true,"colors":12}
+{"round":2,"pass":true,"colors":12}
+{"round":3,"pass":true,"colors":12}
+{"round":4,"pass":true,"colors":12}
+{"round":5,"pass":true,"colors":12}
+{"round":6,"pass":true,"colors":12}
+{"round":7,"pass":true,"colors":12}
+{"round":8,"pass":true,"colors":12}
+{"round":9,"pass":true,"colors":12}
+{"round":10,"pass":true,"colors":12}
+{"round":11,"pass":true,"colors":12}
+{"round":12,"pass":true,"colors":12}
+{"round":13,"pass":true,"colors":12}
+{"round":14,"pass":true,"colors":12}
+{"round":15,"pass":true,"colors":12}
+{"rounds":15,"completed":180,"failures":0}

@@ -1,0 +1,81 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:14) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: root-only change does not release framework packages
+ok 1 - root-only change does not release framework packages
+  ---
+  duration_ms: 624.406657
+  type: 'test'
+  ...
+# Subtest: utils patch only; shell patch only; theme fixed group all three
+ok 2 - utils patch only; shell patch only; theme fixed group all three
+  ---
+  duration_ms: 1869.698774
+  type: 'test'
+  ...
+# Subtest: SDK independent patch and breaking peer relationship are visible in plan
+ok 3 - SDK independent patch and breaking peer relationship are visible in plan
+  ---
+  duration_ms: 997.632822
+  type: 'test'
+  ...
+# Subtest: author tool is outside release set
+ok 4 - author tool is outside release set
+  ---
+  duration_ms: 741.907761
+  type: 'test'
+  ...
+# Subtest: real Changesets version only in disposable fixture updates fixed group and changelog; no commit, tag, remote
+not ok 5 - real Changesets version only in disposable fixture updates fixed group and changelog; no commit, tag, remote
+  ---
+  duration_ms: 1887.885112
+  type: 'test'
+  location: '/workspace/scratch/5c844905133a/nds-migration/repo/tests/release-plan.test.mjs:49:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Fixture-only change/. Input:
+
+    '# @nds/theme-runtime\n' +
+      '\n' +
+      '## 1.0.0\n' +
+      '\n' +
+      '### Patch Changes\n' +
+      '\n' +
+      '- Updated dependencies\n' +
+      '  - @nds/theme-core@1.0.0\n'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # @nds/theme-runtime
+
+    ## 1.0.0
+
+    ### Patch Changes
+
+    - Updated dependencies
+      - @nds/theme-core@1.0.0
+
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/5c844905133a/nds-migration/repo/tests/release-plan.test.mjs:57:24)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6219.463935

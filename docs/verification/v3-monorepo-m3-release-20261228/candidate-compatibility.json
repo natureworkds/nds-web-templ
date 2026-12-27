@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "state": "unpublished-candidate",
+  "sourceCommit": "1a1f897fa2596e6ecc2005892cd72df9ff889c9b",
+  "lockSha256": "fc259117cb66463fdd6683b260acc71c333b1db00d5dbaf89990eb39014db20f",
+  "evidenceSha256": "f8d254a65ab776851e3926ef320558be6d71436adae20032d0adb16cbbba5b49",
+  "node": "v22.22.2",
+  "packageManager": "pnpm@10.29.2",
+  "compatibility": {
+    "vue": {
+      "declared": "3.5.34",
+      "installed": "3.5.34"
+    },
+    "pinia": {
+      "declared": "3.0.4",
+      "installed": "3.0.4"
+    },
+    "vue-router": {
+      "declared": "5.0.7",
+      "installed": "5.0.7"
+    },
+    "tdesign-vue-next": {
+      "declared": "1.21.1",
+      "installed": "1.21.1"
+    },
+    "tdesign-icons-vue-next": {
+      "declared": "^0.4.12",
+      "installed": "0.4.12"
+    },
+    "@module-federation/runtime": {
+      "declared": "2.9.7",
+      "installed": "2.9.7"
+    },
+    "@tdesign/theme-generator": {
+      "declared": "1.3.0",
+      "installed": "1.3.0"
+    },
+    "tvision-color": {
+      "declared": "1.6.0",
+      "installed": "1.6.0"
+    },
+    "quasar-app-extension-nds-request-api": {
+      "declared": "file:vendor/nds-request-api-3.0.0-rc.1.tgz",
+      "installed": "3.0.0-rc.1"
+    }
+  },
+  "packages": [
+    {
+      "name": "@nds/hooks",
+      "version": "2.2.0",
+      "privateCandidate": false,
+      "archive": "nds-hooks-2.2.0.tgz",
+      "sha256": "125159bcd89e65114628c1d99cbf2cddd58b53db1ad4a8eb2c22efaaed586403",
+      "license": "MIT",
+      "licenseSha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6",
+      "notices": [
+        {
+          "path": "package/LICENSE",
+          "sha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6"
+        }
+      ],
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        }
+      },
+      "dependencies": {},
+      "peers": {
+        "vue": "^3.5.34",
+        "@vueuse/core": "^14.3.0"
+      },
+      "sbom": "nds-hooks-2.2.0.sbom.json",
+      "sbomSha256": "f08736d685ff843107b988967671402ad26e7f2a1b3ba2de99cb3c479e397e05"
+    },
+    {
+      "name": "@nds/platform-runtime",
+      "version": "1.0.0-rc.1",
+      "privateCandidate": true,
+      "archive": "nds-platform-runtime-1.0.0-rc.1.tgz",
+      "sha256": "e23b00a2e9502e2272ac132c33e9fcd31ef7a7c8ba42b375bf9bedaa36fe8ee7",
+      "license": "MIT",
+      "licenseSha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6",
+      "notices": [
+        {
+          "path": "package/LICENSE",
+          "sha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6"
+        }
+      ],
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        },
+        "./routing": {
+          "types": "./dist/routing.d.ts",
+          "import": "./dist/routing.js"
+        }
+      },
+      "dependencies": {},
+      "peers": {
+        "@module-federation/runtime": "2.9.7",
+        "@nds/plugin-sdk": "^3.0.0",
+        "vue": "^3.5.34",
+        "pinia": "^3.0.4",
+        "vue-router": "^5.0.7",
+        "zod": "^3.24.0 || ^4.0.0"
+      },
+      "sbom": "nds-platform-runtime-1.0.0-rc.1.sbom.json",
+      "sbomSha256": "6ec7ca8b967c79cad98239aa7002c942955c8cf182e86998a15ea94d15906504"
+    },
+    {
+      "name": "@nds/plugin-sdk",
+      "version": "3.0.0",
+      "privateCandidate": true,
+      "archive": "nds-plugin-sdk-3.0.0.tgz",
+      "sha256": "c40c660bb606bf8520da40d5250c6f5f022898702cafd4e5ccab87ab58a56658",
+      "license": "MIT",
+      "licenseSha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6",
+      "notices": [
+        {
+          "path": "package/LICENSE",
+          "sha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6"
+        }
+      ],
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        },
+        "./testing": {
+          "types": "./dist/testing/index.d.ts",
+          "import": "./dist/testing/index.js"
+        }
+      },
+      "dependencies": {},
+      "peers": {
+        "pinia": "^3.0.0",
+        "vue": "^3.5.0",
+        "vue-router": "^5.0.0",
+        "zod": "^3.24.0 || ^4.0.0"
+      },
+      "sbom": "nds-plugin-sdk-3.0.0.sbom.json",
+      "sbomSha256": "27f9c3bd3762793d7c97ab5bd147cbcb913219d55ec9d955b2cdd9e3425a51a3"
+    },
+    {
+      "name": "@nds/shell",
+      "version": "1.0.0-rc.1",
+      "privateCandidate": true,
+      "archive": "nds-shell-1.0.0-rc.1.tgz",
+      "sha256": "8eb0f4d341ae19dcd2b109c01f2956426013c0873c37c85278cdce7e0cbf2985",
+      "license": "MIT",
+      "licenseSha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6",
+      "notices": [
+        {
+          "path": "package/LICENSE",
+          "sha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6"
+        },
+        {
+          "path": "package/UPSTREAM-LICENSE.txt",
+          "sha256": "2e27dbeffb74403a460f847a19076d88b72f46e714a1e63153a88290bfefb91f"
+        }
+      ],
+      "exports": {
+        "./layout": {
+          "types": "./dist/layout.d.ts",
+          "import": "./dist/layout.js"
+        },
+        "./navigation": {
+          "types": "./dist/navigation.d.ts",
+          "import": "./dist/navigation.js"
+        },
+        "./layout-controller": {
+          "types": "./dist/layout-controller.d.ts",
+          "import": "./dist/layout-controller.js"
+        },
+        "./admin": {
+          "types": "./dist/admin.d.ts",
+          "import": "./dist/admin.js"
+        },
+        "./admin.css": "./dist/admin.css",
+        "./screen": {
+          "types": "./dist/screen.d.ts",
+          "import": "./dist/screen.js"
+        },
+        "./screen.css": "./dist/screen.css",
+        "./blank": {
+          "types": "./dist/blank.d.ts",
+          "import": "./dist/blank.js"
+        },
+        "./blank.css": "./dist/blank.css"
+      },
+      "dependencies": {},
+      "peers": {
+        "vue": "^3.5.34",
+        "tdesign-vue-next": "1.21.1",
+        "tdesign-icons-vue-next": "^0.4.12",
+        "@vueuse/core": "^14.3.0"
+      },
+      "sbom": "nds-shell-1.0.0-rc.1.sbom.json",
+      "sbomSha256": "21919271c573dd11b1f57e7aa6e0a0ca2757a820a9d47455f3321b71f47e388b"
+    },
+    {
+      "name": "@nds/theme-core",
+      "version": "1.0.0-rc.1",
+      "privateCandidate": true,
+      "archive": "nds-theme-core-1.0.0-rc.1.tgz",
+      "sha256": "f7f18349efb22209ba7fc340fb56602739c52708ab1911407ee3453161e13ece",
+      "license": "MIT",
+      "licenseSha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6",
+      "notices": [
+        {
+          "path": "package/LICENSE",
+          "sha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6"
+        },
+        {
+          "path": "package/src/admin-preset-LICENSE.txt",
+          "sha256": "b3dbcb89dcf4a11abf1b70d043795a3da0c458af16fefd2ff315d9ff5875312f"
+        },
+        {
+          "path": "package/src/official/LICENSE.txt",
+          "sha256": "b3dbcb89dcf4a11abf1b70d043795a3da0c458af16fefd2ff315d9ff5875312f"
+        },
+        {
+          "path": "package/src/official/SOURCE.md",
+          "sha256": "9cbf1369da68b7074ae2176145f9120dbb3eedbdc01b6f3ff22b553cbb16bc96"
+        },
+        {
+          "path": "package/src/official/upstream-lock.json",
+          "sha256": "ae96dc7300f76b3505483b09a9fc1af48607cabcd77fbd248c61ee18a3a39d34"
+        }
+      ],
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        },
+        "./official": {
+          "types": "./dist/official.d.ts",
+          "import": "./dist/official.js"
+        },
+        "./model": {
+          "types": "./dist/model.d.ts",
+          "import": "./dist/model.js"
+        }
+      },
+      "dependencies": {
+        "zod": "3.24.4"
+      },
+      "peers": {},
+      "sbom": "nds-theme-core-1.0.0-rc.1.sbom.json",
+      "sbomSha256": "8090008158798aaaeedaa371927baa00904928c87e27426c9fbf9b0d0b7149f4"
+    },
+    {
+      "name": "@nds/theme-runtime",
+      "version": "1.0.0-rc.1",
+      "privateCandidate": true,
+      "archive": "nds-theme-runtime-1.0.0-rc.1.tgz",
+      "sha256": "d810406f143ff5fe6ddefa3c0732f10a6e39ddc2dc1e22435853050d00727399",
+      "license": "MIT",
+      "licenseSha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6",
+      "notices": [
+        {
+          "path": "package/LICENSE",
+          "sha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6"
+        }
+      ],
+      "exports": {
+        ".": {
+          "types": "./dist/admin.d.ts",
+          "import": "./dist/admin.js"
+        },
+        "./admin": {
+          "types": "./dist/admin.d.ts",
+          "import": "./dist/admin.js"
+        },
+        "./screen": {
+          "types": "./dist/screen.d.ts",
+          "import": "./dist/screen.js"
+        },
+        "./vue": {
+          "types": "./dist/vue.d.ts",
+          "import": "./dist/vue.js"
+        },
+        "./persistence": {
+          "types": "./dist/persistence.d.ts",
+          "import": "./dist/persistence.js"
+        },
+        "./screen.css": "./screen.css",
+        "./assets": {
+          "types": "./dist/assets.d.ts",
+          "import": "./dist/assets.js"
+        },
+        "./assets-vue": {
+          "types": "./dist/assets-vue.d.ts",
+          "import": "./dist/assets-vue.js"
+        },
+        "./blank": {
+          "types": "./dist/blank.d.ts",
+          "import": "./dist/blank.js"
+        }
+      },
+      "dependencies": {
+        "@nds/theme-core": "1.0.0-rc.1"
+      },
+      "peers": {
+        "vue": "^3.5.34"
+      },
+      "sbom": "nds-theme-runtime-1.0.0-rc.1.sbom.json",
+      "sbomSha256": "61c36fe2047f439f0cfc7f3deb423910bd918f6833d7fc6c6018c54f07930d30"
+    },
+    {
+      "name": "@nds/theme-studio",
+      "version": "1.0.0-rc.1",
+      "privateCandidate": true,
+      "archive": "nds-theme-studio-1.0.0-rc.1.tgz",
+      "sha256": "4391ca62ab409f5a69ba318ac9c035a6a3557e45672d9e577e640087ba9b1b73",
+      "license": "MIT",
+      "licenseSha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6",
+      "notices": [
+        {
+          "path": "package/LICENSE",
+          "sha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6"
+        },
+        {
+          "path": "package/UPSTREAM-LICENSE.txt",
+          "sha256": "b3dbcb89dcf4a11abf1b70d043795a3da0c458af16fefd2ff315d9ff5875312f"
+        }
+      ],
+      "exports": {
+        ".": {
+          "types": "./dist/dock.d.ts",
+          "import": "./dist/dock.js"
+        },
+        "./dock": {
+          "types": "./dist/dock.d.ts",
+          "import": "./dist/dock.js"
+        },
+        "./editor": {
+          "types": "./dist/editor.d.ts",
+          "import": "./dist/editor.js"
+        },
+        "./dock.css": "./dist/dock.css",
+        "./editor.css": "./dist/editor.css"
+      },
+      "dependencies": {
+        "@nds/theme-core": "1.0.0-rc.1",
+        "@nds/theme-runtime": "1.0.0-rc.1"
+      },
+      "peers": {
+        "vue": "^3.5.34",
+        "tdesign-vue-next": "1.21.1",
+        "tdesign-icons-vue-next": "^0.4.12"
+      },
+      "sbom": "nds-theme-studio-1.0.0-rc.1.sbom.json",
+      "sbomSha256": "6c70e5165eb575585744c2ed15d2af9a1f9c6471bc6840a877d25a8eb80c3947"
+    },
+    {
+      "name": "@nds/uno-preset",
+      "version": "2.2.0",
+      "privateCandidate": false,
+      "archive": "nds-uno-preset-2.2.0.tgz",
+      "sha256": "1c98864672b3cac45de4a4cbe1d39b52572b24ccbc238ea2b0cf58b77244bca0",
+      "license": "MIT",
+      "licenseSha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6",
+      "notices": [
+        {
+          "path": "package/LICENSE",
+          "sha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6"
+        }
+      ],
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        }
+      },
+      "dependencies": {},
+      "peers": {
+        "@unocss/core": "^66.7.0",
+        "@unocss/preset-mini": "^66.7.0",
+        "magic-string": "^0.30.21",
+        "unconfig": "^7.5.0"
+      },
+      "sbom": "nds-uno-preset-2.2.0.sbom.json",
+      "sbomSha256": "96762d99676ecc23d6913e6234b3d2742a3e45b5a207dae3d19f5fdbcc399a12"
+    },
+    {
+      "name": "@nds/utils",
+      "version": "2.2.0",
+      "privateCandidate": false,
+      "archive": "nds-utils-2.2.0.tgz",
+      "sha256": "7815861ee13446a567642a7dd0a54a6178423810d89f1e8e1ecea1ce816d849b",
+      "license": "MIT",
+      "licenseSha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6",
+      "notices": [
+        {
+          "path": "package/LICENSE",
+          "sha256": "26229c8f87ae6745a1e9dfa3fd7966794db798094d7f5d6afbb4d357ffdc69f6"
+        }
+      ],
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        }
+      },
+      "dependencies": {
+        "crypto-js": "4.2.0",
+        "klona": "2.0.6",
+        "localforage": "1.10.0",
+        "nanoid": "5.1.11"
+      },
+      "peers": {},
+      "sbom": "nds-utils-2.2.0.sbom.json",
+      "sbomSha256": "15e3328e8a03dede1d1bf8f066faf2844e71df004365cd85d4a71be2b9aec726"
+    }
+  ]
+}

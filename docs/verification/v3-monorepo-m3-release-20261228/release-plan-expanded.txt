@@ -1,0 +1,56 @@
+(node:24) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:release:plan /workspace/scratch/5c844905133a/nds-migration/repo
+> node --test tests/release-plan.test.mjs
+
+(node:37) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:44) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: root-only change does not release framework packages
+ok 1 - root-only change does not release framework packages
+  ---
+  duration_ms: 562.493918
+  type: 'test'
+  ...
+# Subtest: utils patch only; shell patch only; theme fixed group all three
+ok 2 - utils patch only; shell patch only; theme fixed group all three
+  ---
+  duration_ms: 1772.325457
+  type: 'test'
+  ...
+# Subtest: SDK independent patch and breaking peer relationship are visible in plan
+ok 3 - SDK independent patch and breaking peer relationship are visible in plan
+  ---
+  duration_ms: 954.988957
+  type: 'test'
+  ...
+# Subtest: author tool is outside release set
+ok 4 - author tool is outside release set
+  ---
+  duration_ms: 1214.261521
+  type: 'test'
+  ...
+# Subtest: real Changesets version only in disposable fixture updates fixed group and changelog; no commit, tag, remote
+ok 5 - real Changesets version only in disposable fixture updates fixed group and changelog; no commit, tag, remote
+  ---
+  duration_ms: 1622.444471
+  type: 'test'
+  ...
+# Subtest: SDK breaking candidate version exposes actual peer rewrite for human review
+ok 6 - SDK breaking candidate version exposes actual peer rewrite for human review
+  ---
+  duration_ms: 1881.892245
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8216.316491

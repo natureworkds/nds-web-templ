@@ -1,0 +1,113 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:theme:stability /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/theme-stability.e2e.mjs
+
+(node:20) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toBeVisible() failed
+
+Locator: getByTestId('rail-item-workspace').locator('.admin-rail-label')
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" getByTestId('rail-item-workspace').locator('.admin-rail-label') with timeout 5000ms
+  - waiting for getByTestId('rail-item-workspace').locator('.admin-rail-label')
+
+    at captureRawStack (/workspace/scratch/5c844905133a/nds-migration/repo/node_modules/.pnpm/playwright-core@1.64.1/node_modules/playwright-core/lib/coreBundle.js:9282:17)
+    at callMatcherAsStep (/workspace/scratch/5c844905133a/nds-migration/repo/node_modules/.pnpm/playwright@1.64.1/node_modules/playwright/lib/matchers/expect.js:13316:57)
+    at Object.toBeVisible (/workspace/scratch/5c844905133a/nds-migration/repo/node_modules/.pnpm/playwright@1.64.1/node_modules/playwright/lib/matchers/expect.js:13308:23)
+    at verifyAdminRailGeometry (/workspace/scratch/5c844905133a/nds-migration/repo/tests/e2e/admin-rail-geometry.mjs:262:74)
+    at async file:///workspace/scratch/5c844905133a/nds-migration/repo/tests/theme-stability.e2e.mjs:49:3 {
+  matcherResult: {
+    message: 'expect(locator).toBeVisible() failed\n' +
+      '\n' +
+      "Locator: getByTestId('rail-item-workspace').locator('.admin-rail-label')\n" +
+      'Expected: visible\n' +
+      'Timeout: 5000ms\n' +
+      'Error: element(s) not found\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toBeVisible" getByTestId('rail-item-workspace').locator('.admin-rail-label') with timeout 5000ms\n` +
+      "  - waiting for getByTestId('rail-item-workspace').locator('.admin-rail-label')\n",
+    pass: false,
+    actual: undefined,
+    name: 'toBeVisible',
+    expected: 'visible',
+    log: [
+      `  - Expect "toBeVisible" getByTestId('rail-item-workspace').locator('.admin-rail-label') with timeout 5000ms`,
+      "  - waiting for getByTestId('rail-item-workspace').locator('.admin-rail-label')"
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- navigation "一级模块导航":\n' +
+      '  - button "TDesign Starter 首页"\n' +
+      '  - button "仪表盘"\n' +
+      '  - button "工作台"\n' +
+      '  - button "业务插件"\n' +
+      '- complementary:\n' +
+      '  - text: 工作台\n' +
+      '  - list:\n' +
+      '    - listitem: 深链接详情页\n' +
+      '    - listitem: 插件工作台\n' +
+      '    - listitem:\n' +
+      '      - text: 多级菜单\n' +
+      '      - img\n' +
+      '  - button "折叠或展开侧栏":\n' +
+      '    - img\n' +
+      '  - text: NDS Starter v3.0\n' +
+      '- banner:\n' +
+      '  - img\n' +
+      '  - textbox "请输入搜索内容"\n' +
+      '  - img\n' +
+      '  - button "消息通知":\n' +
+      '    - img\n' +
+      '  - superscript: "4"\n' +
+      '  - button "代码仓库":\n' +
+      '    - img\n' +
+      '  - button "帮助文档":\n' +
+      '    - img\n' +
+      '  - button "切换语言":\n' +
+      '    - img\n' +
+      '  - button "operator-alice":\n' +
+      '    - img\n' +
+      '    - text: operator-alice\n' +
+      '    - img\n' +
+      '  - button "页面配置":\n' +
+      '    - img\n' +
+      '  - button "大屏壳":\n' +
+      '    - img\n' +
+      '  - button "AI 助手":\n' +
+      '    - img\n' +
+      '- main:\n' +
+      '  - heading "NDS 3.0 纯净宿主基线" [level=2]\n' +
+      '  - paragraph: 单一 TDesign 生态 · 纯 Less + CSS Variables · 显式模块化路由 · App-as-a-Plugin 事务装卸\n' +
+      '  - text: "Origins: api Active Plugins: 2 (demo-map, demo-dispatch) Session Counter: 1"\n' +
+      '  - button "深链接 /workspace/detail/42"\n' +
+      '  - button "业务域 A (/demo-map/view)"\n' +
+      '  - button "业务域 B (/demo-dispatch/view)"\n' +
+      '  - button "热插拔加载远程插件包"\n' +
+      '  - heading "Demo Map（无壳业务域 A）" [level=3]\n' +
+      '  - text: "Namespace: demo-map.* 当前坐标：116.4, 39.9（Zoom 10 / Caller: init）"\n' +
+      '  - button "安全卸载当前插件 (R18)"\n' +
+      '  - heading "Demo Dispatch（无壳业务域 B）" [level=3]\n' +
+      '  - text: "Requires: demo-map"\n' +
+      '  - button "跨模块调度 demo-map.flyTo"\n' +
+      '  - text: "Dispatch Result: IDLE Last Event: NONE Copyright © 2021-2026 NDS Web Templ. All Rights Reserved"\n' +
+      '- button "官方推荐主题"\n' +
+      '- button "主参数调节"\n' +
+      '- button "页面配置"\n' +
+      '- button "主题文件（导入/导出）"\n' +
+      '- button "恢复默认主题"\n' +
+      '- button "拖动工具条": ⠿'
+  }
+}
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.
