@@ -27,7 +27,7 @@ const base=()=>({
     {kind:'leaf',key:'backend-help',label:'授权帮助',target:linkGrant}
   ]}]
 });
-let current=base(), nextDelay=0, status=200, logoutStatus=200, mode='managed', pendingResponse;
+let current=base(), nextDelay=0, status=200, logoutStatus=200, mode='managed', pendingResponse, delayedPending=false;
 const server=http.createServer(async(req,res)=>{
   const url=new URL(req.url,'http://127.0.0.1');
   if(url.pathname===basePath+'config.js'){
@@ -52,7 +52,8 @@ const server=http.createServer(async(req,res)=>{
     if(delay){
       req.on('aborted',()=>observed.aborted++);
       res.on('close',()=>{if(!res.writableEnded)observed.aborted++;});
-      pendingResponse=new Promise(resolve=>setTimeout(()=>{reply();resolve();},delay));
+      delayedPending=true;
+      pendingResponse=new Promise(resolve=>setTimeout(()=>{reply();delayedPending=false;resolve();},delay));
     }else reply();
     return;
   }
@@ -92,8 +93,11 @@ const push=async url=>page.evaluate(async p=>{
 },url);
 const has=async name=>page.evaluate(n=>document.querySelector('#q-app').__vue_app__.config.globalProperties.$router.hasRoute(n),name);
 const refresh=async()=>{
+  const item=page.getByText('刷新权限',{exact:true});
+  await expect(item).toBeHidden();
   await page.getByTestId('header-user-btn').click();
-  await page.getByText('刷新权限',{exact:true}).click();
+  await item.click();
+  await expect(item).toBeHidden();
 };
 try{
   await go('/workspace/detail/42');
@@ -209,11 +213,14 @@ try{
   results.push('invalid/403 fail closed and explicit retry restores authorized snapshot');
 
   // Two real managed refreshes; old response completes late and cannot restore its tenant/grants.
-  nextDelay=900;current=base();const before=observed.snapshot;
+  nextDelay=1800;current=base();const before=observed.snapshot;
   await refresh();await expect.poll(()=>observed.snapshot).toBeGreaterThan(before);
   await page.evaluate(()=>sessionStorage.setItem('nds-access-token','synthetic-bob'));
   current={...base(),userId:'operator-bob',tenantId:'tenant-b',revision:'4',permissions:['ui:settings'],routeGrants:[pageGrant('dashboard-base')],menus:[]};
-  await refresh();
+  // Deliberately start the same public store operation while a prior HTTP response is pending.
+  // Header account/profile DOM can remount during loading; normal UI refresh was tested above.
+  assert.equal(delayedPending,true,'The first snapshot response must still be in flight');
+  await page.evaluate(()=>document.querySelector('#q-app').__vue_app__.config.globalProperties.$pinia._s.get('nds-auth').refresh());
   await expect(page.getByTestId('header-user-btn')).toContainText('operator-bob');
   await pendingResponse;
   assert.equal(await has('demo-map.view'),false);
