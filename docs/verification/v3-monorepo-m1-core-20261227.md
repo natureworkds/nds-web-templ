@@ -17,7 +17,7 @@
 - 完整 theme:stability 复验命令实际 exit 0：89 导航轨、74 多标签滚动、80 品牌几何、六布局导航、20 次完整生命周期往返、RAF 竞争与 Screen AI Drawer、真实 CSV 全部通过；最后 styleNodes=1、autoMediaListeners/activeCharts/activeObservers=0、pageErrors=[]。
 - M5 20 轮 exit 0：warmup 16.86 MiB → final 17.09 MiB，净增 0.23 MiB；残余插件、样式链接、动作均零，pageErrors=[]。100 轮 release 仍待后续 Gate。
 
-- 仓库外带空格的空目录独立生成 screen-check（/portal/），新目录 `pnpm install --prefer-offline`、`typecheck`、`build` 各退出0；用真实独立 dist 运行 generated-screen-parity：刷新 /portal/screen/command、studioAssetCount=0、configLoaded=true、adminStyleEmpty=true、pageErrors=[]。详见 [实际浏览器输出](v3-monorepo-m1-core-20261227/generated-screen.log)。M1-04 完整构建图、Runtime 与 Studio 独立入口门禁尚未到达。
+- 仓库外带空格的空目录独立生成 screen-check（/portal/），新目录 `pnpm install --prefer-offline`、`typecheck`、`build` 各退出0；用真实独立 dist 运行 generated-screen-parity：刷新 /portal/screen/command、studioAssetCount=0、configLoaded=true、adminStyleEmpty=true、pageErrors=[]。详见 [实际浏览器输出](v3-monorepo-m1-core-20261227/generated-screen.txt)。M1-04 完整构建图、Runtime 与 Studio 独立入口门禁尚未到达。
 - 真实证据：[命令退出码](v3-monorepo-m1-core-20261227/exits.tsv)、[原版动画复现](v3-monorepo-m1-core-20261227/nav-hidden-top-repro-2.json)、[实际复验](v3-monorepo-m1-core-20261227/nav-hidden-top-motion-gate.json)。原始日志（包括首次失败）另存阶段验收包；复现脚本依赖本次 G0 Admin 生产 dist 与候选 Hybrid dist，需按脚本同等路径配置，不能使用来源不明的 dist。
 
 ## 门禁结论
