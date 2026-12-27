@@ -1,116 +1,18 @@
 <template>
-  <div
-    class="min-h-screen flex flex-col bg-[var(--td-bg-color-page)] text-[var(--td-text-color-primary)]"
-    data-shell="admin"
-    :data-admin-preset="layoutStore.adminTheme.effective.presetId"
-    :data-layout-mode="layoutStore.layout"
-    :style="brandFontStyle"
-    data-testid="admin-shell"
-  >
-    <!-- Full-width Header (top / mix / mix-horizontal) -->
-    <AdminHeader
-      v-if="layoutStore.showHeader && cap.headerScope === 'full-width'"
-      header-scope="full-width"
-      :top-items="sliced.topItems"
-      :search-items="navTree"
-      :active-root-key="sliced.activeRootKey"
-      :active-leaf-key="sliced.activeLeafKey"
-      :top-nav-mode="cap.topNav"
-      :has-top-nav="cap.topNav !== 'none'"
-    />
-
-    <div class="flex flex-1 min-h-0 min-w-0">
-      <!-- Official Sider & optional Dual Rail -->
-      <AdminSider
-        :header-scope="cap.headerScope"
-        :show-dual-rail="cap.sideNav === 'dual-rail'"
-        :show-sub-sider="sliced.showSubSider"
-        :rail-items="sliced.railItems"
-        :side-items="sliced.sideItems"
-        :active-root-key="sliced.activeRootKey"
-        :active-root-label="sliced.activeRootLabel"
-        :active-leaf-key="sliced.activeLeafKey"
+  <AdminShellView :state="state" :navigation="navigation" :chrome="chrome" :actions="actions" :theme-style="brandFontStyle">
+    <slot />
+    <template #theme-workbench>
+      <component
+        :is="ThemeDock" v-if="ThemeDock" :editor-open="studioOpen"
+        @open="studioOpen = !studioOpen" @preview="studioOpen = true" @preset="previewPreset"
+        @settings="layoutStore.setSettingDrawerVisible(true)"
       />
-
-      <!-- Right content column -->
-      <div class="flex-1 flex flex-col min-w-0 min-h-0">
-        <!-- Content-only Header (side / dual-column / mix-vertical) -->
-        <AdminHeader
-          v-if="layoutStore.showHeader && cap.headerScope === 'content-only'"
-          header-scope="content-only"
-          :top-items="sliced.topItems"
-          :search-items="navTree"
-          :active-root-key="sliced.activeRootKey"
-          :active-leaf-key="sliced.activeLeafKey"
-          :top-nav-mode="cap.topNav"
-          :has-top-nav="cap.topNav !== 'none'"
-        />
-
-        <AdminTabs v-if="layoutStore.isUseTabsRouter" />
-
-        <!-- Main content container with official 24px padding & optional breadcrumb/footer -->
-        <main class="flex-1 px-6 pt-6 pb-0 overflow-auto flex flex-col gap-4">
-          <t-breadcrumb v-if="layoutStore.showBreadcrumb" data-testid="admin-breadcrumb">
-            <t-breadcrumb-item v-for="crumb in breadcrumbs" :key="crumb">
-              {{ crumb }}
-            </t-breadcrumb-item>
-          </t-breadcrumb>
-
-          <div class="flex-1 min-w-0">
-            <slot />
-          </div>
-
-          <footer
-            v-if="layoutStore.showFooter && !layoutStore.isFooterAside"
-            class="py-6 text-center text-xs text-[var(--td-text-color-placeholder)]"
-            data-testid="admin-footer"
-          >
-            Copyright © 2021-2026 NDS Web Templ. All Rights Reserved
-          </footer>
-        </main>
-      </div>
-    </div>
-
-    <footer
-      v-if="layoutStore.showFooter && layoutStore.isFooterAside"
-      class="w-full py-6 text-center text-xs text-[var(--td-text-color-placeholder)]"
-      data-testid="admin-footer"
-    >
-      Copyright © 2021-2026 NDS Web Templ. All Rights Reserved
-    </footer>
-
-    <!-- Floating Settings trigger when header is hidden -->
-    <t-tooltip v-if="!layoutStore.showHeader" content="打开页面配置" placement="left">
-      <t-button
-        theme="primary"
-        shape="square"
-        class="fixed right-4 bottom-20 z-40 w-10 h-10 shadow-lg"
-        aria-label="打开页面配置"
-        data-testid="floating-settings-btn"
-        @click="layoutStore.setSettingDrawerVisible(true)"
-      >
-        <template #icon>
-          <SettingIcon size="var(--nds-admin-chrome-icon-size)" />
-        </template>
-      </t-button>
-    </t-tooltip>
-
-    <component
-      :is="ThemeDock"
-      v-if="ThemeDock"
-      :editor-open="studioOpen"
-      @open="studioOpen = !studioOpen"
-      @preview="studioOpen = true"
-      @preset="previewPreset"
-      @settings="layoutStore.setSettingDrawerVisible(true)"
-    />
-    <component :is="ThemeStudio" v-if="ThemeStudio && studioOpen" @close="studioOpen = false" />
-    <SettingDrawer />
-  </div>
+      <component :is="ThemeStudio" v-if="ThemeStudio && studioOpen" @close="studioOpen = false" />
+    </template>
+  </AdminShellView>
 </template>
 
 <script setup lang="ts">
-import { SettingIcon } from 'tdesign-icons-vue-next';
 import { computed, inject, defineAsyncComponent, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { PluginHost } from '../../plugins/host/plugin-host';
@@ -120,16 +22,27 @@ import { provideThemeEditorSession } from '@nds/theme-runtime/vue';
 import { provideThemeAssetScope } from '@nds/theme-runtime/assets-vue';
 import { REMOTE_BRAND_FONT } from '@nds/theme-runtime/assets';
 import { getRuntimeConfig } from '../../config/runtime';
-import AdminHeader from './AdminHeader.vue';
-import AdminSider from './AdminSider.vue';
-import AdminTabs from './AdminTabs.vue';
-import SettingDrawer from './SettingDrawer.vue';
-import { LAYOUT_REGISTRY } from '@nds/shell/layout';
-import { sliceMenuTree, type NavGroup, type NavItem, type NavLeaf } from '@nds/shell/navigation';
+import type { NavGroup, NavItem, NavLeaf } from '@nds/shell/navigation';
+import { AdminShell as AdminShellView, type AdminShellState, type AdminNavigationView, type AdminChrome, type AdminShellActions } from '@nds/shell/admin';
+import '@nds/shell/admin.css';
+import { MessagePlugin } from 'tdesign-vue-next';
+import { DEFAULT_HOME_PATH } from '../../router/modules/base';
+import { EMBEDDED_PATH_PREFIX } from '../../router/modules/paths';
+import { createHostNavigator, resourceMenuItems, currentFrame, frameMenuKey, embeddedPath } from '../../router/host-navigation';
+import { supportsScreen } from '../../config/product';
+import { useAuthStore } from '../../stores/auth';
+import { openAiAssistant } from '../../ai/entry';
+import { NDS_BRAND_COLOR_PRESETS, OFFICIAL_RECOMMENDED_THEMES } from '../../config/style';
+import logoLight from '../../assets/imgs/starter-logo-light.svg';
+import logoDark from '../../assets/imgs/starter-logo-dark.svg';
+import logoCompact from '../../assets/imgs/starter-t-logo.svg';
 
 const route = useRoute();
 const router = useRouter();
 const layoutStore = useLayoutStore();
+const resources = getRuntimeConfig().navigationResources;
+const navigate = createHostNavigator(router, resources);
+const activeFrame = computed(() => currentFrame(resources, route.name, route.params.resourceId));
 provideThemeEditorSession(layoutStore);
 const { brandFontLoaded } = provideThemeAssetScope(getRuntimeConfig().assetPolicy,
   () => layoutStore.activeShell === 'admin' ? layoutStore.activeUserId : null,
@@ -224,37 +137,100 @@ const navTree = computed<NavItem[]>(() => {
   if (pluginChildren.length > 0) {
     groups.push({ key: 'plugins', label: '业务插件', shortLabel: '插件', icon: 'extension', children: pluginChildren });
   }
+  groups.push(...resourceMenuItems(resources));
   return groups;
 });
 
-// Keep the stored layout and split preference intact while the header is hidden.
-const navigationMode = computed(() => {
-  const mode = layoutStore.layout;
-  const { sideNav, menuSplit } = LAYOUT_REGISTRY[mode];
-  if (!layoutStore.showHeader && (sideNav === 'none' || menuSplit === 'top-to-side')) return 'side';
-  return mode;
-});
-const cap = computed(() => LAYOUT_REGISTRY[navigationMode.value]);
-const sliced = computed(() =>
-  sliceMenuTree(
-    navTree.value,
-    navigationMode.value,
-    route.path,
-    layoutStore.layoutExt.hideSubWhenEmpty,
-    layoutStore.splitMenu,
-    route.name == null ? undefined : String(route.name)
-  )
-);
-
 const breadcrumbs = computed<string[]>(() => {
+  if (activeFrame.value) return ['外部系统', activeFrame.value.label];
   const groupTitle = typeof route.meta.groupTitle === 'string' ? route.meta.groupTitle : '';
   const pageTitle = typeof route.meta.title === 'string' ? route.meta.title : String(route.name || route.path);
   return groupTitle ? [groupTitle, ...(route.meta.menuGroups ?? []).map(group => group.label), pageTitle] : [pageTitle];
 });
 
+// Only the host knows Router, plugins, user identity and the shared settings store.
+const navigation = computed<AdminNavigationView>(() => ({
+  items: navTree.value,
+  current: activeFrame.value
+    ? { path: embeddedPath(activeFrame.value.id), routeName: frameMenuKey(activeFrame.value.id), title: activeFrame.value.label }
+    : { path: route.path, routeName: route.name == null ? undefined : String(route.name), title: String(route.meta.title ?? '') },
+  homePath: DEFAULT_HOME_PATH,
+  breadcrumbs: breadcrumbs.value,
+  navigate
+}));
+const state = computed<AdminShellState>(() => {
+  void host?.activeMap.size;
+  return {
+    ...layoutStore.snapshotStyleConfig(),
+    presetId: layoutStore.adminTheme.effective.presetId,
+    resolvedMode: layoutStore.resolvedMode,
+    resolvedSideMode: layoutStore.resolvedSideMode,
+    resolvedSidebarCompact: layoutStore.resolvedSidebarCompact,
+    layoutExt: layoutStore.layoutExt,
+    settingDrawerVisible: layoutStore.settingDrawerVisible,
+    tabs: layoutStore.openTabs.filter(tab => {
+      if (tab.path.startsWith(EMBEDDED_PATH_PREFIX + '/')) {
+        const id = tab.path.slice(EMBEDDED_PATH_PREFIX.length + 1);
+        return !!resources.frames[id] && tab.name === frameMenuKey(id);
+      }
+      return tab.path === DEFAULT_HOME_PATH || (tab.name && router.hasRoute(tab.name));
+    }),
+    persistenceCoordination: layoutStore.persistenceCoordination,
+    persistenceError: layoutStore.persistenceError
+  };
+});
+const auth = useAuthStore();
+const info = (text: string) => { void MessagePlugin.info(text); };
+const chrome = computed<AdminChrome>(() => ({
+  brand: { label: 'TDesign Starter', light: logoLight, dark: logoDark, compact: logoCompact },
+  versionText: 'NDS Starter v3.0',
+  footerText: 'Copyright © 2021-2026 NDS Web Templ. All Rights Reserved',
+  settingsHint: '配置会保存到当前应用和用户的浏览器，复制配置可用于修改项目默认值。',
+  user: {
+    name: auth.userId || 'Tencent',
+    options: [
+      { content: '切换为 operator-alice', value: 'switch-alice' },
+      { content: '切换为 operator-bob', value: 'switch-bob' },
+      { content: '退出登录（guest）', value: 'logout' }
+    ],
+    select(value) {
+      if (value === 'switch-alice') auth.setSession('operator-alice', ['map:read', 'map:admin']);
+      else if (value === 'switch-bob') auth.setSession('operator-bob', ['map:read']);
+      else if (value === 'logout') auth.setSession('', []);
+    }
+  },
+  commands: {
+    messages: { tooltip: '消息通知（演示）', count: 4, run: () => info('消息通知中心：当前 4 条未读演示消息') },
+    repository: { tooltip: '代码仓库（演示）', run: () => info('代码仓库：nds-web-templ v3.0（演示入口）') },
+    help: { tooltip: '帮助文档（演示）', run: () => info('帮助文档：详见仓库 README 与 docs/development/') },
+    language: { tooltip: '切换语言（演示）', run: () => info('多语言切换：当前为简体中文（zh-CN）') },
+    ...(supportsScreen ? { screen: { tooltip: '大屏壳', run: () => { void router.push({ name: 'screen-command' }); } } } : {}),
+    assistant: { tooltip: 'AI 助手', run: openAiAssistant }
+  },
+  brandColors: NDS_BRAND_COLOR_PRESETS,
+  recommendedThemes: OFFICIAL_RECOMMENDED_THEMES
+}));
+const actions: AdminShellActions = {
+  setLayout: layoutStore.setLayout,
+  applyStyleConfig: layoutStore.applyStyleConfig,
+  setThemeMode: layoutStore.setThemeMode,
+  setBrandTheme: layoutStore.setBrandTheme,
+  setSettingDrawerVisible: layoutStore.setSettingDrawerVisible,
+  toggleSidebarCompact: layoutStore.toggleSidebarCompact,
+  closeTab: layoutStore.closeTab,
+  reorderTabs: tabs => { layoutStore.openTabs = tabs; },
+  exportStyleConfigJson: layoutStore.exportStyleConfigJson,
+  resetStyleConfig: layoutStore.resetStyleConfig
+};
+
 watch(
   () => route.fullPath,
   fullPath => {
+    const frame = activeFrame.value;
+    if (frame) {
+      layoutStore.ensureTab(embeddedPath(frame.id), frame.label, frameMenuKey(frame.id), fullPath);
+      return;
+    }
     const path = route.path;
     if (path !== '/' && !route.meta.hidden && route.meta.shell !== 'screen' && route.meta.shell !== 'blank') {
       layoutStore.ensureTab(path, route.meta.title || path, route.name ? String(route.name) : undefined, fullPath);

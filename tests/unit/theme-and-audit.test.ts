@@ -80,6 +80,7 @@ test('ui-audit: rejects :deep(.t-*) in src/layouts/, src/pages/dashboard/, and s
   assert.throws(() => checkUiAuditSource(badCss, '/repo/src/layouts/admin/AdminHeader.vue'), /ui-audit/);
   assert.throws(() => checkUiAuditSource(badCss, '/repo/src/pages/dashboard/base/TopPanel.vue'), /ui-audit/);
   assert.throws(() => checkUiAuditSource(badCss, '/repo/src/theme/custom.less'), /ui-audit/);
+  assert.throws(() => checkUiAuditSource(badCss, '/repo/packages/shell/src/admin/AdminHeader.vue'), /ui-audit/);
   assert.doesNotThrow(() =>
     checkUiAuditSource('<style scoped>.card { padding: 16px; }</style>', '/repo/src/pages/dashboard/base/TopPanel.vue')
   );

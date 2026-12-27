@@ -6,10 +6,13 @@ import '../styles/index.less';
 import { setupCorePlugins } from '../plugins/core';
 import { useAuthStore } from '../stores/auth';
 import { useLayoutStore } from '../stores/layout';
+import { getRuntimeConfig } from '../config/runtime';
+import { installFrameOriginPolicy } from '../router/host-navigation';
 
 export default defineBoot(({ app }) => {
   setupCorePlugins();
   app.use(TDesign);
+  if (typeof document !== 'undefined') installFrameOriginPolicy(getRuntimeConfig().navigationResources);
 
   const pinia = getActivePinia();
   if (pinia) {

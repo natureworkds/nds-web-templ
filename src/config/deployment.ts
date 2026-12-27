@@ -1,4 +1,5 @@
 import { parseAssetPolicy, LOCAL_ASSET_POLICY, type AssetPolicy } from '@nds/theme-runtime/assets';
+import { parseNavigationResources, EMPTY_NAVIGATION_RESOURCES, type NavigationResources } from './navigation-resources';
 import type { OriginConfig } from 'quasar-app-extension-nds-request-api';
 
 export interface DeploymentOriginConfig extends OriginConfig {
@@ -13,9 +14,10 @@ export interface DeploymentConfig {
   readonly allowedPluginOrigins: readonly string[];
   readonly hostCapabilities: readonly string[];
   readonly assetPolicy: AssetPolicy;
+  readonly navigationResources: NavigationResources;
 }
 
-const ALLOWED_ROOT_KEYS = new Set(['origins', 'requestDemo', 'allowedPluginOrigins', 'hostCapabilities', 'assetPolicy']);
+const ALLOWED_ROOT_KEYS = new Set(['origins', 'requestDemo', 'allowedPluginOrigins', 'hostCapabilities', 'assetPolicy', 'navigationResources']);
 const ALLOWED_ORIGIN_KEYS = new Set([
   'tag',
   'baseURL',
@@ -86,11 +88,16 @@ export function parseDeploymentConfig(value: unknown, applicationBaseURL = windo
   try { assetPolicy = parseAssetPolicy(value.assetPolicy, applicationBaseURL); }
   catch { console.warn('Invalid assetPolicy; using local theme resources'); }
 
+  let navigationResources = EMPTY_NAVIGATION_RESOURCES;
+  try { navigationResources = parseNavigationResources(value.navigationResources, applicationBaseURL); }
+  catch { console.warn('Invalid navigationResources; external navigation disabled'); }
+
   return Object.freeze({
     origins: Object.freeze(origins),
     requestDemo: value.requestDemo === true,
     allowedPluginOrigins: Object.freeze(allowedPluginOrigins),
     hostCapabilities: Object.freeze(hostCapabilities),
-    assetPolicy
+    assetPolicy,
+    navigationResources
   });
 }

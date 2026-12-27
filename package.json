@@ -86,7 +86,9 @@
     "test:theme:screen-domain": "node tests/e2e/screen-product-domain.mjs",
     "test:theme:nds:pack": "pnpm packages:build && node tests/theme-packed-nds-consumer.mjs",
     "test:theme:assets": "node tests/e2e/theme-assets.mjs",
-    "test:shell:pack": "pnpm --filter @nds/shell build && node tests/shell-package.mjs"
+    "test:shell:pack": "pnpm --filter @nds/shell build && node tests/shell-package.mjs",
+    "test:shell:admin:pack": "pnpm --filter @nds/shell build && node tests/shell-admin-package.mjs",
+    "test:shell:navigation": "node tests/e2e/trusted-navigation.mjs"
   },
   "dependencies": {
     "@iconify/vue": "5.0.1",

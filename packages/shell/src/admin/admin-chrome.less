@@ -1,0 +1,66 @@
+/* Structural Admin controls retain readable icons across editable theme sizes. */
+[data-shell='admin'] {
+  --nds-header-height: var(--td-comp-size-xxxl);
+  --nds-collapsed-width: 64px;
+  --nds-rail-row-height: var(--td-comp-size-l);
+  --nds-rail-padding-block: var(--td-comp-paddingTB-l);
+  --nds-rail-padding-inline: var(--td-comp-paddingLR-s);
+  --nds-rail-row-gap: var(--td-comp-margin-xs);
+  --nds-rail-active-bg: var(--td-brand-color-light);
+  --nds-rail-active-text: var(--td-brand-color);
+  --nds-admin-chrome-icon-size: clamp(16px, var(--td-font-size-body-large), 20px);
+}
+
+/* Match the official layout header, collapsed menu and active item in the custom shell. */
+[data-shell='admin'][data-admin-preset='tencent-cloud'] {
+  --nds-header-height: var(--td-comp-size-xxl);
+  --nds-collapsed-width: 56px;
+  --nds-rail-row-height: var(--td-comp-size-xl);
+  --nds-rail-padding-block: 0px;
+  --nds-rail-padding-inline: 0px;
+  --nds-rail-active-bg: var(--td-brand-color);
+  --nds-rail-active-text: var(--td-text-color-anti);
+}
+
+/* Packaged structural styles; independent consumers do not need root UnoCSS or Quasar.
+   The original production utility borders computed as zero (style none); preserve the exact menu/tab geometry. */
+.nds-admin-shell { min-height: 100vh; display: flex; flex-direction: column; background: var(--td-bg-color-page); color: var(--td-text-color-primary); }
+.nds-admin-row { display: flex; flex: 1 1 0%; min-height: 0; min-width: 0; }
+.nds-admin-column { display: flex; flex-direction: column; flex: 1 1 0%; min-width: 0; min-height: 0; }
+.nds-admin-main { display: flex; flex-direction: column; flex: 1 1 0%; padding: 1.5rem 1.5rem 0; overflow: auto; gap: 1rem; }
+.nds-admin-content { flex: 1 1 0%; min-width: 0; }
+.nds-admin-footer { padding-block: 1.5rem; text-align: center; font-size: .75rem; line-height: 1rem; color: var(--td-text-color-placeholder); }
+.nds-admin-footer-wide { width: 100%; }
+.nds-admin-floating-settings { position: fixed; right: 1rem; bottom: 5rem; z-index: 40; width: 2.5rem; height: 2.5rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1); }
+
+.nds-admin-header { height: var(--nds-header-height); padding-inline: 1rem; background: var(--td-bg-color-container); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-shrink: 0; z-index: 20; }
+.nds-admin-header-fixed { position: sticky; top: 0; }
+.nds-admin-header-main { display: flex; align-items: center; min-width: 0; flex: 1 1 0%; gap: .75rem; }
+.nds-admin-header-main-wide { gap: 1.5rem; }
+.nds-admin-header-brand { display: flex; align-items: center; gap: .5rem; flex-shrink: 0; cursor: pointer; user-select: none; padding-right: .5rem; }
+.nds-admin-top-nav { min-width: 0; flex: 1 1 0%; }
+.nds-admin-search { width: 15rem; max-width: 100%; }
+.nds-admin-header-actions { display: flex; align-items: center; gap: .25rem; flex-shrink: 0; }
+.nds-admin-icon-button { width: 2rem; height: 2rem; }
+.nds-admin-user-button { padding-inline: .5rem; height: 2rem; gap: .375rem; }
+.nds-admin-user-name { font-size: .875rem; line-height: 1.25rem; font-weight: 400; }
+.nds-admin-toolbar-divider { width: 1px; height: 1rem; background: var(--td-component-stroke); margin-inline: .25rem; }
+
+.nds-admin-sider-container { display: flex; flex-shrink: 0; }
+.nds-admin-sider-fixed { position: sticky; align-self: flex-start; }
+.nds-admin-rail { background: var(--td-bg-color-container); border-right: 0; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.nds-admin-rail-button { width: 100%; font-size: .75rem; line-height: 1rem; border: 0; cursor: pointer; transition: color .15s, background-color .15s; flex-shrink: 0; }
+.nds-admin-rail-active { background: var(--nds-rail-active-bg); color: var(--nds-rail-active-text); font-weight: 600; }
+.nds-admin-rail-inactive { background: transparent; color: var(--td-text-color-secondary); }
+.nds-admin-rail-inactive:hover { background: var(--td-bg-color-container-hover); }
+.nds-admin-sider { background: var(--td-bg-color-container); border-right: 0; display: flex; flex-direction: column; flex-shrink: 0; }
+.nds-admin-sider-brand { display: flex; align-items: center; gap: .5rem; padding-inline: .5rem; cursor: pointer; user-select: none; overflow: hidden; }
+.nds-admin-sider-operations { display: flex; align-items: center; justify-content: space-between; width: 100%; padding-inline: .25rem; font-size: .75rem; line-height: 1rem; }
+.nds-admin-collapse-button { width: 2rem; height: 2rem; flex-shrink: 0; }
+.nds-admin-tabs { position: sticky; z-index: 10; background: var(--td-bg-color-container); border-bottom: 0; padding-inline: 1rem; padding-top: .25rem; flex-shrink: 0; }
+
+.nds-settings-color-fields { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .5rem; }
+.nds-settings-color-label { font-size: .75rem; line-height: 1rem; color: var(--td-text-color-secondary); }
+.nds-settings-color-input { max-width: 7.5rem; }
+.nds-settings-recommended { display: flex; align-items: center; gap: .5rem; margin-top: .5rem; }
+.nds-settings-copy-feedback { word-break: break-all; font-size: .75rem; line-height: 1rem; color: var(--td-text-color-secondary); }

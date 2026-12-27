@@ -230,12 +230,36 @@ importers:
 
   packages/shell:
     devDependencies:
+      '@types/node':
+        specifier: 25.7.0
+        version: 25.7.0
+      '@vitejs/plugin-vue':
+        specifier: 6.0.6
+        version: 6.0.6(vite@8.3.4(@types/node@25.7.0)(esbuild@0.28.2)(jiti@2.7.0)(less@4.3.0)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.1))(vue@3.5.34(typescript@6.0.3))
+      '@vueuse/core':
+        specifier: 14.3.0
+        version: 14.3.0(vue@3.5.34(typescript@6.0.3))
+      less:
+        specifier: 4.3.0
+        version: 4.3.0
+      tdesign-icons-vue-next:
+        specifier: 0.4.12
+        version: 0.4.12(vue@3.5.34(typescript@6.0.3))
+      tdesign-vue-next:
+        specifier: 1.21.1
+        version: 1.21.1(vue@3.5.34(typescript@6.0.3))
       typescript:
         specifier: 6.0.3
         version: 6.0.3
+      vite:
+        specifier: 8.3.4
+        version: 8.3.4(@types/node@25.7.0)(esbuild@0.28.2)(jiti@2.7.0)(less@4.3.0)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.1)
       vue:
         specifier: 3.5.34
         version: 3.5.34(typescript@6.0.3)
+      vue-tsc:
+        specifier: 3.2.8
+        version: 3.2.8(typescript@6.0.3)
 
   packages/theme-core:
     dependencies:

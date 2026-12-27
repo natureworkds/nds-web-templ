@@ -16,6 +16,7 @@
         <AdminMenuIcon :menu-key="item.key" :icon-name="item.icon" />
       </template>
       {{ item.label }}
+      <span v-if="item.target?.type === 'external'" :title="item.target.open === 'new-tab' ? '新窗口打开外部链接' : '当前窗口打开外部链接'" class="nds-admin-external-mark" aria-hidden="true">{{ item.target.open === 'new-tab' ? '↗' : '↪' }}</span>
     </t-menu-item>
   </template>
 </template>
@@ -28,3 +29,7 @@ import type { NavViewItem } from '@nds/shell/navigation';
 const props = defineProps<{ items: readonly NavViewItem[]; top?: boolean; nested?: boolean }>();
 const prefix = computed(() => (props.top ? 'top-' : ''));
 </script>
+
+<style scoped>
+.nds-admin-external-mark { margin-inline-start: .35em; color: var(--td-text-color-secondary); }
+</style>

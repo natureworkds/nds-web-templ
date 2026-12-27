@@ -1,6 +1,6 @@
 import type { RouteRecordRaw } from 'vue-router';
 
-import { ADMIN_BASE_ROUTES, DEFAULT_HOME_ROUTE_NAME } from './paths';
+import { ADMIN_BASE_ROUTES, DEFAULT_HOME_ROUTE_NAME, EMBEDDED_ROUTE } from './paths';
 import { screenRoute, blankRoute } from './screen-routes';
 export { DEFAULT_HOME_PATH, DEFAULT_HOME_ROUTE_NAME, WORKBENCH_ROUTE_NAME } from './paths';
 
@@ -84,6 +84,11 @@ export const baseRoutes: RouteRecordRaw[] = [
       shell: 'admin',
       ai: { summary: '验证四级菜单导航与选中状态' }
     }
+  },
+  {
+    ...EMBEDDED_ROUTE,
+    component: () => import('../../pages/embedded/index.vue'),
+    meta: { title: '嵌入资源', shell: 'admin', hidden: true }
   },
   screenRoute,
   blankRoute

@@ -150,7 +150,8 @@ patchedDependencies:
   origins: [{ tag: 'api', baseURL: window.location.origin + '/api/', authDomain: 'host-sso' }],
   allowedPluginOrigins: [window.location.origin],
   hostCapabilities: ['canvas-webgl', 'web-worker', 'storage-indexeddb'],
-  assetPolicy: { mode: 'local' }
+  assetPolicy: { mode: 'local' },
+  navigationResources: { allowedOrigins: [], frames: {}, links: {} }
 };
 `
   );

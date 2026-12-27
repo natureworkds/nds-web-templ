@@ -1,48 +1,48 @@
 <template>
   <div
-    class="flex shrink-0 admin-sider-theme"
-    :data-sidebar-theme="layoutStore.resolvedSideMode"
-    :class="layoutStore.isSidebarFixed ? 'sticky self-start' : ''"
+    class="nds-admin-sider-container admin-sider-theme"
+    :data-sidebar-theme="state.resolvedSideMode"
+    :class="state.isSidebarFixed ? 'nds-admin-sider-fixed' : ''"
     :style="stickyStyle"
   >
     <!-- Dual-column narrow rail (semantic list + t-tooltip) -->
     <nav
       v-if="showDualRail"
-      class="admin-rail bg-[var(--td-bg-color-container)] border-r border-[var(--td-component-stroke)] flex flex-col items-center shrink-0"
+      class="admin-rail nds-admin-rail"
       :style="{ width: `${railWidth}px` }"
       aria-label="一级模块导航"
       data-testid="admin-dual-rail"
     >
       <div v-if="showSiderBrand" class="admin-rail-brand" data-testid="admin-rail-brand">
-        <t-tooltip content="TDesign Starter · 首页" placement="right">
+        <t-tooltip :content="ctx.chrome.brand.label + ' · 首页'" placement="right">
           <button
             type="button"
-            aria-label="TDesign Starter 首页"
+            :aria-label="ctx.chrome.brand.label + ' 首页'"
             class="admin-rail-home"
             data-testid="host-brand"
-            @click="router.push({ name: DEFAULT_HOME_ROUTE_NAME })"
+            @click="ctx.navigation.navigate({ type: 'route', path: ctx.navigation.homePath })"
           >
-            <BrandMark :mode="layoutStore.resolvedSideMode" compact decorative />
+            <BrandMark :mode="state.resolvedSideMode" compact decorative />
           </button>
         </t-tooltip>
       </div>
       <div class="admin-rail-list">
-        <t-tooltip v-for="item in railItems" :key="item.key" :content="item.label" placement="right">
+        <t-tooltip v-for="item in railItems" :key="item.key" :content="railLabel(item)" placement="right">
           <button
             type="button"
-            class="admin-rail-item w-full text-xs border-0 cursor-pointer transition-colors shrink-0"
+            class="admin-rail-item nds-admin-rail-button"
             :class="
               activeRootKey === item.key
-                ? 'bg-[var(--nds-rail-active-bg)] text-[var(--nds-rail-active-text)] font-semibold'
-                : 'bg-transparent text-[var(--td-text-color-secondary)] hover:bg-[var(--td-bg-color-container-hover)]'
+                ? 'nds-admin-rail-active font-semibold'
+                : 'nds-admin-rail-inactive'
             "
-            :aria-label="item.label"
+            :aria-label="railLabel(item)"
             :aria-current="activeRootKey === item.key ? 'true' : undefined"
             :data-testid="`rail-item-${item.key}`"
             @click="navigateTo(item.target)"
           >
             <AdminMenuIcon :menu-key="item.key" :icon-name="item.icon" />
-            <span v-if="layoutStore.showRailTitle" class="admin-rail-label">{{ item.shortLabel || item.label }}</span>
+            <span v-if="state.showRailTitle" class="admin-rail-label">{{ item.shortLabel || item.label }}</span>
           </button>
         </t-tooltip>
       </div>
@@ -51,17 +51,17 @@
     <!-- Official TDesign t-menu Sider -->
     <aside
       v-if="showSubSider"
-      class="bg-[var(--td-bg-color-container)] border-r border-[var(--td-component-stroke)] flex flex-col shrink-0"
+      class="nds-admin-sider"
       data-testid="admin-sider"
-      :data-side-mode="layoutStore.resolvedSideMode"
+      :data-side-mode="state.resolvedSideMode"
     >
       <t-menu
-        :theme="layoutStore.resolvedSideMode"
-        :collapsed="layoutStore.resolvedSidebarCompact"
+        :theme="state.resolvedSideMode"
+        :collapsed="state.resolvedSidebarCompact"
         :value="activeLeafKey"
         :expanded="expandedKeys"
-        :expand-mutex="layoutStore.menuAutoCollapsed"
-        :width="[layoutStore.layoutExt.subSiderWidth, 'var(--nds-collapsed-width)']"
+        :expand-mutex="state.menuAutoCollapsed"
+        :width="[state.layoutExt.subSiderWidth, 'var(--nds-collapsed-width)']"
         @expand="(val: Array<string | number>) => (expandedKeys = val.map(String))"
         @change="onMenuSelect"
       >
@@ -69,46 +69,46 @@
           <div
             v-if="showDualRail"
             class="admin-module-heading"
-            :class="{ 'admin-module-heading-compact': layoutStore.resolvedSidebarCompact }"
-            :style="layoutStore.resolvedSidebarCompact ? { marginInline: 'var(--td-comp-margin-xs)' } : undefined"
+            :class="{ 'admin-module-heading-compact': state.resolvedSidebarCompact }"
+            :style="state.resolvedSidebarCompact ? { marginInline: 'var(--td-comp-margin-xs)' } : undefined"
             data-testid="admin-module-heading"
           >
             <t-tooltip :content="activeRootLabel" placement="right">
               <span class="admin-module-title" :aria-label="activeRootLabel">
-                {{ layoutStore.resolvedSidebarCompact ? activeRootShortLabel : activeRootLabel }}
+                {{ state.resolvedSidebarCompact ? activeRootShortLabel : activeRootLabel }}
               </span>
             </t-tooltip>
           </div>
           <div
             v-else
-            class="flex items-center gap-2 px-2 cursor-pointer select-none overflow-hidden"
+            class="nds-admin-sider-brand"
             data-testid="host-brand"
-            @click="router.push({ name: DEFAULT_HOME_ROUTE_NAME })"
+            @click="ctx.navigation.navigate({ type: 'route', path: ctx.navigation.homePath })"
           >
-            <BrandMark :mode="layoutStore.resolvedSideMode" :compact="layoutStore.resolvedSidebarCompact" />
+            <BrandMark :mode="state.resolvedSideMode" :compact="state.resolvedSidebarCompact" />
           </div>
         </template>
 
         <AdminMenuItems :items="sideItems" />
 
         <template #operations>
-          <div class="flex items-center justify-between w-full px-1 text-xs">
+          <div class="nds-admin-sider-operations">
             <t-button
               variant="text"
               shape="square"
               aria-label="折叠或展开侧栏"
-              class="w-8 h-8 shrink-0"
+              class="nds-admin-collapse-button"
               data-testid="sider-collapse-btn"
-              @click="layoutStore.toggleSidebarCompact()"
+              @click="ctx.actions.toggleSidebarCompact()"
             >
               <template #icon>
                 <component
-                  :is="layoutStore.resolvedSidebarCompact ? MenuUnfoldIcon : MenuFoldIcon"
+                  :is="state.resolvedSidebarCompact ? MenuUnfoldIcon : MenuFoldIcon"
                   size="var(--nds-admin-chrome-icon-size)"
                 />
               </template>
             </t-button>
-            <span v-if="!layoutStore.resolvedSidebarCompact">NDS Starter v3.0</span>
+            <span v-if="!state.resolvedSidebarCompact">{{ ctx.chrome.versionText }}</span>
           </div>
         </template>
       </t-menu>
@@ -123,10 +123,8 @@ import AdminMenuIcon from './AdminMenuIcon.vue';
 import { MenuFoldIcon, MenuUnfoldIcon } from 'tdesign-icons-vue-next';
 import { useWindowScroll } from '@vueuse/core';
 import { computed, ref, watch } from 'vue';
-import { useRouter } from 'vue-router';
-import { DEFAULT_HOME_ROUTE_NAME } from '../../router/modules/base';
-import { useLayoutStore } from '../../stores/layout';
-import { menuEntries, routeTargetPath, type NavTarget, type NavViewItem } from '@nds/shell/navigation';
+import { menuEntries, type NavTarget, type NavViewItem } from '@nds/shell/navigation';
+import { useAdminShell } from './context';
 
 const props = defineProps<{
   headerScope: 'full-width' | 'content-only';
@@ -139,11 +137,11 @@ const props = defineProps<{
   activeLeafKey: string;
 }>();
 
-const router = useRouter();
-const layoutStore = useLayoutStore();
-const showSiderBrand = computed(() => props.headerScope === 'content-only' || !layoutStore.showHeader);
+const ctx = useAdminShell();
+const state = computed(() => ctx.state);
+const showSiderBrand = computed(() => props.headerScope === 'content-only' || !state.value.showHeader);
 const railWidth = computed(() =>
-  layoutStore.showRailTitle ? Math.max(88, layoutStore.layoutExt.railWidth) : layoutStore.layoutExt.railWidth
+  state.value.showRailTitle ? Math.max(88, state.value.layoutExt.railWidth) : state.value.layoutExt.railWidth
 );
 const activeRootShortLabel = computed(
   () => props.railItems.find(item => item.key === props.activeRootKey)?.shortLabel || props.activeRootLabel
@@ -151,9 +149,9 @@ const activeRootShortLabel = computed(
 
 const { y: scrollY } = useWindowScroll();
 const stickyStyle = computed(() => {
-  if (!layoutStore.isSidebarFixed) return undefined;
-  const hasHeader = props.headerScope === 'full-width' && layoutStore.showHeader;
-  const fixed = hasHeader && layoutStore.isHeaderFixed;
+  if (!state.value.isSidebarFixed) return undefined;
+  const hasHeader = props.headerScope === 'full-width' && state.value.showHeader;
+  const fixed = hasHeader && state.value.isHeaderFixed;
   // A scrolling header only occupies the part that is still visible.
   const offset = fixed
     ? 'var(--nds-header-height)'
@@ -167,7 +165,7 @@ const expandedKeys = ref<string[]>([]);
 
 const entries = computed(() => menuEntries(props.sideItems));
 watch(
-  () => [props.activeLeafKey, layoutStore.menuAutoCollapsed, entries.value] as const,
+  () => [props.activeLeafKey, state.value.menuAutoCollapsed, entries.value] as const,
   ([active, mutex, leaves]) => {
     const ancestors = leaves.find(leaf => leaf.key === active)?.parents.map(parent => parent.key) ?? [];
     const valid = new Set(leaves.flatMap(leaf => leaf.parents.map(parent => parent.key)));
@@ -181,9 +179,13 @@ watch(
 
 const leafTargetMap = computed(() => new Map(entries.value.map(item => [item.key, item.target])));
 
+function railLabel(item: NavViewItem) {
+  return item.target?.type === 'external'
+    ? item.label + (item.target.open === 'new-tab' ? '（新窗口）' : '（外部链接）')
+    : item.label;
+}
 function navigateTo(target?: NavTarget) {
-  const path = routeTargetPath(target);
-  if (path) void router.push(path);
+  if (target) void ctx.navigation.navigate(target);
 }
 
 function onMenuSelect(value: string | number) {

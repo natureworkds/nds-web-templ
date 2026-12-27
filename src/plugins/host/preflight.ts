@@ -1,5 +1,6 @@
 import type { Router, RouteRecordRaw } from 'vue-router';
 import type { NdsPlugin } from '@nds/plugin-sdk';
+import { RESERVED_HOST_ROUTE_PREFIX } from '../../router/modules/paths';
 
 export interface ResourceOwnershipSnapshot {
   routeNameOwners: ReadonlyMap<string, string>;
@@ -25,6 +26,11 @@ function flattenRouteInfo(routes: readonly RouteRecordRaw[], parentPath = ''): A
   const list: Array<{ name?: string; path: string }> = [];
   for (const r of routes) {
     const full = r.path.startsWith('/') ? r.path : `${parentPath.replace(/\/+$/, '')}/${r.path}`;
+    for (const candidate of [full, ...(Array.isArray(r.alias) ? r.alias : r.alias ? [r.alias] : [])]) {
+      const absolute = (candidate.startsWith('/') ? candidate : parentPath.replace(/\/+$/, '') + '/' + candidate).toLowerCase();
+      if (absolute === RESERVED_HOST_ROUTE_PREFIX || absolute.startsWith(RESERVED_HOST_ROUTE_PREFIX + '/'))
+        throw new Error('Plugin cannot register a reserved host navigation namespace');
+    }
     list.push({ name: r.name ? String(r.name) : undefined, path: full });
     if (r.children?.length) list.push(...flattenRouteInfo(r.children, full));
   }

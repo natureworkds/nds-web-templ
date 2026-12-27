@@ -41,10 +41,10 @@ try {
   }));
   run(consumer,args);
   const pkg=JSON.parse(await readFile(path.join(consumer,'node_modules/@nds/shell/package.json'),'utf8'));
-  assert.deepEqual(Object.keys(pkg.exports),['./layout','./navigation','./layout-controller']);
+  assert.deepEqual(Object.keys(pkg.exports),['./layout','./navigation','./layout-controller','./admin','./admin.css']);
   assert.deepEqual(pkg.dependencies??{},{});
-  assert.deepEqual(pkg.peerDependencies,{vue:'^3.5.34'});
-  assert.equal(pkg.peerDependenciesMeta.vue.optional,true);
+  assert.deepEqual(pkg.peerDependencies,{vue:'^3.5.34','tdesign-vue-next':'1.21.1','tdesign-icons-vue-next':'^0.4.12','@vueuse/core':'^14.3.0'});
+  for(const dep of Object.keys(pkg.peerDependencies))assert.equal(pkg.peerDependenciesMeta[dep].optional,true);
   await writeFile(path.join(consumer,'consumer.mjs'),`
     import assert from 'node:assert/strict';
     import {ADMIN_LAYOUT_LIST,LAYOUT_REGISTRY} from '@nds/shell/layout';

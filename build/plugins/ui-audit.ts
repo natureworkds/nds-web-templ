@@ -2,7 +2,7 @@ import type { Plugin } from 'vite';
 
 const FORBIDDEN_IMPORTS = ['naive-ui', 'ant-design-vue', '@elegant-router/vue'];
 const DEEP_TD_RE = /:deep\(\s*\.t-/u;
-const PROTECTED_DEEP_DIRS = ['/src/layouts/', '/src/pages/dashboard/', '/src/theme/'];
+const PROTECTED_DEEP_DIRS = ['/src/layouts/', '/src/pages/dashboard/', '/src/theme/', '/packages/shell/src/admin/'];
 
 export function checkUiAuditSource(code: string, id: string): void {
   const normalizedId = id.replaceAll('\\', '/');

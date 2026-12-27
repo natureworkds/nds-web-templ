@@ -1,11 +1,11 @@
 <template>
   <t-drawer
-    :visible="layoutStore.settingDrawerVisible"
+    :visible="state.settingDrawerVisible"
     header="页面配置"
     size="408px"
     :footer="false"
     data-testid="setting-drawer"
-    @close="layoutStore.setSettingDrawerVisible(false)"
+    @close="ctx.actions.setSettingDrawerVisible(false)"
   >
     <div class="settings">
       <section>
@@ -16,9 +16,9 @@
             :key="item.value"
             type="button"
             class="preview-choice"
-            :aria-pressed="layoutStore.mode === item.value"
+            :aria-pressed="state.mode === item.value"
             :data-testid="`theme-mode-${item.value}`"
-            @click="layoutStore.setThemeMode(item.value)"
+            @click="ctx.actions.setThemeMode(item.value)"
           >
             <img :src="item.src" alt="" />
             <span>{{ item.label }}</span>
@@ -30,14 +30,14 @@
         <h3>主题色</h3>
         <div class="color-row">
           <button
-            v-for="(hex, idx) in NDS_BRAND_COLOR_PRESETS"
+            v-for="(hex, idx) in ctx.chrome.brandColors"
             :key="hex"
             type="button"
             class="color-choice"
-            :aria-pressed="layoutStore.brandTheme === hex"
+            :aria-pressed="state.brandTheme === hex"
             :aria-label="`主题色 ${hex}`"
             :data-testid="`brand-preset-${idx}`"
-            @click="layoutStore.setBrandTheme(hex, true)"
+            @click="ctx.actions.setBrandTheme(hex, true)"
           >
             <span :style="{ background: hex }" />
           </button>
@@ -47,13 +47,13 @@
               class="color-choice"
               aria-label="自定义主题色"
               data-testid="open-custom-color"
-              :aria-pressed="!NDS_BRAND_COLOR_PRESETS.includes(layoutStore.brandTheme)"
+              :aria-pressed="!ctx.chrome.brandColors.includes(state.brandTheme)"
             >
               <span class="custom-color" />
             </button>
             <template #content>
               <t-color-picker-panel
-                :value="layoutStore.brandTheme"
+                :value="state.brandTheme"
                 :color-modes="['monochrome']"
                 format="HEX"
                 :swatch-colors="[]"
@@ -62,29 +62,29 @@
             </template>
           </t-popup>
         </div>
-        <div class="flex items-center justify-between gap-3 mt-2">
-          <span class="text-xs text-[var(--td-text-color-secondary)]" data-testid="brand-color-hex">
-            {{ layoutStore.brandTheme }}
+        <div class="nds-settings-color-fields">
+          <span class="nds-settings-color-label" data-testid="brand-color-hex">
+            {{ state.brandTheme }}
           </span>
           <t-input
             v-model="hexInput"
-            class="max-w-30"
+            class="nds-settings-color-input"
             size="small"
             aria-label="输入 HEX 主题色"
             data-testid="brand-color-picker"
             @change="onHexInput"
           />
         </div>
-        <div class="flex items-center gap-2 mt-2">
-          <span class="text-xs text-[var(--td-text-color-secondary)]">推荐主题色</span>
+        <div class="nds-settings-recommended">
+          <span class="nds-settings-color-label">推荐主题色</span>
           <t-button
-            v-for="preset in OFFICIAL_RECOMMENDED_THEMES"
+            v-for="preset in ctx.chrome.recommendedThemes"
             :key="preset.id"
             variant="outline"
             size="small"
-            :theme="layoutStore.brandTheme === preset.color && layoutStore.mode === preset.mode ? 'primary' : 'default'"
+            :theme="state.brandTheme === preset.color && state.mode === preset.mode ? 'primary' : 'default'"
             :data-testid="`official-theme-${preset.id}`"
-            @click="layoutStore.applyStyleConfig({ brandTheme: preset.color, mode: preset.mode }, { immediate: true })"
+            @click="ctx.actions.applyStyleConfig({ brandTheme: preset.color, mode: preset.mode }, { immediate: true })"
           >
             {{ preset.label }}
           </t-button>
@@ -99,9 +99,9 @@
             :key="opt.mode"
             type="button"
             class="preview-choice"
-            :aria-pressed="layoutStore.layout === opt.mode"
+            :aria-pressed="state.layout === opt.mode"
             :data-testid="`layout-option-${opt.mode}`"
-            @click="layoutStore.setLayout(opt.mode)"
+            @click="ctx.actions.setLayout(opt.mode)"
           >
             <span class="layout-thumb" :class="`layout-${opt.mode}`">
               <i class="thumb-rail" v-if="opt.sideNav === 'dual-rail'" />
@@ -128,10 +128,10 @@
             </t-tooltip>
           </span>
           <t-radio-group
-            :value="layoutStore.resolvedSideMode"
-            :disabled="layoutStore.resolvedMode === 'dark'"
+            :value="state.resolvedSideMode"
+            :disabled="state.resolvedMode === 'dark'"
             size="small"
-            @change="v => layoutStore.applyStyleConfig({ sideMode: v === 'dark' ? 'dark' : 'light' })"
+            @change="v => ctx.actions.applyStyleConfig({ sideMode: v === 'dark' ? 'dark' : 'light' })"
           >
             <t-radio-button value="light" data-testid="side-mode-light">浅色</t-radio-button>
             <t-radio-button value="dark" data-testid="side-mode-dark">深色</t-radio-button>
@@ -141,19 +141,19 @@
           <label :for="`setting-${item.key}`">{{ item.label }}</label>
           <t-switch
             :id="`setting-${item.key}`"
-            :value="layoutStore[item.key]"
+            :value="state[item.key]"
             :disabled="item.disabled"
             :aria-label="item.label"
             :data-testid="item.testId"
-            @change="v => layoutStore.applyStyleConfig({ [item.key]: Boolean(v) })"
+            @change="v => ctx.actions.applyStyleConfig({ [item.key]: Boolean(v) })"
           />
         </div>
       </section>
 
       <section class="setting-actions">
-        <p>配置会保存到当前应用和用户的浏览器，复制配置可用于修改项目默认值。</p>
-        <p v-if="layoutStore.persistenceCoordination === 'single-tab'" role="status">当前环境仅提供单标签保存保障，请勿同时在多个标签修改配置。</p>
-        <p v-if="layoutStore.persistenceError" role="status">{{ layoutStore.persistenceError }}</p>
+        <p v-if="ctx.chrome.settingsHint">{{ ctx.chrome.settingsHint }}</p>
+        <p v-if="state.persistenceCoordination === 'single-tab'" role="status">当前环境仅提供单标签保存保障，请勿同时在多个标签修改配置。</p>
+        <p v-if="state.persistenceError" role="status">{{ state.persistenceError }}</p>
         <t-space>
           <t-button theme="primary" variant="text" data-testid="copy-theme-config-btn" @click="copyConfigJson">
             复制配置项
@@ -162,7 +162,7 @@
         </t-space>
         <div
           v-if="copyFeedback"
-          class="break-all text-xs text-[var(--td-text-color-secondary)]"
+          class="nds-settings-copy-feedback"
           data-testid="copy-config-feedback"
         >
           {{ copyFeedback }}
@@ -174,34 +174,28 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import autoIcon from '../../assets/imgs/starter-setting-auto.svg';
-import darkIcon from '../../assets/imgs/starter-setting-dark.svg';
-import lightIcon from '../../assets/imgs/starter-setting-light.svg';
-import {
-  HEX_COLOR_RE,
-  NDS_BRAND_COLOR_PRESETS,
-  OFFICIAL_RECOMMENDED_THEMES,
-  type StyleConfig,
-  type ThemeModePreference
-} from '../../config/style';
-import { useLayoutStore } from '../../stores/layout';
+import autoIcon from './assets/starter-setting-auto.svg';
+import darkIcon from './assets/starter-setting-dark.svg';
+import lightIcon from './assets/starter-setting-light.svg';
 import { ADMIN_LAYOUT_LIST, LAYOUT_REGISTRY } from '@nds/shell/layout';
+import { useAdminShell, type AdminSettings, type AdminThemePreference } from './context';
 
-const layoutStore = useLayoutStore();
+const ctx = useAdminShell();
+const state = computed(() => ctx.state);
 const copyFeedback = ref('');
-const hexInput = ref(layoutStore.brandTheme);
+const hexInput = ref(state.value.brandTheme);
 watch(
-  () => layoutStore.brandTheme,
+  () => state.value.brandTheme,
   value => (hexInput.value = value)
 );
 
-const modeOptions: Array<{ value: ThemeModePreference; label: string; src: string }> = [
+const modeOptions: Array<{ value: AdminThemePreference; label: string; src: string }> = [
   { value: 'light', label: '浅色', src: lightIcon },
   { value: 'dark', label: '深色', src: darkIcon },
   { value: 'auto', label: '跟随系统', src: autoIcon }
 ];
 
-type BooleanKey = { [K in keyof StyleConfig]: StyleConfig[K] extends boolean ? K : never }[keyof StyleConfig];
+type BooleanKey = { [K in keyof AdminSettings]: AdminSettings[K] extends boolean ? K : never }[keyof AdminSettings];
 interface SwitchOption {
   key: BooleanKey;
   label: string;
@@ -209,7 +203,7 @@ interface SwitchOption {
   disabled?: boolean;
 }
 const switches = computed<SwitchOption[]>(() => {
-  const cap = LAYOUT_REGISTRY[layoutStore.layout];
+  const cap = LAYOUT_REGISTRY[state.value.layout];
   const noSider = cap.sideNav === 'none';
   return [
     {
@@ -225,26 +219,26 @@ const switches = computed<SwitchOption[]>(() => {
       disabled: cap.sideNav !== 'dual-rail'
     },
     { key: 'isSidebarFixed', label: '固定侧边栏', testId: 'switch-sidebar-fixed', disabled: noSider },
-    { key: 'isHeaderFixed', label: '固定顶栏', testId: 'switch-header-fixed', disabled: !layoutStore.showHeader },
+    { key: 'isHeaderFixed', label: '固定顶栏', testId: 'switch-header-fixed', disabled: !state.value.showHeader },
     { key: 'isSidebarCompact', label: '折叠侧边栏', testId: 'switch-sidebar-compact', disabled: noSider },
     { key: 'menuAutoCollapsed', label: '自动收起其他菜单', testId: 'switch-menu-mutex', disabled: noSider },
     { key: 'showHeader', label: '显示顶栏', testId: 'switch-show-header' },
     { key: 'showBreadcrumb', label: '显示面包屑', testId: 'switch-show-breadcrumb' },
     { key: 'isUseTabsRouter', label: '使用多标签页', testId: 'switch-use-tabs' },
     { key: 'showFooter', label: '显示页脚', testId: 'switch-show-footer' },
-    { key: 'isFooterAside', label: '页脚占满整行', testId: 'switch-footer-aside', disabled: !layoutStore.showFooter }
+    { key: 'isFooterAside', label: '页脚占满整行', testId: 'switch-footer-aside', disabled: !state.value.showFooter }
   ];
 });
 
 function onColorChange(value: string) {
-  layoutStore.setBrandTheme(value, false);
+  ctx.actions.setBrandTheme(value, false);
 }
 function onHexInput(value: string | number) {
   const color = String(value).trim();
-  if (HEX_COLOR_RE.test(color)) layoutStore.setBrandTheme(color);
+  ctx.actions.setBrandTheme(color);
 }
 async function copyConfigJson() {
-  const json = layoutStore.exportStyleConfigJson();
+  const json = ctx.actions.exportStyleConfigJson();
   try {
     await navigator.clipboard.writeText(json);
     copyFeedback.value = '已复制配置 JSON 到剪贴板';
@@ -253,8 +247,8 @@ async function copyConfigJson() {
   }
 }
 async function handleReset() {
-  const saved = await layoutStore.resetStyleConfig();
-  hexInput.value = layoutStore.brandTheme;
+  const saved = await ctx.actions.resetStyleConfig();
+  hexInput.value = state.value.brandTheme;
   copyFeedback.value = saved ? '已恢复默认主题配置' : '恢复默认未保存';
 }
 </script>

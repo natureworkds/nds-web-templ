@@ -2,8 +2,8 @@
   <img
     class="brand-mark"
     :class="{ 'brand-mark-compact': compact }"
-    :src="compact ? logoIcon : mode === 'dark' ? logoDark : logoLight"
-    :alt="decorative ? '' : 'TDesign Starter'"
+    :src="compact ? ctx.chrome.brand.compact : mode === 'dark' ? ctx.chrome.brand.dark : ctx.chrome.brand.light"
+    :alt="decorative ? '' : ctx.chrome.brand.label"
     :width="compact ? 32 : 188"
     :height="compact ? 32 : 26"
     data-testid="admin-brand-mark"
@@ -12,11 +12,9 @@
   />
 </template>
 <script setup lang="ts">
-import logoDark from '../../assets/imgs/starter-logo-dark.svg';
-import logoLight from '../../assets/imgs/starter-logo-light.svg';
-import logoIcon from '../../assets/imgs/starter-t-logo.svg';
-import type { ResolvedThemeMode } from '../../config/style';
-defineProps<{ mode: ResolvedThemeMode; compact?: boolean; decorative?: boolean }>();
+import { useAdminShell, type AdminThemeMode } from './context';
+const ctx = useAdminShell();
+defineProps<{ mode: AdminThemeMode; compact?: boolean; decorative?: boolean }>();
 </script>
 <style scoped>
 /* Structural brand geometry is independent of editable typography. */

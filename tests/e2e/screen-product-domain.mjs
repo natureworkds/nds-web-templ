@@ -51,7 +51,7 @@ try{
   const plugin=await page.evaluate(()=>window.__NDS_PLUGIN_HOST__?.activeMap?.get('demo-map')?.readShell?.());
   assert.equal(plugin?.current,'screen');
   assert.equal(plugin?.themeMode,'dark');
-  for(const link of ['/dashboard/base','/workspace/detail/42?check=1#proof']){
+  for(const link of ['/dashboard/base','/workspace/detail/42?check=1#proof','/_nds/embedded/gis?check=1#proof']){
     await page.goto(url+link,{waitUntil:'networkidle'});
     await page.getByTestId('screen-shell').waitFor();
     assert.ok(new URL(page.url()).pathname==='/screen/command');
@@ -70,5 +70,5 @@ try{
   assert.deepEqual(await snapshot(),screen);
   assert.equal(requests.some(r=>/ThemeStudio|ThemeDock|ThemeFilePanel/i.test(r)),false);
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({browser:browser.version(),rootScreen:true,adminStoreAbsent:true,modeToggle:true,counter:true,dialogDomain:true,plugin,knownRedirects:true,unknownBlank:true,backForward:true,themeOwner:true,studioRequests:0,pageErrors:errors},null,2));
+  console.log(JSON.stringify({browser:browser.version(),rootScreen:true,adminStoreAbsent:true,modeToggle:true,counter:true,dialogDomain:true,plugin,knownRedirects:true,embeddedAdminRedirect:true,unknownBlank:true,backForward:true,themeOwner:true,studioRequests:0,pageErrors:errors},null,2));
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
