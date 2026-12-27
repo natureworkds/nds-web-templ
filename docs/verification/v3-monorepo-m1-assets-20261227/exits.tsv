@@ -1,0 +1,52 @@
+asset-integration-typecheck	2	2026-12-27T11:37:56Z
+asset-integration-typecheck-retry	0	2026-12-27T11:38:48Z
+assets-unit	0	2026-12-27T11:38:54Z
+assets-initial-governance	0	2026-12-27T11:39:14Z
+assets-initial-hybrid	0	2026-12-27T11:40:22Z
+assets-real-browser	1	2026-12-27T11:40:36Z
+assets-real-browser-diagnostic	1	2026-12-27T11:41:03Z
+assets-real-browser-diagnostic-2	1	2026-12-27T11:41:23Z
+assets-final-typecheck	0	2026-12-27T11:42:35Z
+assets-final-unit	0	2026-12-27T11:42:39Z
+assets-final-hybrid	0	2026-12-27T11:43:44Z
+assets-real-browser-retry	1	2026-12-27T11:43:59Z
+assets-scope-diagnostic	1	2026-12-27T11:44:32Z
+assets-scope-typecheck	0	2026-12-27T11:45:25Z
+assets-scope-hybrid	0	2026-12-27T11:46:27Z
+assets-real-browser-scope-fix	0	2026-12-27T11:46:47Z
+final-unit	0
+final-typecheck-sdk	0
+final-governance-tests	0
+final-governance	0
+final-core-pack	0
+final-runtime-pack	0
+final-studio-pack	0
+final-plugin-build	0
+final-m1	0
+final-m2	0
+final-m3	0
+final-m4	0
+final-studio	0
+final-runtime-transactions	0
+final-stability	0
+final-m5-20	0
+final-screen-build	0
+final-screen-graph	0
+final-screen-assets	0
+final-screen-domain	0
+final-admin-build	0
+final-products	0
+final-hybrid	0
+final-packed-nds	0
+final-generated-create	0
+final-generated-install	1	2026-12-27T12:09:41Z
+final-generated-install-retry	0	2026-12-27T12:10:29Z
+final-generated-frozen-reinstall	0	2026-12-27T12:10:56Z
+final-generated-typecheck	0	2026-12-27T12:11:45Z
+final-generated-build	0	2026-12-27T12:12:48Z
+final-generated-graph	0	2026-12-27T12:12:49Z
+final-generated-screen	0	2026-12-27T12:12:56Z
+rollback-baseline-install	0	2026-12-27T12:13:44Z
+rollback-baseline-build	0	2026-12-27T12:14:25Z
+final-release-rollback	0	2026-12-27T12:14:38Z
+final-after-docs-governance	0	2026-12-27T12:14:39Z

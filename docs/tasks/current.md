@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 2026-12-27 · Monorepo M1-05/G1 主题独立验收
+
+产品提交 64fdd7e。资源本地默认零远程，受控远程图标/字体加载、8类图片故障+字体完整性失败回退、账号取消与 Screen/Blank 零请求；50单测/10治理、官方964、三真实pack及NDS消费、11事务、89/74/80/20稳定性、M5+0.17MiB、真实Screen图及仓库外生成/portal通过。原始 f5560e61 独立生产构建、同源 old→new→old→new 实际回退保留设置，旧版需同时回退config。原失败均保留。详见 [G1验收](../verification/v3-monorepo-m1-assets-20261227.md)。主题独立阶段完成，进入 M2-01；未推送、未发布。
+
 ## 2026-12-27 · Monorepo M1-04 独立消费/产品边界门禁
 
 产品提交 8ccd3e75。实际 Screen 构建图 Core 编译/运行时禁项及 Admin shell/store/路由、Studio、结构 CSS 归零（基线真实图负对照拒绝）；独立 Screen/Blank、深链/前后历史/弹层/插件上下文实测通过。官方工具与 oracle/例外迁入 Core；真实 Screen8项适配检查；Node、普通Vue及实际 NDS Hybrid 三包 tgz 消费和生成 Screen 图硬门禁、46单测10治理、11事务/全量既有/官方964/28/54/稳定性/M5-20净增0.17MiB全部通过。详见 [M1-04实测](../verification/v3-monorepo-m1-screen-20261227.md)。G1待M1-05资源，未推送未发布。

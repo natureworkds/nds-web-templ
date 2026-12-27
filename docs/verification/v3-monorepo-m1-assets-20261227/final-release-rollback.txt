@@ -1,0 +1,12 @@
+(node:1214) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "browser": "156.0.8078.4",
+  "baseline": "f5560e61",
+  "oldToNew": true,
+  "newToOld": true,
+  "reUpgrade": true,
+  "storageKeyAndRecordUnchanged": true,
+  "oldWithNewConfigRejected": true,
+  "pageErrors": []
+}

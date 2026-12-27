@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-27 · [主题资源本地优先与受控远程](v3-theme-assets.md)：部署资源清单、语义 ID、完整性、限额、作用域释放及本地回退。
+
 2026-12-27 · [独立产品入口与主题域依赖图](v3-product-theme-boundary.md)：Screen 真正独立入口、共享宿主状态投影、真实输出依赖图和深链/Blank 回退验收。
 
 2026-12-27 · [可选 Theme Studio 包](v3-theme-studio-package.md)：窄编辑端口、预编译双入口与样式、真实三包普通 Vue 消费。

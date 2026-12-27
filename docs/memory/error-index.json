@@ -841,6 +841,45 @@
           "evidence": "M1-04 官方工具迁移复核发现 M1-02 Screen CSS 已移入 Runtime，旧 src/theme/screen.less 仅兼容导入，若仍正则提取会检查0个映射、missing=[]不能证明适配正确；过往真实浏览器243 Screen Token检查仍是独立证据。宿主工具传入实际 packages/theme-runtime/screen.css，断言非空并报告8项映射、缺项0；Core独立oracle无host CSS明确报告0项不作产品验收。实际官方964/额外规则/源版本仍无差异。"
         }
       ]
+    },
+    {
+      "id": "MEM-0060",
+      "fingerprint": "theme:assets:size-panel-semantic-id-typecheck",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "M1-05 首次类型检查 TS2339: SizePanel 分组对象无 group.key。显式定义稳定语义 ID 并实际复验类型通过、50项单测通过。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0061",
+      "fingerprint": "theme:assets:provisional-blob-and-cors-fixture",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "实际 Chrome 首次远程资源反例测试未稳定覆盖 CORS；诊断明确 wrong ACAO 并保留原失败。正确区分 Blob URL 总创建数与 created-minus-revoked 活跃数：解码失败可产生并释放临时 URL；断言仅两个活跃的成功 URL 且全部卸载释放，检查精确失败种类。复验资源安全及完整性类别通过。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0062",
+      "fingerprint": "theme:assets:account-scope-stale-consumer-refetch",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "真实账号切换中诊断得到 requests=2,created=1,revoked=0：同步创建新 resolver 早于旧 Studio 卸载，旧组件误请求新 scope。改为旧 scope 同步 dispose，nextTick 后仅活跃 watcher 创建新 resolver。严格复验 requests=1,created=0,revoked=0，字体完整性失败回退与全流程通过。"
+        }
+      ]
     }
   ]
 }
