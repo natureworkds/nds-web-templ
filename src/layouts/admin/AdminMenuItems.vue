@@ -23,8 +23,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import AdminMenuIcon from './AdminMenuIcon.vue';
-import type { NavMenuItem } from './use-menu-slicer';
+import type { NavViewItem } from '@nds/shell/navigation';
 
-const props = defineProps<{ items: NavMenuItem[]; top?: boolean; nested?: boolean }>();
+const props = defineProps<{ items: readonly NavViewItem[]; top?: boolean; nested?: boolean }>();
 const prefix = computed(() => (props.top ? 'top-' : ''));
 </script>

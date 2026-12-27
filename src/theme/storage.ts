@@ -2,7 +2,7 @@ import { DEFAULT_STYLE_CONFIG, HEX_COLOR_RE, type StyleConfig, type ThemeModePre
 import { adminThemeSchema, defaultAdminTheme, type AdminThemeProfile } from '@nds/theme-core';
 import { createStorageCoordinator } from '@nds/theme-runtime/persistence';
 import type { PersistenceCoordination } from '@nds/theme-runtime/persistence';
-import { LAYOUT_REGISTRY, type AdminLayoutMode } from '../layouts/admin/layout-registry';
+import { LAYOUT_REGISTRY, type AdminLayoutMode } from '@nds/shell/layout';
 
 export interface ThemeSettingsSnapshot {
   style: StyleConfig;

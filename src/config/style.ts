@@ -1,4 +1,4 @@
-import type { AdminLayoutMode } from '../layouts/admin/layout-registry';
+import type { AdminLayoutMode } from '@nds/shell/layout';
 import { DEFAULT_BRAND_COLOR, type ResolvedThemeMode, type ThemeModePreference } from '@nds/theme-core/model';
 export { type ResolvedThemeMode, type ThemeModePreference, HEX_COLOR_RE } from '@nds/theme-core/model';
 

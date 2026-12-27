@@ -124,8 +124,8 @@ import AdminHeader from './AdminHeader.vue';
 import AdminSider from './AdminSider.vue';
 import AdminTabs from './AdminTabs.vue';
 import SettingDrawer from './SettingDrawer.vue';
-import { LAYOUT_REGISTRY } from './layout-registry';
-import { sliceMenuTree, type NavMenuItem } from './use-menu-slicer';
+import { LAYOUT_REGISTRY } from '@nds/shell/layout';
+import { sliceMenuTree, type NavGroup, type NavItem, type NavLeaf } from '@nds/shell/navigation';
 
 const route = useRoute();
 const router = useRouter();
@@ -163,16 +163,18 @@ watch(
   }
 );
 
-const navTree = computed<NavMenuItem[]>(() => {
+type HostNavItem = NavLeaf | (Omit<NavGroup, 'children'> & { children: HostNavItem[] });
+
+const navTree = computed<NavItem[]>(() => {
   void host?.activeMap.size;
   const allRoutes = router
     .getRoutes()
     .filter(r => !r.redirect && !r.meta?.hidden && r.meta?.shell !== 'screen' && r.meta?.shell !== 'blank');
 
-  const dashboardChildren: NavMenuItem[] = [];
-  const workspaceChildren: NavMenuItem[] = [];
-  const workspaceGroups: NavMenuItem[] = [];
-  const pluginChildren: NavMenuItem[] = [];
+  const dashboardChildren: HostNavItem[] = [];
+  const workspaceChildren: HostNavItem[] = [];
+  const workspaceGroups: HostNavItem[] = [];
+  const pluginChildren: HostNavItem[] = [];
   const pluginPaths = new Set<string>();
   for (const inst of host?.activeMap.values() ?? []) {
     inst.routePaths.forEach(p => pluginPaths.add(p));
@@ -180,11 +182,11 @@ const navTree = computed<NavMenuItem[]>(() => {
 
   for (const r of allRoutes) {
     const resolvedPath = r.path.includes(':id') ? r.path.replace(':id', '42') : r.path;
-    const item: NavMenuItem = {
+    const item: NavLeaf = {
       key: String(r.name || r.path),
       label: r.meta?.title || String(r.name || r.path),
       icon: r.meta?.icon,
-      path: resolvedPath
+      target: { type: 'route', path: resolvedPath }
     };
     if (pluginPaths.has(r.path)) pluginChildren.push(item);
     else if (r.meta?.group === 'dashboard') dashboardChildren.push(item);
@@ -197,7 +199,8 @@ const navTree = computed<NavMenuItem[]>(() => {
           node = { ...group, children: [] };
           siblings.push(node);
         }
-        siblings = node.children!;
+        if (!node.children) throw new Error('Conflicting navigation group key: ' + group.key);
+        siblings = node.children;
       }
       siblings.push(item);
     }
@@ -205,7 +208,7 @@ const navTree = computed<NavMenuItem[]>(() => {
   // Keep direct links first for split-menu and rail navigation.
   workspaceChildren.push(...workspaceGroups);
 
-  const groups: NavMenuItem[] = [];
+  const groups: NavItem[] = [];
   if (dashboardChildren.length > 0) {
     groups.push({
       key: 'dashboard',

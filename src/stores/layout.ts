@@ -8,7 +8,7 @@ import {
   type StyleConfig,
   type ThemeModePreference
 } from '../config/style';
-import { LAYOUT_REGISTRY, type AdminLayoutMode } from '../layouts/admin/layout-registry';
+import { LAYOUT_REGISTRY, type AdminLayoutMode } from '@nds/shell/layout';
 import { createSettingsSession } from '../theme/settings-session';
 import { DEFAULT_HOME_PATH, DEFAULT_HOME_ROUTE_NAME } from '../router/modules/base';
 import { createAdminThemeState, profileKey, replaceProfileBrand, createSystemThemeMode } from '@nds/theme-runtime/vue';

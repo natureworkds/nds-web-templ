@@ -185,7 +185,7 @@ import {
   type ThemeModePreference
 } from '../../config/style';
 import { useLayoutStore } from '../../stores/layout';
-import { ADMIN_LAYOUT_LIST, LAYOUT_REGISTRY } from './layout-registry';
+import { ADMIN_LAYOUT_LIST, LAYOUT_REGISTRY } from '@nds/shell/layout';
 
 const layoutStore = useLayoutStore();
 const copyFeedback = ref('');

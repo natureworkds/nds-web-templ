@@ -186,12 +186,12 @@ import { DEFAULT_HOME_ROUTE_NAME } from '../../router/modules/base';
 import { useAuthStore } from '../../stores/auth';
 import { supportsScreen } from '../../config/product';
 import { useLayoutStore } from '../../stores/layout';
-import { menuEntries, type NavMenuItem } from './use-menu-slicer';
+import { menuEntries, routeTargetPath, type NavViewItem } from '@nds/shell/navigation';
 
 const props = defineProps<{
   headerScope: 'full-width' | 'content-only';
-  topItems: NavMenuItem[];
-  searchItems: NavMenuItem[];
+  topItems: readonly NavViewItem[];
+  searchItems: readonly NavViewItem[];
   activeRootKey: string;
   activeLeafKey: string;
   topNavMode: 'none' | 'full' | 'first-level';
@@ -212,10 +212,10 @@ const alignSearch = computed(
 const authStore = useAuthStore();
 const searchKeyword = ref('');
 const searchOptions = computed(() =>
-  menuEntries(props.searchItems).map(item => ({
-    label: [...item.parents.map(parent => parent.label), item.label].join(' / '),
-    value: item.path
-  }))
+  menuEntries(props.searchItems).flatMap(item => {
+    const path = routeTargetPath(item.target);
+    return path ? [{ label: [...item.parents.map(parent => parent.label), item.label].join(' / '), value: path }] : [];
+  })
 );
 function onSearchSelect(value: unknown) {
   if (typeof value === 'string' && value) {
@@ -236,7 +236,7 @@ function notifyDemo(text: string) {
   void MessagePlugin.info(text);
 }
 
-const topPathMap = computed(() => new Map(menuEntries(props.topItems).map(item => [item.key, item.path])));
+const topPathMap = computed(() => new Map(menuEntries(props.topItems).map(item => [item.key, routeTargetPath(item.target)])));
 
 function onTopMenuChange(value: string | number) {
   const targetPath = topPathMap.value.get(String(value));

@@ -5,6 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import http from 'node:http';
 import { launchBrowser } from './browser-launch.mjs';
+import { expandSideGroup } from './admin-navigation.mjs';
 
 const repo=process.cwd(), pnpm=process.env.npm_execpath;
 assert.ok(pnpm,'Run through pnpm test:theme:nds:pack');
@@ -17,17 +18,18 @@ const work=await mkdtemp(path.join(os.tmpdir(),'nds-packed-consumer-'));
 const app=path.join(work,'nds app');
 let browser,server;
 try{
-  for(const name of ['core','runtime','studio'])run(repo,['--filter','@nds/theme-'+name,'pack','--pack-destination',work]);
+  const packages=['theme-core','theme-runtime','theme-studio','shell'];
+  for(const name of packages)run(repo,['--filter','@nds/'+name,'pack','--pack-destination',work]);
   run(repo,['scaffold:app','--dir',app,'--name','packed-nds','--base-path','/portal/','--product-kind','hybrid']);
   const files=await readdir(work);
   const pkg=JSON.parse(await readFile(path.join(app,'package.json'),'utf8'));
   const overrides={};
-  // Replace the complete theme workspace sources with actual candidate archives in this disposable consumer.
-  for(const name of ['core','runtime','studio']){
-    const file=files.find(f=>f.startsWith('nds-theme-'+name+'-')&&f.endsWith('.tgz'));
-    assert.ok(file);const dep='@nds/theme-'+name;
+  // Replace the complete theme and Shell workspace sources with actual candidate archives in this disposable consumer.
+  for(const name of packages){
+    const file=files.find(f=>f.startsWith('nds-'+name+'-')&&f.endsWith('.tgz'));
+    assert.ok(file);const dep='@nds/'+name;
     pkg.dependencies[dep]=overrides[dep]='file:../'+file;
-    await rm(path.join(app,'packages','theme-'+name),{recursive:true});
+    await rm(path.join(app,'packages',name),{recursive:true});
   }
   pkg.pnpm={...pkg.pnpm,overrides:{...pkg.pnpm?.overrides,...overrides}};
   delete pkg.scripts['packages:build'];
@@ -36,10 +38,10 @@ try{
   const install=['install','--prefer-offline'];
   if(process.env.NDS_TEST_PNPM_STORE)install.push('--store-dir',process.env.NDS_TEST_PNPM_STORE);
   run(app,install);
-  for(const name of ['core','runtime','studio']){
-    const installed=await realpath(path.join(app,'node_modules/@nds/theme-'+name));
+  for(const name of packages){
+    const installed=await realpath(path.join(app,'node_modules/@nds/'+name));
     assert.ok(installed.startsWith(app+path.sep+'node_modules'+path.sep));
-    assert.ok(!(await readdir(installed)).includes('src') || name==='core','Studio and Runtime must not resolve to source');
+    assert.ok(!(await readdir(installed)).includes('src') || name==='theme-core','Studio, Runtime and Shell must not resolve to source');
     assert.ok((await readdir(installed)).includes('dist'));
   }
   run(app,['typecheck']);run(app,['build']);
@@ -61,6 +63,14 @@ try{
   await page.goto(base,{waitUntil:'networkidle'});
   await page.getByTestId('dashboard-base-page').waitFor();
   assert.match(page.url(),/\/portal\/dashboard\/base$/);
+  await expandSideGroup(page,'workspace');
+  await page.getByTestId('nav-item-workspace-detail').click();
+  await page.getByTestId('workspace-detail-page').waitFor();
+  assert.match(page.url(),/\/portal\/workspace\/detail\/42$/);
+  await expandSideGroup(page,'dashboard');
+  await page.getByTestId('nav-item-dashboard-base').click();
+  await page.getByTestId('dashboard-base-page').waitFor();
+  assert.match(page.url(),/\/portal\/dashboard\/base$/);
   await page.getByTestId('studio-preset-open').click();
   await page.getByTestId('studio-preset-tencent-cloud').click();
   await page.getByTestId('theme-studio').waitFor();
@@ -79,7 +89,7 @@ try{
   assert.equal(await page.evaluate(()=>window.__NDS_LAYOUT_STORE__.brandTheme),'#006EFF');
   assert.ok(requests.some(u=>u.endsWith('/portal/config.js')));
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({browser:browser.version(),archives:3,actualNdsConsumer:true,installedDistOnly:true,types:true,build:true,portal:true,saveReload:true,screenRoundTrip:true,pageErrors:errors}));
+  console.log(JSON.stringify({browser:browser.version(),archives:packages.length,actualNdsConsumer:true,installedDistOnly:true,types:true,build:true,portal:true,packedShellNavigation:true,saveReload:true,screenRoundTrip:true,pageErrors:errors}));
 }finally{
   if(browser)await browser.close();
   if(server)await new Promise(resolve=>server.close(resolve));

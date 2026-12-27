@@ -39,7 +39,7 @@
             :aria-label="item.label"
             :aria-current="activeRootKey === item.key ? 'true' : undefined"
             :data-testid="`rail-item-${item.key}`"
-            @click="navigateTo(item.path)"
+            @click="navigateTo(item.target)"
           >
             <AdminMenuIcon :menu-key="item.key" :icon-name="item.icon" />
             <span v-if="layoutStore.showRailTitle" class="admin-rail-label">{{ item.shortLabel || item.label }}</span>
@@ -126,14 +126,14 @@ import { computed, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { DEFAULT_HOME_ROUTE_NAME } from '../../router/modules/base';
 import { useLayoutStore } from '../../stores/layout';
-import { menuEntries, type NavMenuItem } from './use-menu-slicer';
+import { menuEntries, routeTargetPath, type NavTarget, type NavViewItem } from '@nds/shell/navigation';
 
 const props = defineProps<{
   headerScope: 'full-width' | 'content-only';
   showDualRail: boolean;
   showSubSider: boolean;
-  railItems: NavMenuItem[];
-  sideItems: NavMenuItem[];
+  railItems: readonly NavViewItem[];
+  sideItems: readonly NavViewItem[];
   activeRootKey: string;
   activeRootLabel: string;
   activeLeafKey: string;
@@ -179,15 +179,15 @@ watch(
   { immediate: true }
 );
 
-const leafPathMap = computed(() => new Map(entries.value.map(item => [item.key, item.path])));
+const leafTargetMap = computed(() => new Map(entries.value.map(item => [item.key, item.target])));
 
-function navigateTo(path?: string) {
+function navigateTo(target?: NavTarget) {
+  const path = routeTargetPath(target);
   if (path) void router.push(path);
 }
 
 function onMenuSelect(value: string | number) {
-  const path = leafPathMap.value.get(String(value));
-  if (path) void router.push(path);
+  navigateTo(leafTargetMap.value.get(String(value)));
 }
 </script>
 

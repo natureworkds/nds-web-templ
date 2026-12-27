@@ -57,7 +57,7 @@ export async function createAppScaffold({ targetDir, name, basePath = '/', produ
   copiedFiles += await copyTreeCounting(path.join(templateRoot, 'build'), path.join(root, 'build'));
   copiedFiles += await copyTreeCounting(path.join(templateRoot, 'src'), path.join(root, 'src'));
   // Until approved package publication, vend the same workspace source (M3 replaces this with versioned tarballs).
-  for (const pkg of ['plugin-sdk', 'theme-core', 'theme-runtime', 'theme-studio']) {
+  for (const pkg of ['plugin-sdk', 'theme-core', 'theme-runtime', 'theme-studio', 'shell']) {
     copiedFiles += await copyTreeCounting(path.join(templateRoot, 'packages', pkg), path.join(root, 'packages', pkg));
   }
 
@@ -89,7 +89,7 @@ patchedDependencies:
       pnpm: '>=10.29.2'
     },
     scripts: {
-      'packages:build': 'pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build && pnpm --filter @nds/theme-studio build',
+      'packages:build': 'pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build && pnpm --filter @nds/theme-studio build && pnpm --filter @nds/shell build',
       dev: 'pnpm packages:build && quasar dev',
       build: 'pnpm packages:build && quasar build',
       'build:plugin': 'pnpm packages:build && vite build -c build/vite.plugin.config.ts && node build/scripts/emit-plugin-manifest.mjs',
@@ -104,6 +104,7 @@ patchedDependencies:
       '@nds/theme-core': 'workspace:*',
       '@nds/theme-runtime': 'workspace:*',
       '@nds/theme-studio': 'workspace:*',
+      '@nds/shell': 'workspace:*',
       '@tdesign-vue-next/chat': '0.7.0',
       '@vueuse/core': '14.3.0',
       dayjs: '1.11.20',

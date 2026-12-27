@@ -1,21 +1,21 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { ADMIN_LAYOUT_LIST, LAYOUT_REGISTRY } from '../../src/layouts/admin/layout-registry.ts';
-import { sliceMenuTree, type NavMenuItem } from '../../src/layouts/admin/use-menu-slicer.ts';
+import { ADMIN_LAYOUT_LIST, LAYOUT_REGISTRY } from '@nds/shell/layout';
+import { sliceMenuTree, routeTargetPath, menuEntries, isNavTarget, type NavItem, type NavTarget } from '@nds/shell/navigation';
 
-const sampleTree: NavMenuItem[] = [
+const sampleTree: NavItem[] = [
   {
     key: 'workspace',
     label: '工作台',
     children: [
-      { key: 'home', label: '首页', path: '/' },
-      { key: 'detail', label: '详情', path: '/workspace/detail/42' }
+      { key: 'home', label: '首页', target: { type: 'route', path: '/' } },
+      { key: 'detail', label: '详情', target: { type: 'route', path: '/workspace/detail/42' } }
     ]
   },
   {
     key: 'solo',
     label: '单页入口',
-    path: '/solo'
+    target: { type: 'route', path: '/solo' }
   }
 ];
 
@@ -71,17 +71,17 @@ test('sliceMenuTree: slices top/rail/side menus accurately across all 6 modes an
 });
 
 test('named routes win over path prefixes without rewriting the default click target', () => {
-  const items = [{ key: 'parent', label: '父级', path: '/workspace' }, ...sampleTree];
+  const items: NavItem[] = [{ key: 'parent', label: '父级', target: { type: 'route', path: '/workspace' } }, ...sampleTree];
   for (const { mode } of ADMIN_LAYOUT_LIST) {
     const state = sliceMenuTree(items, mode, '/workspace/detail/73', true, true, 'detail');
     assert.equal(state.activeRootKey, 'workspace');
     assert.equal(state.activeLeafKey, 'detail');
   }
-  assert.equal(sampleTree[0]?.children?.[1]?.path, '/workspace/detail/42');
+  assert.equal(routeTargetPath(sampleTree[0]?.children?.[1]?.target), '/workspace/detail/42');
 });
 
 test('deep routes preserve their root, default entry and selected leaf in all layouts', () => {
-  const tree = [
+  const tree: NavItem[] = [
     {
       key: 'root',
       label: '工作台',
@@ -90,8 +90,8 @@ test('deep routes preserve their root, default entry and selected leaf in all la
           key: 'multi',
           label: '多级菜单',
           children: [
-            { key: 'third', label: '三级页面', path: '/third' },
-            { key: 'group', label: '三级菜单', children: [{ key: 'fourth', label: '四级页面', path: '/fourth' }] }
+            { key: 'third', label: '三级页面', target: { type: 'route', path: '/third' } },
+            { key: 'group', label: '三级菜单', children: [{ key: 'fourth', label: '四级页面', target: { type: 'route', path: '/fourth' } }] }
           ]
         }
       ]
@@ -103,21 +103,21 @@ test('deep routes preserve their root, default entry and selected leaf in all la
       assert.equal(result.activeRootKey, 'root');
       assert.equal(result.activeLeafKey, 'fourth');
       for (const item of [...result.topItems, ...result.railItems]) {
-        if (!item.children) assert.equal(item.path, '/third');
+        if (!item.children) assert.equal(routeTargetPath(item.target), '/third');
       }
     }
   }
 });
 
 test('rail navigation preserves complete labels and explicit local icon metadata', () => {
-  const tree = [
+  const tree: NavItem[] = [
     {
       key: 'root',
       label: 'Infrastructure management',
       icon: 'layers',
-      children: [{ key: 'leaf', label: 'GIS', icon: 'map', path: '/gis' }]
+      children: [{ key: 'leaf', label: 'GIS', icon: 'map', target: { type: 'route', path: '/gis' } }]
     },
-    { key: 'single', label: 'A long module name', path: '/single' }
+    { key: 'single', label: 'A long module name', target: { type: 'route', path: '/single' } }
   ];
   for (const mode of ['dual-column', 'mix-horizontal'] as const) {
     const sliced = sliceMenuTree(tree, mode, '/gis');
@@ -128,4 +128,56 @@ test('rail navigation preserves complete labels and explicit local icon metadata
     assert.equal(sliced.railItems[1]?.label, 'A long module name');
   }
   assert.equal(sliceMenuTree(tree, 'mix', '/gis').topItems[0]?.icon, 'layers');
+});
+
+test('route, iframe and external menu targets are distinct; lookup never treats IDs as router paths', () => {
+  const iframe: NavTarget = { type: 'iframe', resourceId: 'gis.viewer' };
+  const external: NavTarget = { type: 'external', linkId: 'help.portal', open: 'new-tab' };
+  const tree: NavItem[] = [
+    { key: 'root', label: '服务', children: [
+      { key: 'gis', label: 'GIS', target: iframe },
+      { key: 'help', label: '帮助', target: external },
+      { key: 'page', label: '页面', target: { type: 'route', path: '/page' } }
+    ] }
+  ];
+  assert.deepEqual(menuEntries(tree).map(entry => entry.target), [iframe,external,{type:'route',path:'/page'}]);
+  assert.equal(routeTargetPath(iframe),undefined);
+  assert.equal(routeTargetPath(external),undefined);
+  for (const {mode} of ADMIN_LAYOUT_LIST) {
+    const state=sliceMenuTree(tree,mode,'/iframe/gis',true,true,'gis');
+    assert.equal(state.activeRootKey,'root'); assert.equal(state.activeLeafKey,'gis');
+    const page=sliceMenuTree(tree,mode,'/page');
+    assert.equal(page.activeLeafKey,'page');
+  }
+  assert.deepEqual(sliceMenuTree(tree,'dual-column','/page').railItems[0]?.target,iframe);
+  assert.deepEqual(sliceMenuTree(tree,'mix','/page').topItems[0]?.target,iframe);
+});
+
+test('invalid targets cannot become navigable leaves; valid external IDs still require host lookup', () => {
+  const invalid: unknown[]=[
+    undefined, null, {}, {type:'route',path:'https://example.com'}, {type:'route',path:'//example.com'},
+    {type:'route',path:'/\\external'}, {type:'route',path:'/a\n/b'}, {type:'iframe',resourceId:'https://example.com'},
+    {type:'iframe',resourceId:'gis',url:'https://example.com'}, {type:'external',linkId:'../evil',open:'new-tab'},
+    {type:'external',linkId:'help',open:'popup'}, {type:'external',linkId:'help',open:'new-tab',path:'/foo'}
+  ];
+  for (const target of invalid) assert.equal(isNavTarget(target),false,JSON.stringify(target));
+  assert.equal(isNavTarget({type:'external',linkId:'help.portal',open:'same-tab'}),true);
+  assert.equal(isNavTarget({type:'iframe',resourceId:'gis.viewer'}),true);
+  assert.equal(isNavTarget({type:'route',path:'/assets/42?inspect=1#map'}),true);
+  const bad = {key:'bad',label:'Broken',target:{type:'route',path:'//example.com'}} as NavItem;
+  assert.deepEqual(menuEntries([bad]),[]);
+  assert.equal(sliceMenuTree([bad],'dual-column','/other').activeLeafKey,'');
+});
+
+test('empty and missing menu states preserve the existing fallback and hideSubWhenEmpty semantics', () => {
+  for (const {mode} of ADMIN_LAYOUT_LIST) {
+    const state=sliceMenuTree([],mode,'/unknown');
+    assert.equal(state.activeRootKey,''); assert.equal(state.activeLeafKey,'');
+    assert.equal(state.topItems.length+state.sideItems.length+state.railItems.length,0);
+  }
+  const empty: NavItem[]=[{key:'group',label:'空分组',children:[]}];
+  const hidden=sliceMenuTree(empty,'dual-column','/unknown',true);
+  assert.equal(hidden.showSubSider,false);assert.equal(hidden.railItems[0]?.target,undefined);
+  assert.equal(sliceMenuTree(empty,'dual-column','/unknown',false).showSubSider,true);
+  assert.equal(sliceMenuTree(sampleTree,'mix','/unknown').activeLeafKey,'home');
 });

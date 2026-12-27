@@ -25,6 +25,9 @@ importers:
       '@nds/plugin-sdk':
         specifier: workspace:*
         version: link:packages/plugin-sdk
+      '@nds/shell':
+        specifier: workspace:*
+        version: link:packages/shell
       '@nds/theme-core':
         specifier: workspace:*
         version: link:packages/theme-core
@@ -225,6 +228,12 @@ importers:
         specifier: 6.1.3
         version: 6.1.3
 
+  packages/shell:
+    devDependencies:
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+
   packages/theme-core:
     dependencies:
       zod:
@@ -237,24 +246,24 @@ importers:
       '@tdesign/theme-generator':
         specifier: 1.3.0
         version: 1.3.0(typescript@6.0.3)
-      tdesign-vue-next:
-        specifier: 1.21.1
-        version: 1.21.1(vue@3.5.34(typescript@6.0.3))
-      vue:
-        specifier: 3.5.34
-        version: 3.5.34(typescript@6.0.3)
       '@types/node':
         specifier: 25.7.0
         version: 25.7.0
       esbuild:
         specifier: 0.27.7
         version: 0.27.7
+      tdesign-vue-next:
+        specifier: 1.21.1
+        version: 1.21.1(vue@3.5.34(typescript@6.0.3))
       tvision-color:
         specifier: 1.6.0
         version: 1.6.0
       typescript:
         specifier: 6.0.3
         version: 6.0.3
+      vue:
+        specifier: 3.5.34
+        version: 3.5.34(typescript@6.0.3)
 
   packages/theme-runtime:
     dependencies:
