@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "appId": "composition",
+  "pluginId": "composition-business",
+  "version": "1.0.0",
+  "title": "composition-app",
+  "namespace": "composition-business",
+  "mountPrefix": "/composition-business",
+  "routeShell": "admin",
+  "shells": [
+    "admin",
+    "screen"
+  ],
+  "service": "api"
+}

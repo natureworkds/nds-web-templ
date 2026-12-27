@@ -1,0 +1,17 @@
+{
+  "id": "screen-business",
+  "version": "1.0.0",
+  "sdkRange": "^3.0.0",
+  "remoteName": "screen_business__v1_0_0",
+  "exposedModule": "plugin",
+  "entry": "./remoteEntry.js",
+  "assetsBase": "./",
+  "styles": [
+    "./assets/style-CmMcEe4F.css"
+  ],
+  "requiredHostCapabilities": [],
+  "shells": [
+    "screen"
+  ],
+  "integrity": "sha256-uFBOEP4c0570nGuLvMxnHdCca2QGaWOjHUFXjHeKFN8="
+}

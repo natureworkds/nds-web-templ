@@ -1,0 +1,13 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         20G   11G  8.5G  55% /workspace/scratch/5c844905133a
+Filesystem      Inodes  IUsed  IFree IUse% Mounted on
+/dev/vdb       1310720 708177 602543   55% /workspace/scratch/5c844905133a
+test-tmp/nds-platform-consumer-yLm6Jn/independent host/node_modules
+test-tmp/nds-platform-consumer-yLm6Jn/generated remote/node_modules
+test-tmp/nds-m3-02-screen.BjnFQr/screen app/node_modules
+test-tmp/nds-m3-03-screen.YDYIyU/screen app/node_modules
+test-tmp/nds-m3-04-initial.JO7Q3n/water app/node_modules
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         20G  6.0G   13G  33% /workspace/scratch/5c844905133a
+Filesystem      Inodes  IUsed  IFree IUse% Mounted on
+/dev/vdb       1310720 381809 928911   30% /workspace/scratch/5c844905133a

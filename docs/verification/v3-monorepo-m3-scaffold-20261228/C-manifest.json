@@ -1,0 +1,18 @@
+{
+  "id": "composition-business",
+  "version": "1.0.0",
+  "sdkRange": "^3.0.0",
+  "remoteName": "composition_business__v1_0_0",
+  "exposedModule": "plugin",
+  "entry": "./remoteEntry.js",
+  "assetsBase": "./",
+  "styles": [
+    "./assets/style-CWN0ocME.css"
+  ],
+  "requiredHostCapabilities": [],
+  "shells": [
+    "admin",
+    "screen"
+  ],
+  "integrity": "sha256-hW0NQcXxnwlUKlHSbg3+fjniE958PvgrqiMA3fNeUwI="
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "appId": "water",
+  "pluginId": "water-business",
+  "version": "1.2.0",
+  "title": "water-app",
+  "namespace": "water-business",
+  "mountPrefix": "/water-business",
+  "routeShell": "admin",
+  "shells": [
+    "admin"
+  ],
+  "service": "api"
+}

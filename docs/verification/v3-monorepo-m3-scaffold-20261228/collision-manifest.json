@@ -1,0 +1,18 @@
+{
+  "id": "collision-business",
+  "version": "1.0.0",
+  "sdkRange": "^3.0.0",
+  "remoteName": "collision_business__v1_0_0",
+  "exposedModule": "plugin",
+  "entry": "./remoteEntry.js",
+  "assetsBase": "./",
+  "styles": [
+    "./assets/style-CWN0ocME.css"
+  ],
+  "requiredHostCapabilities": [],
+  "shells": [
+    "admin",
+    "screen"
+  ],
+  "integrity": "sha256-8PVL4+s3wfDDLzi2WCl1jfDezionGUih94st1JozAtQ="
+}

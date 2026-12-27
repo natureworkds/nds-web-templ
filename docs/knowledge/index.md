@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-28 · [V3 固定包生成器与互装契约](../development/generator.md)：真实候选归档、同一业务双产物、稳定身份、相对远程manifest与宿主域隔离。
+
 2026-12-28 · [独立包版本与离线候选](v3-release-candidates.md)：固定主题三包，真实 Changesets 计划、不可变归档/SBOM 与摘要，实际 registry 发布独立审批。
 
 2026-12-27 · [Screen、Blank 与最小 Custom Shell](v3-shell-non-admin.md)：独立 CSS/JS、可信本地实现、共享宿主路由与隔离主题域。

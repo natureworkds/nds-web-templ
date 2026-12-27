@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "appId": "collision",
+  "pluginId": "collision-business",
+  "version": "1.0.0",
+  "title": "collision-app",
+  "namespace": "collision-business",
+  "mountPrefix": "/collision-business",
+  "routeShell": "admin",
+  "shells": [
+    "admin",
+    "screen"
+  ],
+  "service": "api"
+}

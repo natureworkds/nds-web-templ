@@ -1,0 +1,38 @@
+(node:8) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "result": {
+    "error": "Integrity mismatch for ./remoteEntry.js: expected sha256-goM2Bqjb3iAUmWV/xBrnY7deap/gcwZhE/Mdub8bFZg=, got sha256-pDa8R/9skzsfZMDDegiHPIlqvgU8xpiLkfDlJlRvkdM="
+  },
+  "entryRequests": [
+    {
+      "where": "host",
+      "url": "/portal/remoteEntry-CY5GykTO.js"
+    },
+    {
+      "where": "host",
+      "url": "/portal/dashboard/remoteEntry.js"
+    }
+  ],
+  "manifestRequests": [
+    {
+      "where": "remote",
+      "url": "/manifest.json"
+    }
+  ]
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Relative remote manifest must load against manifest origin
+    at file:///workspace/scratch/5c844905133a/nds-migration/repo/tests/generated-relative-manifest-diagnostic.mjs:38:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.22.2

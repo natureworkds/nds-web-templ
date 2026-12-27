@@ -1,0 +1,12 @@
+(node:34) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Created 3.0 app scaffold: {
+  root: '/workspace/scratch/5c844905133a/test-tmp/nds-cli-control.P0wL3P/modern app',
+  name: 'cli-app',
+  appId: 'cli-stable',
+  pluginId: 'cli-stable-business',
+  version: '1.0.0',
+  basePath: '/portal/',
+  productKind: 'hybrid',
+  copiedFiles: 225
+}

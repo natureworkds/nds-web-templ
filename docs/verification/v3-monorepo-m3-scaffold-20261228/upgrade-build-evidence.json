@@ -1,0 +1,56 @@
+{
+  "key": "upgrade",
+  "name": "water-upgrade",
+  "appId": "water",
+  "id": "water-business",
+  "version": "1.3.0",
+  "kind": "hybrid",
+  "host": false,
+  "app": "/workspace/scratch/5c844905133a/test-tmp/nds-generated-matrix.XBESAF/upgrade app",
+  "lockSha256": "1b09dadefdefa5381b5bd85a66e73bd8ff6664ef0f7a5391099fb38b46fb6633",
+  "candidateCommit": "2b1c2559d8a0d5fc3276958b7375e0dbe5694301",
+  "manifest": {
+    "id": "water-business",
+    "version": "1.3.0",
+    "sdkRange": "^3.0.0",
+    "remoteName": "water_business__v1_3_0",
+    "exposedModule": "plugin",
+    "entry": "./remoteEntry.js",
+    "assetsBase": "./",
+    "styles": [
+      "./assets/style-CWN0ocME.css"
+    ],
+    "requiredHostCapabilities": [],
+    "shells": [
+      "admin",
+      "screen"
+    ],
+    "integrity": "sha256-6HJqbKY9Tnz8uiZf65eo0xp0rCvgx9bBQ+lPGBQ668A="
+  },
+  "pluginFiles": {
+    "assets/_virtual_mf-localSharedImportMap___mfe_internal__water_business__v1_3_0__mf_owner__1-AStv0PTj.js": "bb6c9d52d51ed1b03d25490ceb0b4522a0bc17546187c4aca2bb20ea86091287",
+    "assets/_virtual_mf___mfe_internal__water_business__v1_3_0__mf_owner__164714646827476__loadShare__shared-DTAVAgMF.js": "c83a218402be25ca5471b4d0803d5ced0770ba3ee04eb45b8153ef5c906baf7d",
+    "assets/_virtual_mf___mfe_internal__water_business__v1_3_0__mf_owner__164714646827476__prebuild__pinia__prebuild__-aFLypRDC.js": "415a2e56470f9e57c7a83be1465c04c43311a67351bf32fb429faaf29f905ca4",
+    "assets/_virtual_mf___mfe_internal__water_business__v1_3_0__mf_owner__164714646827476__prebuild__tdesign_mf_2_vue_mf_2_next__prebuild__-CVGjWT2L.js": "0b8ff4e90bd44fedccde1c25926c040b99da6f43b2939c7ccdf47c79f5bff21d",
+    "assets/_virtual_mf___mfe_internal__water_business__v1_3_0__mf_owner__164714646827476__prebuild__vue__prebuild__-CDiSiaaW.js": "edd12773e593223facdce8bc0053e788e23a980cc0e857e2572c0525840aad6e",
+    "assets/_virtual_mf___mfe_internal__water_business__v1_3_0__mf_owner__164714646827476__prebuild__vue_mf_2_router__prebuild__-BjHwzRSP.js": "dbbe2a9119d81d35aeef2ed10e659c5b550c7dbc073baeca7a4f53b12c19e924",
+    "assets/dist-BbInwPC0.js": "9f93cd5adc7b6be6442f035f8b10b4b5b6fa7e6d3b139ee624f3d0d1a4142a02",
+    "assets/dist-Df_L8ESa.js": "9ef32a174f18e6cb867bcbc5e11efc10f71920ab662fba534b45005fb63367b7",
+    "assets/helpers-DPOvqhzg.js": "707dc949c66df50e4e1a7c5c8e73979c6ff4c467ce55287a028bc783bdbe6fc0",
+    "assets/hostInit-R1GsOgeT.js": "4fef62f55cafe0a1298f642ce740a21348ab9a9d200275ab7413185e20c9b151",
+    "assets/lib-D8Mb20In.js": "4862418d4ae316c45cd71a252be0f3f5ad25acaf2b285db51be01c80ca7883c3",
+    "assets/mf-entry-bootstrap-0-52b13b93.js": "52b13b9385d9e0a05262bb7b4ab8bfa4a365d4c1396a8f46bad3634fbf901c1e",
+    "assets/pendingShares-DPyix7Iv.js": "0d119705402aa61738121e719c3137690903092ba7f2df7fa43ed5828218a9f5",
+    "assets/plugin-entry-fUno_0Wf.js": "295d412684fef5a2b855edcee93050be815e08f32255bcf964873459920196e9",
+    "assets/plugin-export-BKnz6x15.js": "03c13120ff7caaef0d4e45fd6b5331786e65f78f1e92c8048e4f4e352df98634",
+    "assets/rolldown-runtime-DK3Fl9T5.js": "a526d1bb3288ef04d001028843220a24b0867a4edf8c685b69506d6525af36ff",
+    "assets/style-CWN0ocME.css": "096aad83c937dc4e16e0ca365415cbc79bd44425739b9ede3006b34ffa190680",
+    "assets/utils-B5k77JV5.js": "ea58139f2ef114f483da0d9b6d641b6cc9dc7c9a93ce464f7ef0310ac0240c86",
+    "assets/vite-preload-helper-CRzLMJPS.js": "bcc465e3e61dc3878a69ffa95ccb53cb82d95b1639ada223420b281ebd150048",
+    "build/plugin-entry.html": "9d1b1f010b5f62ca58cb3937adc90e43316490df42af82e9ea65d0ec5c14ed33",
+    "config.js": "912e38a34a59f1ce8483b30c435e1f992ac5f4e5a1b0265d45f5a865934c5f02",
+    "manifest.json": "e980237ff5618600690178ce8161926afee5f00bc25af97a8e604eed22c1fc5f",
+    "remoteEntry.js": "e8726a6ca63d4e7cfcba265feb97a8d31a74ac2be0c7d6c143e94f18143aebc0"
+  },
+  "hostFiles": {}
+}

@@ -1,0 +1,18 @@
+{
+  "id": "water-business",
+  "version": "1.3.0",
+  "sdkRange": "^3.0.0",
+  "remoteName": "water_business__v1_3_0",
+  "exposedModule": "plugin",
+  "entry": "./remoteEntry.js",
+  "assetsBase": "./",
+  "styles": [
+    "./assets/style-CWN0ocME.css"
+  ],
+  "requiredHostCapabilities": [],
+  "shells": [
+    "admin",
+    "screen"
+  ],
+  "integrity": "sha256-6HJqbKY9Tnz8uiZf65eo0xp0rCvgx9bBQ+lPGBQ668A="
+}

@@ -1,0 +1,56 @@
+{
+  "key": "collision",
+  "name": "collision-app",
+  "appId": "collision",
+  "id": "collision-business",
+  "version": "1.0.0",
+  "kind": "hybrid",
+  "host": false,
+  "app": "/workspace/scratch/5c844905133a/test-tmp/nds-generated-matrix.XBESAF/collision app",
+  "lockSha256": "1b09dadefdefa5381b5bd85a66e73bd8ff6664ef0f7a5391099fb38b46fb6633",
+  "candidateCommit": "2b1c2559d8a0d5fc3276958b7375e0dbe5694301",
+  "manifest": {
+    "id": "collision-business",
+    "version": "1.0.0",
+    "sdkRange": "^3.0.0",
+    "remoteName": "collision_business__v1_0_0",
+    "exposedModule": "plugin",
+    "entry": "./remoteEntry.js",
+    "assetsBase": "./",
+    "styles": [
+      "./assets/style-CWN0ocME.css"
+    ],
+    "requiredHostCapabilities": [],
+    "shells": [
+      "admin",
+      "screen"
+    ],
+    "integrity": "sha256-8PVL4+s3wfDDLzi2WCl1jfDezionGUih94st1JozAtQ="
+  },
+  "pluginFiles": {
+    "assets/_virtual_mf-localSharedImportMap___mfe_internal__collision_business__v1_0_0__mf_owner__1-Bv2Zn6tq.js": "60250f3aa5402693207cf7944a16070dd6b3d6eedfea3f1bd647df1fe05ef419",
+    "assets/_virtual_mf___mfe_internal__collision_business__v1_0_0__mf_owner__37508553395491__loadShare__shared-CiP71TfQ.js": "416a4cf20b6d182201a7c92c0941dbe14c82d53bcfa1f21e08cdb04c97778854",
+    "assets/_virtual_mf___mfe_internal__collision_business__v1_0_0__mf_owner__37508553395491__prebuild__pinia__prebuild__-GZ1Sfvz2.js": "e93d838758eadf9706915b37d76952f31038171d95614987471f28e80fd58d7e",
+    "assets/_virtual_mf___mfe_internal__collision_business__v1_0_0__mf_owner__37508553395491__prebuild__tdesign_mf_2_vue_mf_2_next__prebuild__-BiYDv66O.js": "e12da01c0ba33f0b57f589742cb7fbd5842bf01b22e629f4aa9ee35350351dad",
+    "assets/_virtual_mf___mfe_internal__collision_business__v1_0_0__mf_owner__37508553395491__prebuild__vue__prebuild__-CDiSiaaW.js": "edd12773e593223facdce8bc0053e788e23a980cc0e857e2572c0525840aad6e",
+    "assets/_virtual_mf___mfe_internal__collision_business__v1_0_0__mf_owner__37508553395491__prebuild__vue_mf_2_router__prebuild__-CsINwqgW.js": "4cd71e10a7d0ec434a31c5851c2b32ffced45c6765b007bec191cbab0d8b0024",
+    "assets/dist-BbInwPC0.js": "9f93cd5adc7b6be6442f035f8b10b4b5b6fa7e6d3b139ee624f3d0d1a4142a02",
+    "assets/dist-Df_L8ESa.js": "9ef32a174f18e6cb867bcbc5e11efc10f71920ab662fba534b45005fb63367b7",
+    "assets/helpers-DPOvqhzg.js": "707dc949c66df50e4e1a7c5c8e73979c6ff4c467ce55287a028bc783bdbe6fc0",
+    "assets/hostInit-DslfhzwD.js": "acd39a26afb28cdc5f566815ac869775810e2ef015e87524b5e160728ebe27c6",
+    "assets/lib-D8Mb20In.js": "4862418d4ae316c45cd71a252be0f3f5ad25acaf2b285db51be01c80ca7883c3",
+    "assets/mf-entry-bootstrap-0-6df141a8.js": "6df141a85c329eaee125417eceb37a911f67a1912a22ff28d9996201cec06b8b",
+    "assets/pendingShares-Bn6FBNEg.js": "b254de218f88322d24d524cd13d07936efdf94bc9be5375585644abe1ed1d04b",
+    "assets/plugin-entry-BilRBeDd.js": "8dded5a61ec728b2b150fddf1071bf57f55ae6d08c7f609073a4becb1537e668",
+    "assets/plugin-export-DWAN-Ius.js": "1eba56942d2a56a18051b90c9967ab5ac291374140cf3d830e9c84775e6ce9a8",
+    "assets/rolldown-runtime-DK3Fl9T5.js": "a526d1bb3288ef04d001028843220a24b0867a4edf8c685b69506d6525af36ff",
+    "assets/style-CWN0ocME.css": "096aad83c937dc4e16e0ca365415cbc79bd44425739b9ede3006b34ffa190680",
+    "assets/utils-B5k77JV5.js": "ea58139f2ef114f483da0d9b6d641b6cc9dc7c9a93ce464f7ef0310ac0240c86",
+    "assets/vite-preload-helper-CRzLMJPS.js": "bcc465e3e61dc3878a69ffa95ccb53cb82d95b1639ada223420b281ebd150048",
+    "build/plugin-entry.html": "c28807921c27dce985c6b10d5485ee3a7bfa05b987fa92bc46ebb451229fcb18",
+    "config.js": "912e38a34a59f1ce8483b30c435e1f992ac5f4e5a1b0265d45f5a865934c5f02",
+    "manifest.json": "b2d2f8a55c7f157e4fa693d173efc76a22948f47e15c8898afc00a3eb01a63ba",
+    "remoteEntry.js": "f0f54be3eb37c1f0c32f38b65829758df0dece2a271948a1f78b2dd49a3302d4"
+  },
+  "hostFiles": {}
+}

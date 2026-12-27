@@ -1,0 +1,18 @@
+{
+  "id": "gis-business",
+  "version": "2.1.0",
+  "sdkRange": "^3.0.0",
+  "remoteName": "gis_business__v2_1_0",
+  "exposedModule": "plugin",
+  "entry": "./remoteEntry.js",
+  "assetsBase": "./",
+  "styles": [
+    "./assets/style-CWN0ocME.css"
+  ],
+  "requiredHostCapabilities": [],
+  "shells": [
+    "admin",
+    "screen"
+  ],
+  "integrity": "sha256-lCc7VP/S8T6phrU+GvdQ/DMEELxSDsrgHyk6lJMwnZI="
+}

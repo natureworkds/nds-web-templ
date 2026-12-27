@@ -1,0 +1,11 @@
+(node:95) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "chunks": 29,
+  "renderedModules": 1861,
+  "missing": [],
+  "forbidden": [],
+  "studioAssets": [],
+  "adminCss": [],
+  "adminCode": []
+}

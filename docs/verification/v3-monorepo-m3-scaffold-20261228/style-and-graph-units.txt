@@ -1,0 +1,92 @@
+(node:8) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:15) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: resolvePluginOrder: topological sort, cycle detection, missing requires reject, optionalRequires degrade
+ok 1 - resolvePluginOrder: topological sort, cycle detection, missing requires reject, optionalRequires degrade
+  ---
+  duration_ms: 1.839523
+  type: 'test'
+  ...
+# Subtest: PluginHost: rejects cross-plugin route/action conflicts without harming existing plugin
+ok 2 - PluginHost: rejects cross-plugin route/action conflicts without harming existing plugin
+  ---
+  duration_ms: 9.626903
+  type: 'test'
+  ...
+# Subtest: PluginHost: upgrade failure performs LIFO rollback and preserves active v1.0.0 instance (R08/R12)
+ok 3 - PluginHost: upgrade failure performs LIFO rollback and preserves active v1.0.0 instance (R08/R12)
+  ---
+  duration_ms: 2.051064
+  type: 'test'
+  ...
+# Subtest: PluginHost: R18 active-route unload aborts on cancelled leave guard and redirects safely when allowed
+ok 4 - PluginHost: R18 active-route unload aborts on cancelled leave guard and redirects safely when allowed
+  ---
+  duration_ms: 3.69545
+  type: 'test'
+  ...
+# Subtest: Review P0-1: commit-phase invalid route regex rolls back new routes and restores prev c.old; prev.deactivate error is isolated
+ok 5 - Review P0-1: commit-phase invalid route regex rolls back new routes and restores prev c.old; prev.deactivate error is isolated
+  ---
+  duration_ms: 1.685799
+  type: 'test'
+  ...
+# Subtest: Review P0-2: SemVer requires rejection, optionalRequires degradation, fail-closed origin, and pre-load manifest validation
+ok 6 - Review P0-2: SemVer requires rejection, optionalRequires degradation, fail-closed origin, and pre-load manifest validation
+  ---
+  duration_ms: 1.251059
+  type: 'test'
+  ...
+# Subtest: Review 88788b01-1: late commit failure restores overwritten actions, blocks, context providers, and ownership maps
+ok 7 - Review 88788b01-1: late commit failure restores overwritten actions, blocks, context providers, and ownership maps
+  ---
+  duration_ms: 2.088741
+  type: 'test'
+  ...
+# Subtest: preflight failure disposes candidate styles without changing the host
+ok 8 - preflight failure disposes candidate styles without changing the host
+  ---
+  duration_ms: 0.359936
+  type: 'test'
+  ...
+# (node:16) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: relative plugin resources resolve against the manifest directory, not current host route
+ok 9 - relative plugin resources resolve against the manifest directory, not current host route
+  ---
+  duration_ms: 2.004132
+  type: 'test'
+  ...
+# Subtest: resolved entry, style and assets-base origins are all checked fail closed
+ok 10 - resolved entry, style and assets-base origins are all checked fail closed
+  ---
+  duration_ms: 0.432346
+  type: 'test'
+  ...
+# Subtest: active graph cannot acquire a mandatory cycle through an upgrade
+ok 11 - active graph cannot acquire a mandatory cycle through an upgrade
+  ---
+  duration_ms: 0.881778
+  type: 'test'
+  ...
+# Subtest: partial plugin stylesheet load failure removes every attached link
+ok 12 - partial plugin stylesheet load failure removes every attached link
+  ---
+  duration_ms: 0.518137
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 530.100779

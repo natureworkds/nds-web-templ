@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "appId": "gis",
+  "pluginId": "gis-business",
+  "version": "2.1.0",
+  "title": "gis-app",
+  "namespace": "gis-business",
+  "mountPrefix": "/gis-business",
+  "routeShell": "admin",
+  "shells": [
+    "admin",
+    "screen"
+  ],
+  "service": "api"
+}

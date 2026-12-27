@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "appId": "screen-check",
+  "pluginId": "screen-business",
+  "version": "1.0.0",
+  "title": "screen-app",
+  "namespace": "screen-business",
+  "mountPrefix": "/screen-business",
+  "routeShell": "screen",
+  "shells": [
+    "screen"
+  ],
+  "service": "api"
+}
