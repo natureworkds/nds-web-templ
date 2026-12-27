@@ -46,7 +46,7 @@ try{
   assert.equal(await page.getByTestId('screen-shell').getAttribute('data-screen-mode'),'fluid-hud');
   await page.getByTestId('screen-open-dialog').click();
   await page.getByTestId('screen-dialog').waitFor();
-  assert.equal(await page.getByTestId('screen-dialog').evaluate(el=>Boolean(el.closest('[data-shell="screen"]'))),true);
+  assert.equal(await page.getByTestId('screen-dialog').evaluate(el=>Boolean(el.closest('[data-screen-popup-root="true"]'))),true);
   await page.keyboard.press('Escape');
   const plugin=await page.evaluate(()=>window.__NDS_PLUGIN_HOST__?.activeMap?.get('demo-map')?.readShell?.());
   assert.equal(plugin?.current,'screen');
@@ -58,6 +58,11 @@ try{
     if(link.includes('?')){assert.equal(new URL(page.url()).search,'?check=1');assert.equal(new URL(page.url()).hash,'#proof');}
     assert.deepEqual(await snapshot(),screen);
   }
+  await page.goto(url+'/_nds/custom/portal',{waitUntil:'networkidle'});
+  await page.getByTestId('unsupported-shell-page').waitFor();
+  assert.equal(await page.getByTestId('custom-shell').count(),0);
+  assert.deepEqual(await snapshot(),{shell:'blank',mode:'light',brand:'#0052D9',styles:1,css:'',adminStore:false});
+  await page.getByRole('button',{name:'返回首页'}).click();await page.getByTestId('screen-shell').waitFor();
   await page.goto(url+'/unknown-screen-route',{waitUntil:'networkidle'});
   await page.getByTestId('not-found-page').waitFor();
   assert.deepEqual(await snapshot(),{shell:'blank',mode:'light',brand:'#0052D9',styles:1,css:'',adminStore:false});
@@ -70,5 +75,5 @@ try{
   assert.deepEqual(await snapshot(),screen);
   assert.equal(requests.some(r=>/ThemeStudio|ThemeDock|ThemeFilePanel/i.test(r)),false);
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({browser:browser.version(),rootScreen:true,adminStoreAbsent:true,modeToggle:true,counter:true,dialogDomain:true,plugin,knownRedirects:true,embeddedAdminRedirect:true,unknownBlank:true,backForward:true,themeOwner:true,studioRequests:0,pageErrors:errors},null,2));
+  console.log(JSON.stringify({browser:browser.version(),rootScreen:true,adminStoreAbsent:true,modeToggle:true,counter:true,dialogDomain:true,plugin,knownRedirects:true,embeddedAdminRedirect:true,unsupportedCustomRejected:true,unknownBlank:true,backForward:true,themeOwner:true,studioRequests:0,pageErrors:errors},null,2));
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

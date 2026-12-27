@@ -82,14 +82,23 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   const themeMode = resolvedMode;
 
   function applyDomTheme(immediate = false) {
-    shellState.setThemeMode(activeShell.value === 'screen' ? 'dark' : resolvedMode.value);
+    const shell = activeShell.value;
+    if (shell !== 'admin') {
+      const mode = shell === 'screen' ? 'dark' : 'light';
+      shellState.setThemeMode(mode);
+      styleController.apply({ shell, mode, sideMode: mode, brand: shell === 'screen' ? '#38BDF8' : '#0052D9' }, immediate);
+      return;
+    }
+    shellState.setThemeMode(resolvedMode.value);
     styleController.apply({
-      shell: activeShell.value,
-      mode: resolvedMode.value,
-      sideMode: resolvedSideMode.value,
-      brand: adminTheme.effective.value.brandInput,
-      profile: adminTheme.effective.value
+      shell, mode: resolvedMode.value, sideMode: resolvedSideMode.value,
+      brand: adminTheme.effective.value.brandInput, profile: adminTheme.effective.value
     }, immediate);
+  }
+
+  function syncSystemTheme() {
+    if (activeShell.value === 'admin') system.sync();
+    else system.dispose();
   }
 
   onScopeDispose(() => {
@@ -105,6 +114,7 @@ export const useLayoutStore = defineStore('nds-layout', () => {
       settingDrawerVisible.value = false;
     }
     shellState.setActiveShell(shell);
+    syncSystemTheme();
     applyDomTheme(true);
   }
 
@@ -153,7 +163,7 @@ export const useLayoutStore = defineStore('nds-layout', () => {
     if (partial.isSidebarCompact !== undefined)
       layoutController.onCompactAssigned(merged.isSidebarCompact, options?.preserveNarrowOverride);
     Object.assign(style, merged);
-    system.sync();
+    syncSystemTheme();
     applyDomTheme(options?.immediate ?? false);
   }
 

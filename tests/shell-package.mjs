@@ -41,7 +41,7 @@ try {
   }));
   run(consumer,args);
   const pkg=JSON.parse(await readFile(path.join(consumer,'node_modules/@nds/shell/package.json'),'utf8'));
-  assert.deepEqual(Object.keys(pkg.exports),['./layout','./navigation','./layout-controller','./admin','./admin.css']);
+  assert.deepEqual(Object.keys(pkg.exports),['./layout','./navigation','./layout-controller','./admin','./admin.css','./screen','./screen.css','./blank','./blank.css']);
   assert.deepEqual(pkg.dependencies??{},{});
   assert.deepEqual(pkg.peerDependencies,{vue:'^3.5.34','tdesign-vue-next':'1.21.1','tdesign-icons-vue-next':'^0.4.12','@vueuse/core':'^14.3.0'});
   for(const dep of Object.keys(pkg.peerDependencies))assert.equal(pkg.peerDependenciesMeta[dep].optional,true);

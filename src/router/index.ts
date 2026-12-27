@@ -1,7 +1,8 @@
 import { defineRouter } from '#q-app';
 import { createMemoryHistory, createRouter, createWebHashHistory, createWebHistory } from 'vue-router';
 import { productKind } from '../config/product';
-import { baseRoutes, DEFAULT_HOME_ROUTE_NAME } from './modules/base';
+import { baseRoutes } from './modules/base';
+import { selectShell } from '../config/shell-selection';
 import { registerNdsRoutes } from './register';
 
 export default defineRouter(() => {
@@ -19,8 +20,9 @@ export default defineRouter(() => {
   registerNdsRoutes(router, baseRoutes);
   // Product capability is a build choice, not an authorization substitute.
   router.beforeEach(to => {
-    if (productKind === 'screen' && (to.meta.shell === 'admin' || to.path === '/')) return { name: 'screen-command' };
-    if (productKind === 'admin' && to.meta.shell === 'screen') return { name: DEFAULT_HOME_ROUTE_NAME };
+    const decision = selectShell(to.meta, productKind);
+    if (decision.kind === 'redirect') return { name: decision.routeName, query: to.query, hash: to.hash };
+    if (decision.kind === 'reject') return { name: 'unsupported-shell' };
     return true;
   });
   return router;

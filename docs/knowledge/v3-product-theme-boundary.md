@@ -17,3 +17,7 @@ pnpm test:theme:screen-domain
 ```
 
 报告来自 Vite 实际 generateBundle chunk rendered modules，而非扫描源码文件名；检查实际 Screen 入口/boot/router/controller 正例以及禁止的 Admin shell/page/store、Core 编译器、Studio、结构 CSS，网络不加载 Studio。已确认旧 Screen 产物虽无 Studio 文件但有真实 Admin 编译器，基线负对照拒绝；整改候选图禁止模块归零、浏览器专项通过。完整生成工程与所有产品 Gate 以实际阶段报告为准，未在此宣称 G1、原生 Win/Mac、发布或 CI 已通过。
+
+## M2-04 补充（2026-12-27）
+
+Hybrid Blank 原实际基线仍带 Admin mode/brand/Profile CSS；按独立域契约修正为默认中立 Blank，与 Screen-only Blank 相同。Shell UI 的 Screen/Blank 独立入口及 Custom 本地可信 ID 见 [非Admin壳机制](v3-shell-non-admin.md)。

@@ -936,6 +936,49 @@
           "evidence": "M2-03迁移 AdminHeader/AdminMenuItems 源码后首次治理硬检查报告旧文档5个断链；原类型/SDK/64单测/10治理测试通过。更新知识索引至包公开实现；历史审查保留原结论及行号语义，移除失效锚点并添加当前迁移位置说明。保留首次治理失败日志，复验硬门禁。 实际硬门禁retry退出0。"
         }
       ]
+    },
+    {
+      "id": "MEM-0067",
+      "fingerprint": "shell:hybrid-blank-inherits-admin-profile",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "M2-04 修改前，实际 M2-03 5cd810d Hybrid Chrome 将Admin设置dark/#E34D59 后直接进入404 Blank，测得data-active-shell=blank仍dark/#E34D59、动态CSS长22668，与Admin完全一致，无页面错误但违反独立Blank/Custom契约。新增纯Blank owner及共用neutral snapshot，Hybrid进入非Admin分支不读取/编译Admin profile，Blank默认light/#0052D9、CSS空，Screen固定dark；保留原主题存储。实际 Hybrid 跨壳往返测试通过：Admin auto/dark/红色主题 CSS22668，Screen dark/蓝色 CSS0，Blank light/默认蓝 CSS0，Custom 仅局部 Token，返回 Admin 精确恢复原 profile 和存储，Admin auto 监听按域释放/重建，页面错误0。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0068",
+      "fingerprint": "shell:screen-popup-closed-drawer-pointer-override",
+      "causeStatus": "confirmed",
+      "occurrences": 2,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "M2-04稳定性首轮已过89/74，但Screen AI drawer Escape关闭后返回Admin实际点击超时，t-drawer__mask拦截。真实M2-03 Screen dist vs新Hybrid诊断：两者open类和mask auto正常；Escape后均无open类，旧drawer/mask pointer-events none且点击中心命中按钮，新drawer/mask仍auto遮住。新专用弹层容器 > * pointer-events:auto覆盖TDesign关闭态。删除通用强制规则，保留容器 pointer-events:none 与组件自己的公开交互状态；增加真实Escape关闭后点击模式按钮、再次打开并跨壳释放的测试，不force、不降低原断言，保留原失败/诊断。"
+        },
+        {
+          "date": "2026-12-27",
+          "evidence": "删除通用child pointer auto后，新增真实Screen下拉选择卫星影像点击仍失败：实际旧Screen选项 pointer-events auto，中心命中SPAN；新专用容器继承 none 导致选项 none，中心命中右HUD。说明不能简单由全屏父容器强制none再强制child auto。改为零尺寸positioned portal root、overflow visible，无全屏命中面、不改变组件自身pointer-events。保留前两次原始失败及诊断；复验实际下拉选择、Escape关闭及真实后续点击、范围与生命周期。真实浏览器 popup-portal-real 与 popup-portal-m3 均 exit 0：interactiveSelect、closedDrawerPointerReleased、screenPopupScoped 为 true；1080P/4K scale/fluid HUD 全部 Select/Dialog 通过，页面错误0。继续全量回归。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0069",
+      "fingerprint": "routing:screen-custom-route-duplicate-registration",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "M2-04 修复弹层后全量 Hybrid 稳定性与 Screen 生产 graph 已通过，但独立 Screen 实际 Chrome 根路径启动无 DOM，screen-shell 等待30秒超时。独立诊断捕获 pageerror Duplicate route name detected: local-portal-demo，根应用未挂载。Screen router 将 CUSTOM_PORTAL_ROUTE 同时加入 Admin 兼容 redirect 集合和明确的 Custom 拒绝路由，触发已有正确的 registerNdsRoutes 重名保护。仅从兼容 redirect 集合移除 Custom，保持明确 capability guard 拒绝及其他已知 Admin/embedded 重定向；不降低重复检查。原始失败和 pageerror 保留。实际 screenfix-screen-domain/graph/assets 与独立产品矩阵 exit 0：根路径 Screen 启动、已知 Admin/iframe 路由兼容、Custom/未知路径拒绝、历史前进后退、主题 owner、弹层及独立产品隔离全部通过。生成工程继续收尾。"
+        }
+      ]
     }
   ]
 }

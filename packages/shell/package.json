@@ -22,7 +22,17 @@
       "types": "./dist/admin.d.ts",
       "import": "./dist/admin.js"
     },
-    "./admin.css": "./dist/admin.css"
+    "./admin.css": "./dist/admin.css",
+    "./screen": {
+      "types": "./dist/screen.d.ts",
+      "import": "./dist/screen.js"
+    },
+    "./screen.css": "./dist/screen.css",
+    "./blank": {
+      "types": "./dist/blank.d.ts",
+      "import": "./dist/blank.js"
+    },
+    "./blank.css": "./dist/blank.css"
   },
   "files": [
     "dist",
@@ -31,7 +41,7 @@
     "UPSTREAM-LICENSE.txt"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && vite build && vue-tsc -p tsconfig.admin.json"
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && vite build && vue-tsc -p tsconfig.ui.json"
   },
   "devDependencies": {
     "typescript": "6.0.3",

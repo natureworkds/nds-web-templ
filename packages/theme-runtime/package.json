@@ -36,6 +36,10 @@
     "./assets-vue": {
       "types": "./dist/assets-vue.d.ts",
       "import": "./dist/assets-vue.js"
+    },
+    "./blank": {
+      "types": "./dist/blank.d.ts",
+      "import": "./dist/blank.js"
     }
   },
   "files": [

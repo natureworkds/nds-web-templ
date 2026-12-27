@@ -14,3 +14,6 @@ export const RESERVED_HOST_ROUTE_PREFIX = '/_nds';
 export const EMBEDDED_PATH_PREFIX = RESERVED_HOST_ROUTE_PREFIX + '/embedded';
 export const EMBEDDED_ROUTE_NAME = 'nds-embedded-resource';
 export const EMBEDDED_ROUTE = { path: EMBEDDED_PATH_PREFIX + '/:resourceId', name: EMBEDDED_ROUTE_NAME } as const;
+
+export const CUSTOM_PORTAL_ROUTE = { path: RESERVED_HOST_ROUTE_PREFIX + '/custom/portal', name: 'local-portal-demo' } as const;
+export const UNSUPPORTED_SHELL_ROUTE = { path: RESERVED_HOST_ROUTE_PREFIX + '/unsupported-shell', name: 'unsupported-shell' } as const;

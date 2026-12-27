@@ -8,6 +8,11 @@ export interface StyleSnapshot {
   css: () => string;
 }
 
+/** Neutral base-domain snapshot; no Admin profile is needed for Blank or Custom. */
+export function blankStyleSnapshot(mode: ThemeMode = 'light'): StyleSnapshot {
+  return { shell: 'blank', mode, sideMode: mode, brand: '#0052D9', css: () => '' };
+}
+
 export const THEME_STYLESHEET_ID = 'nds-theme-stylesheet';
 const ATTRS = ['theme-mode', 'side-mode', 'data-active-shell', 'theme-color'] as const;
 const owners = new WeakMap<Document, object>();

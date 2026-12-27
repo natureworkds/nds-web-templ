@@ -18,6 +18,11 @@
   "include": [
     "src/admin.ts",
     "src/admin/**/*.ts",
-    "src/admin/**/*.vue"
+    "src/admin/**/*.vue",
+    "src/screen.ts",
+    "src/screen/**/*.ts",
+    "src/screen/**/*.vue",
+    "src/blank.ts",
+    "src/blank/**/*.vue"
   ]
 }

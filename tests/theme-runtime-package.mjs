@@ -34,7 +34,7 @@ try {
   const pkg=JSON.parse(await readFile(path.join(dir,'package.json'),'utf8'));
   assert.equal(pkg.dependencies['@nds/theme-core'],'1.0.0-rc.1');
   assert.equal(pkg.peerDependencies.vue,'^3.5.34');
-  for(const file of ['screen.js','style-owner.js']){
+  for(const file of ['screen.js','blank.js','style-owner.js']){
     const source=await readFile(path.join(dir,'dist',file),'utf8');
     assert.doesNotMatch(source,/@nds\/theme-core|['"]vue['"]|admin\.js/);
   }
@@ -44,31 +44,34 @@ try {
     import {ref} from 'vue';
     import {createScreenThemeStyleController,createScreenProductThemeController} from '@nds/theme-runtime/screen';
     import {createThemeStyleController} from '@nds/theme-runtime/admin';
+    import {createBlankThemeStyleController} from '@nds/theme-runtime/blank';
     import {createAdminThemeState} from '@nds/theme-runtime/vue';
     import {createStorageCoordinator} from '@nds/theme-runtime/persistence';
     import {parseAssetPolicy,createAssetResolver} from '@nds/theme-runtime/assets';
     assert.equal(typeof document,'undefined');
     const assets=createAssetResolver(parseAssetPolicy({mode:'local'},'https://app.example.test/portal/'),{fetch:()=>{throw Error('Unexpected remote');}});
     assert.equal(await assets.image('studio.font'),null);assert.equal(await assets.loadBrandFont(),false);assets.dispose();
+    const blank=createBlankThemeStyleController();blank.apply();blank.dispose();
     const s=createScreenThemeStyleController(); s.apply(); s.dispose();
     const product=createScreenProductThemeController();product.apply('screen');product.apply('blank');product.dispose();
     const a=createThemeStyleController();a.apply({shell:'admin',mode:'light',sideMode:'light',brand:'#0052D9'},true);a.dispose();
     const state=createAdminThemeState(ref('#0052D9'));state.begin();assert.equal(state.change({brandInput:'#0894FA'}),true);assert.equal(state.draft.value.brandInput,'#0894FA');state.cancel();
     const c=createStorageCoordinator();assert.equal(await c.run('theme',()=>true,()=>42),42);
     assert.ok(import.meta.resolve('@nds/theme-runtime/screen.css').endsWith('/screen.css'));
-    console.log(JSON.stringify({node:process.version,screenEntry:true,adminSSR:true,vueState:true,persistence:true,assetsLocalSSR:true,css:true}));
+    console.log(JSON.stringify({node:process.version,screenEntry:true,blankEntry:true,adminSSR:true,vueState:true,persistence:true,assetsLocalSSR:true,css:true}));
   `);
   await writeFile(path.join(consumer,'consumer.ts'),`
     import {ref} from 'vue';
     import {createScreenThemeStyleController,createScreenProductThemeController} from '@nds/theme-runtime/screen';
     import {createThemeStyleController,type ThemeStyleSnapshot} from '@nds/theme-runtime/admin';
+    import {createBlankThemeStyleController} from '@nds/theme-runtime/blank';
     import {createAdminThemeState} from '@nds/theme-runtime/vue';
     import {createStorageCoordinator} from '@nds/theme-runtime/persistence';
     import {parseAssetPolicy,createAssetResolver,type AssetPolicy,type AssetResolver} from '@nds/theme-runtime/assets';
     const policy:AssetPolicy=parseAssetPolicy({mode:'local'},'https://app.example.test/portal/');
     const assets:AssetResolver=createAssetResolver(policy);assets.dispose();
     const snapshot:ThemeStyleSnapshot={shell:'admin',mode:'light',sideMode:'light',brand:'#0052D9'};
-    createThemeStyleController().apply(snapshot,true);createScreenThemeStyleController().apply();createScreenProductThemeController().apply('blank');
+    createThemeStyleController().apply(snapshot,true);createScreenThemeStyleController().apply();createScreenProductThemeController().apply('blank');createBlankThemeStyleController().apply();
     const theme=createAdminThemeState(ref('#0052D9'));theme.begin();
     const result:Promise<number>=createStorageCoordinator().run('x',()=>true,()=>42);
     export {theme,result};

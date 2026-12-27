@@ -9,18 +9,21 @@ import BlankShell from './layouts/blank/BlankShell.vue';
 import ScreenShell from './layouts/screen/ScreenShell.vue';
 import { useShellStateStore } from './stores/shell';
 import type { createScreenProductThemeController } from '@nds/theme-runtime/screen';
-import { aiDrawerMounted } from './ai/entry';
+import { aiDrawerMounted, aiDrawerOpen } from './ai/entry';
+import { selectShell } from './config/shell-selection';
 
 const route = useRoute();
 const shell = useShellStateStore();
 const theme = inject<ReturnType<typeof createScreenProductThemeController>>('nds-screen-product-theme');
 if (!theme) throw new Error('Screen product theme owner unavailable');
-watch(() => route.meta.shell, value => {
-  const active = value === 'blank' ? 'blank' : 'screen';
-  shell.setActiveShell(active);
-  shell.setThemeMode(active === 'screen' ? 'dark' : 'light');
-  theme.apply(active);
+const selection = computed(() => selectShell(route.meta, 'screen'));
+const active = computed(() => selection.value.kind === 'render' && selection.value.id === 'screen' ? 'screen' : 'blank');
+watch(active, (value, prior) => {
+  if (prior && prior !== value) aiDrawerOpen.value = false;
+  shell.setActiveShell(value);
+  shell.setThemeMode(value === 'screen' ? 'dark' : 'light');
+  theme.apply(value);
 }, { immediate: true, flush: 'sync' });
-const shellComponent = computed(() => route.meta.shell === 'blank' ? BlankShell : ScreenShell);
+const shellComponent = computed(() => active.value === 'blank' ? BlankShell : ScreenShell);
 const LazyCopilotDrawer = defineAsyncComponent(() => import('./ai/components/CopilotDrawer.vue'));
 </script>

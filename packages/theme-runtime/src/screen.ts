@@ -1,4 +1,4 @@
-import { createStyleOwner, type ThemeMode } from './style-owner.js';
+import { createStyleOwner, blankStyleSnapshot, type ThemeMode } from './style-owner.js';
 export function createScreenThemeStyleController(doc = typeof document === 'undefined' ? undefined : document) {
   const owner = createStyleOwner(doc);
   function apply(sideMode: ThemeMode = 'dark', immediate = true) {
@@ -11,8 +11,7 @@ export function createScreenThemeStyleController(doc = typeof document === 'unde
 export function createScreenProductThemeController(doc = typeof document === 'undefined' ? undefined : document) {
   const owner = createStyleOwner(doc);
   function apply(shell: 'screen' | 'blank') {
-    const screen = shell === 'screen';
-    owner.apply({ shell, mode: screen ? 'dark' : 'light', sideMode: screen ? 'dark' : 'light', brand: screen ? '#38BDF8' : '#0052D9', css: () => '' }, true);
+    owner.apply(shell === 'screen' ? { shell, mode: 'dark', sideMode: 'dark', brand: '#38BDF8', css: () => '' } : blankStyleSnapshot(), true);
   }
   return { apply, dispose: owner.dispose };
 }

@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-27 · [Screen、Blank 与最小 Custom Shell](v3-shell-non-admin.md)：独立 CSS/JS、可信本地实现、共享宿主路由与隔离主题域。
+
 2026-12-27 · [通用 Admin Shell 与可信导航](v3-shell-admin.md)：纯视图端口、独立包、受控 iframe/外链注册及安全边界。
 
 2026-12-27 · [布局控制器与共享设置](v3-shell-layout-controller.md)：单持久化事实源、窄 Vue adapter、响应式临时覆盖、标签和生命周期。

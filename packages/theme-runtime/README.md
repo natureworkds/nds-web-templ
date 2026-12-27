@@ -7,3 +7,5 @@
 - 样式 controller 一份文档仅有一个 owner；dispose 后取消 RAF、删除所拥有的样式节点、恢复所拥有的属性。组件/业务不创建额外全局 owner。screen 入口独立，Admin/Hybrid 入口会按产品域切换。
 
 Screen-only 消费者显式 import `@nds/theme-runtime/screen.css`，与 screen controller 一起使用；不导入 Admin entry 或 Studio。
+
+M2-04 扩展独立 Blank 入口 `@nds/theme-runtime/blank`，默认中立 light/#0052D9、动态 CSS 空，宿主可传独立只读 dark preference；无需 Core/Studio 的运行时编译导入。Hybrid Admin owner 与独立 Screen owner 共用 neutral snapshot，切换域保留原单 owner，不沿用 Admin Profile。

@@ -96,6 +96,7 @@ import { useAuthStore } from '../../stores/auth';
 import type { ConfirmationTicket } from '../confirmation';
 import { createChatTransportAdapter, ensureChatEngineLoaded } from '../engine';
 import { aiDrawerOpen, aiPresetPrompt } from '../entry';
+import { getScreenPopupRoot } from '@nds/shell/screen';
 import AiBlockRenderer from './AiBlockRenderer.vue';
 import ConfirmCard from './ConfirmCard.vue';
 
@@ -113,7 +114,7 @@ const route = useRoute();
 const authStore = useAuthStore();
 const isScreenShell = computed(() => route.meta.shell === 'screen');
 const drawerAttach = () =>
-  isScreenShell.value ? document.querySelector("[data-shell='screen']") || document.body : document.body;
+  isScreenShell.value ? getScreenPopupRoot() : document.body;
 const ready = ref(false);
 const contextPreview = ref('尚未采集');
 const streamOutput = ref('');

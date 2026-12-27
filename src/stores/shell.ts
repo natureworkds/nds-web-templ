@@ -2,7 +2,8 @@ import { defineStore } from 'pinia';
 import { ref } from 'vue';
 import type { ShellType } from '@nds/plugin-sdk';
 
-export type ScreenScaleMode = 'scale' | 'fluid-hud';
+import type { ScreenScaleMode } from '@nds/shell/screen';
+export type { ScreenScaleMode } from '@nds/shell/screen';
 
 /** Cross-shell transient state. Theme mode is the projection of the active theme owner, never persisted here. */
 export const useShellStateStore = defineStore('nds-shell-state', () => {

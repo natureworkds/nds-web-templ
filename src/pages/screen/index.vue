@@ -60,9 +60,10 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useShellStateStore } from '../../stores/shell';
+import { getScreenPopupRoot } from '@nds/shell/screen';
 
 const shellState = useShellStateStore();
 const selectedLayer = ref('gis');
 const dialogVisible = ref(false);
-const popupAttach = () => (document.querySelector("[data-shell='screen']") as HTMLElement) || document.body;
+const popupAttach = () => getScreenPopupRoot();
 </script>
