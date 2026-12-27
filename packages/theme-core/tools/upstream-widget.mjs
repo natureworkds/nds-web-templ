@@ -114,10 +114,13 @@ export const read = (page, keys) =>
 // the 1.3.0 widget can clamp a programmatic text-field fill to 100.
 export async function setOfficialSize(page, value, key) {
   const popup = page.locator('.panel__size-slider').filter({ visible: true });
+  // The official popup animates after opening; a visible bounding box alone
+  // can still move. Playwright hover waits for a stable, pointer-receiving
+  // handle before starting the same actual mouse drag.
+  const handle = popup.locator('.t-slider__button-wrapper');
+  await handle.hover();
   const rail = await popup.locator('.t-slider__rail').boundingBox();
-  const handle = await popup.locator('.t-slider__button-wrapper').boundingBox();
-  assert.ok(rail && handle);
-  await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2);
+  assert.ok(rail && await handle.boundingBox());
   await page.mouse.down();
   try {
     await page.mouse.move(rail.x + (rail.width * value) / 100, rail.y + rail.height / 2, { steps: 6 });

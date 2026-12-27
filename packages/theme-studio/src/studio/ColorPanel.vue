@@ -11,7 +11,8 @@
         :aria-pressed="profile.brandInput === item.value"
         @click="brand(item.value)"
       />
-      <t-popup v-model:visible="moreVisible" trigger="hover" placement="left" :attach="attach" destroy-on-close>
+      <!-- Reopen the same static palette immediately so a rapid re-hover cancels its leave transition; the Studio still owns its lifetime. -->
+      <t-popup v-model:visible="moreVisible" trigger="hover" placement="left" :attach="attach" :delay="[0, 150]">
         <button class="more-colors" type="button" aria-label="官方推荐和场景推荐" />
         <template #content>
           <h4>官方推荐</h4>

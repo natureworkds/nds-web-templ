@@ -1183,6 +1183,32 @@
           "evidence": "M3-03首批九实际包全部含 LICENSE 且 archive hash验证通过，但人工查看清单发现 LICENSE 匹配遗漏 Theme Studio UPSTREAM-LICENSE.txt 与前缀许可。保留首批实际产物和新核对负例；统一匹配前缀 license/notice、SOURCE 与 upstream-lock.json，校验归档实际完整集合，不仅复核已列出的项。新提交生成全新不可变批次，不覆写首批。"
         }
       ]
+    },
+    {
+      "id": "MEM-0085",
+      "fingerprint": "upstream-widget:slider-popup-animation-stale-pointer",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-03全量官方挂件实测先 Tencent 3px≠17px，等同候选重跑 default 32px≠36px。独立官方发行包保留原真实拖动，20次10失败；进一步10次3失败，shadow DOM composedPath证据显示 pointerdown 命中 t-input 或 panel__size-slider-op，非 handle，且实际 handle y 已移动、popup animation-enter-active。测试工具原先只取 visible boundingBox，未等待稳定/接收真实指针。仅改测试工具使用 Playwright handle.hover() 确认稳定可操作，再执行同一真实鼠标拖动，保留原严格目标值断言和官方挂件原代码。30次（两预设各15）真实独立复验0失败，原始日志保留；继续整套Studio回归。非 NDS 产品主题错误。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0086",
+      "fingerprint": "theme-editor:recommend-popup:rapid-reopen-leave-race",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-03全量真实推荐色蔷薇红点击被拦截/目标消失，独立原候选10轮×12快速选色实际118成功、1轮文旅紫超时；真实 pointer trace 前一弹层仍在leave时重hover，选色位置命中后台文本。等待上一弹层完整关闭的对照15×12=180全过。仅去 destroy-on-close 的实测20轮204成功、6轮失败；仅改show延迟0且保留destroy候选前三轮失败后停止，保留原始输出及130。固定官方TDesign1.21.1内部默认show250/hide150、v-if销毁及afterLeave，联合将静态推荐色弹层保留至Studio owner卸载并立即reopen（show0/hide150），保留hover和选色显式关闭，不降低实际点击及颜色断言。新候选6轮72及20轮240快速点击共312全过，每轮真实离开隐藏/重开/关闭Studio后弹层DOM0、页面错误0。与旧MEM0027遮挡问题区分。继续完整产品、重新实际pack及消费。"
+        }
+      ]
     }
   ]
 }

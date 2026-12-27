@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, readdir, realpath, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, realpath, writeFile, rm, copyFile } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import http from 'node:http';
+import { createHash } from 'node:crypto';
 import { launchBrowser } from './browser-launch.mjs';
 import { expandSideGroup } from './admin-navigation.mjs';
 
@@ -18,8 +19,17 @@ const work=await mkdtemp(path.join(os.tmpdir(),'nds-packed-consumer-'));
 const app=path.join(work,'nds app');
 let browser,server;
 try{
-  const packages=['theme-core','theme-runtime','theme-studio','shell','plugin-sdk','platform-runtime'];
-  for(const name of packages)run(repo,['--filter','@nds/'+name,'pack','--pack-destination',work]);
+  const provided=process.env.NDS_PACKED_CANDIDATE;
+  const manifest=provided?JSON.parse(await readFile(path.join(provided,'compatibility.json'),'utf8')):undefined;
+  const packages=manifest?manifest.packages.map(p=>p.name.slice('@nds/'.length)):['theme-core','theme-runtime','theme-studio','shell','plugin-sdk','platform-runtime'];
+  const digest=async file=>createHash('sha256').update(await readFile(file)).digest('hex');
+  if(manifest){
+    for(const p of manifest.packages){
+      const source=path.join(provided,p.archive);
+      assert.equal(await digest(source),p.sha256);
+      await copyFile(source,path.join(work,p.archive));
+    }
+  }else for(const name of packages)run(repo,['--filter','@nds/'+name,'pack','--pack-destination',work]);
   run(repo,['scaffold:app','--dir',app,'--name','packed-nds','--base-path','/portal/','--product-kind','hybrid']);
   const files=await readdir(work);
   const pkg=JSON.parse(await readFile(path.join(app,'package.json'),'utf8'));
@@ -29,20 +39,32 @@ try{
     const file=files.find(f=>f.startsWith('nds-'+name+'-')&&f.endsWith('.tgz'));
     assert.ok(file);const dep='@nds/'+name;
     pkg.dependencies[dep]=overrides[dep]='file:../'+file;
-    await rm(path.join(app,'packages',name),{recursive:true});
+    await rm(path.join(app,'packages',name),{recursive:true,force:!!manifest});
   }
   pkg.pnpm={...pkg.pnpm,overrides:{...pkg.pnpm?.overrides,...overrides}};
+  if(manifest)Object.assign(pkg.devDependencies,{'@unocss/core':'66.7.0','@unocss/preset-mini':'66.7.0','magic-string':'0.30.21','unconfig':'7.5.0'});
   delete pkg.scripts['packages:build'];
   for(const [k,v] of Object.entries(pkg.scripts))pkg.scripts[k]=v.replace(/^pnpm packages:build && /,'');
   await writeFile(path.join(app,'package.json'),JSON.stringify(pkg,null,2));
   const install=['install','--prefer-offline'];
   if(process.env.NDS_TEST_PNPM_STORE)install.push('--store-dir',process.env.NDS_TEST_PNPM_STORE);
   run(app,install);
+  if(manifest){
+    const frozen=['install','--frozen-lockfile','--offline'];if(process.env.NDS_TEST_PNPM_STORE)frozen.push('--store-dir',process.env.NDS_TEST_PNPM_STORE);
+    run(app,frozen);
+    await writeFile(path.join(app,'src','candidate-package-typecheck.ts'), `import { jsonClone } from '@nds/utils'; import { useBoolean } from '@nds/hooks'; import { presetSoybeanAdmin } from '@nds/uno-preset'; export const probe = [jsonClone({a:1}),useBoolean(false).bool,presetSoybeanAdmin()];`);
+    const check=spawnSync(process.execPath,['--input-type=module','-e',`import assert from 'node:assert/strict'; import { jsonClone } from '@nds/utils'; import { useBoolean } from '@nds/hooks'; import { presetSoybeanAdmin } from '@nds/uno-preset'; import {createGenerator} from '@unocss/core'; import {presetMini} from '@unocss/preset-mini'; assert.deepEqual(jsonClone({a:1}),{a:1}); const b=useBoolean(); b.toggle();assert.equal(b.bool.value,true);const u=await createGenerator({presets:[presetMini(),presetSoybeanAdmin()]});assert.match((await u.generate('flex-center')).css,/justify-content:center/);`],{cwd:app,encoding:'utf8'});
+    assert.equal(check.status,0,check.stdout+'\n'+check.stderr);
+  }
   for(const name of packages){
     const installed=await realpath(path.join(app,'node_modules/@nds/'+name));
     assert.ok(installed.startsWith(app+path.sep+'node_modules'+path.sep));
     assert.ok(!(await readdir(installed)).includes('src') || name==='theme-core','Studio, Runtime and Shell must not resolve to source');
     assert.ok((await readdir(installed)).includes('dist'));
+    if(manifest){
+      const expected=manifest.packages.find(p=>p.name==='@nds/'+name);
+      assert.equal(JSON.parse(await readFile(path.join(installed,'package.json'),'utf8')).version,expected.version);
+    }
   }
   run(app,['typecheck']);run(app,['build']);
   const root=path.join(app,'dist/spa');
@@ -89,7 +111,11 @@ try{
   assert.equal(await page.evaluate(()=>window.__NDS_LAYOUT_STORE__.brandTheme),'#006EFF');
   assert.ok(requests.some(u=>u.endsWith('/portal/config.js')));
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({browser:browser.version(),archives:packages.length,actualNdsConsumer:true,installedDistOnly:true,types:true,build:true,portal:true,packedShellNavigation:true,saveReload:true,screenRoundTrip:true,pageErrors:errors}));
+  if(manifest)for(const p of manifest.packages){
+    assert.equal(await digest(path.join(provided,p.archive)),p.sha256);
+    assert.equal(await digest(path.join(work,p.archive)),p.sha256);
+  }
+  console.log(JSON.stringify({browser:browser.version(),archives:packages.length,providedCandidate:!!manifest,candidateSource:manifest?.sourceCommit,frozenReinstall:!!manifest,nativeFoundation:!!manifest,actualNdsConsumer:true,installedDistOnly:true,types:true,build:true,portal:true,packedShellNavigation:true,saveReload:true,screenRoundTrip:true,pageErrors:errors}));
 }finally{
   if(browser)await browser.close();
   if(server)await new Promise(resolve=>server.close(resolve));
