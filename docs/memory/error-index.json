@@ -880,6 +880,19 @@
           "evidence": "真实账号切换中诊断得到 requests=2,created=1,revoked=0：同步创建新 resolver 早于旧 Studio 卸载，旧组件误请求新 scope。改为旧 scope 同步 dispose，nextTick 后仅活跃 watcher 创建新 resolver。严格复验 requests=1,created=0,revoked=0，字体完整性失败回退与全流程通过。"
         }
       ]
+    },
+    {
+      "id": "MEM-0063",
+      "fingerprint": "shell:packed-nds-fixture-omits-new-workspace-dist",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "M2-01 实际 NDS 三主题包消费夹具仍删除 packages:build，新的 @nds/shell 源码在独立生成工程未构建，TS2307。根仓类型及 Shell 独立 tgz 已通过。夹具扩展为实际打包四包并移除四份 workspace 源，消费 dist；保留原错误和真实产品断言，新增 /portal 菜单点击参数深链与返回验收。 四包实际安装后类型/构建/真实 Chrome 参数菜单与返回、主题保存刷新、Screen 往返退出0，pageErrors=[]。"
+        }
+      ]
     }
   ]
 }

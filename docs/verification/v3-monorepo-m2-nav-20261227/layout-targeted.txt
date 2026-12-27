@@ -1,0 +1,74 @@
+(node:401) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:408) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:408) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: frozen actual G1 layout and navigation oracle: all 264 slices and entry trees equal
+ok 1 - frozen actual G1 layout and navigation oracle: all 264 slices and entry trees equal
+  ---
+  duration_ms: 45.840212
+  type: 'test'
+  ...
+# (node:409) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:409) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: LAYOUT_REGISTRY: exposes all 6 enterprise navigation layouts declaratively
+ok 2 - LAYOUT_REGISTRY: exposes all 6 enterprise navigation layouts declaratively
+  ---
+  duration_ms: 2.031282
+  type: 'test'
+  ...
+# Subtest: sliceMenuTree: slices top/rail/side menus accurately across all 6 modes and hideSubWhenEmpty
+ok 3 - sliceMenuTree: slices top/rail/side menus accurately across all 6 modes and hideSubWhenEmpty
+  ---
+  duration_ms: 1.953224
+  type: 'test'
+  ...
+# Subtest: named routes win over path prefixes without rewriting the default click target
+ok 4 - named routes win over path prefixes without rewriting the default click target
+  ---
+  duration_ms: 0.815594
+  type: 'test'
+  ...
+# Subtest: deep routes preserve their root, default entry and selected leaf in all layouts
+ok 5 - deep routes preserve their root, default entry and selected leaf in all layouts
+  ---
+  duration_ms: 0.572706
+  type: 'test'
+  ...
+# Subtest: rail navigation preserves complete labels and explicit local icon metadata
+ok 6 - rail navigation preserves complete labels and explicit local icon metadata
+  ---
+  duration_ms: 0.333585
+  type: 'test'
+  ...
+# Subtest: route, iframe and external menu targets are distinct; lookup never treats IDs as router paths
+ok 7 - route, iframe and external menu targets are distinct; lookup never treats IDs as router paths
+  ---
+  duration_ms: 0.78033
+  type: 'test'
+  ...
+# Subtest: invalid targets cannot become navigable leaves; valid external IDs still require host lookup
+ok 8 - invalid targets cannot become navigable leaves; valid external IDs still require host lookup
+  ---
+  duration_ms: 0.503231
+  type: 'test'
+  ...
+# Subtest: empty and missing menu states preserve the existing fallback and hideSubWhenEmpty semantics
+ok 9 - empty and missing menu states preserve the existing fallback and hideSubWhenEmpty semantics
+  ---
+  duration_ms: 0.974504
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 665.760409

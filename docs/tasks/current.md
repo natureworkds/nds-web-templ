@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 2026-12-27 · Monorepo M2-01 六布局与导航契约
+
+产品提交 5a9619a。私有 @nds/shell 纯 layout/navigation，264切片/4树与实际G1 100%等价，NavTarget 严格区分 route/iframe/external；当前宿主只执行内部路由，外链与iframe实际执行归M2-03/05，权限最终M4。独立Shell真实tgz与三负类型、四包NDS实际消费/portal菜单点击/42/返回、54单测10治理、全部既有官方/资源与11事务、完整稳定性、M5+0.23MiB、Screen实际图禁项0、生成工程通过。首次三包夹具失败原日志保留并扩展四包；见 [M2-01实测](../verification/v3-monorepo-m2-nav-20261227.md)。G2尚未达到，进入M2-02。未推送未发布。
+
 ## 2026-12-27 · Monorepo M1-05/G1 主题独立验收
 
 产品提交 64fdd7e。资源本地默认零远程，受控远程图标/字体加载、8类图片故障+字体完整性失败回退、账号取消与 Screen/Blank 零请求；50单测/10治理、官方964、三真实pack及NDS消费、11事务、89/74/80/20稳定性、M5+0.17MiB、真实Screen图及仓库外生成/portal通过。原始 f5560e61 独立生产构建、同源 old→new→old→new 实际回退保留设置，旧版需同时回退config。原失败均保留。详见 [G1验收](../verification/v3-monorepo-m1-assets-20261227.md)。主题独立阶段完成，进入 M2-01；未推送、未发布。
