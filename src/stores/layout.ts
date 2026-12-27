@@ -8,7 +8,8 @@ import {
   type StyleConfig,
   type ThemeModePreference
 } from '../config/style';
-import { LAYOUT_REGISTRY, type AdminLayoutMode } from '@nds/shell/layout';
+import { createLayoutController } from '@nds/shell/layout-controller';
+export type { LayoutExtConfig, OpenTabItem } from '@nds/shell/layout-controller';
 import { createSettingsSession } from '../theme/settings-session';
 import { DEFAULT_HOME_PATH, DEFAULT_HOME_ROUTE_NAME } from '../router/modules/base';
 import { createAdminThemeState, profileKey, replaceProfileBrand, createSystemThemeMode } from '@nds/theme-runtime/vue';
@@ -19,20 +20,6 @@ import { createLocalThemeStorage, sanitizeStyleConfig, resolveThemeAppId, type T
 
 import { useShellStateStore } from './shell';
 export type { ScreenScaleMode } from './shell';
-
-export interface LayoutExtConfig {
-  railWidth: number;
-  subSiderWidth: number;
-  showRailTitle: boolean;
-  hideSubWhenEmpty: boolean;
-}
-
-export interface OpenTabItem {
-  name?: string;
-  path: string;
-  fullPath?: string;
-  title: string;
-}
 
 declare global {
   interface Window {
@@ -78,31 +65,15 @@ export const useLayoutStore = defineStore('nds-layout', () => {
   const styleController = createThemeStyleController();
   const shellState = useShellStateStore();
   const { activeShell, screenMode, sessionCounter } = storeToRefs(shellState);
-  const narrowViewport = useMediaQuery('(max-width: 991px)');
-  const narrowOverride = ref<boolean | null>(null);
-  watch(narrowViewport, () => (narrowOverride.value = null));
-  const resolvedSidebarCompact = computed(() =>
-    narrowViewport.value ? (narrowOverride.value ?? true) : isSidebarCompact.value
+  const layoutController = createLayoutController(
+    { isSidebarCompact, showRailTitle, apply: applyStyleConfig },
+    {
+      narrowViewport: useMediaQuery('(max-width: 991px)'),
+      home: { name: DEFAULT_HOME_ROUTE_NAME, path: DEFAULT_HOME_PATH, title: '概览仪表盘' }
+    }
   );
-
-  // Runtime-only state (never persisted to theme storage)
-  const settingDrawerVisible = ref(false);
-  const openTabs = ref<OpenTabItem[]>([
-    { name: DEFAULT_HOME_ROUTE_NAME, path: DEFAULT_HOME_PATH, title: '概览仪表盘' }
-  ]);
-
-  const layoutExt = reactive<LayoutExtConfig>({
-    railWidth: 68,
-    subSiderWidth: 232,
-    // Compatibility for callers of the original runtime-only extension field.
-    get showRailTitle() {
-      return showRailTitle.value;
-    },
-    set showRailTitle(value) {
-      applyStyleConfig({ showRailTitle: value });
-    },
-    hideSubWhenEmpty: true
-  });
+  const { resolvedSidebarCompact, settingDrawerVisible, openTabs, layoutExt,
+    setLayout, toggleSidebarCompact, ensureTab, closeTab } = layoutController;
 
   const resolvedMode = computed<ResolvedThemeMode>(() => (mode.value === 'auto' ? system.systemMode.value : mode.value));
   // Global dark is authoritative; retain the independent sidebar preference for light mode.
@@ -179,8 +150,8 @@ export const useLayoutStore = defineStore('nds-layout', () => {
 
   function assignStyleConfig(partial: Partial<StyleConfig>, options?: { immediate?: boolean; preserveNarrowOverride?: boolean }) {
     const merged = sanitizeStyleConfig({ ...style, ...partial });
-    if (partial.isSidebarCompact !== undefined && !options?.preserveNarrowOverride)
-      narrowOverride.value = narrowViewport.value ? merged.isSidebarCompact : null;
+    if (partial.isSidebarCompact !== undefined)
+      layoutController.onCompactAssigned(merged.isSidebarCompact, options?.preserveNarrowOverride);
     Object.assign(style, merged);
     system.sync();
     applyDomTheme(options?.immediate ?? false);
@@ -215,19 +186,14 @@ export const useLayoutStore = defineStore('nds-layout', () => {
     const loaded = storage.load(activeUserId.value);
     adminTheme.load(loaded.adminTheme);
     assignStyleConfig(loaded.style, { immediate: true });
-    narrowOverride.value = null;
+    layoutController.resetNarrowOverride();
   }
 
   async function resetStyleConfig() {
     adminTheme.reset();
     assignStyleConfig({ ...DEFAULT_STYLE_CONFIG }, { immediate: true });
-    narrowOverride.value = null;
+    layoutController.resetNarrowOverride();
     try { return await settings.update(() => null); } catch { return false; }
-  }
-
-  function setLayout(nextLayout: AdminLayoutMode) {
-    if (!Object.hasOwn(LAYOUT_REGISTRY, nextLayout)) return;
-    return applyStyleConfig({ layout: nextLayout });
   }
 
   function setThemeMode(nextMode: ThemeModePreference) {
@@ -240,25 +206,9 @@ export const useLayoutStore = defineStore('nds-layout', () => {
     return applyStyleConfig({ brandTheme: trimmed.toUpperCase() }, { immediate });
   }
 
-  function toggleSidebarCompact() {
-    if (narrowViewport.value) narrowOverride.value = !resolvedSidebarCompact.value;
-    else applyStyleConfig({ isSidebarCompact: !isSidebarCompact.value });
-  }
-
   function setSettingDrawerVisible(visible: boolean) {
     if (visible) adminTheme.cancel();
-    settingDrawerVisible.value = visible;
-  }
-
-  function ensureTab(path: string, title: string, name?: string, fullPath = path) {
-    const existing = openTabs.value.find(tab => tab.path === path);
-    if (existing) Object.assign(existing, { name, title, fullPath });
-    else openTabs.value.push({ name, path, title, fullPath });
-  }
-
-  function closeTab(path: string) {
-    if (path === DEFAULT_HOME_PATH) return;
-    openTabs.value = openTabs.value.filter(t => t.path !== path);
+    layoutController.setSettingDrawerVisible(visible);
   }
 
   function exportStyleConfigJson(): string {

@@ -1,0 +1,357 @@
+{
+  "source": "437d979139e93be18ec849b66638bea1371fd943",
+  "defaults": {
+    "showFooter": true,
+    "isSidebarCompact": false,
+    "showBreadcrumb": false,
+    "menuAutoCollapsed": false,
+    "sideMode": "light",
+    "isFooterAside": false,
+    "mode": "light",
+    "layout": "side",
+    "splitMenu": false,
+    "showRailTitle": false,
+    "isSidebarFixed": true,
+    "isHeaderFixed": true,
+    "isUseTabsRouter": false,
+    "showHeader": true,
+    "brandTheme": "#0052D9"
+  },
+  "cases": [
+    {
+      "raw": null,
+      "expected": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "side",
+        "splitMenu": false,
+        "showRailTitle": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#0052D9"
+      }
+    },
+    {
+      "raw": {},
+      "expected": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "side",
+        "splitMenu": false,
+        "showRailTitle": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#0052D9"
+      }
+    },
+    {
+      "raw": [],
+      "expected": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "side",
+        "splitMenu": false,
+        "showRailTitle": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#0052D9"
+      }
+    },
+    {
+      "raw": 42,
+      "expected": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "side",
+        "splitMenu": false,
+        "showRailTitle": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#0052D9"
+      }
+    },
+    {
+      "raw": {
+        "layout": "mix-horizontal",
+        "mode": "auto",
+        "sideMode": "dark",
+        "brandTheme": " #0894fa ",
+        "showRailTitle": true,
+        "isSidebarCompact": true,
+        "showHeader": false,
+        "showFooter": false,
+        "isUseTabsRouter": true
+      },
+      "expected": {
+        "showFooter": false,
+        "isSidebarCompact": true,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "dark",
+        "isFooterAside": false,
+        "mode": "auto",
+        "layout": "mix-horizontal",
+        "splitMenu": false,
+        "showRailTitle": true,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": true,
+        "showHeader": false,
+        "brandTheme": "#0894FA"
+      }
+    },
+    {
+      "raw": {
+        "layout": "unknown",
+        "mode": "invalid",
+        "sideMode": "auto",
+        "brandTheme": "red",
+        "showRailTitle": 1,
+        "isSidebarCompact": "false",
+        "showHeader": null,
+        "showFooter": 0,
+        "isUseTabsRouter": "true"
+      },
+      "expected": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "side",
+        "splitMenu": false,
+        "showRailTitle": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#0052D9"
+      }
+    },
+    {
+      "raw": {
+        "layout": "side"
+      },
+      "expected": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "side",
+        "splitMenu": false,
+        "showRailTitle": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#0052D9"
+      }
+    },
+    {
+      "raw": {
+        "layout": "top"
+      },
+      "expected": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "top",
+        "splitMenu": false,
+        "showRailTitle": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#0052D9"
+      }
+    },
+    {
+      "raw": {
+        "layout": "mix"
+      },
+      "expected": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "mix",
+        "splitMenu": false,
+        "showRailTitle": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#0052D9"
+      }
+    },
+    {
+      "raw": {
+        "layout": "dual-column"
+      },
+      "expected": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "dual-column",
+        "splitMenu": false,
+        "showRailTitle": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#0052D9"
+      }
+    },
+    {
+      "raw": {
+        "layout": "mix-vertical"
+      },
+      "expected": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "mix-vertical",
+        "splitMenu": false,
+        "showRailTitle": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#0052D9"
+      }
+    },
+    {
+      "raw": {
+        "layout": "mix-horizontal"
+      },
+      "expected": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": false,
+        "menuAutoCollapsed": false,
+        "sideMode": "light",
+        "isFooterAside": false,
+        "mode": "light",
+        "layout": "mix-horizontal",
+        "splitMenu": false,
+        "showRailTitle": false,
+        "isSidebarFixed": true,
+        "isHeaderFixed": true,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#0052D9"
+      }
+    },
+    {
+      "raw": {
+        "showBreadcrumb": true,
+        "menuAutoCollapsed": true,
+        "isFooterAside": true,
+        "splitMenu": true,
+        "isSidebarFixed": false,
+        "isHeaderFixed": false
+      },
+      "expected": {
+        "showFooter": true,
+        "isSidebarCompact": false,
+        "showBreadcrumb": true,
+        "menuAutoCollapsed": true,
+        "sideMode": "light",
+        "isFooterAside": true,
+        "mode": "light",
+        "layout": "side",
+        "splitMenu": true,
+        "showRailTitle": false,
+        "isSidebarFixed": false,
+        "isHeaderFixed": false,
+        "isUseTabsRouter": false,
+        "showHeader": true,
+        "brandTheme": "#0052D9"
+      }
+    },
+    {
+      "raw": {
+        "showFooter": false,
+        "isSidebarCompact": true,
+        "showBreadcrumb": true,
+        "menuAutoCollapsed": true,
+        "isFooterAside": true,
+        "layout": "dual-column",
+        "splitMenu": true,
+        "showRailTitle": true,
+        "isSidebarFixed": false,
+        "isHeaderFixed": false,
+        "isUseTabsRouter": true,
+        "showHeader": false,
+        "mode": "dark",
+        "sideMode": "dark",
+        "brandTheme": "#E34D59"
+      },
+      "expected": {
+        "showFooter": false,
+        "isSidebarCompact": true,
+        "showBreadcrumb": true,
+        "menuAutoCollapsed": true,
+        "sideMode": "dark",
+        "isFooterAside": true,
+        "mode": "dark",
+        "layout": "dual-column",
+        "splitMenu": true,
+        "showRailTitle": true,
+        "isSidebarFixed": false,
+        "isHeaderFixed": false,
+        "isUseTabsRouter": true,
+        "showHeader": false,
+        "brandTheme": "#E34D59"
+      }
+    }
+  ]
+}

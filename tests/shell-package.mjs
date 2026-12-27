@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, readdir, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, writeFile, rm, access } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 
@@ -16,18 +16,35 @@ try {
   run(root,['--filter','@nds/shell','pack','--pack-destination',consumer]);
   const file=(await readdir(consumer)).find(f=>f.endsWith('.tgz'));
   assert.ok(file);
-  await writeFile(path.join(consumer,'package.json'),JSON.stringify({
-    name:'shell-clean-consumer',type:'module',private:true,
-    dependencies:{'@nds/shell':'file:./'+file},
-    devDependencies:{typescript:'6.0.3'}
-  }));
   const args=['install','--ignore-scripts','--prefer-offline'];
   if(process.env.NDS_TEST_PNPM_STORE)args.push('--store-dir',process.env.NDS_TEST_PNPM_STORE);
+  const pure=path.join(consumer,'pure-no-vue');
+  await mkdir(pure);
+  await writeFile(path.join(pure,'package.json'),JSON.stringify({
+    name:'shell-pure-consumer',type:'module',private:true,dependencies:{'@nds/shell':'file:../'+file}
+  }));
+  run(pure,args);
+  await assert.rejects(access(path.join(pure,'node_modules/vue')),'pure consumer must not install Vue');
+  await writeFile(path.join(pure,'pure.mjs'),`
+    import assert from 'node:assert/strict';
+    import {DEFAULT_LAYOUT_SETTINGS,ADMIN_LAYOUT_LIST} from '@nds/shell/layout';
+    import {sliceMenuTree} from '@nds/shell/navigation';
+    assert.equal(DEFAULT_LAYOUT_SETTINGS.layout,'side');assert.equal(ADMIN_LAYOUT_LIST.length,6);
+    assert.equal(sliceMenuTree([],'mix','/').activeRootKey,'');
+  `);
+  const pureRun=spawnSync(process.execPath,['pure.mjs'],{cwd:pure,encoding:'utf8'});
+  assert.equal(pureRun.status,0,pureRun.stderr);
+  await writeFile(path.join(consumer,'package.json'),JSON.stringify({
+    name:'shell-clean-consumer',type:'module',private:true,
+    dependencies:{'@nds/shell':'file:./'+file,vue:'3.5.34'},
+    devDependencies:{typescript:'6.0.3'}
+  }));
   run(consumer,args);
   const pkg=JSON.parse(await readFile(path.join(consumer,'node_modules/@nds/shell/package.json'),'utf8'));
-  assert.deepEqual(Object.keys(pkg.exports),['./layout','./navigation']);
+  assert.deepEqual(Object.keys(pkg.exports),['./layout','./navigation','./layout-controller']);
   assert.deepEqual(pkg.dependencies??{},{});
-  assert.deepEqual(pkg.peerDependencies??{},{});
+  assert.deepEqual(pkg.peerDependencies,{vue:'^3.5.34'});
+  assert.equal(pkg.peerDependenciesMeta.vue.optional,true);
   await writeFile(path.join(consumer,'consumer.mjs'),`
     import assert from 'node:assert/strict';
     import {ADMIN_LAYOUT_LIST,LAYOUT_REGISTRY} from '@nds/shell/layout';
@@ -42,7 +59,19 @@ try {
     }
     assert.equal(routeTargetPath(menuEntries(tree)[0].target),undefined);
     assert.equal(isNavTarget({type:'iframe',resourceId:'https://example.com'}),false);
-    console.log(JSON.stringify({node:process.version,layouts:6,nativeESM:true,noDOM:true,strictTargets:true}));
+    const {ref,effectScope}=await import('vue');
+    const {createLayoutController}=await import('@nds/shell/layout-controller');
+    const scope=effectScope(),narrow=ref(false),compact=ref(false),title=ref(false),applied=[];
+    const controller=scope.run(()=>createLayoutController({
+      isSidebarCompact:compact,showRailTitle:title,apply:async p=>{applied.push(p);return true;}
+    },{narrowViewport:narrow,home:{path:'/home',title:'Home'}}));
+    assert.equal(await controller.setLayout('mix'),true);
+    controller.ensureTab('/detail','Detail');
+    assert.deepEqual(applied,[{layout:'mix'}]);
+    assert.equal(controller.openTabs.value.length,2);
+    scope.stop();controller.toggleSidebarCompact();
+    assert.equal(applied.length,1);
+    console.log(JSON.stringify({node:process.version,layouts:6,nativeESM:true,noDOM:true,strictTargets:true,controller:true,pureNoVue:true}));
   `);
   await writeFile(path.join(consumer,'consumer.ts'),`
     import {type AdminLayoutMode,LAYOUT_REGISTRY} from '@nds/shell/layout';
@@ -62,5 +91,14 @@ try {
   const r=spawnSync(process.execPath,['consumer.mjs'],{cwd:consumer,encoding:'utf8'});
   assert.equal(r.status,0,r.stderr);console.log(r.stdout.trim());
   run(consumer,['exec','tsc','--noEmit','--module','NodeNext','--target','ES2022','--lib','ES2022','--strict','consumer.ts']);
-  console.log('Actual @nds/shell tarball: ES2022 without DOM; TypeScript positive and three negative target contracts passed');
+  await writeFile(path.join(consumer,'controller.ts'),`
+    import {ref} from 'vue';
+    import {createLayoutController,type LayoutSettingsAdapter} from '@nds/shell/layout-controller';
+    import {type LayoutSettings,DEFAULT_LAYOUT_SETTINGS} from '@nds/shell/layout';
+    const adapter:LayoutSettingsAdapter={isSidebarCompact:ref(false),showRailTitle:ref(false),apply:async(_patch:Partial<LayoutSettings>)=>true};
+    const controller=createLayoutController(adapter,{home:{path:'/home',title:'Home'},narrowViewport:ref(false)});
+    controller.ensureTab('/detail','Detail'); controller.dispose(); export {adapter,controller,DEFAULT_LAYOUT_SETTINGS};
+  `);
+  run(consumer,['exec','tsc','--noEmit','--module','NodeNext','--target','ES2022','--lib','ES2022,DOM','--strict','controller.ts']);
+  console.log('Actual @nds/shell tarball: pure ES2022 without DOM, optional Vue controller + NodeNext types; three negative target contracts passed');
 } finally { await rm(consumer,{recursive:true,force:true}); }

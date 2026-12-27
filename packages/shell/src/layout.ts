@@ -67,3 +67,56 @@ export const LAYOUT_REGISTRY: Record<AdminLayoutMode, LayoutCapabilities> = {
 };
 
 export const ADMIN_LAYOUT_LIST: readonly LayoutCapabilities[] = Object.values(LAYOUT_REGISTRY);
+
+/** Only layout preferences, not theme colors, profiles or runtime tab state. */
+export interface LayoutSettings {
+  showFooter: boolean;
+  isSidebarCompact: boolean;
+  showBreadcrumb: boolean;
+  menuAutoCollapsed: boolean;
+  isFooterAside: boolean;
+  layout: AdminLayoutMode;
+  splitMenu: boolean;
+  showRailTitle: boolean;
+  isSidebarFixed: boolean;
+  isHeaderFixed: boolean;
+  isUseTabsRouter: boolean;
+  showHeader: boolean;
+}
+export const DEFAULT_LAYOUT_SETTINGS: Readonly<LayoutSettings> = {
+  showFooter: true,
+  isSidebarCompact: false,
+  showBreadcrumb: false,
+  menuAutoCollapsed: false,
+  isFooterAside: false,
+  layout: 'side',
+  splitMenu: false,
+  showRailTitle: false,
+  isSidebarFixed: true,
+  isHeaderFixed: true,
+  isUseTabsRouter: false,
+  showHeader: true
+};
+
+/** Pure sanitization of the layout fields within a shared host settings record. */
+export function sanitizeLayoutSettings(raw: unknown): LayoutSettings {
+  const src = raw && typeof raw === 'object' ? raw as Record<string, unknown> : {};
+  const bool = (key: Exclude<keyof LayoutSettings, 'layout'>) =>
+    typeof src[key] === 'boolean' ? src[key] : DEFAULT_LAYOUT_SETTINGS[key];
+  const layout = typeof src.layout === 'string' && Object.hasOwn(LAYOUT_REGISTRY, src.layout)
+    ? src.layout as AdminLayoutMode : DEFAULT_LAYOUT_SETTINGS.layout;
+  return {
+    showFooter: bool('showFooter'),
+    isSidebarCompact: bool('isSidebarCompact'),
+    showBreadcrumb: bool('showBreadcrumb'),
+    menuAutoCollapsed: bool('menuAutoCollapsed'),
+    isFooterAside: bool('isFooterAside'),
+    layout,
+    splitMenu: bool('splitMenu'),
+    showRailTitle: bool('showRailTitle'),
+    isSidebarFixed: bool('isSidebarFixed'),
+    isHeaderFixed: bool('isHeaderFixed'),
+    isUseTabsRouter: bool('isUseTabsRouter'),
+    showHeader: bool('showHeader')
+  };
+}
