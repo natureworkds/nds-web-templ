@@ -12,6 +12,7 @@ const perms=['map:read','ui:settings','ai:open','context:demo-map.context','bloc
 let session={userId:'operator-alice',tenantId:'tenant-a',revision:'1',permissions:[...perms],routeGrants:[grant('dashboard-base'),grant('workspace-workbench'),grant('demo-map:demo-map.view'),grant('demo-dispatch:demo-dispatch.view')],menus:[]};
 let remoteManifestCount=0,remoteAssetCount=0,rawAiRequests=0;
 let releaseSlow,releaseEntry,delayEntry=false;
+const snapshotRequests=new Map();
 const api=[],results=[],errors=[];
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{
@@ -23,7 +24,12 @@ const server=http.createServer(async(req,res)=>{
       access:{mode:'managed',origin:'api',snapshotPath:'/access/snapshot',logoutPath:'/access/logout'},
       allowedPluginOrigins:[origin],hostCapabilities:['canvas-webgl','web-worker','storage-indexeddb'],assetPolicy:{mode:'local'},navigationResources:{allowedOrigins:[],frames:{},links:{}}})+';');
   }
-  if(u.pathname==='/api/access/snapshot')return json(200,session);
+  if(u.pathname==='/api/access/snapshot'){
+    const snapshot=session,count=(snapshotRequests.get(snapshot.revision)??0)+1;
+    snapshotRequests.set(snapshot.revision,count);
+    if(snapshot.revision==='5'&&count>1)await new Promise(resolve=>setTimeout(resolve,400));
+    return json(200,snapshot);
+  }
   if(u.pathname==='/api/access/logout')return json(200,{});
   if(u.pathname==='/outside-ai'){rawAiRequests++;return json(500,{});}
   if(u.pathname.startsWith('/api/assets/')){
@@ -166,7 +172,10 @@ try{
   await page.getByTestId('copilot-request-dangerous').click();await page.getByTestId('confirm-card').waitFor();
   const ticket=(await invoke('demo-map.resetAll',{reason:'old'})).result.ticket;
   await page.keyboard.press('Escape');
+  await page.evaluate(()=>document.querySelector('#q-app').__vue_app__.config.globalProperties.$router.push('/demo-map/view'));
+  await page.getByTestId('demo-map-view').waitFor();
   session={...session,revision:'5',permissions:['map:read'],routeGrants:[grant('dashboard-base'),grant('workspace-workbench')]};await refresh();await authReady();
+  await page.getByTestId('dashboard-base-page').waitFor();
   await expect.poll(()=>page.evaluate(()=>document.querySelector('#q-app').__vue_app__._context.provides['nds-plugin-host'].activeMap.has('demo-map'))).toBe(false);
   assert.equal(await page.getByTestId('open-settings-btn').count(),0);
   assert.equal(await page.getByTestId('open-copilot-btn').count(),0);

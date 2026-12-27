@@ -77,6 +77,9 @@ export default defineBoot(async ({ app, router }) => {
   const stopState=watch(()=>authStore.accessState,(state,prior)=>{
     if(state.epoch!==prior.epoch)host.actions.revokeAuthorization();
     if(state.status!=='loading')host.reconcileRemoteAuthorization();
+    // Revoking a remote instance synchronously changes the trusted route catalog and can
+    // start a newer refresh. Only that epoch may choose a fallback from its final grants.
+    if(authStore.accessState.epoch!==state.epoch)return;
     host.syncRouteAccess();
     if(state.status!=='ready'&&authStore.mode!=='demo')aiDrawerOpen.value=false;
     const current=router.currentRoute.value;

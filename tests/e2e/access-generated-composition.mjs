@@ -8,7 +8,7 @@ import {launchBrowser} from '../browser-launch.mjs';
 const matrix=process.env.NDS_GENERATED_MATRIX_DIR;
 assert.ok(matrix,'Use actual independently built candidate A/B fixtures.');
 const apps=Object.fromEntries(await Promise.all(['A','B'].map(async key=>[key,JSON.parse(await readFile(path.join(matrix,key+'-build-evidence.json'),'utf8'))])));
-const origins={},servers=[],snapshots={},requests=[],results=[];
+const origins={},servers=[],snapshots={},requests=[],results=[],snapshotCalls=new Map();
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml'};
 const json=(res,value,code=200)=>{res.writeHead(code,{'content-type':'application/json'});res.end(JSON.stringify(value));};
 const grant=pageKey=>({kind:'page',pageKey});
@@ -25,7 +25,11 @@ for(const key of ['A','B']){
     }
     if(u.pathname==='/api/access/snapshot'){
       if(req.headers.authorization!=='Bearer synthetic-host-'+key)return json(res,{},401);
-      return json(res,snapshots[key]);
+      const snapshot=snapshots[key],callKey=key+':'+snapshot.revision;
+      const count=(snapshotCalls.get(callKey)??0)+1;snapshotCalls.set(callKey,count);
+      // Force topology-induced refresh to remain pending while the first revoke callback unwinds.
+      if(snapshot.revision==='5'&&count>1)await new Promise(resolve=>setTimeout(resolve,400));
+      return json(res,snapshot);
     }
     if(u.pathname==='/api/echo'){
       if(req.headers.authorization!=='Bearer synthetic-host-'+key)return json(res,{},403);
@@ -89,7 +93,19 @@ try{
     assert.match((await invoke(remote+'.peerPing',{target:own,echo:'blocked'})).error,/Missing permissions/);
     // Removing the per-plugin load grant and page grant in one authoritative snapshot.
     snapshots[hostKey]={...initial,revision:'5',permissions:[]};
-    await refresh();await page.getByTestId('dashboard-base-page').waitFor();await ready();
+    await refresh();
+    try{await page.getByTestId('dashboard-base-page').waitFor({timeout:5000});await ready();}
+    catch(error){
+      console.error('Managed revocation diagnostic',JSON.stringify(await page.evaluate(()=>{
+        const app=document.querySelector('#q-app').__vue_app__;
+        const auth=app.config.globalProperties.$pinia._s.get('nds-auth');
+        const host=app._context.provides['nds-plugin-host'];
+        return {url:location.href,route:String(app.config.globalProperties.$router.currentRoute.value.name),status:auth.accessState.status,
+          epoch:auth.accessState.epoch,grants:auth.accessState.snapshot?.routeGrants,active:[...host.activeMap.keys()],
+          body:document.body.innerText.slice(0,220)};
+      })));
+      throw error;
+    }
     assert.equal(await has(),false);
     assert.equal(await page.locator('link[data-nds-plugin-id="'+remote+'"]').count(),0);
     assert.equal(await page.evaluate(id=>document.querySelector('#q-app').__vue_app__._context.provides['nds-plugin-host'].activeMap.has(id),remote),false);
