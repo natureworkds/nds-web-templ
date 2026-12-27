@@ -1,6 +1,6 @@
 # NDS v3 独立授权契约与可信页面注册
 
-版本 v1.1 · 2026-12-28 · M4-02 接入宿主路由及导航；v1.0 为 M4-01 初始独立契约。实际 IAM 尚未联调。
+版本 v1.2 · 2026-12-28 · M4-03 接入统一操作、服务、插件与 AI 能力；M4-02 接入宿主路由及导航。实际 IAM 尚未联调。
 
 ## 为什么独立
 
@@ -36,3 +36,8 @@ origin 必须是既有非匿名受管 AE origin，路径仅接受部署声明的
 - M4-01 的独立 rc.1 归档保留；M4-02 已将 Access rc.2 纳入宿主与生成器的十包候选，同步提升 Platform rc.2；旧 G3 九包候选不覆盖。没有任何 registry 发布。
 
 实际例子见 [包 README](../../packages/access/README.md)，合同用例见 [access.test.ts](../../tests/unit/access.test.ts)，独立归档消费见 [access-package.mjs](../../tests/access-package.mjs)。
+
+
+## 受管业务操作
+
+应用的 `useAccess()`、`can` 与 `v-can` 仅映射同一快照，显示控制不得取代执行检查。明确业务权限码直接匹配，未分类动作使用 `action:<name>`；平台能力按 `ui:settings`、`ai:open`、`context:<id>`、`block:<type>`、`service:<tag>`、`plugin:load`/ `plugin:load:<id>` / `plugin:unload:<id>` 匹配。远程插件先有装载权、可信注册，再由 adapter 获取已知 pageKey 的授权，代码装载不自动授业务路由、动作或数据。撤权时更新真实注册；若同步拓扑刷新启动更新 epoch，旧回调不可决定回退路由，待最新快照最终生效。应用 AE 服务 client 绑定当前 user、tenant、epoch 与取消信号，实际后台独立验证 token、租户、资源及操作。参见 [真实IAM准备清单](../development/v3-iam-integration-checklist.md)。

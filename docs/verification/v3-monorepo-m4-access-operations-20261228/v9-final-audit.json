@@ -1,0 +1,73 @@
+{
+  "sourceCommit": "d3953c7540102bfc699c1acaa49b5394a74bd310",
+  "lockSha256": "dbb88942cda4b4b648ba92b4946cf850e7879e373430ab4e5e20d6d901cbdd76",
+  "candidateCompatibilitySha256": "e9ad47f58c71788107baeedc3523d321cc73745150133c55cf45772f02c0f76a",
+  "candidateExactArchiveCount": 10,
+  "v8IdenticalArchives": 10,
+  "requiredGatePasses": 44,
+  "allRecordedExits": {
+    "zero": 147,
+    "nonzero": 16
+  },
+  "standaloneExactArchiveProof": [
+    "v7-platform-standalone-pnpm",
+    "v8-shell-screen-blank",
+    "v8-shell-pure",
+    "v8-shell-admin"
+  ],
+  "generatedFixtures": [
+    {
+      "fixture": "A",
+      "lock": "b6f2094e33bc7983965637f2ba764bf6ab2fe6c76da8271b8b4f453c99d53543",
+      "hostFiles": 60,
+      "pluginFiles": 23
+    },
+    {
+      "fixture": "B",
+      "lock": "b6f2094e33bc7983965637f2ba764bf6ab2fe6c76da8271b8b4f453c99d53543",
+      "hostFiles": 60,
+      "pluginFiles": 23
+    },
+    {
+      "fixture": "C",
+      "lock": "b6f2094e33bc7983965637f2ba764bf6ab2fe6c76da8271b8b4f453c99d53543",
+      "hostFiles": 60,
+      "pluginFiles": 23
+    },
+    {
+      "fixture": "D",
+      "lock": "b6f2094e33bc7983965637f2ba764bf6ab2fe6c76da8271b8b4f453c99d53543",
+      "hostFiles": 38,
+      "pluginFiles": 23
+    },
+    {
+      "fixture": "upgrade",
+      "lock": "b6f2094e33bc7983965637f2ba764bf6ab2fe6c76da8271b8b4f453c99d53543",
+      "hostFiles": 0,
+      "pluginFiles": 23
+    },
+    {
+      "fixture": "collision",
+      "lock": "b6f2094e33bc7983965637f2ba764bf6ab2fe6c76da8271b8b4f453c99d53543",
+      "hostFiles": 0,
+      "pluginFiles": 23
+    }
+  ],
+  "rootProductFileCounts": {
+    "hybrid": 62,
+    "admin": 62,
+    "screen": 40
+  },
+  "hybridRestoredExact": true,
+  "rootAndGeneratedApi403": 8,
+  "rootAndGeneratedAuthSnapshots": 38,
+  "generatedCStressDeltaMiB": 2.05,
+  "navigationMatrix": 60,
+  "themeScopeRootAndGenerated": {
+    "requests": 1,
+    "created": 0,
+    "revoked": 0
+  },
+  "realIamVerified": false,
+  "registryPublished": false
+}

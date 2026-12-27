@@ -9,3 +9,5 @@
 - [ADR-0004 中后台与大屏主题域](ADR-0004-v3-admin-screen-theme-domain.md)
 
 - [ADR-0005 同仓独立发包与分阶段迁移](ADR-0005-v3-monorepo-package-boundaries.md)
+
+- [ADR-0006 统一授权会话与真实后端责任边界](ADR-0006-v3-access-session-boundary.md)

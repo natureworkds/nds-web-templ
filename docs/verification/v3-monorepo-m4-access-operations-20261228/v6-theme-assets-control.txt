@@ -1,0 +1,22 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Scope cancellation evidence {"requests":2,"created":1,"revoked":0}
+Asset diagnostic evidence {"requests":[{"file":"brand.woff2","cookie":false,"auth":false},{"file":"palette.svg","cookie":false,"auth":false},{"file":"adjust.svg","cookie":false,"auth":false},{"file":"setting.svg","cookie":false,"auth":false},{"file":"download.svg","cookie":false,"auth":false},{"file":"recover.svg","cookie":false,"auth":false},{"file":"color.svg","cookie":false,"auth":false},{"file":"font.svg","cookie":false,"auth":false},{"file":"radius.svg","cookie":false,"auth":false},{"file":"shadow.svg","cookie":false,"auth":false},{"file":"size.svg","cookie":false,"auth":false}],"failures":["Theme asset fallback studio.dock-adjust network","Theme asset fallback studio.dock-setting size-limit","Theme asset fallback studio.dock-recover network","Theme asset fallback studio.dock-download integrity","Theme asset fallback studio.font network","Theme asset fallback studio.shadow invalid-content","Theme asset fallback studio.radius invalid-content","Theme asset fallback studio.size timeout-or-cancelled"],"errors":[]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: closing editor must not start a request in the new scope
+
+2 !== 1
+
+    at file:///workspace/scratch/5c844905133a/nds-migration/repo/tests/e2e/theme-assets.mjs:135:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.2

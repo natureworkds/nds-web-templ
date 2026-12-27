@@ -1,0 +1,3 @@
+(node:2866) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"browser":"156.0.8078.4","observed":{"gis":2,"redirect":1,"xfo":1,"blocked":0,"help":2,"same":1},"registeredFrame":true,"headerSearch":true,"refresh":true,"closeDisposesFrame":true,"redirectCspBlocked":true,"xfoFallbackVisible":true,"newTabNoOpener":true,"directMenuNewTab":true,"noReferrer":true,"sameTab":true,"unknownRefused":true,"invalidPolicyDisabled":true,"pageErrors":[]}

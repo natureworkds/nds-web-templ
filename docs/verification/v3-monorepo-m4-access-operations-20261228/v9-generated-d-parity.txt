@@ -1,0 +1,12 @@
+(node:841) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "browser": "156.0.8078.4",
+  "url": "http://127.0.0.1:19650/portal/screen/command",
+  "screenOnly": true,
+  "studioAssetCount": 0,
+  "configLoaded": true,
+  "adminStyleEmpty": true,
+  "adminStoreAbsent": true,
+  "pageErrors": []
+}

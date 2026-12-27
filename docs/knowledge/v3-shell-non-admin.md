@@ -62,3 +62,8 @@ App 内使用 `ScreenShell`（来自 `@nds/shell/screen`）并受控绑定 mode�
 ## 5. 验收
 
 根仓实际 Hybrid build 后执行 `pnpm test:shell:domains`（真实同源路由转移、插件加载/卸载、草稿/Auto listener 和局部 token），`pnpm test:shell:non-admin:pack`（真实 Shell/Runtime/Core tarball、三个独立普通 Vue 入口、图与 /portal 刷新），以及独立 Screen 产品 graph 和 domain 测试。具体通过证据及部署限制写入 M2-04 阶段报告。
+
+
+## 受管能力开关（M4-03）
+
+Screen 的可选 `modeSwitchEnabled` 明确缺省为 true，使独立消费者原有模式切换入口保持可用；显式 false 隐藏并拒绝模式切换。Admin 的 setting 能力与 Screen/Blank 路由授权均由宿主提供，不在 Shell 中依赖 IAM 或权限 Store。AI 及返回命令仅在宿主明确传入时显示。普通独立入口与受管 Screen 产品分别验收。

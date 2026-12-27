@@ -1300,6 +1300,84 @@
           "evidence": "M3-04真实全稳定性中 top→mix设置后立即reload，实际仍top，原日志保留。与MEM0088同一乐观UI/异步WebLocks写入窗口，但本轮未直接观察原故障的reload前持久记录，因此不确认具体根因。现抽取共享durable-style测试工具，一级导航标题、布局选项及隐藏/恢复页眉均要求当前账号对应唯一持久记录和实际UI值严格相等、无错误，再执行原有reload与交互断言。完整6布局、89rail/74tabs/80品牌/20跨壳实际复验exit0；本次日志未复现旧值。产品逻辑不改，不弱化reload断言。"
         }
       ]
+    },
+    {
+      "id": "MEM-0094",
+      "fingerprint": "shell:screen-optional-boolean-default-hidden",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "v7实际非Admin独立归档：未传modeSwitchEnabled时Vue Boolean缺省为false，模式切换消失。v8 Shell rc.3明确withDefaults true；显式false仍拒绝。真实独立Screen/Blank/Custom六入口和受管Screen UI权限分别通过。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0095",
+      "fingerprint": "access:remote-revoke-stale-epoch-fallback",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "v7生成A↔B活动远程页撤权出现间歇403；将拓扑引发的第二快照延迟400ms后实际复现ready epoch7仍有dashboard grant但落到403，远程实例已清理。同步reconcile启动新epoch，旧回调在loading时做错误回退。宿主仅让最新epoch继续；v8根和真实生成A↔B、B操作延迟回归均通过。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0096",
+      "fingerprint": "access-e2e:dropdown-remount-during-overlap",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "连续快速菜单刷新权限时实际TDesign下拉动画与loading账号DOM重建导致Playwright第二次点击节点脱离。保留原错误；普通UI刷新仍实际点击并等待闭合，刻意重叠测试第二次触发同一公开auth.refresh，并明确断言第一HTTP响应仍在途（1800ms）；根/B各19请求、2取消、12场景均通过，未放宽授权断言。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0097",
+      "fingerprint": "theme:account-scope-old-editor-reacquire",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "补充真实Hybrid资源测试在v6/v7/v8旧基线均复现切账号时原慢资源请求1→2、创建Blob1未释放。Host先同步关闭旧编辑器/设置、resourceUser置null取消旧resolver、等Vue旧视图移除后仅最新账号启用新域。v9根Hybrid与真实生成B /portal实际同夹具请求1、创建0、远程字体/credential-free/回退全通过；Theme三包及全部十包归档字节与v8完全一致。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0098",
+      "fingerprint": "platform-consumer:direct-node-strict-vue-type-resolution",
+      "causeStatus": "unknown",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "v7实际独立包消费以手动npm_execpath直接node启动时出现额外Vue compiler-core @babel/types TS2307，原严格断言失败。按项目原固定Node22/pnpm10入口pnpm test:platform:pack复跑，仅既有352条TDesign/Icons诊断；无UI独立Zod3/4严格声明与双Node、浏览器全通过。未扩大例外或修改包依赖，环境差异具体原因不推断。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0099",
+      "fingerprint": "theme-assets-e2e:admin-target-requires-screen-control",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "v8额外theme-assets测试错误指向Admin-only产物，该测试须在真实Hybrid中切换Screen以核验无Admin资源；原日志保留。后续仅在Hybrid根/B执行该完整测试；Admin资源用专门shell-assets矩阵，不能把不存在的Screen按钮当产品缺陷。"
+        }
+      ]
     }
   ]
 }

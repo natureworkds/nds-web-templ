@@ -76,3 +76,8 @@ Vue 可使用 `@nds/theme-runtime/assets-vue` 的 `provideThemeAssetScope` 和 `
 ## 6. 验收入口
 
 生产 Hybrid 构建后运行 `pnpm test:shell:assets` 以及 `pnpm test:theme:assets`；Screen 独立构建后运行 `node tests/e2e/theme-assets-screen.mjs`。实际 Chrome 通过受控合成资源响应检验本地默认、远程成功、失败回退、账号取消、字体回收与 Screen/Blank 零请求。真实 CDN、针对企业 CSP/跨域及目标平台、独立版本发布的最终验证是后续门禁；受控响应不等于生产 CDN 已验收。
+
+
+## 账号资源作用域切换
+
+应用宿主应先同步关闭旧账号的编辑器和设置入口、暂停资源作用域为 null，等待 Vue 将旧消费者移除，再对最新账号发布新资源作用域。快速连续切换时清理过期 watcher，旧作用域不重新启动请求。这属于宿主会话与资源所有权协调，不向 Theme Core、Shell 或 Runtime 传入企业 IAM 角色。仅用 nextTick 延迟解析器而未明确关闭旧消费者，可能使新 resolver 暴露时旧编辑器仍活跃。
