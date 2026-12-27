@@ -35,6 +35,8 @@ pnpm check:governance    # 仓库目录政策、文件行数与文档链接硬�
 
 ### 中后台主题设计
 
+通用 Admin Shell 与内部路由、语义资源 ID 的 iframe/外链接入，见 [Shell 与可信导航配置](docs/knowledge/v3-shell-admin.md)。
+
 主题资源默认随包本地加载。部署方可以通过 `config.js` 中的 `assetPolicy` 选择版本化远程资源；仅允许受控来源、校验及作用域内加载，失败回退本地。配置与独立消费者见 [主题资源加载指南](docs/knowledge/v3-theme-assets.md)。
 
 底部官方主题工具条提供默认/腾讯云推荐主题及「主参数调节」：调整色彩（含中性色及功能色全部色阶）、字体、圆角、阴影和尺寸时即时预览；保存后才写入当前用户配置。右侧编辑器仅保留撤销、保存与状态提示；底部「主题文件」统一导入/导出 JSON、通用官方 theme.css 与 NDS Admin 专用 CSS。导出遵循当前已保存/预览状态；导入已有未保存草稿时先确认，保存才落盘。大屏不继承 Admin 自定义主题，也不加载编辑器。构建时通过 VITE_NDS_PRODUCT_KIND=hybrid|admin|screen 选择产品形态（默认 hybrid）；生成新应用时使用 scaffold:app 的 --product-kind admin|screen|hybrid 参数。详见 [官方主题对照整改与验收](docs/tasks/v3-theme-official-parity-20261224.md) 与 [主题文件和编辑事务](docs/tasks/v3-theme-file-workflow-20261226.md)。

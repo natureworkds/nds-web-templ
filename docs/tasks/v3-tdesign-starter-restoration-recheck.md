@@ -1,5 +1,7 @@
 # TDesign Starter v1.3 整改复核
 
+> 2026-12-27 迁移注：原顶栏组件已进入 Shell 包；下文原审查行号与结论属于当时基线，现行链接指向新位置。
+
 **本地两个原 P0 通过，暂缓六布局及正式发布签收。** 顶部菜单布局有可复现的导航故障。审核依据为[上轮报告](./v3-tdesign-starter-restoration-implementation-review.md)和[实施计划第 98–101 行](./v3-tdesign-starter-restoration-plan.md#L98-L101)，采用已确认的 B 范围及本期本地主题 A，不要求服务端 C。
 
 ## 版本边界
@@ -10,7 +12,7 @@
 
 **P0 · 顶部菜单不能到达业务页面。** 本次在仓库外生成的 audit-root 生产页面切换到 top，依次点击工作台和业务插件。两次 URL 都保持 /dashboard/base，无子菜单。此布局没有侧栏，用户无法从导航进入相应页面。
 
-- [AdminShell.vue 第 156–165 行](../../src/layouts/admin/AdminShell.vue#L156-L165)生成含 children 的分组，根分组没有 path。[菜单切片第 55–60 行](../../src/layouts/admin/use-menu-slicer.ts#L55-L60)为 full 模式保留原分组。[顶栏第 36–46 行](../../src/layouts/admin/AdminHeader.vue#L36-L46)只展示一级项，[第 234–237 行](../../src/layouts/admin/AdminHeader.vue#L234-L237)只对命中一级 path 的项跳转。
+- [AdminShell.vue 第 156–165 行](../../src/layouts/admin/AdminShell.vue#L156-L165)生成含 children 的分组，根分组没有 path。[菜单切片第 55–60 行](../../src/layouts/admin/use-menu-slicer.ts#L55-L60)为 full 模式保留原分组。[顶栏第 36–46 行](../../packages/shell/src/admin/AdminHeader.vue)只展示一级项，[第 234–237 行](../../packages/shell/src/admin/AdminHeader.vue)只对命中一级 path 的项跳转。
 - 建议 full 模式渲染子菜单，根据叶子路由导航。保留 first-level 模式的分组逻辑。只给分组补第一个子项的 path 仍无法访问其余页面。
 - 验收应在六种布局中分别刷新、点选工作台和两个插件页、返回仪表盘，断言实际 URL、页面标识和激活项。覆盖动态安装与卸载后菜单增删。[现有测试第 214–231 行](../../tests/theme-stability.e2e.mjs#L214-L231)只检查布局模式和区块显隐。
 

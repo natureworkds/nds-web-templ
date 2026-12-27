@@ -1,0 +1,42 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[
+  {
+    "kind": "old",
+    "sizes": {
+      "aside": {
+        "width": "64px",
+        "borderRightWidth": "0px",
+        "borderRightStyle": "none",
+        "boxSizing": "border-box",
+        "rect": 64
+      },
+      "menu": {
+        "width": "64px",
+        "borderRightWidth": "0px",
+        "borderRightStyle": "none",
+        "boxSizing": "border-box",
+        "rect": 64
+      }
+    }
+  },
+  {
+    "kind": "candidate",
+    "sizes": {
+      "aside": {
+        "width": "64px",
+        "borderRightWidth": "0px",
+        "borderRightStyle": "none",
+        "boxSizing": "border-box",
+        "rect": 64
+      },
+      "menu": {
+        "width": "64px",
+        "borderRightWidth": "0px",
+        "borderRightStyle": "none",
+        "boxSizing": "border-box",
+        "rect": 64
+      }
+    }
+  }
+]

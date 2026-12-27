@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 2026-12-27 · Monorepo M2-03 通用Admin Shell与可信资源导航
+
+产品提交 01bd209。实际 @nds/shell/admin+CSS 独立UI，无Quasar/Uno/宿主Store/路由/Studio，普通Vue真实六布局/portal，宿主传窄view、品牌/用户、设置动作及Studio slot。配置可信resourceId/linkId，内部iframe route、Tab刷新关闭、CSP阻止未知重定向、新窗口无opener/referrer、无效资源拒绝实际Chrome通过。64单测10治理、官方964/11事务/资源/89/74/80/20稳定性、M5+0.14、Screen图30/1853禁项0且配置frame0请求、四包NDS/生成及旧版本真实回退均通过。原折叠宽度/旧文档链接/首次生成Vite tsconfig失败保留；Shell本地tsconfig修复后18个产物字节完全一致。见 [M2-03实测](../verification/v3-monorepo-m2-admin-20261227.md)。进入M2-04，权限最后，G2未达。未推送、未发布。
+
 ## 2026-12-27 · Monorepo M2-02 独立布局控制器
 
 产品提交 9501f41。纯 LayoutSettings 与可选Vue controller 复用同一个 host settings adapter/StyleConfig；窄屏、rail、tabs/首页和抽屉为运行期状态；14旧设置归一化等价，59单测10治理、11事务、实际无Vue及Vue controller tarball、四包NDS消费、官方964/全部稳定性/M5+0.18MiB、真实Screen图/生成/portal与原版双向回退均通过。锁初次解析非计划漂移已还原，只保留新增Shell Vue importer3行，同精确锁33项门禁通过。见 [M2-02实测](../verification/v3-monorepo-m2-controller-20261227.md)。进入M2-03，G2未达，仍未推送或发布。

@@ -1,0 +1,18 @@
+(node:1303) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:theme:generated-screen /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/e2e/generated-screen-parity.mjs
+
+(node:1316) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "browser": "156.0.8078.4",
+  "url": "http://127.0.0.1:19650/portal/screen/command",
+  "screenOnly": true,
+  "studioAssetCount": 0,
+  "configLoaded": true,
+  "adminStyleEmpty": true,
+  "adminStoreAbsent": true,
+  "pageErrors": []
+}

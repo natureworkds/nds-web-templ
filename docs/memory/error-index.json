@@ -807,12 +807,16 @@
       "id": "MEM-0057",
       "fingerprint": "monorepo:studio:library-vite-parent-quasar-tsconfig-before-prepare",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "mitigated",
       "events": [
         {
           "date": "2026-12-27",
           "evidence": "M1-03 实际空目录 Screen scaffold 首次 install 中 Studio Vite/Rolldown 向上解析宿主 tsconfig.json，宿主 Quasar prepare 尚未完成，缺 .quasar/tsconfig.json 退出1。成熟仓库及实际已编译 pack 消费此前通过，不能替代首次安装。增加 Studio 独立 tsconfig.json 和基于本地配置的 tsconfig.build.json；编译后25个文件 SHA256逐项零差异，根类型/46单测/治理通过；另全新目录实际生成/安装/类型/构建/Chrome /portal Screen 全部退出0。原失败和实际修复日志/摘要保留阶段证据，不要求消费方存在 Quasar。"
+        },
+        {
+          "date": "2026-12-27",
+          "evidence": "M2-03 仓库外真正首次生成 Screen 工程 pnpm install，Shell 新 Vite Admin 源库只有 tsconfig.admin.json，Vite 向上读取未 prepare 的 Quasar tsconfig，实际报 Tsconfig not found .quasar/tsconfig.json。与 M1-03 同机制，独立已编译 pack 消费通过不能证明源工程首次安装。补 Shell package 自有 tsconfig.json、admin 声明 extends 本地；实际根 Shell build 退出0，18个 dist 文件 SHA256逐项一致，无产品字节改变；原失败完整保留，重新全新生成安装/类型/构建/图/浏览器。 重建完全新目录，first install/typecheck/build、真实Screen图和/portal Chrome全部退出0。"
         }
       ]
     },
@@ -904,6 +908,32 @@
         {
           "date": "2026-12-27",
           "evidence": "M2-02仅给 Shell 添加已锁 Vue 3.5.34 可选 peer/dev，pnpm --lockfile-only 实际将既有 source-map-js 1.2.1、postcss 8.5.15、nanoid 3.3.12 从存量图移除并统一到其他已知版本。保留初始解析 diff/诊断日志，不接受非本任务的依赖漂移；基于已验收 lock 精确追加 Shell Vue importer 的3行，所有其他解析保持原样，执行最终 frozen install 与完整复测。 最终精确冻结安装、类型、33项最终命令及全量真实回归均退出0，最终diff确实仅3行。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0065",
+      "fingerprint": "shell:semantic-css-border-changed-collapsed-width",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "M2-03 Admin UI 移动后首轮完整 stability 已通过89导航轨/74固定tabs，却在侧栏官方折叠宽度观测65px，期望64px。实际同Chrome基线 M2-02 Admin dist 与新Hybrid对照：旧 aside width64/borderRightWidth0/style none、内menu64；新 aside65/borderRightWidth1/style solid、内menu64。原Uno border utility没有实际边框，语义Less显式solid增加1px。移除显式结构边框（rail/sider/tab）保持原几何，不改64px断言；保留首轮失败和实际诊断。 同Chrome实际旧/修正后aside与menu64、border0/style none、border-box逐项相同，完整stability退出0。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0066",
+      "fingerprint": "shell:admin-migration-doc-links",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "M2-03迁移 AdminHeader/AdminMenuItems 源码后首次治理硬检查报告旧文档5个断链；原类型/SDK/64单测/10治理测试通过。更新知识索引至包公开实现；历史审查保留原结论及行号语义，移除失效锚点并添加当前迁移位置说明。保留首次治理失败日志，复验硬门禁。 实际硬门禁retry退出0。"
         }
       ]
     }
