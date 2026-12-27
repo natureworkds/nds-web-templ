@@ -1,0 +1,458 @@
+[
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "packages/theme-core/dist/chunk-NGYV5BKZ.js",
+    "renderedLength": 143,
+    "importers": [
+      "packages/theme-core/dist/index.js",
+      "packages/theme-core/dist/model.js"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "packages/theme-core/dist/chunk-JSBRDJBE.js",
+    "renderedLength": 1084,
+    "importers": [
+      "packages/theme-core/dist/index.js",
+      "packages/theme-core/dist/model.js"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/layout-registry.ts",
+    "renderedLength": 1050,
+    "importers": [
+      "src/layouts/admin/AdminShell.vue?vue&type=script&setup=true&lang.ts",
+      "src/layouts/admin/SettingDrawer.vue?vue&type=script&setup=true&lang.ts",
+      "src/layouts/admin/use-menu-slicer.ts",
+      "src/stores/layout.ts",
+      "src/theme/storage.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "packages/theme-runtime/dist/persistence.js",
+    "renderedLength": 944,
+    "importers": [
+      "src/stores/layout.ts",
+      "src/theme/settings-session.ts",
+      "src/theme/storage.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/router/modules/base.ts",
+    "renderedLength": 2643,
+    "importers": [
+      "src/layouts/admin/AdminHeader.vue?vue&type=script&setup=true&lang.ts",
+      "src/layouts/admin/AdminSider.vue?vue&type=script&setup=true&lang.ts",
+      "src/layouts/admin/AdminTabs.vue?vue&type=script&setup=true&lang.ts",
+      "src/router/index.ts",
+      "src/stores/layout.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "packages/theme-core/dist/chunk-KNYOWF2N.js",
+    "renderedLength": 3129,
+    "importers": [
+      "packages/theme-core/dist/index.js"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "packages/theme-core/dist/index.js",
+    "renderedLength": 488955,
+    "importers": [
+      "packages/theme-runtime/dist/admin.js",
+      "packages/theme-runtime/dist/vue.js",
+      "src/layouts/admin/AdminShell.vue?vue&type=script&setup=true&lang.ts",
+      "src/stores/layout.ts",
+      "src/theme/color.ts",
+      "src/theme/storage.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "packages/theme-runtime/dist/system-mode.js",
+    "renderedLength": 935,
+    "importers": [
+      "packages/theme-runtime/dist/vue.js"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "packages/theme-runtime/dist/editor-context.js",
+    "renderedLength": 208,
+    "importers": [
+      "packages/theme-runtime/dist/vue.js"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "packages/theme-runtime/dist/vue.js",
+    "renderedLength": 2682,
+    "importers": [
+      "src/layouts/admin/AdminShell.vue?vue&type=script&setup=true&lang.ts",
+      "src/stores/layout.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "packages/theme-runtime/dist/style-owner.js",
+    "renderedLength": 2397,
+    "importers": [
+      "packages/theme-runtime/dist/admin.js"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "packages/theme-runtime/dist/admin.js",
+    "renderedLength": 620,
+    "importers": [
+      "src/stores/layout.ts",
+      "src/theme/color.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/stores/layout.ts",
+    "renderedLength": 9236,
+    "importers": [
+      "src/App.vue?vue&type=script&setup=true&lang.ts",
+      "src/boot/app.ts",
+      "src/boot/plugins.ts",
+      "src/layouts/admin/AdminHeader.vue?vue&type=script&setup=true&lang.ts",
+      "src/layouts/admin/AdminShell.vue?vue&type=script&setup=true&lang.ts",
+      "src/layouts/admin/AdminSider.vue?vue&type=script&setup=true&lang.ts",
+      "src/layouts/admin/AdminTabs.vue?vue&type=script&setup=true&lang.ts",
+      "src/layouts/admin/SettingDrawer.vue?vue&type=script&setup=true&lang.ts",
+      "src/layouts/screen/ScreenShell.vue?vue&type=script&setup=true&lang.ts",
+      "src/pages/dashboard/base/use-dashboard-chart.ts",
+      "src/pages/home/index.vue?vue&type=script&setup=true&lang.ts",
+      "src/pages/screen/index.vue?vue&type=script&setup=true&lang.ts",
+      "src/stores/auth.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/BrandMark.vue?vue&type=script&setup=true&lang.ts",
+    "renderedLength": 1031,
+    "importers": [
+      "src/layouts/admin/BrandMark.vue"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/BrandMark.vue",
+    "renderedLength": 219,
+    "importers": [
+      "src/layouts/admin/AdminHeader.vue?vue&type=script&setup=true&lang.ts",
+      "src/layouts/admin/AdminSider.vue?vue&type=script&setup=true&lang.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/AdminMenuIcon.vue?vue&type=script&setup=true&lang.ts",
+    "renderedLength": 1026,
+    "importers": [
+      "src/layouts/admin/AdminMenuIcon.vue"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/AdminMenuIcon.vue",
+    "renderedLength": 146,
+    "importers": [
+      "src/layouts/admin/AdminMenuItems.vue?vue&type=script&setup=true&lang.ts",
+      "src/layouts/admin/AdminSider.vue?vue&type=script&setup=true&lang.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/AdminMenuItems.vue?vue&type=script&setup=true&lang.ts",
+    "renderedLength": 1984,
+    "importers": [
+      "src/layouts/admin/AdminMenuItems.vue"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/AdminMenuItems.vue",
+    "renderedLength": 149,
+    "importers": [
+      "src/layouts/admin/AdminHeader.vue?vue&type=script&setup=true&lang.ts",
+      "src/layouts/admin/AdminSider.vue?vue&type=script&setup=true&lang.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/stores/auth.ts",
+    "renderedLength": 1061,
+    "importers": [
+      "src/ai/components/CopilotDrawer.vue?vue&type=script&setup=true&lang.ts",
+      "src/boot/app.ts",
+      "src/boot/plugins.ts",
+      "src/layouts/admin/AdminHeader.vue?vue&type=script&setup=true&lang.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/use-menu-slicer.ts",
+    "renderedLength": 2141,
+    "importers": [
+      "src/layouts/admin/AdminHeader.vue?vue&type=script&setup=true&lang.ts",
+      "src/layouts/admin/AdminShell.vue?vue&type=script&setup=true&lang.ts",
+      "src/layouts/admin/AdminSider.vue?vue&type=script&setup=true&lang.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/AdminHeader.vue?vue&type=script&setup=true&lang.ts",
+    "renderedLength": 9305,
+    "importers": [
+      "src/layouts/admin/AdminHeader.vue"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/AdminHeader.vue",
+    "renderedLength": 225,
+    "importers": [
+      "src/layouts/admin/AdminShell.vue?vue&type=script&setup=true&lang.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/AdminSider.vue?vue&type=script&setup=true&lang.ts",
+    "renderedLength": 8584,
+    "importers": [
+      "src/layouts/admin/AdminSider.vue"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/AdminSider.vue",
+    "renderedLength": 222,
+    "importers": [
+      "src/layouts/admin/AdminShell.vue?vue&type=script&setup=true&lang.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/AdminTabs.vue?vue&type=script&setup=true&lang.ts",
+    "renderedLength": 4429,
+    "importers": [
+      "src/layouts/admin/AdminTabs.vue"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/AdminTabs.vue",
+    "renderedLength": 134,
+    "importers": [
+      "src/layouts/admin/AdminShell.vue?vue&type=script&setup=true&lang.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/SettingDrawer.vue?vue&type=script&setup=true&lang.ts",
+    "renderedLength": 13069,
+    "importers": [
+      "src/layouts/admin/SettingDrawer.vue"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/SettingDrawer.vue",
+    "renderedLength": 231,
+    "importers": [
+      "src/layouts/admin/AdminShell.vue?vue&type=script&setup=true&lang.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/AdminShell.vue?vue&type=script&setup=true&lang.ts",
+    "renderedLength": 9777,
+    "importers": [
+      "src/layouts/admin/AdminShell.vue"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/index-631bdqAv.js",
+    "id": "src/layouts/admin/AdminShell.vue",
+    "renderedLength": 137,
+    "importers": [
+      "src/App.vue?vue&type=script&setup=true&lang.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/app-Cdeuda62.js",
+    "id": "src/boot/app.ts",
+    "renderedLength": 605,
+    "importers": [],
+    "dynamicImporters": [
+      ".quasar/prod-spa/client-entry.js"
+    ]
+  },
+  {
+    "chunk": "assets/base-zX018SMS.js",
+    "id": "src/pages/dashboard/base/demo-date-range.ts",
+    "renderedLength": 973,
+    "importers": [
+      "src/pages/dashboard/base/components/MiddleChart.vue?vue&type=script&setup=true&lang.ts",
+      "src/pages/dashboard/base/components/OutputOverview.vue?vue&type=script&setup=true&lang.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/base-zX018SMS.js",
+    "id": "src/pages/dashboard/base/use-dashboard-chart.ts",
+    "renderedLength": 3069,
+    "importers": [
+      "src/pages/dashboard/base/components/MiddleChart.vue?vue&type=script&setup=true&lang.ts",
+      "src/pages/dashboard/base/components/OutputOverview.vue?vue&type=script&setup=true&lang.ts",
+      "src/pages/dashboard/base/components/TopPanel.vue?vue&type=script&setup=true&lang.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/base-zX018SMS.js",
+    "id": "src/pages/dashboard/base/components/MiddleChart.vue?vue&type=script&setup=true&lang.ts",
+    "renderedLength": 3620,
+    "importers": [
+      "src/pages/dashboard/base/components/MiddleChart.vue"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/base-zX018SMS.js",
+    "id": "src/pages/dashboard/base/components/MiddleChart.vue",
+    "renderedLength": 243,
+    "importers": [
+      "src/pages/dashboard/base/index.vue?vue&type=script&setup=true&lang.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/base-zX018SMS.js",
+    "id": "src/pages/dashboard/base/components/OutputOverview.vue?vue&type=script&setup=true&lang.ts",
+    "renderedLength": 6686,
+    "importers": [
+      "src/pages/dashboard/base/components/OutputOverview.vue"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/base-zX018SMS.js",
+    "id": "src/pages/dashboard/base/components/OutputOverview.vue",
+    "renderedLength": 167,
+    "importers": [
+      "src/pages/dashboard/base/index.vue?vue&type=script&setup=true&lang.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/base-zX018SMS.js",
+    "id": "src/pages/dashboard/base/components/RankList.vue?vue&type=script&setup=true&lang.ts",
+    "renderedLength": 7256,
+    "importers": [
+      "src/pages/dashboard/base/components/RankList.vue"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/base-zX018SMS.js",
+    "id": "src/pages/dashboard/base/components/RankList.vue",
+    "renderedLength": 149,
+    "importers": [
+      "src/pages/dashboard/base/index.vue?vue&type=script&setup=true&lang.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/base-zX018SMS.js",
+    "id": "src/pages/dashboard/base/components/TopPanel.vue?vue&type=script&setup=true&lang.ts",
+    "renderedLength": 3490,
+    "importers": [
+      "src/pages/dashboard/base/components/TopPanel.vue"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/base-zX018SMS.js",
+    "id": "src/pages/dashboard/base/components/TopPanel.vue",
+    "renderedLength": 234,
+    "importers": [
+      "src/pages/dashboard/base/index.vue?vue&type=script&setup=true&lang.ts"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/base-zX018SMS.js",
+    "id": "src/pages/dashboard/base/index.vue?vue&type=script&setup=true&lang.ts",
+    "renderedLength": 546,
+    "importers": [
+      "src/pages/dashboard/base/index.vue"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/base-zX018SMS.js",
+    "id": "src/pages/dashboard/base/index.vue",
+    "renderedLength": 213,
+    "importers": [],
+    "dynamicImporters": [
+      "src/router/modules/base.ts"
+    ]
+  },
+  {
+    "chunk": "assets/home-BSINXDH_.js",
+    "id": "src/pages/home/index.vue?vue&type=script&setup=true&lang.ts",
+    "renderedLength": 4905,
+    "importers": [
+      "src/pages/home/index.vue"
+    ],
+    "dynamicImporters": []
+  },
+  {
+    "chunk": "assets/home-BSINXDH_.js",
+    "id": "src/pages/home/index.vue",
+    "renderedLength": 118,
+    "importers": [],
+    "dynamicImporters": [
+      "src/router/modules/base.ts"
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+(node:360) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 theme:upstream /workspace/scratch/5c844905133a/nds-migration/repo
+> node scripts/theme-upstream.mjs
+
+(node:373) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "counts": {
+    "tdesign-default": {
+      "light": 243,
+      "dark": 243
+    },
+    "tencent-cloud": {
+      "light": 237,
+      "dark": 241
+    }
+  },
+  "membershipNegativeControl": true,
+  "rootDifferences": 0,
+  "extraRuleDifferences": 0,
+  "versionChanges": [],
+  "sourceDifferences": [],
+  "screenKeysChecked": 8,
+  "missingScreenKeys": [],
+  "output": "test-results/theme-upstream"
+}
