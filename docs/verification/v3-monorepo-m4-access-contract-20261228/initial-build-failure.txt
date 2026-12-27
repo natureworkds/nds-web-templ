@@ -1,0 +1,5 @@
+. postinstall: src/registry.ts(22,7): error TS2322: Type 'RouteGrant' is not assignable to type 'TrustedTarget'.
+. postinstall:     Type '{ readonly kind: "page"; readonly pageKey: string; }' is not assignable to type '{ readonly kind: "page"; readonly pageKey: string; } & { readonly routeName: string; readonly pluginId?: string | undefined; }'.
+. postinstall:       Property 'routeName' is missing in type '{ readonly kind: "page"; readonly pageKey: string; }' but required in type '{ readonly routeName: string; readonly pluginId?: string | undefined; }'.
+. postinstall:  ELIFECYCLE  Command failed with exit code 2.
+ ELIFECYCLE  Command failed with exit code 2.

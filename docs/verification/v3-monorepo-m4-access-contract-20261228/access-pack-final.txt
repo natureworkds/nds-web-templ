@@ -1,0 +1,220 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:access:pack /workspace/scratch/5c844905133a/nds-migration/repo
+> pnpm --filter @nds/access build && node tests/access-package.mjs
+
+(node:19) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/access@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/access
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:37) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:58) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+$ pnpm pack --pack-destination /workspace/scratch/5c844905133a/test-tmp/nds-access-independent-rCmMZ2/archives
+ 📦  @nds/access@1.0.0-rc.1
+Tarball Contents
+dist/contracts.d.ts
+dist/contracts.js
+dist/index.d.ts
+dist/index.js
+dist/registry.d.ts
+dist/registry.js
+dist/runtime.d.ts
+dist/runtime.js
+dist/snapshot.d.ts
+dist/snapshot.js
+dist/validation.d.ts
+dist/validation.js
+LICENSE
+package.json
+README.md
+Tarball Details
+/workspace/scratch/5c844905133a/test-tmp/nds-access-independent-rCmMZ2/archives/nds-access-1.0.0-rc.1.tgz
+ (node:66) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+$ tar -tzf /workspace/scratch/5c844905133a/test-tmp/nds-access-independent-rCmMZ2/archives/nds-access-1.0.0-rc.1.tgz
+ package/LICENSE
+package/dist/contracts.js
+package/dist/index.js
+package/dist/registry.js
+package/dist/runtime.js
+package/dist/snapshot.js
+package/dist/validation.js
+package/package.json
+package/README.md
+package/dist/contracts.d.ts
+package/dist/index.d.ts
+package/dist/registry.d.ts
+package/dist/runtime.d.ts
+package/dist/snapshot.d.ts
+package/dist/validation.d.ts
+
+$ tar -xOzf /workspace/scratch/5c844905133a/test-tmp/nds-access-independent-rCmMZ2/archives/nds-access-1.0.0-rc.1.tgz package/package.json
+ {
+  "name": "@nds/access",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "description": "NDS 产品无关授权快照、可信前端注册表与 Access 生命周期",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "devDependencies": {
+    "typescript": "6.0.3"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json"
+  }
+}
+ARCHIVE_SHA256 26b946a5405bfcf0f569f7f4cd6d36117f5f9b9557a42077588c14e1d12658bb
+$ pnpm install --prefer-offline --store-dir /tmp/nds-migration-pnpm-store
+ Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +2
+++
+Progress: resolved 2, reused 1, downloaded 1, added 2, done
+
+dependencies:
++ @nds/access 1.0.0-rc.1
+
+devDependencies:
++ typescript 6.0.3 (7.1.2 is available)
+
+Done in 501ms using pnpm v10.29.2
+ (node:87) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:87) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:87) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:87) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+$ pnpm install --frozen-lockfile --prefer-offline --store-dir /tmp/nds-migration-pnpm-store
+ Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 407ms using pnpm v10.29.2
+ (node:107) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:107) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+$ pnpm exec tsc -p tsconfig.json
+  (node:125) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+$ /tmp/nds-migration-tools/node_modules/node/bin/node build/consumer.js
+  (node:155) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+$ /tmp/nds-migration-tools/node_modules/node/bin/node --test access.test.ts
+ TAP version 13
+# (node:170) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: registry rejects duplicate frontend keys, route aliases and executable/url fields
+ok 1 - registry rejects duplicate frontend keys, route aliases and executable/url fields
+  ---
+  duration_ms: 1.437893
+  type: 'test'
+  ...
+# Subtest: snapshot is detached and recursively immutable; trusted frontend owns route name and resource mapping
+ok 2 - snapshot is detached and recursively immutable; trusted frontend owns route name and resource mapping
+  ---
+  duration_ms: 1.346796
+  type: 'test'
+  ...
+# Subtest: unknown, duplicated, conflicting, unauthorized, malformed and executable grants fail closed
+ok 3 - unknown, duplicated, conflicting, unauthorized, malformed and executable grants fail closed
+  ---
+  duration_ms: 1.927774
+  type: 'test'
+  ...
+# Subtest: two independently shaped mock IAM adapters normalize the same contract; hidden direct grant stays independent
+ok 4 - two independently shaped mock IAM adapters normalize the same contract; hidden direct grant stays independent
+  ---
+  duration_ms: 0.724115
+  type: 'test'
+  ...
+# Subtest: refresh aborts old request and stale success or error cannot override newer authorization
+ok 5 - refresh aborts old request and stale success or error cannot override newer authorization
+  ---
+  duration_ms: 0.99876
+  type: 'test'
+  ...
+# Subtest: same adapter refresh immediately revokes; malformed or failed load never retains old grants
+ok 6 - same adapter refresh immediately revokes; malformed or failed load never retains old grants
+  ---
+  duration_ms: 0.699367
+  type: 'test'
+  ...
+# Subtest: logout clears before request, aborts stale load, fails closed on server error until explicit reauthentication
+ok 7 - logout clears before request, aborts stale load, fails closed on server error until explicit reauthentication
+  ---
+  duration_ms: 19.771097
+  type: 'test'
+  ...
+# Subtest: new session can replace a pending logout without being cleared by its late response
+ok 8 - new session can replace a pending logout without being cleared by its late response
+  ---
+  duration_ms: 0.608851
+  type: 'test'
+  ...
+# Subtest: reentrant observer cannot publish stale permission or reattach stale pending controller
+ok 9 - reentrant observer cannot publish stale permission or reattach stale pending controller
+  ---
+  duration_ms: 1.433728
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 168.480485
+ (node:163) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node --version
+ v24.24.0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node build/consumer.js
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node --test access.test.ts
+ ✔ registry rejects duplicate frontend keys, route aliases and executable/url fields (1.276941ms)
+✔ snapshot is detached and recursively immutable; trusted frontend owns route name and resource mapping (1.070929ms)
+✔ unknown, duplicated, conflicting, unauthorized, malformed and executable grants fail closed (1.805519ms)
+✔ two independently shaped mock IAM adapters normalize the same contract; hidden direct grant stays independent (0.61492ms)
+✔ refresh aborts old request and stale success or error cannot override newer authorization (0.653027ms)
+✔ same adapter refresh immediately revokes; malformed or failed load never retains old grants (0.537132ms)
+✔ logout clears before request, aborts stale load, fails closed on server error until explicit reauthentication (0.558173ms)
+✔ new session can replace a pending logout without being cleared by its late response (0.335568ms)
+✔ reentrant observer cannot publish stale permission or reattach stale pending controller (0.407766ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 116.420608
+
+ACCESS_PACK_CONSUMER_OK {"sha":"26b946a5405bfcf0f569f7f4cd6d36117f5f9b9557a42077588c14e1d12658bb","firstLock":"fc3ebd4bed9d930c49a00bcef0f3d76c4ff04db3beb422acb04f7936ee28bf98","members":15}

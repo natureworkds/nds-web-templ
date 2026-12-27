@@ -1,0 +1,574 @@
+(node:871) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:878) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:878) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: registry rejects duplicate frontend keys, route aliases and executable/url fields
+ok 1 - registry rejects duplicate frontend keys, route aliases and executable/url fields
+  ---
+  duration_ms: 6.129547
+  type: 'test'
+  ...
+# Subtest: snapshot is detached and recursively immutable; trusted frontend owns route name and resource mapping
+ok 2 - snapshot is detached and recursively immutable; trusted frontend owns route name and resource mapping
+  ---
+  duration_ms: 1.277712
+  type: 'test'
+  ...
+# Subtest: unknown, duplicated, conflicting, unauthorized, malformed and executable grants fail closed
+ok 3 - unknown, duplicated, conflicting, unauthorized, malformed and executable grants fail closed
+  ---
+  duration_ms: 1.082616
+  type: 'test'
+  ...
+# Subtest: two independently shaped mock IAM adapters normalize the same contract; hidden direct grant stays independent
+ok 4 - two independently shaped mock IAM adapters normalize the same contract; hidden direct grant stays independent
+  ---
+  duration_ms: 0.723985
+  type: 'test'
+  ...
+# Subtest: refresh aborts old request and stale success or error cannot override newer authorization
+ok 5 - refresh aborts old request and stale success or error cannot override newer authorization
+  ---
+  duration_ms: 0.60172
+  type: 'test'
+  ...
+# Subtest: same adapter refresh immediately revokes; malformed or failed load never retains old grants
+ok 6 - same adapter refresh immediately revokes; malformed or failed load never retains old grants
+  ---
+  duration_ms: 0.6544
+  type: 'test'
+  ...
+# Subtest: logout clears before request, aborts stale load, fails closed on server error until explicit reauthentication
+ok 7 - logout clears before request, aborts stale load, fails closed on server error until explicit reauthentication
+  ---
+  duration_ms: 0.653488
+  type: 'test'
+  ...
+# Subtest: new session can replace a pending logout without being cleared by its late response
+ok 8 - new session can replace a pending logout without being cleared by its late response
+  ---
+  duration_ms: 0.269808
+  type: 'test'
+  ...
+# Subtest: reentrant observer cannot publish stale permission or reattach stale pending controller
+ok 9 - reentrant observer cannot publish stale permission or reattach stale pending controller
+  ---
+  duration_ms: 1.780783
+  type: 'test'
+  ...
+# (node:879) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:879) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Official four preset root maps are exactly preserved, including mode-specific aliases
+ok 10 - Official four preset root maps are exactly preserved, including mode-specific aliases
+  ---
+  duration_ms: 5.283208
+  type: 'test'
+  ...
+# Subtest: All 15 official colors plus custom edge cases: preserve complete algorithm grades in both strategies and modes
+ok 11 - All 15 official colors plus custom edge cases: preserve complete algorithm grades in both strategies and modes
+  ---
+  duration_ms: 470.006021
+  type: 'test'
+  ...
+# Subtest: Neutral link and independent base, all 14 grades, alias edit, recovery and functional colors
+ok 12 - Neutral link and independent base, all 14 grades, alias edit, recovery and functional colors
+  ---
+  duration_ms: 298.327299
+  type: 'test'
+  ...
+# Subtest: Five font/radius/shadow presets, 16 line heights, text colors and size aliases
+ok 13 - Five font/radius/shadow presets, 16 line heights, text colors and size aliases
+  ---
+  duration_ms: 3.051884
+  type: 'test'
+  ...
+# Subtest: Strict legacy migration, scope-safe CSS and original export preserve distinct contracts
+ok 14 - Strict legacy migration, scope-safe CSS and original export preserve distinct contracts
+  ---
+  duration_ms: 2.697938
+  type: 'test'
+  ...
+# Subtest: Core display conversion uses the frozen colour algorithm
+ok 15 - Core display conversion uses the frozen colour algorithm
+  ---
+  duration_ms: 0.372102
+  type: 'test'
+  ...
+# (node:880) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:880) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: theme file export uses the specified saved or draft profile without mutating state
+ok 16 - theme file export uses the specified saved or draft profile without mutating state
+  ---
+  duration_ms: 20.233229
+  type: 'test'
+  ...
+# Subtest: equal values with differently ordered override keys are not dirty or extra history
+ok 17 - equal values with differently ordered override keys are not dirty or extra history
+  ---
+  duration_ms: 1.559899
+  type: 'test'
+  ...
+# Subtest: import gate validates size, schema and legacy migration before preparing a ticket
+ok 18 - import gate validates size, schema and legacy migration before preparing a ticket
+  ---
+  duration_ms: 2.702156
+  type: 'test'
+  ...
+# Subtest: late file results and confirmation tickets cannot cross revision/account/shell or cancel boundaries
+ok 19 - late file results and confirmation tickets cannot cross revision/account/shell or cancel boundaries
+  ---
+  duration_ms: 1.133403
+  type: 'test'
+  ...
+# (node:886) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:886) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Admin profile: strict versioned JSON rejects arbitrary CSS, wrong version and invalid bounds
+ok 20 - Admin profile: strict versioned JSON rejects arbitrary CSS, wrong version and invalid bounds
+  ---
+  duration_ms: 16.326502
+  type: 'test'
+  ...
+# Subtest: Admin compiler: official presets and two mode values; custom categories and charts share tokens
+ok 21 - Admin compiler: official presets and two mode values; custom categories and charts share tokens
+  ---
+  duration_ms: 172.997787
+  type: 'test'
+  ...
+# Subtest: Product configuration supports three explicit build profiles
+ok 22 - Product configuration supports three explicit build profiles
+  ---
+  duration_ms: 0.235466
+  type: 'test'
+  ...
+# Subtest: Profile storage: legacy records and atomic extension remain app/base/user scoped
+ok 23 - Profile storage: legacy records and atomic extension remain app/base/user scoped
+  ---
+  duration_ms: 13.618419
+  type: 'test'
+  ...
+# Subtest: Official typography actions preserve height on size edits and freeze explicit height results
+ok 24 - Official typography actions preserve height on size edits and freeze explicit height results
+  ---
+  duration_ms: 5.796974
+  type: 'test'
+  ...
+# Subtest: Semantic token registry resolves active CSS rather than upstream static panel mapping
+ok 25 - Semantic token registry resolves active CSS rather than upstream static panel mapping
+  ---
+  duration_ms: 1.321418
+  type: 'test'
+  ...
+# (node:892) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:892) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ActionDispatcher: write/dangerous rejects AI by default, allows explicit AI, enforces instanceId and Zod
+ok 26 - ActionDispatcher: write/dangerous rejects AI by default, allows explicit AI, enforces instanceId and Zod
+  ---
+  duration_ms: 17.792319
+  type: 'test'
+  ...
+# Subtest: ContextHub: aborts timed-out provider at 300ms, redacts sensitive data, and truncates budget
+ok 27 - ContextHub: aborts timed-out provider at 300ms, redacts sensitive data, and truncates budget
+  ---
+  duration_ms: 94.375654
+  type: 'test'
+  ...
+# Subtest: BlockRegistry: denies actions when allowedActions is omitted (R21)
+ok 28 - BlockRegistry: denies actions when allowedActions is omitted (R21)
+  ---
+  duration_ms: 0.508439
+  type: 'test'
+  ...
+# (node:898) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:898) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: M4 Security Chain: dangerous AI action requires confirmation ticket and rejects forged/tampered/wrong-user/expired/replayed tickets
+ok 29 - M4 Security Chain: dangerous AI action requires confirmation ticket and rejects forged/tampered/wrong-user/expired/replayed tickets
+  ---
+  duration_ms: 7.357714
+  type: 'test'
+  ...
+# Subtest: Review P0-3: concurrent idempotent calls with same callId execute handler ONCE and reject different params
+ok 30 - Review P0-3: concurrent idempotent calls with same callId execute handler ONCE and reject different params
+  ---
+  duration_ms: 15.689259
+  type: 'test'
+  ...
+# Subtest: Review 88788b01-2: synchronous throw and async reject both clear inFlightMap and allow sequential retry with same callId
+ok 31 - Review 88788b01-2: synchronous throw and async reject both clear inFlightMap and allow sequential retry with same callId
+  ---
+  duration_ms: 1.273646
+  type: 'test'
+  ...
+# (node:904) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:904) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: old combined StyleConfig defaults and 14 actual normalization baselines remain field-identical
+ok 32 - old combined StyleConfig defaults and 14 actual normalization baselines remain field-identical
+  ---
+  duration_ms: 2.105523
+  type: 'test'
+  ...
+# Subtest: controller updates only the explicitly assigned layout patch through the shared host adapter
+ok 33 - controller updates only the explicitly assigned layout patch through the shared host adapter
+  ---
+  duration_ms: 1.880923
+  type: 'test'
+  ...
+# Subtest: narrow compact overrides stay transient, reset on width change, and preserve explicit host reconciliation
+ok 34 - narrow compact overrides stay transient, reset on width change, and preserve explicit host reconciliation
+  ---
+  duration_ms: 0.890476
+  type: 'test'
+  ...
+# Subtest: runtime tabs dedupe by path, replace fullPath on query/hash, protect injected home; UI state never persists
+ok 35 - runtime tabs dedupe by path, replace fullPath on query/hash, protect injected home; UI state never persists
+  ---
+  duration_ms: 1.324492
+  type: 'test'
+  ...
+# Subtest: explicit dispose and Vue scope exit prevent stale layout actions, without rewriting host storage
+ok 36 - explicit dispose and Vue scope exit prevent stale layout actions, without rewriting host storage
+  ---
+  duration_ms: 0.617494
+  type: 'test'
+  ...
+# (node:911) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:911) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: frozen actual G1 layout and navigation oracle: all 264 slices and entry trees equal
+ok 37 - frozen actual G1 layout and navigation oracle: all 264 slices and entry trees equal
+  ---
+  duration_ms: 19.969119
+  type: 'test'
+  ...
+# (node:982) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:982) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: LAYOUT_REGISTRY: exposes all 6 enterprise navigation layouts declaratively
+ok 38 - LAYOUT_REGISTRY: exposes all 6 enterprise navigation layouts declaratively
+  ---
+  duration_ms: 1.62693
+  type: 'test'
+  ...
+# Subtest: sliceMenuTree: slices top/rail/side menus accurately across all 6 modes and hideSubWhenEmpty
+ok 39 - sliceMenuTree: slices top/rail/side menus accurately across all 6 modes and hideSubWhenEmpty
+  ---
+  duration_ms: 0.87932
+  type: 'test'
+  ...
+# Subtest: named routes win over path prefixes without rewriting the default click target
+ok 40 - named routes win over path prefixes without rewriting the default click target
+  ---
+  duration_ms: 4.920999
+  type: 'test'
+  ...
+# Subtest: deep routes preserve their root, default entry and selected leaf in all layouts
+ok 41 - deep routes preserve their root, default entry and selected leaf in all layouts
+  ---
+  duration_ms: 0.463771
+  type: 'test'
+  ...
+# Subtest: rail navigation preserves complete labels and explicit local icon metadata
+ok 42 - rail navigation preserves complete labels and explicit local icon metadata
+  ---
+  duration_ms: 0.233102
+  type: 'test'
+  ...
+# Subtest: route, iframe and external menu targets are distinct; lookup never treats IDs as router paths
+ok 43 - route, iframe and external menu targets are distinct; lookup never treats IDs as router paths
+  ---
+  duration_ms: 0.473395
+  type: 'test'
+  ...
+# Subtest: invalid targets cannot become navigable leaves; valid external IDs still require host lookup
+ok 44 - invalid targets cannot become navigable leaves; valid external IDs still require host lookup
+  ---
+  duration_ms: 0.325853
+  type: 'test'
+  ...
+# Subtest: empty and missing menu states preserve the existing fallback and hideSubWhenEmpty semantics
+ok 45 - empty and missing menu states preserve the existing fallback and hideSubWhenEmpty semantics
+  ---
+  duration_ms: 0.23792
+  type: 'test'
+  ...
+# (node:988) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:988) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: M5 Scaffold: creates standard 3.0 plugin repo with peerDependencies, ADR-0003 container name, and plugin-skill.md
+ok 46 - M5 Scaffold: creates standard 3.0 plugin repo with peerDependencies, ADR-0003 container name, and plugin-skill.md
+  ---
+  duration_ms: 31.321473
+  type: 'test'
+  ...
+# Subtest: M5 Scaffold: creates 3.0 app scaffold for both root path and subpath without leaking template verification links
+ok 47 - M5 Scaffold: creates 3.0 app scaffold for both root path and subpath without leaking template verification links
+  ---
+  duration_ms: 918.838295
+  type: 'test'
+  ...
+# Subtest: M5 Scaffold: explicit screen product and invalid product rejected before writes
+ok 48 - M5 Scaffold: explicit screen product and invalid product rejected before writes
+  ---
+  duration_ms: 128.576646
+  type: 'test'
+  ...
+# Subtest: M3 Scaffold: reject occupied targets, reserved identity and altered archive before writes
+ok 49 - M3 Scaffold: reject occupied targets, reserved identity and altered archive before writes
+  ---
+  duration_ms: 12.444654
+  type: 'test'
+  ...
+# (node:999) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:999) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Navigation resources default empty, exact-origin registry and stable ID-only menu
+ok 50 - Navigation resources default empty, exact-origin registry and stable ID-only menu
+  ---
+  duration_ms: 2.053654
+  type: 'test'
+  ...
+# Subtest: Navigation registry rejects arbitrary URLs, origin/credential/path tricks and unsupported sandbox privileges
+ok 51 - Navigation registry rejects arbitrary URLs, origin/credential/path tricks and unsupported sandbox privileges
+  ---
+  duration_ms: 1.189839
+  type: 'test'
+  ...
+# Subtest: Host navigator routes registered iframe IDs internally, rejects unknown and invalid targets without side effect
+ok 52 - Host navigator routes registered iframe IDs internally, rejects unknown and invalid targets without side effect
+  ---
+  duration_ms: 0.701901
+  type: 'test'
+  ...
+# Subtest: Plugins cannot claim host navigation namespace through routes or aliases
+ok 53 - Plugins cannot claim host navigation namespace through routes or aliases
+  ---
+  duration_ms: 0.531183
+  type: 'test'
+  ...
+# (node:1012) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1012) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: resolvePluginOrder: topological sort, cycle detection, missing requires reject, optionalRequires degrade
+ok 54 - resolvePluginOrder: topological sort, cycle detection, missing requires reject, optionalRequires degrade
+  ---
+  duration_ms: 1.637986
+  type: 'test'
+  ...
+# Subtest: PluginHost: rejects cross-plugin route/action conflicts without harming existing plugin
+ok 55 - PluginHost: rejects cross-plugin route/action conflicts without harming existing plugin
+  ---
+  duration_ms: 6.424443
+  type: 'test'
+  ...
+# Subtest: PluginHost: upgrade failure performs LIFO rollback and preserves active v1.0.0 instance (R08/R12)
+ok 56 - PluginHost: upgrade failure performs LIFO rollback and preserves active v1.0.0 instance (R08/R12)
+  ---
+  duration_ms: 2.076509
+  type: 'test'
+  ...
+# Subtest: PluginHost: R18 active-route unload aborts on cancelled leave guard and redirects safely when allowed
+ok 57 - PluginHost: R18 active-route unload aborts on cancelled leave guard and redirects safely when allowed
+  ---
+  duration_ms: 3.599182
+  type: 'test'
+  ...
+# Subtest: Review P0-1: commit-phase invalid route regex rolls back new routes and restores prev c.old; prev.deactivate error is isolated
+ok 58 - Review P0-1: commit-phase invalid route regex rolls back new routes and restores prev c.old; prev.deactivate error is isolated
+  ---
+  duration_ms: 1.756906
+  type: 'test'
+  ...
+# Subtest: Review P0-2: SemVer requires rejection, optionalRequires degradation, fail-closed origin, and pre-load manifest validation
+ok 59 - Review P0-2: SemVer requires rejection, optionalRequires degradation, fail-closed origin, and pre-load manifest validation
+  ---
+  duration_ms: 1.38227
+  type: 'test'
+  ...
+# Subtest: Review 88788b01-1: late commit failure restores overwritten actions, blocks, context providers, and ownership maps
+ok 60 - Review 88788b01-1: late commit failure restores overwritten actions, blocks, context providers, and ownership maps
+  ---
+  duration_ms: 2.061126
+  type: 'test'
+  ...
+# Subtest: preflight failure disposes candidate styles without changing the host
+ok 61 - preflight failure disposes candidate styles without changing the host
+  ---
+  duration_ms: 0.35704
+  type: 'test'
+  ...
+# (node:1024) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1024) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: relative plugin resources resolve against the manifest directory, not current host route
+ok 62 - relative plugin resources resolve against the manifest directory, not current host route
+  ---
+  duration_ms: 5.7345
+  type: 'test'
+  ...
+# Subtest: resolved entry, style and assets-base origins are all checked fail closed
+ok 63 - resolved entry, style and assets-base origins are all checked fail closed
+  ---
+  duration_ms: 0.510622
+  type: 'test'
+  ...
+# Subtest: active graph cannot acquire a mandatory cycle through an upgrade
+ok 64 - active graph cannot acquire a mandatory cycle through an upgrade
+  ---
+  duration_ms: 0.613958
+  type: 'test'
+  ...
+# Subtest: partial plugin stylesheet load failure removes every attached link
+ok 65 - partial plugin stylesheet load failure removes every attached link
+  ---
+  duration_ms: 0.689563
+  type: 'test'
+  ...
+# (node:1032) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1032) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: registerNdsRoutes: registers valid routes and rejects duplicate name or conflicting path
+ok 66 - registerNdsRoutes: registers valid routes and rejects duplicate name or conflicting path
+  ---
+  duration_ms: 3.02946
+  type: 'test'
+  ...
+# (node:1048) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1048) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Shell source only depends on its own code, Vue, TDesign and VueUse; no root/host/private UI imports
+ok 67 - Shell source only depends on its own code, Vue, TDesign and VueUse; no root/host/private UI imports
+  ---
+  duration_ms: 10.069874
+  type: 'test'
+  ...
+# (node:1060) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1060) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: trusted local implementation IDs preserve built-in capabilities and legacy product redirects
+ok 68 - trusted local implementation IDs preserve built-in capabilities and legacy product redirects
+  ---
+  duration_ms: 5.698125
+  type: 'test'
+  ...
+# Subtest: reject unknown, mismatched, remote implementation IDs and unsupported custom products
+ok 69 - reject unknown, mismatched, remote implementation IDs and unsupported custom products
+  ---
+  duration_ms: 0.253583
+  type: 'test'
+  ...
+# (node:1067) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1067) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Theme storage: sanitizes corrupted payload, unknown layout/mode enums, and isolates user keys
+ok 70 - Theme storage: sanitizes corrupted payload, unknown layout/mode enums, and isolates user keys
+  ---
+  duration_ms: 2.64548
+  type: 'test'
+  ...
+# Subtest: Theme color engine: generates 10-step tvision-color tokens scoped away from ScreenShell
+ok 71 - Theme color engine: generates 10-step tvision-color tokens scoped away from ScreenShell
+  ---
+  duration_ms: 48.563439
+  type: 'test'
+  ...
+# Subtest: ui-audit: rejects :deep(.t-*) in src/layouts/, src/pages/dashboard/, and src/theme/
+ok 72 - ui-audit: rejects :deep(.t-*) in src/layouts/, src/pages/dashboard/, and src/theme/
+  ---
+  duration_ms: 0.894382
+  type: 'test'
+  ...
+# Subtest: Dashboard palette does not merge green brand and second data series
+ok 73 - Dashboard palette does not merge green brand and second data series
+  ---
+  duration_ms: 11.24512
+  type: 'test'
+  ...
+# (node:1095) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1095) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Asset policy defaults local and resolves exact deployment-relative same-origin paths
+ok 74 - Asset policy defaults local and resolves exact deployment-relative same-origin paths
+  ---
+  duration_ms: 1.359866
+  type: 'test'
+  ...
+# Subtest: Asset policy rejects unknown fields, schemes, credentials, origins, traversal and unverified critical fonts/logo
+ok 75 - Asset policy rejects unknown fields, schemes, credentials, origins, traversal and unverified critical fonts/logo
+  ---
+  duration_ms: 1.02561
+  type: 'test'
+  ...
+# Subtest: Asset resolver deduplicates exact verified content, omits credentials and revokes its URLs
+ok 76 - Asset resolver deduplicates exact verified content, omits credentials and revokes its URLs
+  ---
+  duration_ms: 13.830009
+  type: 'test'
+  ...
+# Subtest: Invalid digest, bounded bytes and local-only policy return fallback without resource leakage
+ok 77 - Invalid digest, bounded bytes and local-only policy return fallback without resource leakage
+  ---
+  duration_ms: 2.422933
+  type: 'test'
+  ...
+# (node:1096) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1096) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Runtime draft retains starting fingerprint across synchronization of committed state
+ok 78 - Runtime draft retains starting fingerprint across synchronization of committed state
+  ---
+  duration_ms: 4.734588
+  type: 'test'
+  ...
+# Subtest: Runtime brand update preserves semantically unrelated profile overrides
+ok 79 - Runtime brand update preserves semantically unrelated profile overrides
+  ---
+  duration_ms: 0.824066
+  type: 'test'
+  ...
+# Subtest: Fallback coordinator orders same-key operations and rejects obsolete scope
+ok 80 - Fallback coordinator orders same-key operations and rejects obsolete scope
+  ---
+  duration_ms: 0.536261
+  type: 'test'
+  ...
+# Subtest: Stable explicit app ID survives display title changes; legacy title fallback unchanged
+ok 81 - Stable explicit app ID survives display title changes; legacy title fallback unchanged
+  ---
+  duration_ms: 0.283889
+  type: 'test'
+  ...
+1..81
+# tests 81
+# suites 0
+# pass 81
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1925.438171

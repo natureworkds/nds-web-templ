@@ -1,0 +1,70 @@
+(node:42) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:49) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:49) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: registry rejects duplicate frontend keys, route aliases and executable/url fields
+ok 1 - registry rejects duplicate frontend keys, route aliases and executable/url fields
+  ---
+  duration_ms: 1.218842
+  type: 'test'
+  ...
+# Subtest: snapshot is detached and recursively immutable; trusted frontend owns route name and resource mapping
+ok 2 - snapshot is detached and recursively immutable; trusted frontend owns route name and resource mapping
+  ---
+  duration_ms: 1.075296
+  type: 'test'
+  ...
+# Subtest: unknown, duplicated, conflicting, unauthorized, malformed and executable grants fail closed
+ok 3 - unknown, duplicated, conflicting, unauthorized, malformed and executable grants fail closed
+  ---
+  duration_ms: 1.207485
+  type: 'test'
+  ...
+# Subtest: two independently shaped mock IAM adapters normalize the same contract; hidden direct grant stays independent
+ok 4 - two independently shaped mock IAM adapters normalize the same contract; hidden direct grant stays independent
+  ---
+  duration_ms: 0.671335
+  type: 'test'
+  ...
+# Subtest: refresh aborts old request and stale success or error cannot override newer authorization
+ok 5 - refresh aborts old request and stale success or error cannot override newer authorization
+  ---
+  duration_ms: 0.413785
+  type: 'test'
+  ...
+# Subtest: same adapter refresh immediately revokes; malformed or failed load never retains old grants
+ok 6 - same adapter refresh immediately revokes; malformed or failed load never retains old grants
+  ---
+  duration_ms: 0.484963
+  type: 'test'
+  ...
+# Subtest: logout clears before request, aborts stale load, fails closed on server error until explicit reauthentication
+ok 7 - logout clears before request, aborts stale load, fails closed on server error until explicit reauthentication
+  ---
+  duration_ms: 0.565135
+  type: 'test'
+  ...
+# Subtest: new session can replace a pending logout without being cleared by its late response
+ok 8 - new session can replace a pending logout without being cleared by its late response
+  ---
+  duration_ms: 0.262006
+  type: 'test'
+  ...
+# Subtest: reentrant observer cannot publish stale permission or reattach stale pending controller
+ok 9 - reentrant observer cannot publish stale permission or reattach stale pending controller
+  ---
+  duration_ms: 1.809666
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 249.657787

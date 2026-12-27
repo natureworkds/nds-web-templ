@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 2026-12-28 · Monorepo M4-01 独立 Access 授权契约
+
+实现源a06be08；独立零运行时依赖 Access 包、稳定资源ID、深冻结快照、统一 epoch 失败关闭、两模拟Adapter。实际候选独立安装、冻结、严格类型与Node22/24各9项授权合同；81单测、7发布策略、10治理、宿主构建/Chrome M1通过。G3九包未变且原候选校验通过。[M4-01报告](../verification/v3-monorepo-m4-access-contract-20261228.md)。26/30项，进入M4-02；未接入真实IAM。
+
 ## 2026-12-28 · Monorepo G3 框架本地交付综合验收
 
 综合审核27422ad；实际九包源2b1c255。前24项完成报告/提交、全部候选摘要与源码锁、九包DAG和实际六工程相同lock、互装/长期/资源/独立Screen/实际回退证据交叉确认。发布流程和[新手/三方接入手册](../development/v3-framework-consumer-guide.md)已固化。[G3报告](../verification/v3-monorepo-g3-20261228.md)。25/30项，进入M4-01授权契约。真私服、生产CDN及原生跨平台尚未验证，真实权限未接入。
