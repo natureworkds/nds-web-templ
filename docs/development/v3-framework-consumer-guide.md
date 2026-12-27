@@ -1,6 +1,6 @@
-# NDS v3 独立框架接入与开发实践手册（M4-02 本地授权接入版）
+# NDS v3 独立框架接入与开发实践手册（M4-03 本地操作与数据授权版）
 
-版本 v1.1 · 2026-12-28 · 当前本地产品候选 2964a73b8eec87e4f3d1437da4fd362519125903 的十包（候选第六批）；v1.0 为 G3 九包本地交付手册。新增独立 Access、授权路由/资源与会话生命周期。本文面向初次使用模板的新开发者、迁移旧工程的开发者和第三方业务模块作者。M4-02 仅通过受控模拟权限，实际操作/后端数据权限及企业 IAM 联调仍待后续；实际 registry 未发布，Mac/Windows 原生验收尚待。
+版本 v1.2 · 2026-12-28 · 本地产品候选 78d5b50cfd365ba443756029a618b32b530298fa 的十包（候选第八批）；v1.1 为 M4-02 授权路由与资源接入版，v1.0 为 G3 独立框架手册。新增同一会话的操作、服务、插件与 AI 权限，以及受控后端独立 HTTP 拒绝验证。面向初次使用模板、迁移旧工程和编写第三方模块的开发者。真实企业 IAM、生产数据范围、私服/生产 CDN 与 Mac/Windows 原生验收尚待；本地 mock 不是生产授权。
 
 ## 1. 为什么同一个仓库、多个包
 
@@ -26,9 +26,9 @@ Shell 与主题是兄弟能力：Shell 接收窄页面/菜单/设置端口，不
 | @nds/theme-core | 1.0.0-rc.1 | 纯编译/模型、`/official`、`/model` |
 | @nds/theme-runtime | 1.0.0-rc.1 | `/admin`、`/screen`、`/blank`、`/vue`、`/persistence`、`/assets`、`/assets-vue` |
 | @nds/theme-studio | 1.0.0-rc.1 | `/dock`、`/editor`及对应CSS |
-| @nds/shell | 1.0.0-rc.1 | `/layout`、`/navigation`、`/layout-controller`、`/admin`、`/screen`、`/blank`及对应CSS |
+| @nds/shell | 1.0.0-rc.3 | `/layout`、`/navigation`、`/layout-controller`、`/admin`、`/screen`、`/blank`及对应CSS |
 | @nds/access | 1.0.0-rc.2 | createTrustedPageRegistry、createAccessRuntime、AuthAdapter / AccessSnapshot |
-| @nds/platform-runtime | 1.0.0-rc.2 | 通用 createPluginHost、可选路由准入、AI动作/上下文及 `/routing` |
+| @nds/platform-runtime | 1.0.0-rc.3 | 通用 createPluginHost、可选授权与路由准入、AI动作/上下文及 `/routing` |
 | @nds/plugin-sdk | 3.0.0 | defineNdsPlugin、类型、`/testing` |
 | @nds/utils、@nds/hooks、@nds/uno-preset | 各2.2.0 | 独立工具、Vue组合函数与Uno布局快捷规则 |
 
@@ -108,7 +108,7 @@ pnpm build
 
 Iframe、外部链接由可信资源ID/导航配置映射，前端不得把菜单数据中的任意URL当作给用户执行的内容。Iframe在允许来源、隔离与安全策略内；外链独立页面打开；后端授权与资源白名单是两道不同的门。M4-02 已将可信资源 ID 及直接访问 grant 纳入同一 AccessSnapshot；iframe 的 grant 不隐式赋予外链 fallback 权限。即使菜单隐藏，未授予的直接 URL 也不会加载保护页面。
 
-## 7. 企业权限中心的接入方法（当前 M4-02）
+## 7. 企业权限中心的接入方法
 
 最重要的依赖方向是：**应用的 AuthAdapter → AccessSnapshot → Router / Shell / PluginHost 端口**。不要在 Theme 或 Shell 组件里调用某个 IAM 的专用接口。不同后台可以有不同数据结构，应用开发者只维护自己的适配器。
 
@@ -141,13 +141,15 @@ console.log(access.resolve({ kind: 'page', pageKey: 'asset.detail' })) // 前端
 
 ## 8. 验收与交付
 
-普通开发：typecheck、项目真实build，检查路径和部署base。公共包变更使用包级Changeset；新产品运行独立首次/冻结安装、真实页面/菜单及刷新、主题文件事务，插件安装/卸载/失败回退；发布候选必须pack并对相同archive验收，不能再次重打包上传。G3证据包括真实九包、独立普通Vue、六生成工程、A↔B/C、20/100轮、六布局与两预设、双来源资源/坏内容降级、Screen构建图与原版回退。未来实际私服上传必须事先取得批准的目标registry、scope、版本、dist-tag，再验证下载SHA和冻结安装。候选必须保留验收同批真实 tgz 的 SHA，即使 pnpm 重打相同版本也可能因 JSON 字段顺序改变摘要。M4-02 十包候选、六工程和受控权限接口验收见对应阶段报告；当前未发布、未连接可用 Mac/Windows，不宣称跨平台或真实权限已通过。
+普通开发：typecheck、项目真实build，检查路径和部署base。公共包变更使用包级Changeset；新产品运行独立首次/冻结安装、真实页面/菜单及刷新、主题文件事务，插件安装/卸载/失败回退；发布候选必须pack并对相同archive验收，不能再次重打包上传。G3证据包括真实九包、独立普通Vue、六生成工程、A↔B/C、20/100轮、六布局与两预设、双来源资源/坏内容降级、Screen构建图与原版回退。未来实际私服上传必须事先取得批准的目标registry、scope、版本、dist-tag，再验证下载SHA和冻结安装。候选必须保留验收同批真实 tgz 的 SHA，即使 pnpm 重打相同版本也可能因 JSON 字段顺序改变摘要。M4-03 十包 v8 候选、六独立工程和受控权限接口验收见对应阶段报告；当前未发布、未连接可用 Mac/Windows，不宣称跨平台或真实权限已通过。
 
 
-## 企业权限集成：操作与数据边界（M4-03）
+## 9. 企业权限集成：操作与数据边界
 
 在受管 Access 快照的 `permissions` 中使用稳定业务权限码，禁止在业务组件内重复映射角色。菜单/route grant 只决定可达页面，并不授予页面操作或数据权限。普通组件使用宿主 `useAccess().can('asset:edit')` 或 `v-can="'asset:edit'"`，执行入口再次检查；独立插件使用宿主注入的 `nds-can` 显示权限，动作通过 SDK `permissions` 及宿主 dispatcher 执行，并不能依赖按钮隐藏。默认未分类动作要求 `action:<name>`，AI 另需 `ai:open`。设置（含主题）为 `ui:settings`，context、card、logical service 分别为 `context:<id>`、`block:<type>`、`service:<tag>`，远程插件装载需 `plugin:load` 和 `plugin:load:<id>`，卸载为 `plugin:unload:<id>`。这些码只是参考宿主的集成约定，企业可在服务端适配层映射到统一权限模型。
 
 插件通过 `ctx.getRequestClient(tag)` 获取 AE 受管逻辑客户端，不自行读 token/构造其他 origin 的请求。请求客户端只能在获取时的用户、租户及授权 epoch 使用；会话变化后必须重新取得客户端。服务端必须独立校验 bearer/会话、资源、数据范围、操作授权、幂等和高危操作，不接受前端的 userId 作为授权。由真实 IAM 提供的权限与业务数据权限不能用本地 mock 替代。受管模式不接受 query string 指定 AI 原始 SSE 地址；没有明确可信 AI 网关配置时，只展示已授权本地能力，不发送业务上下文至未经授权地址。
 
 远程业务装配采用“装载权 → 可信定义 → 页面授权”的两段准入。后台首先下发全局与指定插件的装载码，宿主核验已信任来源/manifest 后登记定义；随后由授权系统按可信插件清单提供已知 pageKey、操作权限和菜单，动态刷新生效。装载权不自动授予路由、操作或数据；撤销装载权时同步撤销该插件的页面授权。部署端应维护可信业务插件目录，禁止向未完成注册的宿主下发未知 pageKey，避免将目录同步问题误当业务授权成功。
+
+真实后端环境准备与 M4-04 验收见 [真实权限系统联调准备清单](v3-iam-integration-checklist.md)。本地受控 200/403 与插件装配证据仅用于证明前端框架合同及后端拒绝链可接入，不替代企业 IAM 生产验收。

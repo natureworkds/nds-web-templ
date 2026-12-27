@@ -1,0 +1,89 @@
+(node:11) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Exact candidate archive {"name":"@nds/shell","version":"1.0.0-rc.3","sha256":"cca77b9e14665cf5e8e0f404a45a637d82262d296fb9e2a6dc23aa9f31f06f20","sourceCommit":"78d5b50cfd365ba443756029a618b32b530298fa"}
+Exact candidate archive {"name":"@nds/theme-runtime","version":"1.0.0-rc.1","sha256":"d810406f143ff5fe6ddefa3c0732f10a6e39ddc2dc1e22435853050d00727399","sourceCommit":"78d5b50cfd365ba443756029a618b32b530298fa"}
+Exact candidate archive {"name":"@nds/theme-core","version":"1.0.0-rc.1","sha256":"f7f18349efb22209ba7fc340fb56602739c52708ab1911407ee3453161e13ece","sourceCommit":"78d5b50cfd365ba443756029a618b32b530298fa"}
+{
+  "browser": "156.0.8078.4",
+  "actualArchives": 3,
+  "independentEntries": [
+    {
+      "mode": "screen",
+      "base": "/",
+      "renderedModules": 959,
+      "forbidden": 0,
+      "rootRedirect": true,
+      "deepReload": true,
+      "historyBackForward": true,
+      "screenResizePopup": true,
+      "blankIndependentMode": false,
+      "customUnknownDenied": false,
+      "pageErrors": []
+    },
+    {
+      "mode": "screen",
+      "base": "/portal/",
+      "renderedModules": 959,
+      "forbidden": 0,
+      "rootRedirect": true,
+      "deepReload": true,
+      "historyBackForward": true,
+      "screenResizePopup": true,
+      "blankIndependentMode": false,
+      "customUnknownDenied": false,
+      "pageErrors": []
+    },
+    {
+      "mode": "blank",
+      "base": "/",
+      "renderedModules": 958,
+      "forbidden": 0,
+      "rootRedirect": true,
+      "deepReload": true,
+      "historyBackForward": true,
+      "screenResizePopup": false,
+      "blankIndependentMode": true,
+      "customUnknownDenied": false,
+      "pageErrors": []
+    },
+    {
+      "mode": "blank",
+      "base": "/portal/",
+      "renderedModules": 958,
+      "forbidden": 0,
+      "rootRedirect": true,
+      "deepReload": true,
+      "historyBackForward": true,
+      "screenResizePopup": false,
+      "blankIndependentMode": true,
+      "customUnknownDenied": false,
+      "pageErrors": []
+    },
+    {
+      "mode": "custom",
+      "base": "/",
+      "renderedModules": 957,
+      "forbidden": 0,
+      "rootRedirect": true,
+      "deepReload": true,
+      "historyBackForward": true,
+      "screenResizePopup": false,
+      "blankIndependentMode": false,
+      "customUnknownDenied": true,
+      "pageErrors": []
+    },
+    {
+      "mode": "custom",
+      "base": "/portal/",
+      "renderedModules": 957,
+      "forbidden": 0,
+      "rootRedirect": true,
+      "deepReload": true,
+      "historyBackForward": true,
+      "screenResizePopup": false,
+      "blankIndependentMode": false,
+      "customUnknownDenied": true,
+      "pageErrors": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+(node:606) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Exact candidate archive {"name":"@nds/shell","version":"1.0.0-rc.2","sha256":"047acda6e086cf14ccbbb19bee101fd9cc59e06a57dbfbcd0b07c9f77c9f6fe4","sourceCommit":"1a573f64467211639a5a5d33d5169366df7a31fd"}
+Exact candidate archive {"name":"@nds/theme-runtime","version":"1.0.0-rc.1","sha256":"d810406f143ff5fe6ddefa3c0732f10a6e39ddc2dc1e22435853050d00727399","sourceCommit":"1a573f64467211639a5a5d33d5169366df7a31fd"}
+Exact candidate archive {"name":"@nds/theme-core","version":"1.0.0-rc.1","sha256":"f7f18349efb22209ba7fc340fb56602739c52708ab1911407ee3453161e13ece","sourceCommit":"1a573f64467211639a5a5d33d5169366df7a31fd"}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('screen-mode-toggle')[22m
+
+    at /workspace/scratch/5c844905133a/nds-migration/repo/tests/shell-non-admin-package.mjs:121:54 {
+  log: [ "  - waiting for getByTestId('screen-mode-toggle')" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.2

@@ -1,0 +1,168 @@
+{
+  "candidate-archives-v6": [
+    {
+      "name": "@nds/access",
+      "old": "1.0.0-rc.2",
+      "new": "1.0.0-rc.2",
+      "archive_identical": true
+    },
+    {
+      "name": "@nds/hooks",
+      "old": "2.2.0",
+      "new": "2.2.0",
+      "archive_identical": true
+    },
+    {
+      "name": "@nds/platform-runtime",
+      "old": "1.0.0-rc.2",
+      "new": "1.0.0-rc.3",
+      "archive_identical": false,
+      "changed_members": [
+        "package/README.md",
+        "package/dist/ai/action-dispatcher.d.ts",
+        "package/dist/ai/action-dispatcher.js",
+        "package/dist/ai/authorization.d.ts",
+        "package/dist/ai/authorization.js",
+        "package/dist/ai/block-registry.d.ts",
+        "package/dist/ai/block-registry.js",
+        "package/dist/ai/confirmation.d.ts",
+        "package/dist/ai/confirmation.js",
+        "package/dist/ai/context-hub.d.ts",
+        "package/dist/ai/context-hub.js",
+        "package/dist/ai/redaction.d.ts",
+        "package/dist/ai/redaction.js",
+        "package/dist/index.d.ts",
+        "package/dist/plugins/plugin-host.d.ts",
+        "package/dist/plugins/plugin-host.js",
+        "package/dist/plugins/remote-loader.d.ts",
+        "package/dist/plugins/remote-loader.js",
+        "package/dist/plugins/style-loader.d.ts",
+        "package/dist/plugins/style-loader.js",
+        "package/package.json"
+      ]
+    },
+    {
+      "name": "@nds/plugin-sdk",
+      "old": "3.0.0",
+      "new": "3.0.0",
+      "archive_identical": true
+    },
+    {
+      "name": "@nds/shell",
+      "old": "1.0.0-rc.1",
+      "new": "1.0.0-rc.3",
+      "archive_identical": false,
+      "changed_members": [
+        "package/README.md",
+        "package/dist/admin.css",
+        "package/dist/admin.js",
+        "package/dist/admin/context.d.ts",
+        "package/dist/screen.js",
+        "package/dist/screen/ScreenShell.vue.d.ts",
+        "package/package.json"
+      ]
+    },
+    {
+      "name": "@nds/theme-core",
+      "old": "1.0.0-rc.1",
+      "new": "1.0.0-rc.1",
+      "archive_identical": true
+    },
+    {
+      "name": "@nds/theme-runtime",
+      "old": "1.0.0-rc.1",
+      "new": "1.0.0-rc.1",
+      "archive_identical": true
+    },
+    {
+      "name": "@nds/theme-studio",
+      "old": "1.0.0-rc.1",
+      "new": "1.0.0-rc.1",
+      "archive_identical": false,
+      "changed_members": [
+        "package/package.json"
+      ],
+      "package_json_semantically_equal": true
+    },
+    {
+      "name": "@nds/uno-preset",
+      "old": "2.2.0",
+      "new": "2.2.0",
+      "archive_identical": true
+    },
+    {
+      "name": "@nds/utils",
+      "old": "2.2.0",
+      "new": "2.2.0",
+      "archive_identical": true
+    }
+  ],
+  "candidate-archives-v7": [
+    {
+      "name": "@nds/access",
+      "old": "1.0.0-rc.2",
+      "new": "1.0.0-rc.2",
+      "archive_identical": true
+    },
+    {
+      "name": "@nds/hooks",
+      "old": "2.2.0",
+      "new": "2.2.0",
+      "archive_identical": true
+    },
+    {
+      "name": "@nds/platform-runtime",
+      "old": "1.0.0-rc.3",
+      "new": "1.0.0-rc.3",
+      "archive_identical": true
+    },
+    {
+      "name": "@nds/plugin-sdk",
+      "old": "3.0.0",
+      "new": "3.0.0",
+      "archive_identical": true
+    },
+    {
+      "name": "@nds/shell",
+      "old": "1.0.0-rc.2",
+      "new": "1.0.0-rc.3",
+      "archive_identical": false,
+      "changed_members": [
+        "package/README.md",
+        "package/dist/screen.js",
+        "package/dist/screen/ScreenShell.vue.d.ts",
+        "package/package.json"
+      ]
+    },
+    {
+      "name": "@nds/theme-core",
+      "old": "1.0.0-rc.1",
+      "new": "1.0.0-rc.1",
+      "archive_identical": true
+    },
+    {
+      "name": "@nds/theme-runtime",
+      "old": "1.0.0-rc.1",
+      "new": "1.0.0-rc.1",
+      "archive_identical": true
+    },
+    {
+      "name": "@nds/theme-studio",
+      "old": "1.0.0-rc.1",
+      "new": "1.0.0-rc.1",
+      "archive_identical": true
+    },
+    {
+      "name": "@nds/uno-preset",
+      "old": "2.2.0",
+      "new": "2.2.0",
+      "archive_identical": true
+    },
+    {
+      "name": "@nds/utils",
+      "old": "2.2.0",
+      "new": "2.2.0",
+      "archive_identical": true
+    }
+  ]
+}

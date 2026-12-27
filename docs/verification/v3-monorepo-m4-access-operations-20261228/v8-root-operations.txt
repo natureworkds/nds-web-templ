@@ -1,0 +1,61 @@
+(node:1475) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+UI/direct action authorization and context/block access; no unmanaged AI transport
+real AE authenticated HTTP 200/403 independent backend checks and absolute-path rejection
+credential replacement fails closed, late AE result rejected, same user new tenant request uses new identity
+{
+  "browser": "156.0.8078.4",
+  "base": "/",
+  "results": [
+    "UI/direct action authorization and context/block access; no unmanaged AI transport",
+    "real AE authenticated HTTP 200/403 independent backend checks and absolute-path rejection",
+    "credential replacement fails closed, late AE result rejected, same user new tenant request uses new identity",
+    "remote manifest preflight with separate global/per-plugin grants, valid load, revoke cleans remote and UI/ticket"
+  ],
+  "api": [
+    {
+      "path": "/api/assets/read",
+      "tenant": "tenant-a",
+      "status": 200
+    },
+    {
+      "path": "/api/assets/protected",
+      "tenant": "tenant-a",
+      "status": 403
+    },
+    {
+      "path": "/api/assets/tenant-b",
+      "tenant": "tenant-a",
+      "status": 403
+    },
+    {
+      "path": "/api/assets/slow",
+      "tenant": "tenant-a",
+      "status": 200
+    },
+    {
+      "path": "/api/assets/read",
+      "tenant": "tenant-b",
+      "status": 200
+    },
+    {
+      "path": "/api/assets/tenant-b",
+      "tenant": "tenant-b",
+      "status": 200
+    },
+    {
+      "path": "/api/assets/tenant-a",
+      "tenant": "tenant-b",
+      "status": 403
+    },
+    {
+      "path": "/api/assets/protected",
+      "tenant": "tenant-b",
+      "status": 403
+    }
+  ],
+  "remoteManifestCount": 3,
+  "remoteAssetCount": 11,
+  "rawAiRequests": 0,
+  "pageErrors": []
+}
