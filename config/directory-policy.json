@@ -58,7 +58,8 @@
       "uno-preset": "UnoCSS 语义原子布局预设",
       "utils": "公共工具",
       "theme-core": "@nds/theme-core 独立纯主题模型、官方基线与编译 SDK",
-      "theme-runtime": "@nds/theme-runtime 独立主题域生命周期、Vue 事务与存储协调"
+      "theme-runtime": "@nds/theme-runtime 独立主题域生命周期、Vue 事务与存储协调",
+      "theme-studio": "@nds/theme-studio 可选主题工作室、工具条与主题文件 UI"
     }
   }
 }

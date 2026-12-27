@@ -22,7 +22,7 @@
 
 ## 整改
 
-- [ThemeDock](../../src/layouts/admin/ThemeDock.vue) 仅负责工具条、展开/收起、拖动/视口约束和现有动作。抽取 [ThemePresetPanel](../../src/layouts/admin/studio/ThemePresetPanel.vue) 负责两推荐卡、语义按钮、稳定的排版、绘制与选中态；避免第三次实质调整继续叠加 Popup 选择器。
+- [ThemeDock](../../src/layouts/admin/ThemeDock.vue) 仅负责工具条、展开/收起、拖动/视口约束和现有动作。抽取 [ThemePresetPanel](../../packages/theme-studio/src/studio/ThemePresetPanel.vue) 负责两推荐卡、语义按钮、稳定的排版、绘制与选中态；避免第三次实质调整继续叠加 Popup 选择器。
 - 面板独立排版，明暗跟随 Admin 实际 mode，但不接收用户自定义字号、密度、圆角或业务弹层 CSS。展开工具条采用官方半透明背景、32px圆角；原 SVG 标识按官方固有尺寸绘制，选中角标来自上述官方 MIT 发行包 RecommendThemes 的 tX SVG。色块、卡片、标题与标签的绘制尺寸遵循同一版本实测。
 - NDS 特有拖动把手与既有设置、导出、重置入口保留，故展开宽度允许比官方456px更宽（实测494px）。关闭态工具条和编辑器底部操作保留其原有主题契约。推荐卡选择仍走 NDS 草稿预览，点击保存才落盘；关闭/取消不提交。点击外部、Escape 和再次点击调色盘关闭推荐区，键盘焦点及 aria-pressed/expanded 均有语义。
 - 不升级任何依赖、不改变 CSS Token 数据或全局 Quasar 样式、不接管 Screen/Hybrid 路由或插件运行时。

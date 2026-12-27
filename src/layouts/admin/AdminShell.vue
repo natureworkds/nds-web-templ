@@ -101,6 +101,7 @@
       @open="studioOpen = !studioOpen"
       @preview="studioOpen = true"
       @preset="previewPreset"
+      @settings="layoutStore.setSettingDrawerVisible(true)"
     />
     <component :is="ThemeStudio" v-if="ThemeStudio && studioOpen" @close="studioOpen = false" />
     <SettingDrawer />
@@ -114,6 +115,7 @@ import { useRoute, useRouter } from 'vue-router';
 import type { PluginHost } from '../../plugins/host/plugin-host';
 import { useLayoutStore } from '../../stores/layout';
 import { presetAdminTheme, type AdminThemeProfile } from '@nds/theme-core';
+import { provideThemeEditorSession } from '@nds/theme-runtime/vue';
 import AdminHeader from './AdminHeader.vue';
 import AdminSider from './AdminSider.vue';
 import AdminTabs from './AdminTabs.vue';
@@ -124,6 +126,7 @@ import { sliceMenuTree, type NavMenuItem } from './use-menu-slicer';
 const route = useRoute();
 const router = useRouter();
 const layoutStore = useLayoutStore();
+provideThemeEditorSession(layoutStore);
 const host = inject<PluginHost>('nds-plugin-host');
 
 const studioOpen = ref(false);

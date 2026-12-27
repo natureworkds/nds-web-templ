@@ -1,0 +1,53 @@
+{
+  "name": "@nds/theme-studio",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "license": "MIT",
+  "description": "NDS 可选主题工作室与官方主题工具条",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/dock.d.ts",
+      "import": "./dist/dock.js"
+    },
+    "./dock": {
+      "types": "./dist/dock.d.ts",
+      "import": "./dist/dock.js"
+    },
+    "./editor": {
+      "types": "./dist/editor.d.ts",
+      "import": "./dist/editor.js"
+    },
+    "./dock.css": "./dist/dock.css",
+    "./editor.css": "./dist/editor.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "UPSTREAM-LICENSE.txt"
+  ],
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@nds/theme-core": "workspace:*",
+    "@nds/theme-runtime": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.34",
+    "tdesign-vue-next": "1.21.1",
+    "tdesign-icons-vue-next": "^0.4.12"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.6",
+    "@types/node": "25.7.0",
+    "less": "4.3.0",
+    "tdesign-vue-next": "1.21.1",
+    "tdesign-icons-vue-next": "0.4.12",
+    "typescript": "6.0.3",
+    "vite": "8.3.4",
+    "vue": "3.5.34",
+    "vue-tsc": "3.2.8"
+  }
+}

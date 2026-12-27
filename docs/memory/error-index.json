@@ -802,6 +802,19 @@
           "evidence": "M1-02 stability 第二轮几何/六布局导航已通过，账户隔离测试设 Alice dark/#00A870 后立即 reload，未 await Web Locks async setThemeMode/setBrandTheme，实际保留上次已提交 light/#E34D59，退出1。明确等待两次事务结果 [true,true] 后再对 Alice/Bob reload，保留相同预期及故意不等待的 raceReset/raceSwitch；同一产品第三轮完整 stability 退出0，89/74/80、六布局、账号隔离、20轮、零页面异常。直接调用异步设置 API 必须等待实际保存，不能把 DOM 乐观预览当作 durable state。"
         }
       ]
+    },
+    {
+      "id": "MEM-0057",
+      "fingerprint": "monorepo:studio:library-vite-parent-quasar-tsconfig-before-prepare",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "M1-03 实际空目录 Screen scaffold 首次 install 中 Studio Vite/Rolldown 向上解析宿主 tsconfig.json，宿主 Quasar prepare 尚未完成，缺 .quasar/tsconfig.json 退出1。成熟仓库及实际已编译 pack 消费此前通过，不能替代首次安装。增加 Studio 独立 tsconfig.json 和基于本地配置的 tsconfig.build.json；编译后25个文件 SHA256逐项零差异，根类型/46单测/治理通过；另全新目录实际生成/安装/类型/构建/Chrome /portal Screen 全部退出0。原失败和实际修复日志/摘要保留阶段证据，不要求消费方存在 Quasar。"
+        }
+      ]
     }
   ]
 }

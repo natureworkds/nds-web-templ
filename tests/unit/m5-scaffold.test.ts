@@ -116,6 +116,11 @@ test('M5 Scaffold: explicit screen product and invalid product rejected before w
     assert.match(await readFile(path.join(tmp, '.env'), 'utf8'), /VITE_APP_ID=screen-app/);
     assert.ok(await readFile(path.join(tmp, 'packages/theme-core/src/admin-preset-tokens.json'), 'utf8'));
     assert.ok(await readFile(path.join(tmp, 'packages/theme-runtime/src/screen.ts'), 'utf8'));
+    assert.ok(await readFile(path.join(tmp, 'packages/theme-studio/src/ThemeStudio.vue'), 'utf8'));
+    const studioTsConfig = JSON.parse(await readFile(path.join(tmp, 'packages/theme-studio/tsconfig.json'), 'utf8'));
+    assert.equal(studioTsConfig.extends, undefined);
+    const studioBuildTsConfig = JSON.parse(await readFile(path.join(tmp, 'packages/theme-studio/tsconfig.build.json'), 'utf8'));
+    assert.equal(studioBuildTsConfig.extends, './tsconfig.json');
   } finally {
     await rm(tmp, { recursive: true, force: true });
   }

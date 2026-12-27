@@ -114,3 +114,5 @@ export function replaceProfileBrand(profile: AdminThemeProfile | null, next: str
 }
 
 export { createSystemThemeMode } from "./system-mode.js";
+
+export { provideThemeEditorSession, useThemeEditorSession, type ThemeEditorSession } from "./editor-context.js";

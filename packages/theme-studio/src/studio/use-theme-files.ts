@@ -1,5 +1,5 @@
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue';
-import { useLayoutStore } from '../../../stores/layout';
+import { useThemeEditorSession } from '@nds/theme-runtime/vue';
 import {
   createThemeImportGate,
   exportThemeFile,
@@ -11,17 +11,17 @@ import { download } from './download';
 type PreparedImport = Extract<ThemeImportResult, { status: 'ready' }>;
 
 export function useThemeFiles(openEditor: () => void) {
-  const layout = useLayoutStore();
+  const editor = useThemeEditorSession();
   const pending = shallowRef<PreparedImport | null>(null);
   const busy = ref(false);
   const feedback = ref('');
   const input = ref<HTMLInputElement>();
-  const source = computed(() => (layout.adminTheme.draft ? '当前预览' : '已保存主题'));
+  const source = computed(() => (editor.adminTheme.draft ? '当前预览' : '已保存主题'));
   const gate = createThemeImportGate(() => ({
-    user: layout.activeUserId,
-    shell: layout.activeShell,
-    revision: layout.adminTheme.revision,
-    brand: layout.adminTheme.effective.brandInput
+    user: editor.activeUserId,
+    shell: editor.activeShell,
+    revision: editor.adminTheme.revision,
+    brand: editor.adminTheme.effective.brandInput
   }));
   let operation = 0;
 
@@ -34,7 +34,7 @@ export function useThemeFiles(openEditor: () => void) {
   }
 
   function exportFile(kind: ThemeFileKind) {
-    const file = exportThemeFile(layout.adminTheme.effective, kind);
+    const file = exportThemeFile(editor.adminTheme.effective, kind);
     download(file.name, file.text, file.type);
   }
 
@@ -49,7 +49,7 @@ export function useThemeFiles(openEditor: () => void) {
       feedback.value = '主题草稿或会话已变化，请重新导入。';
       return;
     }
-    if (!layout.adminTheme.change(prepared.profile)) {
+    if (!editor.adminTheme.change(prepared.profile)) {
       pending.value = null;
       feedback.value = '配置不合法，当前草稿未修改。';
       return;
@@ -78,7 +78,7 @@ export function useThemeFiles(openEditor: () => void) {
       feedback.value = '主题草稿或会话已变化，请重新导入。';
       return;
     }
-    if (layout.adminTheme.dirty) pending.value = result;
+    if (editor.adminTheme.dirty) pending.value = result;
     else apply(result);
   }
 
@@ -91,7 +91,7 @@ export function useThemeFiles(openEditor: () => void) {
     feedback.value = '已取消导入，现有草稿保持不变。';
   }
 
-  watch([() => layout.activeUserId, () => layout.activeShell], cancel, { flush: 'sync' });
+  watch([() => editor.activeUserId, () => editor.activeShell], cancel, { flush: 'sync' });
   onBeforeUnmount(cancel);
   return { input, source, pending, busy, feedback, cancel, exportFile, pickFile, readFile, confirm, decline };
 }

@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-27 · [可选 Theme Studio 包](v3-theme-studio-package.md)：窄编辑端口、预编译双入口与样式、真实三包普通 Vue 消费。
+
 2026-12-27 · [主题 Runtime 与设置事务](v3-theme-runtime.md)：同文档样式 owner、账号 scope、Web Locks 合并写入、预览不隐式持久化、旧记录与稳定应用 ID。
 
 2026-12-27 · [Monorepo 渐进式迁移与资源契约](../tasks/v3-monorepo-migration-plan.md)：保留同仓独立版本，主题、Shell、包消费、权限四阶段，资源本地优先/受控远程/失败降级。
