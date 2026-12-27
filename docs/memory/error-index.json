@@ -979,6 +979,19 @@
           "evidence": "M2-04 修复弹层后全量 Hybrid 稳定性与 Screen 生产 graph 已通过，但独立 Screen 实际 Chrome 根路径启动无 DOM，screen-shell 等待30秒超时。独立诊断捕获 pageerror Duplicate route name detected: local-portal-demo，根应用未挂载。Screen router 将 CUSTOM_PORTAL_ROUTE 同时加入 Admin 兼容 redirect 集合和明确的 Custom 拒绝路由，触发已有正确的 registerNdsRoutes 重名保护。仅从兼容 redirect 集合移除 Custom，保持明确 capability guard 拒绝及其他已知 Admin/embedded 重定向；不降低重复检查。原始失败和 pageerror 保留。实际 screenfix-screen-domain/graph/assets 与独立产品矩阵 exit 0：根路径 Screen 启动、已知 Admin/iframe 路由兼容、Custom/未知路径拒绝、历史前进后退、主题 owner、弹层及独立产品隔离全部通过。生成工程继续收尾。"
         }
       ]
+    },
+    {
+      "id": "MEM-0070",
+      "fingerprint": "admin-tabs:context-menu-overlapped-by-header-hover",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "M2-05 实际六布局可信资源导航矩阵前27例通过，第28例 Hybrid mix-horizontal/Tencent Cloud/light 在 iframe 刷新、外链隔离已过后，Tab 右键关闭当前真实点击超时。首次独立重试通过，另一次重复实际失败；浏览器命中栈证实工作台顶栏 hover menu 与 Tab context dropdown 都处于同一 TDesign 5500 层；菜单矩形337/61/136/105覆盖右键关闭动作374/99/48/20，命中工作台菜单而非关闭动作。新增可确定复现场景：Tab右键后实际 hover 相邻顶栏，两个菜单同时可见，旧版本再次真实关闭超时。使用 TDesign 1.21.1 公共 Dropdown popupProps.zIndex 为明确右键动作提供5501（默认 popup CSS5500），不改全局 popup、不覆盖私有 selector。保持真实点击、同一重叠场景、实际命中断言与关闭卸载。实测修复后 Hybrid Tencent Cloud/light 与 dark 两例均通过（popup-layer-real/dark exit0），两个菜单同时可见时实际命中关闭动作，点击后 iframe 与 Tab 卸载，页面错误0。继续六布局联合矩阵。"
+        }
+      ]
     }
   ]
 }

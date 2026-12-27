@@ -31,15 +31,16 @@ try {
   await writeFile(path.join(work,'tsconfig.json'),JSON.stringify({compilerOptions:{target:'ES2022',lib:['ES2022','DOM'],module:'ESNext',moduleResolution:'Bundler',strict:true,skipLibCheck:true,types:['vite/client','tdesign-vue-next/global']},include:['*.ts','*.vue']}));
   await writeFile(path.join(work,'main.ts'),`
     import {createApp,h} from 'vue';
-    import {createRouter,createWebHistory} from 'vue-router';
+    import {createRouter,createWebHistory,useRoute,RouterLink} from 'vue-router';
     import TDesign from 'tdesign-vue-next';
     import 'tdesign-vue-next/es/style/index.css';
     import '@nds/shell/admin.css';
     import App from './App.vue';
     const page=(id:string)=>({render:()=>h('div',{'data-testid':id},id)});
-    const router=createRouter({history:createWebHistory('/portal/'),routes:[
+    const detail={setup(){const route=useRoute();return()=>h('div',{'data-testid':'plain-detail'},[h('span',{'data-testid':'plain-detail-id'},String(route.params.id)),h(RouterLink,{to:'/detail/73','data-testid':'plain-next-detail'},()=> 'Detail 73')]);}};
+    const router=createRouter({history:createWebHistory(import.meta.env.BASE_URL),routes:[
       {path:'/',redirect:'/home'},{path:'/home',name:'home',component:page('plain-home')},
-      {path:'/detail/:id',name:'detail',component:page('plain-detail')}
+      {path:'/detail/:id',name:'detail',component:detail}
     ]});
     createApp(App).use(TDesign).use(router).mount('#app');
   `);
@@ -73,48 +74,61 @@ try {
   `);
   const install=['install','--prefer-offline'];
   if(process.env.NDS_TEST_PNPM_STORE)install.push('--store-dir',process.env.NDS_TEST_PNPM_STORE);
-  run(work,install);run(work,['typecheck']);run(work,['build']);
-  const root=path.join(work,'dist');
-  const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'};
-  server=http.createServer(async(req,res)=>{
-    const u=new URL(req.url,'http://127.0.0.1');
-    const file=path.join(root,u.pathname.replace(/^\/portal\//,'')||'index.html');
-    try{const body=await readFile(file);res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');res.end(body);}
-    catch{res.setHeader('content-type','text/html');res.end(await readFile(path.join(root,'index.html')));}
-  });
-  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-  const origin='http://127.0.0.1:'+server.address().port;
+  run(work,install);run(work,['typecheck']);
   browser=await launchBrowser();
-  const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[],requests=[];
-  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
-  await page.goto(origin+'/portal/',{waitUntil:'networkidle'});
-  await page.getByTestId('plain-home').waitFor();
-  const header=page.getByTestId('admin-header-content');
-  assert.equal(await header.evaluate(el=>getComputedStyle(el).display),'flex');
-  assert.equal(await header.evaluate(el=>el.getBoundingClientRect().height),56);
-  assert.equal(await page.getByTestId('open-copilot-btn').count(),0);
-  const modes=['side','top','mix','dual-column','mix-vertical','mix-horizontal'];
-  for(const mode of modes){
+  const results=[];
+  for(const base of ['/','/portal/']){
+    run(work,['build','--base',base]);
+    const root=path.join(work,'dist');
+    const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'};
+    server=http.createServer(async(req,res)=>{
+      const u=new URL(req.url,'http://127.0.0.1');
+      const file=path.join(root,(base==='/portal/'?u.pathname.replace(/^\/portal\//,''):u.pathname.slice(1))||'index.html');
+      try{const body=await readFile(file);res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');res.end(body);}
+      catch{res.setHeader('content-type','text/html');res.end(await readFile(path.join(root,'index.html')));}
+    });
+    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+    const origin='http://127.0.0.1:'+server.address().port;
+    const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[],requests=[];
+    page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
+    await page.goto(origin+base,{waitUntil:'networkidle'});
+    await expect(page).toHaveURL(origin+base+'home');
+    await page.getByTestId('plain-home').waitFor();
+    const header=page.getByTestId('admin-header-content');
+    assert.equal(await header.evaluate(el=>getComputedStyle(el).display),'flex');
+    assert.equal(await header.evaluate(el=>el.getBoundingClientRect().height),56);
+    assert.equal(await page.getByTestId('open-copilot-btn').count(),0);
+    const modes=['side','top','mix','dual-column','mix-vertical','mix-horizontal'];
+    for(const mode of modes){
+      await page.getByTestId('open-settings-btn').click();
+      await page.getByTestId('layout-option-'+mode).click();
+      await page.keyboard.press('Escape');
+      await expect(page.getByTestId('admin-shell')).toHaveAttribute('data-layout-mode',mode);
+    }
     await page.getByTestId('open-settings-btn').click();
-    await page.getByTestId('layout-option-'+mode).click();
+    await page.getByTestId('layout-option-dual-column').click();
+    await page.getByTestId('switch-use-tabs').click();
     await page.keyboard.press('Escape');
-    await expect(page.getByTestId('admin-shell')).toHaveAttribute('data-layout-mode',mode);
+    await page.getByTestId('rail-item-workspace').click();
+    await page.getByTestId('plain-detail').waitFor();
+    await expect(page).toHaveURL(origin+base+'detail/42');
+    await expect(page.getByTestId('plain-detail-id')).toHaveText('42');
+    await expect(page.getByTestId('admin-tab-bar')).toBeVisible();
+    await page.getByTestId('rail-item-dashboard').click();
+    await page.getByTestId('plain-home').waitFor();
+    await page.getByTestId('admin-tab-detail').click();
+    await page.getByTestId('plain-detail').waitFor();
+    await page.getByTestId('plain-next-detail').click();await expect(page.getByTestId('plain-detail-id')).toHaveText('73');
+    await expect(page).toHaveURL(origin+base+'detail/73');
+    await page.goBack();await expect(page.getByTestId('plain-detail-id')).toHaveText('42');
+    await page.goForward();await expect(page.getByTestId('plain-detail-id')).toHaveText('73');
+    await page.reload({waitUntil:'networkidle'});await expect(page.getByTestId('plain-detail-id')).toHaveText('73');
+    assert.deepEqual(errors,[]);
+    assert.deepEqual(requests.filter(u=>/^https?:/.test(u)&&!u.startsWith(origin+'/')),[]);
+    results.push({base,layoutModes:modes,headerHeight:56,tabs:true,menuNavigation:true,rootRedirect:true,historyBackForward:true,deepReload:true,pageErrors:errors});
+    await page.close();await new Promise(resolve=>server.close(resolve));server=undefined;
   }
-  await page.getByTestId('open-settings-btn').click();
-  await page.getByTestId('layout-option-dual-column').click();
-  await page.getByTestId('switch-use-tabs').click();
-  await page.keyboard.press('Escape');
-  await page.getByTestId('rail-item-workspace').click();
-  await page.getByTestId('plain-detail').waitFor();
-  assert.match(page.url(),/\/portal\/detail\/42$/);
-  await expect(page.getByTestId('admin-tab-bar')).toBeVisible();
-  await page.getByTestId('rail-item-dashboard').click();
-  await page.getByTestId('plain-home').waitFor();
-  await page.getByTestId('admin-tab-detail').click();
-  await page.getByTestId('plain-detail').waitFor();
-  assert.deepEqual(errors,[]);
-  assert.deepEqual(requests.filter(u=>/^https?:/.test(u)&&!u.startsWith(origin+'/')),[]);
-  console.log(JSON.stringify({browser:browser.version(),actualShellArchive:true,ordinaryVue:true,noQuasarOrUno:true,portal:true,layoutModes:modes,headerHeight:56,tabs:true,menuNavigation:true,pageErrors:errors}));
+  console.log(JSON.stringify({browser:browser.version(),actualShellArchive:true,ordinaryVue:true,noQuasarOrUno:true,portal:true,results}));
 }finally{
   if(browser)await browser.close();
   if(server)await new Promise(resolve=>server.close(resolve));

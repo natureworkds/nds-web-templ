@@ -37,12 +37,12 @@ try {
     }));
   `);
   for(const mode of ['screen','blank','custom'])await writeFile(path.join(work,mode+'.html'),`<html><meta charset="utf-8"><body style="margin:0"><div id="app"></div><script type="module" src="/main-${mode}.ts"></script></body></html>`);
-  const prelude=`import {createApp,h,ref} from 'vue';import {createRouter,createWebHistory,useRoute} from 'vue-router';
+  const prelude=`import {createApp,h,ref} from 'vue';import {createRouter,createWebHistory,useRoute,RouterLink} from 'vue-router';
     import TDesign from 'tdesign-vue-next';import 'tdesign-vue-next/es/style/index.css';`;
   await writeFile(path.join(work,'main-screen.ts'),prelude+`
     import '@nds/shell/screen.css';import '@nds/theme-runtime/screen.css';
     import {createScreenThemeStyleController} from '@nds/theme-runtime/screen';import App from './Screen.vue';import Page from './ScreenPage.vue';
-    const router=createRouter({history:createWebHistory('/portal/'),routes:[{path:'/',redirect:'/screen/42'},{path:'/screen/:id',component:Page}]});
+    const router=createRouter({history:createWebHistory(import.meta.env.BASE_URL),routes:[{path:'/',redirect:'/screen/42'},{path:'/screen/:id',component:Page}]});
     const app=createApp(App).use(TDesign).use(router);const theme=createScreenThemeStyleController();theme.apply();app.onUnmount(theme.dispose);app.mount('#app');
   `);
   await writeFile(path.join(work,'Screen.vue'),`
@@ -50,7 +50,7 @@ try {
     <script setup lang="ts">import {ref} from 'vue';import {ScreenShell,type ScreenScaleMode} from '@nds/shell/screen';const mode=ref<ScreenScaleMode>('scale'),commands=ref(0);</script>
   `);
   await writeFile(path.join(work,'ScreenPage.vue'),`
-    <template><div><span data-testid="screen-id">{{route.params.id}}</span><t-button data-testid="plain-dialog-open" @click="visible=true">Dialog</t-button>
+    <template><div><span data-testid="screen-id">{{route.params.id}}</span><router-link data-testid="next-detail" to="/screen/73">Detail 73</router-link><t-button data-testid="plain-dialog-open" @click="visible=true">Dialog</t-button>
       <t-dialog v-model:visible="visible" :attach="attach" header="Dialog" :footer="false"><span data-testid="plain-dialog">Dialog</span></t-dialog></div></template>
     <script setup lang="ts">import {ref} from 'vue';import {useRoute} from 'vue-router';import {getScreenPopupRoot} from '@nds/shell/screen';const route=useRoute(),visible=ref(false),attach=()=>getScreenPopupRoot();</script>
   `);
@@ -59,9 +59,10 @@ try {
     const theme=createBlankThemeStyleController(),mode=ref<'light'|'dark'>('light');
     const Page={setup(){const route=useRoute();return()=>h('div',{},[
       h('span',{'data-testid':'blank-id'},String(route.params.id)),
+      h(RouterLink,{to:'/blank/73','data-testid':'next-detail'},()=> 'Detail 73'),
       h('button',{'data-testid':'blank-theme-toggle',onClick:()=>{mode.value=mode.value==='light'?'dark':'light';theme.apply(mode.value);}},'Theme')
     ]);}};
-    const router=createRouter({history:createWebHistory('/portal/'),routes:[{path:'/',redirect:'/blank/42'},{path:'/blank/:id',component:Page}]});
+    const router=createRouter({history:createWebHistory(import.meta.env.BASE_URL),routes:[{path:'/',redirect:'/blank/42'},{path:'/blank/:id',component:Page}]});
     const app=createApp(App).use(TDesign).use(router);theme.apply();app.onUnmount(theme.dispose);app.mount('#app');
   `);
   await writeFile(path.join(work,'Blank.vue'),`<template><BlankShell><router-view/></BlankShell></template><script setup lang="ts">import {BlankShell} from '@nds/shell/blank';</script>`);
@@ -69,7 +70,7 @@ try {
     import {createBlankThemeStyleController} from '@nds/theme-runtime/blank';import App from './Custom.vue';
     const Page={setup(){const route=useRoute();return()=>h('div',{'data-testid':'custom-id'},String(route.params.id));}};
     const Denied={render:()=>h('div',{'data-testid':'custom-denied'},'Denied')};
-    const router=createRouter({history:createWebHistory('/portal/'),routes:[{path:'/',redirect:'/custom/42'},
+    const router=createRouter({history:createWebHistory(import.meta.env.BASE_URL),routes:[{path:'/',redirect:'/custom/42'},
       {path:'/custom/:id',name:'custom',meta:{shellId:'portal'},component:Page},{path:'/invalid',meta:{shellId:'unregistered'},component:Page},
       {path:'/denied',name:'denied',component:Denied}]});
     const trusted=new Set(['portal']);
@@ -77,7 +78,7 @@ try {
     const app=createApp(App).use(TDesign).use(router);const theme=createBlankThemeStyleController();theme.apply();app.onUnmount(theme.dispose);app.mount('#app');
   `);
   await writeFile(path.join(work,'Custom.vue'),`
-    <template><div v-if="route.meta.shellId==='portal'" data-shell="blank" data-testid="local-custom" class="local-portal"><router-view/><router-link data-testid="invalid-link" to="/invalid">Unregistered shell</router-link></div>
+    <template><div v-if="route.meta.shellId==='portal'" data-shell="blank" data-testid="local-custom" class="local-portal"><router-view/><router-link data-testid="next-detail" to="/custom/73">Detail 73</router-link><router-link data-testid="invalid-link" to="/invalid">Unregistered shell</router-link></div>
     <div v-else data-shell="blank"><router-view/></div></template>
     <script setup lang="ts">import {useRoute} from 'vue-router';const route=useRoute();</script>
     <style scoped>.local-portal{--local-accent:#0f766e;color:var(--local-accent);min-height:100vh;padding:24px}</style>
@@ -86,8 +87,8 @@ try {
   run(work,args);run(work,['typecheck']);
   browser=await launchBrowser();
   const results=[];
-  for(const mode of ['screen','blank','custom']){
-    run(work,['exec','vite','build','--mode',mode]);
+  for(const mode of ['screen','blank','custom'])for(const base of ['/','/portal/']){
+    run(work,['exec','vite','build','--mode',mode,'--base',base]);
     const root=path.join(work,'dist-'+mode),graph=JSON.parse(await readFile(path.join(root,'graph.json'),'utf8'));
     const modules=graph.modules.map(id=>id.replaceAll('\\','/'));
     const forbidden=modules.filter(id=>/(?:theme-core\/dist\/|theme-runtime\/dist\/(?:admin|vue|editor-context|assets-vue)\.|theme-studio|shell\/dist\/(?:admin|layout|navigation|layout-controller)\.)/.test(id));
@@ -99,7 +100,7 @@ try {
     }
     const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'};
     const server=http.createServer(async(req,res)=>{
-      const u=new URL(req.url,'http://127.0.0.1'),file=path.join(root,u.pathname.replace(/^\/portal\//,'')||mode+'.html');
+      const u=new URL(req.url,'http://127.0.0.1'),file=path.join(root,(base==='/portal/'?u.pathname.replace(/^\/portal\//,''):u.pathname.slice(1))||mode+'.html');
       try{const data=await readFile(file);res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');res.end(data);}
       catch{res.setHeader('content-type','text/html');res.end(await readFile(path.join(root,mode+'.html')));}
     });
@@ -107,7 +108,9 @@ try {
     const origin='http://127.0.0.1:'+server.address().port, page=await browser.newPage({viewport:{width:1440,height:810}}),errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     try{
-      const deep=origin+'/portal/'+mode+'/42';
+      const deep=origin+base+mode+'/42';
+      await page.goto(origin+base,{waitUntil:'networkidle'});
+      await expect(page).toHaveURL(deep);
       await page.goto(deep,{waitUntil:'networkidle'});
       await expect(page.getByTestId(mode+'-id')).toHaveText('42');
       const snapshot=()=>page.evaluate(()=>({mode:document.documentElement.getAttribute('theme-mode'),brand:document.documentElement.getAttribute('theme-color'),css:document.querySelector('#nds-theme-stylesheet')?.textContent,owner:document.querySelectorAll('#nds-theme-stylesheet').length}));
@@ -132,13 +135,20 @@ try {
         }
       }
       await page.reload({waitUntil:'networkidle'});await expect(page.getByTestId(mode+'-id')).toHaveText('42');
+      await page.getByTestId('next-detail').click();await expect(page.getByTestId(mode+'-id')).toHaveText('73');
+      await expect(page).toHaveURL(origin+base+mode+'/73');
+      await page.goBack();await expect(page.getByTestId(mode+'-id')).toHaveText('42');
+      await page.goForward();await expect(page.getByTestId(mode+'-id')).toHaveText('73');
+      await page.reload({waitUntil:'networkidle'});await expect(page.getByTestId(mode+'-id')).toHaveText('73');
       if(mode==='custom'){
         assert.equal(await page.getByTestId('local-custom').evaluate(el=>getComputedStyle(el).getPropertyValue('--local-accent').trim()),'#0f766e');
         await page.getByTestId('invalid-link').click();await page.getByTestId('custom-denied').waitFor();
         assert.equal(await page.getByTestId('local-custom').count(),0);
+        await page.goBack();await expect(page.getByTestId(mode+'-id')).toHaveText('73');
+        await page.goForward();await page.getByTestId('custom-denied').waitFor();
       }
       assert.equal(await page.getByTestId('admin-shell').count(),0);assert.deepEqual(errors,[]);
-      results.push({mode,renderedModules:modules.length,forbidden:0,deepReload:true,screenResizePopup:mode==='screen',blankIndependentMode:mode==='blank',customUnknownDenied:mode==='custom',pageErrors:errors});
+      results.push({mode,base,renderedModules:modules.length,forbidden:0,rootRedirect:true,deepReload:true,historyBackForward:true,screenResizePopup:mode==='screen',blankIndependentMode:mode==='blank',customUnknownDenied:mode==='custom',pageErrors:errors});
     }finally{await page.close();await new Promise(r=>server.close(r));}
   }
   console.log(JSON.stringify({browser:browser.version(),actualArchives:3,independentEntries:results},null,2));

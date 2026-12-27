@@ -23,6 +23,7 @@
           <t-dropdown
             :options="getTabOptions(tab.path)"
             trigger="context-menu"
+            :popup-props="tabContextPopup"
             @click="({ value }) => handleMenu(tab.path, String(value))"
           >
             <span :data-testid="`admin-tab-${tab.name || tab.path}`">
@@ -47,6 +48,9 @@ import { useAdminShell } from './context';
 
 const ctx = useAdminShell();
 const tabs = computed(() => ctx.state.tabs);
+// Official TDesign 1.21.1 popup layer is 5500. A deliberate tab context
+// action must remain clickable above an incidental header hover menu.
+const tabContextPopup = { zIndex: 5501 };
 function navigate(value: string | number) {
   const tab = tabs.value.find(item => item.path === String(value));
   if (tab) void ctx.navigation.navigate({ type: 'route', path: tab.fullPath || tab.path });
