@@ -38,3 +38,5 @@ export function archiveMemberSha(cwd, archive, member) {
   assert.equal(result.status,0,result.stderr?.toString() || result.error?.message);
   return createHash('sha256').update(result.stdout).digest('hex');
 }
+
+export const isNotice = member => /(^|\/)(?:[^/]*[-_])?(?:LICENSE(?:\.[^/]+)?|NOTICE(?:\.[^/]+)?|SOURCE\.md|upstream-lock\.json)$/i.test(member);

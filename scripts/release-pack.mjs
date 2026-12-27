@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, join, relative } from 'node:path';
-import { publicPackages, readJson, sh, themeGroup, archiveMemberSha } from './release-policy.mjs';
+import { publicPackages, readJson, sh, themeGroup, archiveMemberSha, isNotice } from './release-policy.mjs';
 import { releasePlan } from './release-plan.mjs';
 import { makeSbom } from './release-sbom.mjs';
 
@@ -47,7 +47,7 @@ for (const pkg of packages) {
   }
   verifyExport(actual.exports);
   for (const [name,range] of Object.entries({...actual.dependencies,...actual.peerDependencies})) assert.ok(!range.startsWith('workspace:'), 'Unresolved workspace dependency: ' + name);
-  const notices = [...members].filter(member=>/(^|\/)(LICENSE(?:\.[^/]+)?|NOTICE(?:\.[^/]+)?|SOURCE\.md)$/i.test(member)).sort().map(member=>({
+  const notices = [...members].filter(isNotice).sort().map(member=>({
     path: member, sha256:archiveMemberSha(root,path,member)
   }));
   const sbom = archive.replace(/\.tgz$/, '.sbom.json');

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { basename, join, resolve } from 'node:path';
-import { publicPackages, readJson, sh, themeGroup, archiveMemberSha } from './release-policy.mjs';
+import { publicPackages, readJson, sh, themeGroup, archiveMemberSha, isNotice } from './release-policy.mjs';
 
 const sha = path => createHash('sha256').update(readFileSync(path)).digest('hex');
 const [directory, evidence] = process.argv.slice(2);
@@ -34,6 +34,8 @@ for(const p of manifest.packages){
   assert.deepEqual(actual.dependencies??{},p.dependencies);
   assert.deepEqual(actual.peerDependencies??{},p.peers);
   assert.equal(archiveMemberSha(root,archive,'package/LICENSE'),p.licenseSha256,'Package license fingerprint mismatch');
+  const actualNotices=sh(root,'tar',['-tzf',archive]).trim().split('\n').filter(isNotice).sort();
+  assert.deepEqual(p.notices.map(n=>n.path).sort(),actualNotices,'Incomplete license/provenance inventory');
   for(const notice of p.notices){
     assert.equal(archiveMemberSha(root,archive,notice.path),notice.sha256,'License/notice fingerprint mismatch');
   }

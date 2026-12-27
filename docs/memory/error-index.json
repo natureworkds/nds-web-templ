@@ -1170,6 +1170,19 @@
           "evidence": "pnpm view 查询 CLI 发行元数据首次 npm 默认 cache /home/agent/.npm 无法创建 ENOENT；使用现有隔离 cache npm_config_cache=/tmp/nds-migration-npm-cache 后成功，保留原日志、不得修改用户 home。"
         }
       ]
+    },
+    {
+      "id": "MEM-0084",
+      "fingerprint": "release:notice-inventory-prefixed-upstream-license",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-28",
+          "evidence": "M3-03首批九实际包全部含 LICENSE 且 archive hash验证通过，但人工查看清单发现 LICENSE 匹配遗漏 Theme Studio UPSTREAM-LICENSE.txt 与前缀许可。保留首批实际产物和新核对负例；统一匹配前缀 license/notice、SOURCE 与 upstream-lock.json，校验归档实际完整集合，不仅复核已列出的项。新提交生成全新不可变批次，不覆写首批。"
+        }
+      ]
     }
   ]
 }
