@@ -101,7 +101,8 @@
     "release:prepare": "node scripts/release-pack.mjs",
     "release:publish": "node -e \"console.error('Registry publishing requires explicit approved package/version/registry and verified archive; this candidate does not publish.'); process.exit(1)\"",
     "packages:check": "node scripts/release-verify.mjs",
-    "test:release:plan": "node --test tests/release-plan.test.mjs"
+    "test:release:plan": "node --test tests/release-plan.test.mjs",
+    "test:theme:resource-consumer": "node tests/theme-resource-consumer.mjs"
   },
   "dependencies": {
     "@iconify/vue": "5.0.1",

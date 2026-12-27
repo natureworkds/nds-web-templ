@@ -2,25 +2,17 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
-import http from 'node:http';
+import { serveProductDist } from './product-dist-server.mjs';
 import path from 'node:path';
 import { expect } from '@playwright/test';
 import { launchBrowser } from '../browser-launch.mjs';
 
-const root=path.resolve('dist/spa'), require=createRequire(import.meta.url);
+const root=path.resolve(process.env.NDS_ADMIN_ASSET_DIST||'dist/spa'), require=createRequire(import.meta.url);
 const font=await readFile(path.join(path.dirname(require.resolve('katex')),'fonts/KaTeX_SansSerif-Regular.woff2'));
 const svg=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#0052D9"/></svg>');
 const badSvg=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>throw new Error("unsafe")</script></svg>');
 const hash=b=>createHash('sha256').update(b).digest('hex');
-const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml'};
-const server=http.createServer(async(req,res)=>{
-  const u=new URL(req.url,'http://127.0.0.1');
-  const file=path.join(root,u.pathname==='/'?'index.html':u.pathname);
-  try{const bytes=await readFile(file);res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');res.end(bytes);}
-  catch{res.setHeader('content-type','text/html');res.end(await readFile(path.join(root,'index.html')));}
-});
-await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-const origin='http://127.0.0.1:'+server.address().port;
+const {server,origin,appURL}=await serveProductDist(root,process.env.NDS_ASSET_BASE_PATH||'/');
 const host='https://assets.example.test';
 const browser=await launchBrowser();
 const errors=[],requests=[],failures=[];
@@ -47,7 +39,7 @@ const mask=(page,key)=>page.getByTestId(key).locator('.dock-icon');
 const src=target=>target.getAttribute('src');
 const getMask=target=>target.evaluate(el=>el.style.getPropertyValue('--nds-dock-icon-mask'));
 async function open(page){
-  await page.goto(origin+'/',{waitUntil:'networkidle'});
+  await page.goto(appURL,{waitUntil:'networkidle'});
   await page.getByTestId('dashboard-base-page').waitFor();
   await page.getByTestId('theme-studio-open').click();
   await page.getByTestId('theme-studio').waitFor();
@@ -158,6 +150,6 @@ try{
   assert.equal(await src(img(invalid.page,'color')),local.color);
   await invalid.context.close();
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({browser:browser.version(),defaultRemoteRequests:0,remoteRequests:requests.length,credentialFree:true,redirectBlocked:true,verifiedImages:loaded,remoteFontLoadedAndRemoved:true,fontFallback:true,failures:fallbackReasons(failures),scopeCancelled:true,invalidPolicyLocalFallback:true,pageErrors:errors},null,2));
+  console.log(JSON.stringify({browser:browser.version(),base:process.env.NDS_ASSET_BASE_PATH||'/',defaultRemoteRequests:0,remoteRequests:requests.length,credentialFree:true,redirectBlocked:true,verifiedImages:loaded,remoteFontLoadedAndRemoved:true,fontFallback:true,failures:fallbackReasons(failures),scopeCancelled:true,invalidPolicyLocalFallback:true,pageErrors:errors},null,2));
 }catch(error){console.error('Asset diagnostic evidence',JSON.stringify({requests,failures,errors}));throw error;}finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 function fallbackReasons(messages){return messages.map(s=>s.replace(/^Theme asset fallback /,''));}

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import http from 'node:http';
+import { serveProductDist } from './product-dist-server.mjs';
 import path from 'node:path';
 import { expect } from '@playwright/test';
 import { launchBrowser } from '../browser-launch.mjs';
@@ -10,14 +10,8 @@ import { expandSideGroup } from '../admin-navigation.mjs';
 const dist=path.resolve(process.env.NDS_ADMIN_ASSET_DIST||'dist/spa');
 const product=process.env.NDS_ASSET_PRODUCT||'hybrid';
 assert.ok(['hybrid','admin'].includes(product));
-const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml'};
-const server=http.createServer(async(req,res)=>{
-  const u=new URL(req.url,'http://127.0.0.1'),file=path.join(dist,u.pathname==='/'?'index.html':u.pathname);
-  try{const bytes=await readFile(file);res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');res.end(bytes);}
-  catch{res.setHeader('content-type','text/html');res.end(await readFile(path.join(dist,'index.html')));}
-});
-await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-const origin='http://127.0.0.1:'+server.address().port,host='https://assets.example.test';
+const {server,origin,appURL}=await serveProductDist(dist,process.env.NDS_ASSET_BASE_PATH||'/');
+const host='https://assets.example.test';
 const browser=await launchBrowser(),errors=[],failures=[];
 const svg=(w,h,color)=>Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect x="1" y="1" width="'+(w-2)+'" height="'+(h-2)+'" rx="2" fill="'+color+'"/></svg>');
 const icon=svg(24,24,'#0052D9'),light=svg(188,26,'#0052D9'),dark=svg(188,26,'#FFFFFF'),compact=svg(32,32,'#00A870');
@@ -118,13 +112,13 @@ async function respond(r,name){
 }
 try {
   const local=await setup(undefined,r=>r.abort());
-  await local.page.goto(origin+'/',{waitUntil:'networkidle'});
+  await local.page.goto(appURL,{waitUntil:'networkidle'});
   await local.page.getByTestId('dashboard-base-page').waitFor();
   assert.deepEqual(local.requests,[]);assert.equal((await state(local.page)).created.length,0);
   const defaultLogo=await marker(local.page).getAttribute('src');
   let release;const gate=new Promise(r=>{release=r;});
   const remote=await setup(policy,async(r,name)=>{await gate;return respond(r,name);});
-  await remote.page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+  await remote.page.goto(appURL,{waitUntil:'domcontentloaded'});
   await remote.page.getByTestId('dashboard-base-page').waitFor();
   await marker(remote.page).evaluate(el=>el.decode());
   assert.equal(await marker(remote.page).getAttribute('src'),await marker(local.page).getAttribute('src'));
@@ -198,7 +192,7 @@ try {
   await remote.context.close();await local.context.close();
 
   const offline=await setup({...policy,mode:'remote',timeoutMs:1000},r=>r.abort('failed'));
-  await offline.page.goto(origin+'/',{waitUntil:'networkidle'});
+  await offline.page.goto(appURL,{waitUntil:'networkidle'});
   await offline.page.getByTestId('dashboard-base-page').waitFor();
   assert.ok(!(await marker(offline.page).getAttribute('src')).startsWith('blob:'));
   await marker(offline.page).evaluate(el=>el.decode());
@@ -208,7 +202,7 @@ try {
   await offline.context.close();
 
   const badLogo=await setup({...policy,resources:{'logo.light':entry('logo-light',light,{sha256:'0'.repeat(64)})}},respond);
-  await badLogo.page.goto(origin+'/',{waitUntil:'networkidle'});await badLogo.page.getByTestId('dashboard-base-page').waitFor();
+  await badLogo.page.goto(appURL,{waitUntil:'networkidle'});await badLogo.page.getByTestId('dashboard-base-page').waitFor();
   await expect.poll(()=>failures.some(s=>s==='Theme asset fallback logo.light integrity')).toBe(true);
   assert.equal(await marker(badLogo.page).getAttribute('src'),defaultLogo);
   assert.equal((await state(badLogo.page)).created.length,0);
@@ -224,7 +218,7 @@ try {
     if(old)await oldGate;
     try{await respond(r,name);}finally{if(old)oldResponses++;}
   });
-  await delayed.page.goto(origin+'/',{waitUntil:'domcontentloaded'});await delayed.page.getByTestId('dashboard-base-page').waitFor();
+  await delayed.page.goto(appURL,{waitUntil:'domcontentloaded'});await delayed.page.getByTestId('dashboard-base-page').waitFor();
   await expect.poll(()=>Object.values(counts).reduce((a,b)=>a+b,0)).toBe(2);
   assert.equal(await marker(delayed.page).getAttribute('src'),defaultLogo);
   await delayed.page.evaluate(()=>window.__NDS_AUTH_STORE__.setSession('operator-bob',[]));
@@ -237,5 +231,5 @@ try {
   assert.equal((await state(delayed.page)).created.length,2,'old pending bytes must not create a Blob');
   await delayed.context.close();
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({browser:browser.version(),product,geometryCases:records.length,records,localFirst:true,defaultRequests:0,perFile,failures,offline:true,logoIntegrityFallback:true,tooltipAccessible:true,pluginSemanticIcon:true,arbitraryPluginUrlRefused:true,pendingScopeCancelled:true,accountRelease:true,screenNoNewRequests:product==='hybrid',blankNoNewRequests:true,pageErrors:errors},null,2));
+  console.log(JSON.stringify({browser:browser.version(),product,base:process.env.NDS_ASSET_BASE_PATH||'/',geometryCases:records.length,records,localFirst:true,defaultRequests:0,perFile,failures,offline:true,logoIntegrityFallback:true,tooltipAccessible:true,pluginSemanticIcon:true,arbitraryPluginUrlRefused:true,pendingScopeCancelled:true,accountRelease:true,screenNoNewRequests:product==='hybrid',blankNoNewRequests:true,pageErrors:errors},null,2));
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
