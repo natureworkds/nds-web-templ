@@ -19,7 +19,7 @@ import type { PluginHost } from '../../plugins/host/plugin-host';
 import { useLayoutStore } from '../../stores/layout';
 import { presetAdminTheme, type AdminThemeProfile } from '@nds/theme-core';
 import { provideThemeEditorSession } from '@nds/theme-runtime/vue';
-import { provideThemeAssetScope } from '@nds/theme-runtime/assets-vue';
+import { provideThemeAssetScope, useThemeAssetUrl } from '@nds/theme-runtime/assets-vue';
 import { REMOTE_BRAND_FONT } from '@nds/theme-runtime/assets';
 import { getRuntimeConfig } from '../../config/runtime';
 import type { NavGroup, NavItem, NavLeaf } from '@nds/shell/navigation';
@@ -183,6 +183,7 @@ const auth = useAuthStore();
 const info = (text: string) => { void MessagePlugin.info(text); };
 const chrome = computed<AdminChrome>(() => ({
   brand: { label: 'TDesign Starter', light: logoLight, dark: logoDark, compact: logoCompact },
+  useImageAsset: useThemeAssetUrl,
   versionText: 'NDS Starter v3.0',
   footerText: 'Copyright © 2021-2026 NDS Web Templ. All Rights Reserved',
   settingsHint: '配置会保存到当前应用和用户的浏览器，复制配置可用于修改项目默认值。',

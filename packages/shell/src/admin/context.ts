@@ -1,4 +1,4 @@
-import { inject, provide, type CSSProperties, type InjectionKey } from 'vue';
+import { inject, provide, type CSSProperties, type InjectionKey, type MaybeRefOrGetter, type Ref } from 'vue';
 import type { LayoutSettings, AdminLayoutMode } from '@nds/shell/layout';
 import type { LayoutExtConfig, OpenTabItem } from '@nds/shell/layout-controller';
 import type { NavigationView } from '@nds/shell/navigation';
@@ -31,9 +31,15 @@ export interface AdminBrand {
   readonly dark: string;
   readonly compact: string;
 }
+/** Trusted host composable; returns a verified Blob URL or the supplied local fallback. */
+export type AdminImageAsset = (
+  id: MaybeRefOrGetter<string>,
+  local: MaybeRefOrGetter<string>
+) => { readonly src: Readonly<Ref<string>>; useLocal(): void };
 interface HeaderCommand { readonly tooltip: string; run(): void }
 export interface AdminChrome {
   readonly brand: AdminBrand;
+  readonly useImageAsset?: AdminImageAsset;
   readonly versionText: string;
   readonly footerText: string;
   readonly settingsHint?: string;

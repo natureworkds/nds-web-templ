@@ -1,11 +1,11 @@
 # NDS v3 主题资源：本地优先与受控远程
 
-版本 v1.0 · 2026-12-27 · 初版：部署资源策略、独立 Runtime 与作用域生命周期。
+版本 v1.1 · 2026-12-28 · M2-06：统一 Admin Shell Logo/菜单语义资源与 Studio/字体，保留独立消费、本地兜底与作用域。
 ## 1. 职责与使用边界
 
-资源策略归**部署方**管理，不属于个人主题配置（ThemeProfile）、路由菜单数据或插件配置。默认 `assetPolicy: { mode: 'local' }`，使用随包构建的图标、图片及系统字体，不发起远程资源请求。主题 Core 保持纯数据/编译；Runtime 提供资源解析与释放，Studio 通过声明式语义 ID 引用资源。不安装 Studio 的普通 Vue 消费者也可以独立使用 Runtime；没有 provider 时 Studio 直接使用本地资源。
+资源策略归**部署方**管理，不属于个人主题配置（ThemeProfile）、路由菜单数据或插件配置。默认 `assetPolicy: { mode: 'local' }`，使用随包构建的图标、图片及系统字体，不发起远程资源请求。主题 Core 保持纯数据/编译；Runtime 提供资源解析与释放，Studio 与 Admin Shell 通过声明式语义 ID 引用资源。不安装 Studio 的普通 Vue 消费者也可以独立使用 Runtime；没有 provider 时 Studio 直接使用本地资源。
 
-远程策略中的 `remote` 和 `hybrid` 都保持本地占位和失败降级，不允许关闭本地兜底。只加载已配置且当前活动组件需要的资源；切换账号、离开 Admin 或卸载作用域时取消旧请求、撤销 Blob URL 及注销该作用域创建的 FontFace。Screen 和 Blank 没有 Admin 资源 provider，即使部署启用远程策略也不加载 Admin 资源。当前 M1-05 接入 Studio 与 Admin 品牌字体；Shell 的品牌图形与菜单语义图标留给 M2-06 接入，独立应用及真实企业 CDN 验收留给 M3-06。
+远程策略中的 `remote` 和 `hybrid` 都保持本地占位和失败降级，不允许关闭本地兜底。只加载已配置且当前活动组件需要的资源；切换账号、离开 Admin 或卸载作用域时取消旧请求、撤销 Blob URL 及注销该作用域创建的 FontFace。Screen 和 Blank 没有 Admin 资源 provider，即使部署启用远程策略也不加载 Admin 资源。M1-05 接入 Studio 与 Admin 品牌字体；M2-06 将 Shell 品牌图形及菜单语义图标接入同一作用域解析器。Custom 最小壳基于 Blank 能力，不安装 Admin 资源 provider；独立应用的真实企业 CDN 和发布验收留给 M3-06。
 
 ## 2. 配置示例
 
@@ -24,6 +24,18 @@ assetPolicy: {
       path: 'studio/palette.svg',
       mime: 'image/svg+xml',
       maxBytes: 32768
+    },
+    'menu.dashboard': {
+      kind: 'image',
+      path: 'menu/dashboard.svg',
+      mime: 'image/svg+xml',
+      maxBytes: 32768
+    },
+    'logo.light': {
+      kind: 'image',
+      path: 'logo/light.svg',
+      mime: 'image/svg+xml',
+      sha256: '<替换为实际文件的64位十六进制SHA256>'
     }
   }
 }
@@ -31,7 +43,9 @@ assetPolicy: {
 
 解析请求为 `https://assets.example.com/nds/theme/v20261227/studio/palette.svg`。若部署在 `/portal/` 且资源也在应用内，可设置 `baseURL: 'theme-assets/'` 并将当前应用的准确 origin 配入 allowlist（不含路径）。远程优先 HTTPS；HTTP 仅允许同源。版本是目录片段，而非任意查询参数；升级静态资源时应发布新版本目录。
 
-主题 Studio 使用 `studio.*`，未来 Shell 使用 `menu.*`、`logo.light`、`logo.dark`、`logo.compact`；品牌字体固定 ID `font.brand`，字体 MIME 为 `font/woff2`（推荐）或 `font/woff`，必须提供实际文件的 64 位十六进制 SHA-256；品牌 Logo 同样必须提供 SHA-256，普通图标可选但建议提供。支持 SVG/PNG/JPEG/WebP；禁止无约束 URL、跨域 HTTP、重定向、查询/片段、凭据、路径穿越和任意资源类型。版本、语义 ID 及路径均经格式验证。
+主题 Studio 使用 `studio.*`，Shell 使用 `menu.*`、`logo.light`、`logo.dark`、`logo.compact`；品牌字体固定 ID `font.brand`，字体 MIME 为 `font/woff2`（推荐）或 `font/woff`，必须提供实际文件的 64 位十六进制 SHA-256；品牌 Logo 同样必须提供 SHA-256，普通图标可选但建议提供。支持 SVG/PNG/JPEG/WebP；禁止无约束 URL、跨域 HTTP、重定向、查询/片段、凭据、路径穿越和任意资源类型。版本、语义 ID 及路径均经格式验证。Linux 可运行 `sha256sum logo/light.svg`，macOS 可运行 `shasum -a 256 logo/light.svg` 获取实际摘要。示例仅声明浅色 Logo，未声明的深色/紧凑变体继续使用本地。
+
+菜单语义 ID 由可信宿主菜单的 icon 名称生成，例如 icon: `dashboard` 对应 `menu.dashboard`，不是路由名或图片 URL。仅匹配策略允许的格式且配置了资源才远程解析；无效/未知语义使用原来的本地 TDesign fallback（dashboard/extension/app）。远程菜单图标应提供透明背景、单色剪影，渲染为 currentColor mask，继承选中/明暗颜色且固定原图标尺寸。Logo 用经过解码验证的 Blob 图像，固定容器与 object-fit: contain，保留品牌可访问名称与失败本地兜底。
 
 ## 3. 部署与安全
 
@@ -57,8 +71,8 @@ const imageUrl = (await resolver.image('studio.dock-palette')) ?? localPaletteUr
 resolver.dispose();
 ```
 
-Vue 可使用 `@nds/theme-runtime/assets-vue` 的 `provideThemeAssetScope` 和 `useThemeAssetUrl`；宿主提供活动账号/Shell scope，不将业务 Store 传入 Studio。纯 Node/SSR 不请求浏览器资源。生产使用固定版本的本地资源清单而非第三方任意图标地址。
+Vue 可使用 `@nds/theme-runtime/assets-vue` 的 `provideThemeAssetScope` 和 `useThemeAssetUrl`；宿主提供活动账号/Shell scope，不将业务 Store 传入 Studio。独立 `@nds/shell/admin` 仅接受可选的 `AdminChrome.useImageAsset` 窄适配器（类型 `AdminImageAsset`），默认不引入 Runtime；若需要受控远程，宿主在 AdminShell 的祖先 setup 中提供 scope，再将 `useThemeAssetUrl` 作为该属性传入。Shell 不自行 fetch，只接受适配器提供的已验证 Blob 或原本地值；普通消费者可完全不传。纯 Node/SSR 不请求浏览器资源。生产使用固定版本的本地资源清单而非第三方任意图标地址。
 
 ## 6. 验收入口
 
-生产 Hybrid 构建后运行 `pnpm test:theme:assets`；Screen 独立构建后运行 `node tests/e2e/theme-assets-screen.mjs`。实际 Chrome 通过受控合成资源响应检验本地默认、远程成功、失败回退、账号取消、字体回收与 Screen/Blank 零请求。真实 CDN、针对企业 CSP/跨域及目标平台、独立版本发布的最终验证是后续门禁；受控响应不等于生产 CDN 已验收。
+生产 Hybrid 构建后运行 `pnpm test:shell:assets` 以及 `pnpm test:theme:assets`；Screen 独立构建后运行 `node tests/e2e/theme-assets-screen.mjs`。实际 Chrome 通过受控合成资源响应检验本地默认、远程成功、失败回退、账号取消、字体回收与 Screen/Blank 零请求。真实 CDN、针对企业 CSP/跨域及目标平台、独立版本发布的最终验证是后续门禁；受控响应不等于生产 CDN 已验收。

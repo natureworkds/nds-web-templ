@@ -26,6 +26,10 @@ try{
     allowedPluginOrigins:[url],hostCapabilities:[],
     assetPolicy:{mode:'remote',version:'v1',baseURL:'https://assets.example.test/theme/',allowedOrigins:['https://assets.example.test'],resources:{
       'studio.color':{kind:'image',path:'color.svg',mime:'image/svg+xml'},
+      'logo.light':{kind:'image',path:'logo-light.svg',mime:'image/svg+xml',sha256:'0'.repeat(64)},
+      'logo.dark':{kind:'image',path:'logo-dark.svg',mime:'image/svg+xml',sha256:'0'.repeat(64)},
+      'logo.compact':{kind:'image',path:'logo-compact.svg',mime:'image/svg+xml',sha256:'0'.repeat(64)},
+      'menu.dashboard':{kind:'image',path:'dashboard.svg',mime:'image/svg+xml'},
       'font.brand':{kind:'font',path:'brand.woff2',mime:'font/woff2',sha256:'0'.repeat(64)}
     }},
     navigationResources:{allowedOrigins:['https://frames.example.test'],frames:{gis:{label:'GIS',url:'https://frames.example.test/view',menu:true}}}

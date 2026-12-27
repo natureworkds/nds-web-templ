@@ -2,7 +2,8 @@
   <img
     class="brand-mark"
     :class="{ 'brand-mark-compact': compact }"
-    :src="compact ? ctx.chrome.brand.compact : mode === 'dark' ? ctx.chrome.brand.dark : ctx.chrome.brand.light"
+    :src="src"
+    @error="useLocal"
     :alt="decorative ? '' : ctx.chrome.brand.label"
     :width="compact ? 32 : 188"
     :height="compact ? 32 : 26"
@@ -12,9 +13,16 @@
   />
 </template>
 <script setup lang="ts">
+import { computed } from 'vue';
 import { useAdminShell, type AdminThemeMode } from './context';
+import { useAdminImageAsset } from './image-asset';
 const ctx = useAdminShell();
-defineProps<{ mode: AdminThemeMode; compact?: boolean; decorative?: boolean }>();
+const props = defineProps<{ mode: AdminThemeMode; compact?: boolean; decorative?: boolean }>();
+const variant = computed(() => props.compact ? 'compact' : props.mode);
+const { src, useLocal } = useAdminImageAsset(
+  () => 'logo.' + variant.value,
+  () => ctx.chrome.brand[variant.value]
+);
 </script>
 <style scoped>
 /* Structural brand geometry is independent of editable typography. */
