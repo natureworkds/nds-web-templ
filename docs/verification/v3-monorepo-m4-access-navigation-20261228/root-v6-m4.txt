@@ -1,0 +1,16 @@
+(node:360) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:m4:e2e /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/m4-ai-runtime.e2e.mjs
+
+(node:373) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ALL M4 FULL-CHAIN LLM & AUTH E2E CHECKS PASSED! {
+  preChatReqs: 0,
+  llmServerAssertedRedactedPayload: true,
+  streamAbortAnd500Degraded: true,
+  midConfirmationUserSwitchRejected: true,
+  historicalCardDegradedOnUnload: true,
+  pageErrors: []
+}

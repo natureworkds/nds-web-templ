@@ -1,0 +1,50 @@
+{
+  "sourceCommit": "2964a73b8eec87e4f3d1437da4fd362519125903",
+  "candidateSha256": "d4e41d39e6a5ff88f0ae6a21cc8b8fb3e57e9b37e1db51bf4fc1fce38a2b6b1b",
+  "sourceAndPackagesUnchanged": true,
+  "generated": [
+    {
+      "key": "A",
+      "lockSha256": "603dda0b6ccbbefe70a8be4f96edcf3c6432196c658a3c155965a25344d71375",
+      "hostFiles": 59,
+      "pluginFiles": 23
+    },
+    {
+      "key": "B",
+      "lockSha256": "603dda0b6ccbbefe70a8be4f96edcf3c6432196c658a3c155965a25344d71375",
+      "hostFiles": 59,
+      "pluginFiles": 23
+    },
+    {
+      "key": "C",
+      "lockSha256": "603dda0b6ccbbefe70a8be4f96edcf3c6432196c658a3c155965a25344d71375",
+      "hostFiles": 59,
+      "pluginFiles": 23
+    },
+    {
+      "key": "D",
+      "lockSha256": "603dda0b6ccbbefe70a8be4f96edcf3c6432196c658a3c155965a25344d71375",
+      "hostFiles": 37,
+      "pluginFiles": 23
+    },
+    {
+      "key": "upgrade",
+      "lockSha256": "603dda0b6ccbbefe70a8be4f96edcf3c6432196c658a3c155965a25344d71375",
+      "hostFiles": 0,
+      "pluginFiles": 23
+    },
+    {
+      "key": "collision",
+      "lockSha256": "603dda0b6ccbbefe70a8be4f96edcf3c6432196c658a3c155965a25344d71375",
+      "hostFiles": 0,
+      "pluginFiles": 23
+    }
+  ],
+  "hybridRestoredExact": true,
+  "hybridFiles": 61,
+  "actualProductFiles": {
+    "matrix-admin": 61,
+    "matrix-hybrid": 61,
+    "matrix-screen": 39
+  }
+}

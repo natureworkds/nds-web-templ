@@ -1,0 +1,3993 @@
+(node:1979) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "browser": "156.0.8078.4",
+  "proof": [
+    {
+      "host": "A",
+      "remote": "B",
+      "staticBusiness": true,
+      "relativeManifest": true,
+      "menu": true,
+      "hostTheme": true,
+      "hostOwnedApi": true,
+      "peerActions": true,
+      "shared": [
+        {
+          "sdk": true,
+          "vue": true,
+          "pinia": true,
+          "router": true,
+          "tdesign": true,
+          "actualPinia": true
+        },
+        {
+          "sdk": true,
+          "vue": true,
+          "pinia": true,
+          "router": true,
+          "tdesign": true,
+          "actualPinia": true
+        }
+      ],
+      "activeUnload": true,
+      "pageErrors": []
+    },
+    {
+      "host": "B",
+      "remote": "A",
+      "staticBusiness": true,
+      "relativeManifest": true,
+      "menu": true,
+      "hostTheme": true,
+      "hostOwnedApi": true,
+      "peerActions": true,
+      "shared": [
+        {
+          "sdk": true,
+          "vue": true,
+          "pinia": true,
+          "router": true,
+          "tdesign": true,
+          "actualPinia": true
+        },
+        {
+          "sdk": true,
+          "vue": true,
+          "pinia": true,
+          "router": true,
+          "tdesign": true,
+          "actualPinia": true
+        }
+      ],
+      "activeUnload": true,
+      "pageErrors": []
+    },
+    {
+      "host": "C",
+      "remotes": [
+        "A",
+        "B"
+      ],
+      "bothActive": true,
+      "peerActions": true,
+      "hostOwnedApi": true,
+      "shared": [
+        {
+          "sdk": true,
+          "vue": true,
+          "pinia": true,
+          "router": true,
+          "tdesign": true,
+          "actualPinia": true
+        },
+        {
+          "sdk": true,
+          "vue": true,
+          "pinia": true,
+          "router": true,
+          "tdesign": true,
+          "actualPinia": true
+        },
+        {
+          "sdk": true,
+          "vue": true,
+          "pinia": true,
+          "router": true,
+          "tdesign": true,
+          "actualPinia": true
+        }
+      ],
+      "wrongSdkOriginCycleRedirectRejected": true,
+      "relativeStylePartialFailureClean": true,
+      "identityRejected": true,
+      "actualUpgradeRollback": true,
+      "actualConflictStyleClean": true,
+      "activeCycleRejected": true,
+      "independentUnload": true,
+      "pageErrors": []
+    },
+    {
+      "host": "C",
+      "warmupRounds": 10,
+      "rounds": 100,
+      "pluginsPerRound": 2,
+      "warmupHeapMiB": 19.26,
+      "samples": [
+        {
+          "round": 20,
+          "heapMiB": 19.77
+        },
+        {
+          "round": 40,
+          "heapMiB": 20.39
+        },
+        {
+          "round": 60,
+          "heapMiB": 20.76
+        },
+        {
+          "round": 80,
+          "heapMiB": 20.87
+        },
+        {
+          "round": 100,
+          "heapMiB": 21.37
+        }
+      ],
+      "deltaMiB": 2.11,
+      "allActionsAndStylesRemoved": true,
+      "pageErrors": []
+    },
+    {
+      "host": "D",
+      "screenDeepLink": true,
+      "adminStudioAbsent": true,
+      "pageErrors": []
+    }
+  ],
+  "hostAndRemoteHashesUnchanged": true,
+  "remoteSsoAbsent": true,
+  "requests": [
+    {
+      "key": "A",
+      "url": "/api/echo",
+      "auth": "Bearer synthetic-A"
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/dist-BbInwPC0.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/helpers-DPOvqhzg.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/vite-preload-helper-CRzLMJPS.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/utils-B5k77JV5.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/_virtual_mf-localSharedImportMap___mfe_internal__gis_business__v2_1_0__mf_owner__1-BIUl7PFb.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/plugin-export-BQuyk05J.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/_virtual_mf___mfe_internal__gis_business__v2_1_0__mf_owner__213891970167828__loadShare__shared-BMYrIO7F.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/lib-D8Mb20In.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409264071",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/api/echo",
+      "auth": "Bearer synthetic-A"
+    },
+    {
+      "key": "B",
+      "url": "/api/echo",
+      "auth": "Bearer synthetic-B"
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/dist-BbInwPC0.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/helpers-DPOvqhzg.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/vite-preload-helper-CRzLMJPS.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/utils-B5k77JV5.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/_virtual_mf-localSharedImportMap___mfe_internal__water_business__v1_2_0__mf_owner__1-BuMBvFA2.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/plugin-export-Bj_EK3rW.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/_virtual_mf___mfe_internal__water_business__v1_2_0__mf_owner__141854139189201__loadShare__shared-vC-USkHS.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/lib-D8Mb20In.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409266676",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/api/echo",
+      "auth": "Bearer synthetic-B"
+    },
+    {
+      "key": "A",
+      "url": "/plugin/bad-sdk.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/cycle.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/bad-origin.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/redirect-manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/redirect-entry-manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/redirect-entry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/partial-style.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/dist-BbInwPC0.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/helpers-DPOvqhzg.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/vite-preload-helper-CRzLMJPS.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/utils-B5k77JV5.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/_virtual_mf-localSharedImportMap___mfe_internal__water_business__v1_2_0__mf_owner__1-BuMBvFA2.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/plugin-export-Bj_EK3rW.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/_virtual_mf___mfe_internal__water_business__v1_2_0__mf_owner__141854139189201__loadShare__shared-vC-USkHS.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/lib-D8Mb20In.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409268582",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/missing.css?v=water-business%231.2.0%231798409268582",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/wrong-id.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409268647",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/dist-BbInwPC0.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/helpers-DPOvqhzg.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/vite-preload-helper-CRzLMJPS.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/utils-B5k77JV5.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/_virtual_mf-localSharedImportMap___mfe_internal__gis_business__v2_1_0__mf_owner__1-BIUl7PFb.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/plugin-export-BQuyk05J.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/_virtual_mf___mfe_internal__gis_business__v2_1_0__mf_owner__213891970167828__loadShare__shared-BMYrIO7F.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/lib-D8Mb20In.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409268698",
+      "auth": null
+    },
+    {
+      "key": "C",
+      "url": "/api/echo",
+      "auth": "Bearer synthetic-C"
+    },
+    {
+      "key": "C",
+      "url": "/api/echo",
+      "auth": "Bearer synthetic-C"
+    },
+    {
+      "key": "upgrade",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "upgrade",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "upgrade",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "upgrade",
+      "url": "/plugin/assets/dist-BbInwPC0.js",
+      "auth": null
+    },
+    {
+      "key": "upgrade",
+      "url": "/plugin/assets/helpers-DPOvqhzg.js",
+      "auth": null
+    },
+    {
+      "key": "upgrade",
+      "url": "/plugin/assets/vite-preload-helper-CRzLMJPS.js",
+      "auth": null
+    },
+    {
+      "key": "upgrade",
+      "url": "/plugin/assets/utils-B5k77JV5.js",
+      "auth": null
+    },
+    {
+      "key": "upgrade",
+      "url": "/plugin/assets/_virtual_mf-localSharedImportMap___mfe_internal__water_business__v1_3_0__mf_owner__1-AStv0PTj.js",
+      "auth": null
+    },
+    {
+      "key": "upgrade",
+      "url": "/plugin/assets/plugin-export-BKnz6x15.js",
+      "auth": null
+    },
+    {
+      "key": "upgrade",
+      "url": "/plugin/assets/_virtual_mf___mfe_internal__water_business__v1_3_0__mf_owner__164714646827476__loadShare__shared-DTAVAgMF.js",
+      "auth": null
+    },
+    {
+      "key": "upgrade",
+      "url": "/plugin/assets/lib-D8Mb20In.js",
+      "auth": null
+    },
+    {
+      "key": "upgrade",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.3.0%231798409269238",
+      "auth": null
+    },
+    {
+      "key": "collision",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "collision",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "collision",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "collision",
+      "url": "/plugin/assets/dist-BbInwPC0.js",
+      "auth": null
+    },
+    {
+      "key": "collision",
+      "url": "/plugin/assets/helpers-DPOvqhzg.js",
+      "auth": null
+    },
+    {
+      "key": "collision",
+      "url": "/plugin/assets/vite-preload-helper-CRzLMJPS.js",
+      "auth": null
+    },
+    {
+      "key": "collision",
+      "url": "/plugin/assets/utils-B5k77JV5.js",
+      "auth": null
+    },
+    {
+      "key": "collision",
+      "url": "/plugin/assets/_virtual_mf-localSharedImportMap___mfe_internal__collision_business__v1_0_0__mf_owner__1-Bv2Zn6tq.js",
+      "auth": null
+    },
+    {
+      "key": "collision",
+      "url": "/plugin/assets/plugin-export-DWAN-Ius.js",
+      "auth": null
+    },
+    {
+      "key": "collision",
+      "url": "/plugin/assets/_virtual_mf___mfe_internal__collision_business__v1_0_0__mf_owner__37508553395491__loadShare__shared-CiP71TfQ.js",
+      "auth": null
+    },
+    {
+      "key": "collision",
+      "url": "/plugin/assets/lib-D8Mb20In.js",
+      "auth": null
+    },
+    {
+      "key": "collision",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=collision-business%231.0.0%231798409269282",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/dist-BbInwPC0.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/helpers-DPOvqhzg.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/vite-preload-helper-CRzLMJPS.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/utils-B5k77JV5.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/_virtual_mf-localSharedImportMap___mfe_internal__water_business__v1_2_0__mf_owner__1-BuMBvFA2.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/plugin-export-Bj_EK3rW.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/_virtual_mf___mfe_internal__water_business__v1_2_0__mf_owner__141854139189201__loadShare__shared-vC-USkHS.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/lib-D8Mb20In.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409271496",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/dist-BbInwPC0.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/helpers-DPOvqhzg.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/vite-preload-helper-CRzLMJPS.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/utils-B5k77JV5.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/_virtual_mf-localSharedImportMap___mfe_internal__gis_business__v2_1_0__mf_owner__1-BIUl7PFb.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/plugin-export-BQuyk05J.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/_virtual_mf___mfe_internal__gis_business__v2_1_0__mf_owner__213891970167828__loadShare__shared-BMYrIO7F.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/lib-D8Mb20In.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409271580",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409271742",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409271799",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409271912",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409271961",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409272082",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409272121",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409272247",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409272299",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409272398",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409272437",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409272526",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409272573",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409272671",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409272707",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409273007",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409273058",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409273173",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409273233",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409273421",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409273466",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409273567",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409273604",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409273692",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409273730",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409273824",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409273861",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409273946",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409273986",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409274078",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409274116",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409274203",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409274239",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409274330",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409274379",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409274467",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409274504",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409274600",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409274660",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409274747",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409274781",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409274861",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409274897",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409274987",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409275171",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409275254",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409275286",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409275361",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409275395",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409275475",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409275505",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409275590",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409275622",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409275704",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409275737",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409275820",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409275881",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409275977",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409276007",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409276163",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409276203",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409276311",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409276376",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409276474",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409276508",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409276587",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409276621",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409276712",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409276745",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409276828",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409276862",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409276943",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409276980",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409277062",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409277096",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409277327",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409277371",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409277467",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409277502",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409277591",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409277624",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409277706",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409277751",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409277833",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409277867",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409277964",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409277995",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409278092",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409278144",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409278234",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409278275",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409278370",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409278415",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409278558",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409278607",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409278704",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409278739",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409278820",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409278854",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409279003",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409279045",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409279157",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409279191",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409279390",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409279426",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409279511",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409279545",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409279632",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409279667",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409279748",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409279787",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409279870",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409279903",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409280005",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409280049",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409280147",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409280189",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409280298",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409280337",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409280425",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409280465",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409280547",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409280582",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409280671",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409280709",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409280803",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409280834",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409280926",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409280959",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409281037",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409281078",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409281165",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409281197",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409281328",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409281508",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409281634",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409281667",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409281753",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409281786",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409281950",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409281993",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409282100",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409282137",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409282228",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409282263",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409282344",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409282378",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409282461",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409282497",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409282576",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409282608",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409282687",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409282717",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409282796",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409282830",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409282919",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409282964",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409283047",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409283078",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409283158",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409283190",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409283270",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409283304",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409283386",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409283422",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409283504",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409283737",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409283823",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409283862",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409283957",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409283995",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409284073",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409284105",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409284186",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409284227",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409284344",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409284382",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409284463",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409284501",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409284653",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409284693",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409284780",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409284831",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409284915",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409284953",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409285031",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409285070",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409285153",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409285187",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409285265",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409285300",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409285379",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409285416",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409285494",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409285525",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409285603",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409285636",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409285967",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409285999",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409286081",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409286100",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409286186",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409286217",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409286303",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409286337",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409286424",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409286457",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409286540",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409286606",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409286683",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409286716",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409286791",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409286822",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409286922",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409286958",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409287041",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409287077",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "A",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=water-business%231.2.0%231798409287159",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/manifest.json",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/remoteEntry.js",
+      "auth": null
+    },
+    {
+      "key": "B",
+      "url": "/plugin/assets/style-CWN0ocME.css?v=gis-business%232.1.0%231798409287203",
+      "auth": null
+    }
+  ]
+}

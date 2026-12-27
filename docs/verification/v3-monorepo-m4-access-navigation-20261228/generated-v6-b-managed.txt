@@ -1,0 +1,41 @@
+(node:2137) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:access:navigation /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/e2e/access-navigation.mjs
+
+(node:2150) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Managed layout verified side
+Managed layout verified top
+Managed layout verified mix
+Managed layout verified dual-column
+Managed layout verified mix-vertical
+Managed layout verified mix-horizontal
+{
+  "browser": "156.0.8078.4",
+  "basePath": "/portal/",
+  "observed": {
+    "snapshot": 19,
+    "logout": 1,
+    "frame": 2,
+    "external": 1,
+    "authHeaders": 19,
+    "aborted": 2
+  },
+  "results": [
+    "hidden direct link + reload; denied plugin route physically absent",
+    "screen, custom, inactive plugin and unknown resource direct URLs denied",
+    "explicit Screen/Custom grants work, iframe grant does not grant external fallback",
+    "same ordered authorized menu/search in all six Admin layouts",
+    "IAM menu grouping/search/breadcrumb and trusted iframe/external IDs",
+    "revoke current frame -> fallback, empty menu and pruned actual tabs, plugin removed/direct denied",
+    "empty menu can still grant hidden detail; no implicit home entitlement",
+    "invalid/403 fail closed and explicit retry restores authorized snapshot",
+    "late captured old-tenant response cannot restore grants after account switch",
+    "same user in a different tenant does not inherit prior layout storage",
+    "server logout error still clears credential/local grants; refresh cannot reopen closed session",
+    "missing access config defaults closed; no IAM network request"
+  ],
+  "pageErrors": []
+}

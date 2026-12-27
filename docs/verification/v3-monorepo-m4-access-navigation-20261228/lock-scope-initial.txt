@@ -1,0 +1,29 @@
+(node:30) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "changedImporters": [
+    "."
+  ],
+  "expected": [
+    "."
+  ],
+  "preambleEqual": true,
+  "graphByteIdentical": false,
+  "beforeSha256": "6db695a9830beeeef9c614f91130ca215ff168ce08f65792c2187f06aca44e1f",
+  "afterSha256": "146b247f82b9212916641a854da9c0c78d2c74636e832678d9a6115d44251082"
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Transitive package/snapshot graph changed: review separately
+    at file:///workspace/scratch/5c844905133a/nds-migration/repo/scripts/verify-lock-scope.mjs:27:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.22.2

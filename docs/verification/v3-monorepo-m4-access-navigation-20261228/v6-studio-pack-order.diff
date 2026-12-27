@@ -1,0 +1,13 @@
+--- v5/package.json
++++ v6/package.json
+@@ -28,8 +28,8 @@
+     "UPSTREAM-LICENSE.txt"
+   ],
+   "dependencies": {
+-    "@nds/theme-core": "1.0.0-rc.1",
+-    "@nds/theme-runtime": "1.0.0-rc.1"
++    "@nds/theme-runtime": "1.0.0-rc.1",
++    "@nds/theme-core": "1.0.0-rc.1"
+   },
+   "peerDependencies": {
+     "vue": "^3.5.34",

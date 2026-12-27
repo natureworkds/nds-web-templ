@@ -1,0 +1,38 @@
+diff --git a/src/typings/components.d.ts b/src/typings/components.d.ts
+index d400504..0e0db65 100644
+--- a/src/typings/components.d.ts
++++ b/src/typings/components.d.ts
+@@ -15,16 +15,10 @@ declare module 'vue' {
+     RouterLink: typeof import('vue-router')['RouterLink']
+     RouterView: typeof import('vue-router')['RouterView']
+     TButton: typeof import('tdesign-vue-next')['Button']
+-    TCard: typeof import('tdesign-vue-next')['Card']
+-    TDateRangePicker: typeof import('tdesign-vue-next')['DateRangePicker']
+     TDialog: typeof import('tdesign-vue-next')['Dialog']
+     TDrawer: typeof import('tdesign-vue-next')['Drawer']
+-    TLink: typeof import('tdesign-vue-next')['Link']
+     TOption: typeof import('tdesign-vue-next')['Option']
+-    TRadioButton: typeof import('tdesign-vue-next')['RadioButton']
+-    TRadioGroup: typeof import('tdesign-vue-next')['RadioGroup']
+     TSelect: typeof import('tdesign-vue-next')['Select']
+-    TTable: typeof import('tdesign-vue-next')['Table']
+     TTag: typeof import('tdesign-vue-next')['Tag']
+   }
+ }
+@@ -34,15 +28,9 @@ declare global {
+   const RouterLink: typeof import('vue-router')['RouterLink']
+   const RouterView: typeof import('vue-router')['RouterView']
+   const TButton: typeof import('tdesign-vue-next')['Button']
+-  const TCard: typeof import('tdesign-vue-next')['Card']
+-  const TDateRangePicker: typeof import('tdesign-vue-next')['DateRangePicker']
+   const TDialog: typeof import('tdesign-vue-next')['Dialog']
+   const TDrawer: typeof import('tdesign-vue-next')['Drawer']
+-  const TLink: typeof import('tdesign-vue-next')['Link']
+   const TOption: typeof import('tdesign-vue-next')['Option']
+-  const TRadioButton: typeof import('tdesign-vue-next')['RadioButton']
+-  const TRadioGroup: typeof import('tdesign-vue-next')['RadioGroup']
+   const TSelect: typeof import('tdesign-vue-next')['Select']
+-  const TTable: typeof import('tdesign-vue-next')['Table']
+   const TTag: typeof import('tdesign-vue-next')['Tag']
+ }
+\ No newline at end of file

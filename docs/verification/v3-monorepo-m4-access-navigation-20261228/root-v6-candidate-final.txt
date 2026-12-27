@@ -1,0 +1,15 @@
+(node:7558) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 packages:check /workspace/scratch/5c844905133a/nds-migration/repo
+> node scripts/release-verify.mjs /workspace/scratch/5c844905133a/nds-evidence/M4-02/candidate-archives-v6 /workspace/scratch/5c844905133a/nds-evidence/M4-02/candidate-evidence-snapshot-v6.tsv
+
+(node:7571) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "valid": true,
+  "state": "unpublished-candidate",
+  "packages": 10,
+  "sourceCommit": "2964a73b8eec87e4f3d1437da4fd362519125903",
+  "evidenceVerified": true
+}

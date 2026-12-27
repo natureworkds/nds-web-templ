@@ -1,0 +1,42 @@
+(node:259) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:m3:e2e /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/m3-layouts.e2e.mjs
+
+(node:272) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ALL M3 E2E CHECKS PASSED! {
+  layoutsTested: [
+    'top',
+    'mix',
+    'dual-column',
+    'mix-vertical',
+    'mix-horizontal',
+    'side'
+  ],
+  matrixResults: [
+    {
+      viewport: '1080p',
+      mode: 'scale',
+      selectOk: true,
+      dialogOk: true
+    },
+    {
+      viewport: '1080p',
+      mode: 'fluid-hud',
+      selectOk: true,
+      dialogOk: true
+    },
+    { viewport: '4K', mode: 'scale', selectOk: true, dialogOk: true },
+    {
+      viewport: '4K',
+      mode: 'fluid-hud',
+      selectOk: true,
+      dialogOk: true
+    }
+  ],
+  crossShellStatePreserved: true,
+  activeUnloadRedirectedToHome: true,
+  pageErrors: []
+}

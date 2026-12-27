@@ -1,0 +1,16 @@
+(node:8) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "start": "ready",
+  "observed": {
+    "status": "error",
+    "active": [
+      "demo-map",
+      "water-business",
+      "demo-dispatch",
+      "icon-diagnostic"
+    ],
+    "snapshot": null,
+    "route": "nds-access-denied"
+  }
+}

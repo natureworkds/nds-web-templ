@@ -1,0 +1,28 @@
+(node:7117) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:m5:stress:release /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/m5-stress-memory.e2e.mjs --rounds 100
+
+(node:7130) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ALL M5 STRESS CHECKS PASSED (100 rounds)! {
+  warmupRounds: 10,
+  totalRounds: 100,
+  warmupHeapMiB: 17.93,
+  finalHeapMiB: 19.06,
+  deltaMiB: 1.13,
+  samples: [
+    { round: 20, heapMiB: 18.24 },
+    { round: 40, heapMiB: 18.44 },
+    { round: 60, heapMiB: 18.7 },
+    { round: 80, heapMiB: 18.96 },
+    { round: 100, heapMiB: 19.06 }
+  ],
+  postState: {
+    activePluginIds: [],
+    residualStyleLinks: 0,
+    residualRemoteAction: false
+  },
+  pageErrors: []
+}

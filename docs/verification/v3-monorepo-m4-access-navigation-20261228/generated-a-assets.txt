@@ -1,0 +1,30 @@
+(node:163) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:shell:assets /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/e2e/shell-assets.mjs
+
+(node:176) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Shell asset geometry passed side
+Shell asset geometry passed top
+Shell asset geometry passed mix
+Shell asset geometry passed dual-column
+Shell asset geometry passed mix-vertical
+Shell asset geometry passed mix-horizontal
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.evaluate: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('submenu-plugins')[22m
+
+    at expandSideGroup (/workspace/scratch/5c844905133a/nds-migration/repo/tests/admin-navigation.mjs:22:21)
+    at /workspace/scratch/5c844905133a/nds-migration/repo/tests/e2e/shell-assets.mjs:158:9 {
+  log: [ "  - waiting for getByTestId('submenu-plugins')" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.

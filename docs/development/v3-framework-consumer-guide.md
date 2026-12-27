@@ -1,6 +1,6 @@
-# NDS v3 独立框架接入与开发实践手册（G3 本地交付版）
+# NDS v3 独立框架接入与开发实践手册（M4-02 本地授权接入版）
 
-版本 v1.0 · 2026-12-28 · 当前产品候选 2b1c2559d8a0d5fc3276958b7375e0dbe5694301 的九包。本文面向初次使用模板的新开发者、迁移旧工程的开发者和第三方业务模块作者。G3只证明框架本地结构化交付、实际消费与回退；真实权限仍处于下一阶段。实际registry未发布，Mac/Windows原生验收尚待。
+版本 v1.1 · 2026-12-28 · 当前本地产品候选 2964a73b8eec87e4f3d1437da4fd362519125903 的十包（候选第六批）；v1.0 为 G3 九包本地交付手册。新增独立 Access、授权路由/资源与会话生命周期。本文面向初次使用模板的新开发者、迁移旧工程的开发者和第三方业务模块作者。M4-02 仅通过受控模拟权限，实际操作/后端数据权限及企业 IAM 联调仍待后续；实际 registry 未发布，Mac/Windows 原生验收尚待。
 
 ## 1. 为什么同一个仓库、多个包
 
@@ -11,12 +11,13 @@ NDS 是模板与可复用框架，不是将全部业务绑定到一个后台。�
    ├─ @nds/shell       六布局/Screen/Blank/导航契约
    ├─ @nds/theme-studio → @nds/theme-runtime → @nds/theme-core
    │      仅Admin可选             scope/存储        纯Token与官方基线
+   ├─ @nds/access      可信页面/资源、统一授权快照与会话代次
    └─ @nds/platform-runtime → @nds/plugin-sdk
           插件事务/动作/上下文       三方契约与测试工具
    通用：@nds/utils、@nds/hooks、@nds/uno-preset
 ```
 
-Shell 与主题是兄弟能力：Shell 接收窄页面/菜单/设置端口，不导入主工程 Store，不接管权限服务；Theme Core 不依赖 Vue 或 DOM；Runtime 管理样式、存储和资源生命周期；Studio 仅编辑UI；Platform 管理插件/AI动作/确认和回滚，不依赖 Quasar、业务SDK以外的主题或Shell。宿主提供 AE 逻辑请求 client、当前用户/权限与路由；插件消费这些端口，不启动第二个宿主。以上是可维护性的关键：升级产品显示与升级请求/权限、业务插件可以相互独立。
+Shell 与主题是兄弟能力：Shell 接收窄页面/菜单/设置端口，不导入主工程 Store，不接管权限服务；Theme Core 不依赖 Vue 或 DOM；Runtime 管理样式、存储和资源生命周期；Studio 仅编辑UI；Platform 管理插件/AI动作/确认和回滚，不依赖 Quasar、业务SDK以外的主题或Shell。Access 不依赖 Vue、Shell、Theme 或 IAM 产品；宿主 Adapter 提供标准化授权并投影到 Router、Shell 与插件端口。宿主提供 AE 逻辑请求 client、当前用户/权限与路由；插件消费这些端口，不启动第二个宿主。以上是可维护性的关键：升级产品显示与升级请求/权限、业务插件可以相互独立。
 
 ## 2. 包和当前候选版本
 
@@ -26,7 +27,8 @@ Shell 与主题是兄弟能力：Shell 接收窄页面/菜单/设置端口，不
 | @nds/theme-runtime | 1.0.0-rc.1 | `/admin`、`/screen`、`/blank`、`/vue`、`/persistence`、`/assets`、`/assets-vue` |
 | @nds/theme-studio | 1.0.0-rc.1 | `/dock`、`/editor`及对应CSS |
 | @nds/shell | 1.0.0-rc.1 | `/layout`、`/navigation`、`/layout-controller`、`/admin`、`/screen`、`/blank`及对应CSS |
-| @nds/platform-runtime | 1.0.0-rc.1 | 通用 createPluginHost、AI动作/上下文及 `/routing` |
+| @nds/access | 1.0.0-rc.2 | createTrustedPageRegistry、createAccessRuntime、AuthAdapter / AccessSnapshot |
+| @nds/platform-runtime | 1.0.0-rc.2 | 通用 createPluginHost、可选路由准入、AI动作/上下文及 `/routing` |
 | @nds/plugin-sdk | 3.0.0 | defineNdsPlugin、类型、`/testing` |
 | @nds/utils、@nds/hooks、@nds/uno-preset | 各2.2.0 | 独立工具、Vue组合函数与Uno布局快捷规则 |
 
@@ -34,7 +36,7 @@ Shell 与主题是兄弟能力：Shell 接收窄页面/菜单/设置端口，不
 
 ## 3. 新手：创建并独立运行应用
 
-前提：Node22.22.2、pnpm10.29.2；获得本轮真实已核验九包目录（compatibility.json、tgz与SBOM）。维护者可参照[版本/产物流](../knowledge/v3-release-candidates.md)执行 release:prepare。普通开发者直接使用同批候选目录，不再次编译公共包。
+前提：Node22.22.2、pnpm10.29.2；获得本轮真实已核验十包目录（compatibility.json、tgz与SBOM）。维护者可参照[版本/产物流](../knowledge/v3-release-candidates.md)执行 release:prepare。普通开发者直接使用同批候选目录，不再次编译公共包。
 
 在模板根目录：
 
@@ -50,7 +52,7 @@ pnpm preview
 
 输出目录必须新空目录。首次生成后检查 config/nds-app.json、vendor/nds-packages/candidate.lock.json、package.json 与 pnpm-lock.yaml，应用不再含公共 packages 源码；固定版本 tgz 由本地 file: 依赖和内部 override 解析。生产构建实际 dist/spa；开发预览选择自己的端口部署base。根据目标产品使用 admin、screen 或 hybrid。Screen独立入口不加载Admin主题工作室/编译器与样式；并非隐藏同一套后台DOM。
 
-一般业务开发集中在 src/features 内。基础宿主 Router 模块显式注册；详情/业务动态路径有稳定 route name、meta 与组件。布局设置由Shell控制器统一，页面不要直接操作Shell DOM。真实生产授权将按后续Access契约进一步约束访问，现在仅演示。
+一般业务开发集中在 src/features 内。基础宿主 Router 模块显式注册；详情/业务动态路径有稳定 route name、meta 与组件。布局设置由Shell控制器统一，页面不要直接操作Shell DOM。应用模板的 access.mode=demo 明确启用合成演示；缺 access 字段默认关闭业务路由。生产应替换为已授权的受管 Adapter 并完成真实后端验收。Menu/RouteGrant/操作码分别表达不同授权维度。
 
 ## 4. 普通 Vue 应用如何按需使用主题
 
@@ -104,8 +106,39 @@ pnpm build
 
 本地资源默认、远程可选。远程策略用部署config中的版本、baseURL和许可的精确origin及语义ID（logo.light、font.brand、menu.dashboard等），字体/Logo需真实SHA256，限制大小、类型、超时，不附带认证凭据，拒绝非法跳转，失败本地兜底。实际版本路径隔离浏览器缓存；账号/壳变化取消迟到请求并释放Blob/字体。Screen/Blank不加载Admin资源。详见[统一资源契约](../knowledge/v3-theme-assets.md)。
 
-Iframe、外部链接由可信资源ID/导航配置映射，前端不得把菜单数据中的任意URL当作给用户执行的内容。Iframe在允许来源、隔离与安全策略内；外链独立页面打开；后端授权与资源白名单是两道不同的门。M4会把这些资源ID及直接URL grant纳入权限。
+Iframe、外部链接由可信资源ID/导航配置映射，前端不得把菜单数据中的任意URL当作给用户执行的内容。Iframe在允许来源、隔离与安全策略内；外链独立页面打开；后端授权与资源白名单是两道不同的门。M4-02 已将可信资源 ID 及直接访问 grant 纳入同一 AccessSnapshot；iframe 的 grant 不隐式赋予外链 fallback 权限。即使菜单隐藏，未授予的直接 URL 也不会加载保护页面。
 
-## 7. 验收与交付
+## 7. 企业权限中心的接入方法（当前 M4-02）
 
-普通开发：typecheck、项目真实build，检查路径和部署base。公共包变更使用包级Changeset；新产品运行独立首次/冻结安装、真实页面/菜单及刷新、主题文件事务，插件安装/卸载/失败回退；发布候选必须pack并对相同archive验收，不能再次重打包上传。G3证据包括真实九包、独立普通Vue、六生成工程、A↔B/C、20/100轮、六布局与两预设、双来源资源/坏内容降级、Screen构建图与原版回退。未来实际私服上传必须事先取得批准的目标registry、scope、版本、dist-tag，再验证下载SHA和冻结安装。当前未发布、未连接可用Mac/Windows，不宣称跨平台或真实权限已通过。
+最重要的依赖方向是：**应用的 AuthAdapter → AccessSnapshot → Router / Shell / PluginHost 端口**。不要在 Theme 或 Shell 组件里调用某个 IAM 的专用接口。不同后台可以有不同数据结构，应用开发者只维护自己的适配器。
+
+```ts
+import { createTrustedPageRegistry, createAccessRuntime, type AuthAdapter } from '@nds/access'
+const pages = createTrustedPageRegistry([
+  { kind: 'page', pageKey: 'asset.detail', routeName: 'asset-detail' },
+  { kind: 'iframe', resourceId: 'ops-monitor' },
+  { kind: 'external', linkId: 'help-center' }
+])
+const adapter: AuthAdapter = {
+  async load(signal) {
+    // 实例项目在此通过受管 AE API 读取并转换后端数据。
+    return {
+      userId: 'fixture-user', tenantId: 'fixture-tenant', revision: '1',
+      permissions: ['asset:read'],
+      routeGrants: [{ kind: 'page', pageKey: 'asset.detail' }],
+      menus: []
+    }
+  },
+  async logout() {}
+}
+const access = createAccessRuntime(pages, adapter)
+await access.refresh()
+console.log(access.can('asset:read')) // true
+console.log(access.resolve({ kind: 'page', pageKey: 'asset.detail' })) // 前端可信 routeName
+```
+
+上例只演示公共包契约。模板已在应用侧装配实际 Router 守卫、动态插件路由准入、授权 NavTree、iframe/外链、搜索/标签/面包屑同步及统一 epoch。后端决定有权哪些稳定 ID 和操作码，不返回任意 JS/组件地址供前端执行；无菜单详情可以由独立 route grant 授予。真实 IAM 的具体 API/账号/版本仍待授权接入。详情与 managed 配置示例见 [Access 授权契约](../knowledge/v3-access-contract.md)。生产 API 必须独立核验用户、租户、资源及操作权限，前端隐藏菜单或按钮不是后端数据安全证明。
+
+## 8. 验收与交付
+
+普通开发：typecheck、项目真实build，检查路径和部署base。公共包变更使用包级Changeset；新产品运行独立首次/冻结安装、真实页面/菜单及刷新、主题文件事务，插件安装/卸载/失败回退；发布候选必须pack并对相同archive验收，不能再次重打包上传。G3证据包括真实九包、独立普通Vue、六生成工程、A↔B/C、20/100轮、六布局与两预设、双来源资源/坏内容降级、Screen构建图与原版回退。未来实际私服上传必须事先取得批准的目标registry、scope、版本、dist-tag，再验证下载SHA和冻结安装。候选必须保留验收同批真实 tgz 的 SHA，即使 pnpm 重打相同版本也可能因 JSON 字段顺序改变摘要。M4-02 十包候选、六工程和受控权限接口验收见对应阶段报告；当前未发布、未连接可用 Mac/Windows，不宣称跨平台或真实权限已通过。

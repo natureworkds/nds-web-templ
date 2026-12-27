@@ -1,0 +1,110 @@
+(node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:19) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: deployment config grants nothing unless demo is explicit or a non-anonymous managed source is configured
+ok 1 - deployment config grants nothing unless demo is explicit or a non-anonymous managed source is configured
+  ---
+  duration_ms: 2.392445
+  type: 'test'
+  ...
+# Subtest: authorized menu labels/keys and grouping are IAM data; protected direct routes and iframe/external are independent
+ok 2 - authorized menu labels/keys and grouping are IAM data; protected direct routes and iframe/external are independent
+  ---
+  duration_ms: 11.390347
+  type: 'test'
+  ...
+# Subtest: demo adapter explicitly supplies synthetic grants even for guest, never operation permissions
+ok 3 - demo adapter explicitly supplies synthetic grants even for guest, never operation permissions
+  ---
+  duration_ms: 2.6415
+  type: 'test'
+  ...
+# Subtest: dynamic plugin route ownership survives revocation; actual registration and direct matching follow current grants
+ok 4 - dynamic plugin route ownership survives revocation; actual registration and direct matching follow current grants
+  ---
+  duration_ms: 10.290525
+  type: 'test'
+  ...
+# Subtest: demo adapter normalizes malformed plugin label/icon to local fallback without invalidating the session
+ok 5 - demo adapter normalizes malformed plugin label/icon to local fallback without invalidating the session
+  ---
+  duration_ms: 3.869786
+  type: 'test'
+  ...
+# (node:20) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: registry rejects duplicate frontend keys, route aliases and executable/url fields
+ok 6 - registry rejects duplicate frontend keys, route aliases and executable/url fields
+  ---
+  duration_ms: 2.253455
+  type: 'test'
+  ...
+# Subtest: snapshot is detached and recursively immutable; trusted frontend owns route name and resource mapping
+ok 7 - snapshot is detached and recursively immutable; trusted frontend owns route name and resource mapping
+  ---
+  duration_ms: 1.610654
+  type: 'test'
+  ...
+# Subtest: unknown, duplicated, conflicting, unauthorized, malformed and executable grants fail closed
+ok 8 - unknown, duplicated, conflicting, unauthorized, malformed and executable grants fail closed
+  ---
+  duration_ms: 1.214635
+  type: 'test'
+  ...
+# Subtest: two independently shaped mock IAM adapters normalize the same contract; hidden direct grant stays independent
+ok 9 - two independently shaped mock IAM adapters normalize the same contract; hidden direct grant stays independent
+  ---
+  duration_ms: 1.008774
+  type: 'test'
+  ...
+# Subtest: refresh aborts old request and stale success or error cannot override newer authorization
+ok 10 - refresh aborts old request and stale success or error cannot override newer authorization
+  ---
+  duration_ms: 0.55557
+  type: 'test'
+  ...
+# Subtest: same adapter refresh immediately revokes; malformed or failed load never retains old grants
+ok 11 - same adapter refresh immediately revokes; malformed or failed load never retains old grants
+  ---
+  duration_ms: 0.77436
+  type: 'test'
+  ...
+# Subtest: logout clears before request, aborts stale load, fails closed on server error until explicit reauthentication
+ok 12 - logout clears before request, aborts stale load, fails closed on server error until explicit reauthentication
+  ---
+  duration_ms: 0.887992
+  type: 'test'
+  ...
+# Subtest: new session can replace a pending logout without being cleared by its late response
+ok 13 - new session can replace a pending logout without being cleared by its late response
+  ---
+  duration_ms: 0.438152
+  type: 'test'
+  ...
+# Subtest: reentrant observer cannot publish stale permission or reattach stale pending controller
+ok 14 - reentrant observer cannot publish stale permission or reattach stale pending controller
+  ---
+  duration_ms: 2.816595
+  type: 'test'
+  ...
+# Subtest: dispose revokes and aborts locally without logging out upstream; dead runtime cannot reauthorize
+ok 15 - dispose revokes and aborts locally without logging out upstream; dead runtime cannot reauthorize
+  ---
+  duration_ms: 0.637793
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 608.210907

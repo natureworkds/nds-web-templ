@@ -1,0 +1,14 @@
+(node:2251) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "browser": "156.0.8078.4",
+  "basePath": "/portal/",
+  "calls": 6,
+  "results": [
+    "explicit screen grant and product redirect; no Admin store",
+    "direct and redirected screen routes fail closed after revoke",
+    "malformed permissions denied; valid refresh recovers screen"
+  ],
+  "adminThemeRequests": 0,
+  "pageErrors": []
+}

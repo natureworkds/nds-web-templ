@@ -1,0 +1,15 @@
+(node:143) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:m2:e2e /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/m2-plugin.e2e.mjs
+
+(node:156) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ALL M2 SAME-ENTRY 3-MODE & AE REQUEST CHECKS PASSED! {
+  samePluginId: 'demo-map@3.0.0',
+  staticAndRemoteBehaviorIdentical: true,
+  aeSsoIsolationVerified: true,
+  hostSpaFileCount: 61,
+  pageErrors: []
+}

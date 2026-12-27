@@ -1,0 +1,71 @@
+{
+  "v5": "d11d4c2601668ca06965f765b81d0bc1740f62f5",
+  "v6": "2964a73b8eec87e4f3d1437da4fd362519125903",
+  "byteIdenticalCount": 9,
+  "records": [
+    {
+      "name": "@nds/access",
+      "version": "1.0.0-rc.2",
+      "archiveByteIdentical": true,
+      "sha256": "c21f39ad42b9a6242fffbda6094e14c23788f3bb40498f3fa71fecae10c53680"
+    },
+    {
+      "name": "@nds/hooks",
+      "version": "2.2.0",
+      "archiveByteIdentical": true,
+      "sha256": "125159bcd89e65114628c1d99cbf2cddd58b53db1ad4a8eb2c22efaaed586403"
+    },
+    {
+      "name": "@nds/platform-runtime",
+      "version": "1.0.0-rc.2",
+      "archiveByteIdentical": true,
+      "sha256": "2f07fe55e736ef7f2c43a6049900035d0ea240fba58a37b41863e2b07bca8eb7"
+    },
+    {
+      "name": "@nds/plugin-sdk",
+      "version": "3.0.0",
+      "archiveByteIdentical": true,
+      "sha256": "c40c660bb606bf8520da40d5250c6f5f022898702cafd4e5ccab87ab58a56658"
+    },
+    {
+      "name": "@nds/shell",
+      "version": "1.0.0-rc.1",
+      "archiveByteIdentical": true,
+      "sha256": "8eb0f4d341ae19dcd2b109c01f2956426013c0873c37c85278cdce7e0cbf2985"
+    },
+    {
+      "name": "@nds/theme-core",
+      "version": "1.0.0-rc.1",
+      "archiveByteIdentical": true,
+      "sha256": "f7f18349efb22209ba7fc340fb56602739c52708ab1911407ee3453161e13ece"
+    },
+    {
+      "name": "@nds/theme-runtime",
+      "version": "1.0.0-rc.1",
+      "archiveByteIdentical": true,
+      "sha256": "d810406f143ff5fe6ddefa3c0732f10a6e39ddc2dc1e22435853050d00727399"
+    },
+    {
+      "name": "@nds/theme-studio",
+      "version": "1.0.0-rc.1",
+      "archiveByteIdentical": false,
+      "onlyChangedMember": "package/package.json",
+      "manifestSemanticallyEqual": true,
+      "allOtherMemberBytesIdentical": true,
+      "v5SHA": "4391ca62ab409f5a69ba318ac9c035a6a3557e45672d9e577e640087ba9b1b73",
+      "v6SHA": "2f2f6691e22d33804459e42a1b323ce1c5b6288ec37b6ebc33eaf54034206e4b"
+    },
+    {
+      "name": "@nds/uno-preset",
+      "version": "2.2.0",
+      "archiveByteIdentical": true,
+      "sha256": "1c98864672b3cac45de4a4cbe1d39b52572b24ccbc238ea2b0cf58b77244bca0"
+    },
+    {
+      "name": "@nds/utils",
+      "version": "2.2.0",
+      "archiveByteIdentical": true,
+      "sha256": "7815861ee13446a567642a7dd0a54a6178423810d89f1e8e1ecea1ce816d849b"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+(node:23) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:m1:e2e /workspace/scratch/5c844905133a/nds-migration/repo
+> node tests/m1-host.e2e.mjs
+
+(node:36) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ALL M1 E2E CHECKS PASSED! {
+  originsText: 'Origins: api',
+  preAiChatReqs: 0,
+  postAiChatReqs: 1,
+  deepLinkReloadOk: true,
+  invalidConfigBlocked: true,
+  pageErrors: []
+}
