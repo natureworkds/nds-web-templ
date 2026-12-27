@@ -1,0 +1,35 @@
+{
+  "membershipNegativeControl": true,
+  "versions": {
+    "generator": {
+      "name": "@tdesign/theme-generator",
+      "version": "1.3.0",
+      "bundleSha256": "09d7eb754964b45cb2fa587866625e1974c0e0081669eb6a0669ee8981a30d09"
+    },
+    "component": {
+      "name": "tdesign-vue-next",
+      "version": "1.21.1",
+      "cssSha256": "e2977dbd243f565fab9b17df91d4bd98dec86d318eee0c83d224c723f13cf1a1"
+    },
+    "palette": {
+      "name": "tvision-color",
+      "version": "1.6.0"
+    }
+  },
+  "versionChanges": [],
+  "sourceHashes": {},
+  "sourceDifferences": [],
+  "differences": [],
+  "ruleDifferences": [],
+  "missingScreenKeys": [],
+  "counts": {
+    "tdesign-default": {
+      "light": 243,
+      "dark": 243
+    },
+    "tencent-cloud": {
+      "light": 237,
+      "dark": 241
+    }
+  }
+}

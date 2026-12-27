@@ -16,4 +16,4 @@
 
 ## 证据与执行
 
-见 [V1.1 实施方案](../tasks/v3-monorepo-migration-plan.md) 与 [任务验收台账](../tasks/v3-monorepo-migration-ledger.csv)。每个 Gate 保留可回退候选和真实证据；当前方案不表示代码已迁移或 npm 已发布，发布、托管 CI、远端推送须在授权范围内。
+见 [V1.2 实施方案](../tasks/v3-monorepo-migration-plan.md) 与 [任务验收台账](../tasks/v3-monorepo-migration-ledger.csv)。每个 Gate 保留可回退候选和真实证据；当前方案不表示代码已迁移或 npm 已发布，发布、托管 CI、远端推送须在授权范围内。

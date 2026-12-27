@@ -1,0 +1,395 @@
+{
+  "sourceCommit": "f5560e6127c351861888ee9299202ba17eba4a0a",
+  "profiles": [
+    {
+      "id": "tdesign-default",
+      "name": "default",
+      "profile": {
+        "schemaVersion": 2,
+        "presetId": "tdesign-default",
+        "brandInput": "#0052D9",
+        "brandStrategy": "retain-input",
+        "neutralLinked": false,
+        "success": null,
+        "warning": null,
+        "error": null,
+        "fontFamily": "preset",
+        "fontDelta": 0,
+        "radius": null,
+        "shadow": "preset",
+        "density": 100,
+        "neutralBase": null,
+        "brandRegenerated": false,
+        "overrides": {},
+        "lineHeight": null
+      },
+      "tokenHashes": {
+        "light": "d078aa48ece60a523732560e9205d54e93dd87940bb872ece5503e29cff38564",
+        "dark": "b4eb00a42e375af1ad2840946749dd7d9494c0d5df12381f14fb1440fae4a700"
+      },
+      "fileHashes": {
+        "official-css": "5cb4f86e2cec6cfd93fbd3fce6a233d87e064e86cb5004dfb5f0317272ffa0e2",
+        "nds-css": "a951806384d150c048bdcaf9f96a4c47d6470e33f938211451e75e95341f3d31",
+        "json": "4929917c3c88379340af59f795917166cc7d6b4519cf07e82e9a1a332772e8e8"
+      }
+    },
+    {
+      "id": "tdesign-default",
+      "name": "retain",
+      "profile": {
+        "schemaVersion": 2,
+        "presetId": "tdesign-default",
+        "brandInput": "#0894FA",
+        "brandStrategy": "retain-input",
+        "neutralLinked": false,
+        "success": null,
+        "warning": null,
+        "error": null,
+        "fontFamily": "preset",
+        "fontDelta": 0,
+        "radius": null,
+        "shadow": "preset",
+        "density": 100,
+        "neutralBase": null,
+        "brandRegenerated": true,
+        "overrides": {},
+        "lineHeight": null
+      },
+      "tokenHashes": {
+        "light": "5eee85a0bfcd5052f592c66d56305d0841171ffb71e18407693f1baaf4a12a9c",
+        "dark": "e4d75b8f3c970d13f4ee6c64daf9886d642379331f4d64ff7f165ec63ca5a35c"
+      },
+      "fileHashes": {
+        "official-css": "cd61f01f2af460c65a62c64501a4fc431102ae258a9df200c1b8f8a7d249c4eb",
+        "nds-css": "597f3511351badb497bb83db81723e694f2d6db720c6d14fd43569c6f5d13361",
+        "json": "83cda354541e4f7882ff8811f5e5975e39c0ec4ebb84916c75db913f19cbaad4"
+      }
+    },
+    {
+      "id": "tdesign-default",
+      "name": "recommended",
+      "profile": {
+        "schemaVersion": 2,
+        "presetId": "tdesign-default",
+        "brandInput": "#0894FA",
+        "brandStrategy": "recommended",
+        "neutralLinked": false,
+        "success": null,
+        "warning": null,
+        "error": null,
+        "fontFamily": "preset",
+        "fontDelta": 0,
+        "radius": null,
+        "shadow": "preset",
+        "density": 100,
+        "neutralBase": null,
+        "brandRegenerated": true,
+        "overrides": {},
+        "lineHeight": null
+      },
+      "tokenHashes": {
+        "light": "8c7e80eb241a7ecfd16a1c21c55d155f87f123313e3447b31479f2de7f7832e9",
+        "dark": "2e097ff34d7f04aca28efa758435f36ce91046a1a94b01e20205143872e17949"
+      },
+      "fileHashes": {
+        "official-css": "39efcca0a6d51daeb44dc706e3a0ee90a232df3cf86e6f95c083c3e71985b5e9",
+        "nds-css": "d5f91c83aef9bd381075522ca07f7ad923229c6d19265bedf331cd2c086b5f6f",
+        "json": "582aacc29019f3f484dd93a84b1837459d7c39f44b961cc319e6da246a89fb65"
+      }
+    },
+    {
+      "id": "tdesign-default",
+      "name": "neutral",
+      "profile": {
+        "schemaVersion": 2,
+        "presetId": "tdesign-default",
+        "brandInput": "#0052D9",
+        "brandStrategy": "retain-input",
+        "neutralLinked": false,
+        "success": "#00A870",
+        "warning": null,
+        "error": null,
+        "fontFamily": "preset",
+        "fontDelta": 0,
+        "radius": null,
+        "shadow": "preset",
+        "density": 100,
+        "neutralBase": "#5C5C5C",
+        "brandRegenerated": false,
+        "overrides": {},
+        "lineHeight": null
+      },
+      "tokenHashes": {
+        "light": "84adff75a9adcd6b4a583316b7addcabf5dfae2ff1580c1fa02010e2f8b2e122",
+        "dark": "1865aa9075f589c1fac6eba7fbe05374f77d3ce6ba4b6ce3ec76828ed1ddca2c"
+      },
+      "fileHashes": {
+        "official-css": "20e6d1dd5913e8f116b44d9595c96965eb97e480ac9fd8e4bc2e3773e71ba17e",
+        "nds-css": "4d0dee3f14b777640e94297e50b8a3c0db04fce1dd0123236d30083a14fb4bf1",
+        "json": "c2fd1d2b02d9983ba59ecca679b002023027c8484d25369c2e5fba38a7adefe1"
+      }
+    },
+    {
+      "id": "tdesign-default",
+      "name": "size",
+      "profile": {
+        "schemaVersion": 2,
+        "presetId": "tdesign-default",
+        "brandInput": "#0052D9",
+        "brandStrategy": "retain-input",
+        "neutralLinked": false,
+        "success": null,
+        "warning": null,
+        "error": null,
+        "fontFamily": "mono",
+        "fontDelta": 0,
+        "radius": 9,
+        "shadow": "strong",
+        "density": 110,
+        "neutralBase": null,
+        "brandRegenerated": false,
+        "overrides": {},
+        "lineHeight": null
+      },
+      "tokenHashes": {
+        "light": "8f2b6d7b502d3bac8cb19e61263c301d398f89e536ea843f7b3ba412248b8777",
+        "dark": "b41da0f6549ead8ab1ce1e6e80793cb2f295dd9d132fe59709681730bc8871c8"
+      },
+      "fileHashes": {
+        "official-css": "ef393e87db8c4dba352020f8b5831c65a4584c16b0413c20726b90477fe703ab",
+        "nds-css": "c152df8c27e02a82f841743ea10425d02938fb34a1c9434ff54039039f778acb",
+        "json": "85000cbeeba8cee4d321aab9d5ce32ea1c743666e74ea805e2a88e48ac8f8543"
+      }
+    },
+    {
+      "id": "tdesign-default",
+      "name": "override",
+      "profile": {
+        "schemaVersion": 2,
+        "presetId": "tdesign-default",
+        "brandInput": "#0052D9",
+        "brandStrategy": "retain-input",
+        "neutralLinked": false,
+        "success": null,
+        "warning": null,
+        "error": null,
+        "fontFamily": "preset",
+        "fontDelta": 0,
+        "radius": null,
+        "shadow": "preset",
+        "density": 100,
+        "neutralBase": null,
+        "brandRegenerated": false,
+        "overrides": {
+          "--td-font-size-body-medium": "18px",
+          "--td-size-3": "17px"
+        },
+        "lineHeight": null
+      },
+      "tokenHashes": {
+        "light": "030139793c0ace92c4c05532440916be0f7c9f1d301feb307a97ad743b4fbec6",
+        "dark": "31c306f0aa1704bc28904db4b37cead0104fd8183f02fa88fe3a9e092bd37830"
+      },
+      "fileHashes": {
+        "official-css": "72fc163807be98055f84a8157a713e0514b32b902c1cfe6e3dea27bfe9d0e2b3",
+        "nds-css": "5c6732236e7a62c51f03c05e5cc2957c60223ae0f51cf702edc468cbb7c78a50",
+        "json": "f6def5b06766440ddb2eeb9064acd5e472ac2f33f258258cc51b86a26bc3dde3"
+      }
+    },
+    {
+      "id": "tencent-cloud",
+      "name": "default",
+      "profile": {
+        "schemaVersion": 2,
+        "presetId": "tencent-cloud",
+        "brandInput": "#006EFF",
+        "brandStrategy": "retain-input",
+        "neutralLinked": false,
+        "success": null,
+        "warning": null,
+        "error": null,
+        "fontFamily": "preset",
+        "fontDelta": 0,
+        "radius": null,
+        "shadow": "preset",
+        "density": 100,
+        "neutralBase": null,
+        "brandRegenerated": false,
+        "overrides": {},
+        "lineHeight": null
+      },
+      "tokenHashes": {
+        "light": "8076f3d7ea0beb7f0a186fbf8ad2ce29bdbe55edf20207ec5db77c386f26d948",
+        "dark": "15cf8b95d3f5f22f4c50f405397c2b0ec10a03bc71553903837ebfb55ca89379"
+      },
+      "fileHashes": {
+        "official-css": "93cc882465228aff043dfd3e2c8856518bc65deba8fdc67f0916b5442eee71ac",
+        "nds-css": "d1e7ac4e3193947ea3f1365bf4df887a2ddfaf94b8e7e01205354e6bfe1d4f9d",
+        "json": "9bb98c77a9ed3645dd74caa3c0974691efb563b538a444266a37a4dc38cf27b6"
+      }
+    },
+    {
+      "id": "tencent-cloud",
+      "name": "retain",
+      "profile": {
+        "schemaVersion": 2,
+        "presetId": "tencent-cloud",
+        "brandInput": "#0894FA",
+        "brandStrategy": "retain-input",
+        "neutralLinked": false,
+        "success": null,
+        "warning": null,
+        "error": null,
+        "fontFamily": "preset",
+        "fontDelta": 0,
+        "radius": null,
+        "shadow": "preset",
+        "density": 100,
+        "neutralBase": null,
+        "brandRegenerated": true,
+        "overrides": {},
+        "lineHeight": null
+      },
+      "tokenHashes": {
+        "light": "eaacf0c8e2d071913536350255112425239353014221df4b5ded8b76c449aa76",
+        "dark": "7c00743b7deb5a54a71cfd7452e932fad213405821290fef49ffebd84f827a23"
+      },
+      "fileHashes": {
+        "official-css": "c8be0a4499473cd2b8e535486ddff79da58d7ef456d6775ec617b75632d0c2f7",
+        "nds-css": "e17e8d63decfae943186c4c92e53c5d303d88cd35f7e228b6d34cc99d560264a",
+        "json": "ae6f23e0728f122efdb4340fc5f2071d04e5ba3ab8c538a963ef9800e03df6f2"
+      }
+    },
+    {
+      "id": "tencent-cloud",
+      "name": "recommended",
+      "profile": {
+        "schemaVersion": 2,
+        "presetId": "tencent-cloud",
+        "brandInput": "#0894FA",
+        "brandStrategy": "recommended",
+        "neutralLinked": false,
+        "success": null,
+        "warning": null,
+        "error": null,
+        "fontFamily": "preset",
+        "fontDelta": 0,
+        "radius": null,
+        "shadow": "preset",
+        "density": 100,
+        "neutralBase": null,
+        "brandRegenerated": true,
+        "overrides": {},
+        "lineHeight": null
+      },
+      "tokenHashes": {
+        "light": "f6da3c0d8df0f2c6afaf118b856fe49bcbc972dc2e871da6a4d8e82c0990537a",
+        "dark": "4202e16bd2f6b6687d8da3c75a8fd738ff9b604639be22d85802f32f2031ad97"
+      },
+      "fileHashes": {
+        "official-css": "5b04d317309b99a2a239d72f3d5c8d7cba76f39e99710478a79007c94e861abd",
+        "nds-css": "9727444b37242ccd56903628ded9f7715955ec5c2a9120d00acc0501420619f7",
+        "json": "4c19d60c3e8a08902c9516a2daeab9648732beec5f600deca820ac3d86d9898f"
+      }
+    },
+    {
+      "id": "tencent-cloud",
+      "name": "neutral",
+      "profile": {
+        "schemaVersion": 2,
+        "presetId": "tencent-cloud",
+        "brandInput": "#006EFF",
+        "brandStrategy": "retain-input",
+        "neutralLinked": false,
+        "success": "#00A870",
+        "warning": null,
+        "error": null,
+        "fontFamily": "preset",
+        "fontDelta": 0,
+        "radius": null,
+        "shadow": "preset",
+        "density": 100,
+        "neutralBase": "#5C5C5C",
+        "brandRegenerated": false,
+        "overrides": {},
+        "lineHeight": null
+      },
+      "tokenHashes": {
+        "light": "cf197eb05ebfadcf3e9888e633104a38c29dc3403fca94a76be45baca5dfff8b",
+        "dark": "181efada5fefd23882eb61a774ea898f93b04c0f8675acd09ae70c59d0699443"
+      },
+      "fileHashes": {
+        "official-css": "3045baf85284a55e69316ea82393cd890cc5d0c70823d7091e3b73729a7972ed",
+        "nds-css": "68262b49ae29c962f01b4bec05302c27e38d12a5dca198069abfa8ea0f461ed5",
+        "json": "657185eba61e1357e107da31f3530b1902c732f6ee3b7ac63bff3fad6ae1c5cf"
+      }
+    },
+    {
+      "id": "tencent-cloud",
+      "name": "size",
+      "profile": {
+        "schemaVersion": 2,
+        "presetId": "tencent-cloud",
+        "brandInput": "#006EFF",
+        "brandStrategy": "retain-input",
+        "neutralLinked": false,
+        "success": null,
+        "warning": null,
+        "error": null,
+        "fontFamily": "mono",
+        "fontDelta": 0,
+        "radius": 9,
+        "shadow": "strong",
+        "density": 110,
+        "neutralBase": null,
+        "brandRegenerated": false,
+        "overrides": {},
+        "lineHeight": null
+      },
+      "tokenHashes": {
+        "light": "83e067fc65816f141ca81a7f63af7231f69327944e0159ecd7220651cd9e8f8d",
+        "dark": "a9d10455065e1bc18c2595e33489343915a8fd2ca154de5e56859443c3f458a9"
+      },
+      "fileHashes": {
+        "official-css": "a4d33e7d2986e7e464878ce6f089617aaedfd2be7f14fe3ca74a98005e636e83",
+        "nds-css": "35fa6e9a349b04465b274d0920123c2bbac350887e93d35ef5e14e4e7cc7263e",
+        "json": "5e16465d65ecddb224311dce393d9b58b1f4483d8ef7b84b5c523678c9f3f3ed"
+      }
+    },
+    {
+      "id": "tencent-cloud",
+      "name": "override",
+      "profile": {
+        "schemaVersion": 2,
+        "presetId": "tencent-cloud",
+        "brandInput": "#006EFF",
+        "brandStrategy": "retain-input",
+        "neutralLinked": false,
+        "success": null,
+        "warning": null,
+        "error": null,
+        "fontFamily": "preset",
+        "fontDelta": 0,
+        "radius": null,
+        "shadow": "preset",
+        "density": 100,
+        "neutralBase": null,
+        "brandRegenerated": false,
+        "overrides": {
+          "--td-font-size-body-medium": "18px",
+          "--td-size-3": "17px"
+        },
+        "lineHeight": null
+      },
+      "tokenHashes": {
+        "light": "86f6bd4b334e6c63721b80a6d84f7945ef0bfe910d5cedc08f22b7f2991ea4e3",
+        "dark": "d9032fded4d9a9e8dcb55aa5cb2e8dc6f42b552679b2ff483ef933a136e847b1"
+      },
+      "fileHashes": {
+        "official-css": "a1398ce661a0578a49b168f621bab0f0c2ff0e876d6010635f713edd79261010",
+        "nds-css": "1c8aa2c20eb92c494b3ca0dd970587c621f6c5ea71a758d0623cb9f1f19cf9ba",
+        "json": "3390d643d9b1941eaa16ce4d0e58e3a95277e2ec36f54b80588704092a9be5f3"
+      }
+    }
+  ]
+}

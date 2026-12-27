@@ -1,0 +1,28 @@
+{
+  "browser": "156.0.8078.4",
+  "source": "f5560e61 original behavioral baseline",
+  "results": [
+    {
+      "order": "theme-then-layout",
+      "observed": {
+        "layout": "dual-column",
+        "brand": "#0052D9",
+        "storedLayout": "dual-column",
+        "storedBrand": "#0052D9",
+        "profileBrand": null
+      },
+      "pageErrors": []
+    },
+    {
+      "order": "layout-then-theme",
+      "observed": {
+        "layout": "side",
+        "brand": "#0894FA",
+        "storedLayout": "side",
+        "storedBrand": "#0894FA",
+        "profileBrand": "#0894FA"
+      },
+      "pageErrors": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # NDS v3 Monorepo 渐进式架构升级与实施方案
 
-**V1.1｜2026-12-27｜已确认实施方案（补充统一资源契约）**
+**V1.2｜2026-12-27｜已确认实施方案（补充资源与外部导航契约）**
 
 基线：natureworkds/nds-web-templ / feat/v3-rebuild / [f5560e6127c351861888ee9299202ba17eba4a0a](https://github.com/natureworkds/nds-web-templ/tree/f5560e6127c351861888ee9299202ba17eba4a0a)。
 
@@ -140,22 +140,35 @@ NDS 从“复制模板源码创建应用”，逐步演进为“独立消费框�
       setScope(scope: ThemeScope): void
       dispose(): void
     }
-    interface NavItem {
+    type NavTarget =
+      | { type: 'route'; path: string }
+      | { type: 'iframe'; resourceId: string }
+      | { type: 'external'; linkId: string; open: 'same-tab' | 'new-tab' }
+    type NavItem = {
       key: string
       label: string
       icon?: string
-      path?: string
-      children?: readonly NavItem[]
-    }
+    } & (
+      | { target: NavTarget; children?: never }
+      | { target?: never; children: readonly NavItem[] }
+    )
     interface NavigationView {
       readonly items: readonly NavItem[]
       readonly current: { path: string; routeName?: string; title?: string }
-      navigate(target: string): Promise<boolean>
+      navigate(target: NavTarget): Promise<boolean>
     }
 
 hydrate 同步应用本地初始主题以防闪烁；save 允许异步以支持可靠的持久化，pending 和失败不能清除草稿。Shell 用 NavItem tree / activeRoute 状态与 navigate 方法，不绑定后端权限协议。宿主统一创建一次 theme/runtime、settings 和 shell controller，通过 Vue 注入；ThemeWorkbench 只在 Admin/Hybrid 的可选 slot 动态加载。
 
-## 4.1 统一资源契约（V1.1 新增，贯穿 M1–M3）
+## 4.1 外部链接与 iframe 导航补充（V1.2，用户提出的边界）
+
+- route、iframe、external 使用判别联合；group children 与叶子 target 分离。原有 group path 默认首个可导航叶子的行为由适配器兼容，禁止把外部 URL 当作 Vue Router path；若一个分组需要自带入口，由明确的组头交互/子项提供，不让 group 和 leaf 混淆。
+- route 走现有路由/Tab/面包屑/权限；iframe 走受控内部容器路由（稳定 resourceId 对应可信注册表），支持单独标签/菜单高亮/关闭销毁、懒加载、刷新和错误降级；目标禁止嵌入时提示或提供已授权的外链，不绕过目标的 frame-ancestors/X-Frame-Options。
+- external 由 Host navigator 打开同一窗口或新窗口；新窗口默认隔离 opener（noopener/noreferrer），不伪注册内部路由或额外 Tab。资源清单由应用提供稳定 resourceId/linkId 和允许来源，后端菜单仅选择已注册的 ID；可用受控地址注册策略接入动态菜单，但不执行任意代码。
+- iframe 允许来源、CSP frame-src、sandbox/allow 权限最小化，不对同源未可信内容组合开放脚本与同源权限，不拼接业务 token 到外部 URL；如需跨域通信，明确 targetOrigin 并校验事件来源与结构；后端授权仍是最终边界。认证和资料共享不得因嵌套而默认授权。
+- M2-01/03 定稿 NavTarget 与 Host navigation adapter；M2-05/06 模拟内部路由、合法 iframe/外链、无效 scheme/未知ID/重定向、嵌入拒绝、关闭资源、六布局高亮/Tab/search、普通与独立产品；M4-01/02/03 再以真实授权快照过滤可用 ID，测试越权/权限撤回与关闭 iframe。保持权限最后接入的顺序。
+
+## 4.2 统一资源契约（V1.1 新增，贯穿 M1–M3）
 
 **本地优先、远程可配置、失败可降级、安全可控。** 当前 AdminMenuIcon 是本地 TDesign Icons 语义映射；BrandMark 明暗/紧凑 Logo 和 Studio SVG 直接 import 本地资源，字体以系统栈为主，并没有统一远程 FontFace/图标服务。插件 manifest 已有 assetsBase、styles；allowedPluginOrigins 仅约束插件入口/样式，不能作为通用资源白名单，也不代表间接字体/图片已校验。现有 public/config.js 严格根字段没有 assetPolicy。
 
@@ -478,6 +491,8 @@ App scaffold 不再复制主题、布局与已发布公共包源码，仅生成�
 - [Changesets 配置及 fixed/linked](https://github.com/changesets/changesets/blob/main/docs/guide/config.md)
 - [Changesets 版本与发布分离](https://github.com/changesets/changesets/blob/main/docs/guide/versioning-and-publishing.md)
 
-修订摘要：V1.1（2026-12-27）经用户确认，把统一资源契约、默认本地/可选远程与降级纳入 M1-05/M2-06/M3-06，Gate 同步新增验收。
+修订摘要：V1.2（2026-12-27）按用户关于 iframe/外部链接菜单的追问，增加 NavTarget 判别联合及 M2/M4 验收条件；不在 P0/M1 提前实现。
+
+V1.1（2026-12-27）经用户确认，把统一资源契约、默认本地/可选远程与降级纳入 M1-05/M2-06/M3-06，Gate 同步新增验收。
 
 V1.0 综合最新方向，替代前期“最终必须新建 nds-theme 仓库”的建议；保持同一 Monorepo，分包独立版本；补足真实源码依据、双 Tab 持久化与稳定 appId、Shell 注入契约、四阶段 Gate、版本/发包策略、权限最后接入。此前 Core 技术试验仍作为证据，不等于本方案验收通过。
