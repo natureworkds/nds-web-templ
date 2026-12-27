@@ -893,6 +893,19 @@
           "evidence": "M2-01 实际 NDS 三主题包消费夹具仍删除 packages:build，新的 @nds/shell 源码在独立生成工程未构建，TS2307。根仓类型及 Shell 独立 tgz 已通过。夹具扩展为实际打包四包并移除四份 workspace 源，消费 dist；保留原错误和真实产品断言，新增 /portal 菜单点击参数深链与返回验收。 四包实际安装后类型/构建/真实 Chrome 参数菜单与返回、主题保存刷新、Screen 往返退出0，pageErrors=[]。"
         }
       ]
+    },
+    {
+      "id": "MEM-0064",
+      "fingerprint": "monorepo:lockfile-only-existing-peer-transitive-drift",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-27",
+          "evidence": "M2-02仅给 Shell 添加已锁 Vue 3.5.34 可选 peer/dev，pnpm --lockfile-only 实际将既有 source-map-js 1.2.1、postcss 8.5.15、nanoid 3.3.12 从存量图移除并统一到其他已知版本。保留初始解析 diff/诊断日志，不接受非本任务的依赖漂移；基于已验收 lock 精确追加 Shell Vue importer 的3行，所有其他解析保持原样，执行最终 frozen install 与完整复测。 最终精确冻结安装、类型、33项最终命令及全量真实回归均退出0，最终diff确实仅3行。"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,108 @@
+(node:404) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:411) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:411) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: old combined StyleConfig defaults and 14 actual normalization baselines remain field-identical
+ok 1 - old combined StyleConfig defaults and 14 actual normalization baselines remain field-identical
+  ---
+  duration_ms: 3.526694
+  type: 'test'
+  ...
+# Subtest: controller updates only the explicitly assigned layout patch through the shared host adapter
+ok 2 - controller updates only the explicitly assigned layout patch through the shared host adapter
+  ---
+  duration_ms: 5.322379
+  type: 'test'
+  ...
+# Subtest: narrow compact overrides stay transient, reset on width change, and preserve explicit host reconciliation
+ok 3 - narrow compact overrides stay transient, reset on width change, and preserve explicit host reconciliation
+  ---
+  duration_ms: 4.476059
+  type: 'test'
+  ...
+# Subtest: runtime tabs dedupe by path, replace fullPath on query/hash, protect injected home; UI state never persists
+ok 4 - runtime tabs dedupe by path, replace fullPath on query/hash, protect injected home; UI state never persists
+  ---
+  duration_ms: 1.052172
+  type: 'test'
+  ...
+# Subtest: explicit dispose and Vue scope exit prevent stale layout actions, without rewriting host storage
+ok 5 - explicit dispose and Vue scope exit prevent stale layout actions, without rewriting host storage
+  ---
+  duration_ms: 0.64116
+  type: 'test'
+  ...
+# (node:412) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:412) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: frozen actual G1 layout and navigation oracle: all 264 slices and entry trees equal
+ok 6 - frozen actual G1 layout and navigation oracle: all 264 slices and entry trees equal
+  ---
+  duration_ms: 26.625773
+  type: 'test'
+  ...
+# (node:418) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:418) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: LAYOUT_REGISTRY: exposes all 6 enterprise navigation layouts declaratively
+ok 7 - LAYOUT_REGISTRY: exposes all 6 enterprise navigation layouts declaratively
+  ---
+  duration_ms: 3.060228
+  type: 'test'
+  ...
+# Subtest: sliceMenuTree: slices top/rail/side menus accurately across all 6 modes and hideSubWhenEmpty
+ok 8 - sliceMenuTree: slices top/rail/side menus accurately across all 6 modes and hideSubWhenEmpty
+  ---
+  duration_ms: 1.372956
+  type: 'test'
+  ...
+# Subtest: named routes win over path prefixes without rewriting the default click target
+ok 9 - named routes win over path prefixes without rewriting the default click target
+  ---
+  duration_ms: 0.871498
+  type: 'test'
+  ...
+# Subtest: deep routes preserve their root, default entry and selected leaf in all layouts
+ok 10 - deep routes preserve their root, default entry and selected leaf in all layouts
+  ---
+  duration_ms: 0.926751
+  type: 'test'
+  ...
+# Subtest: rail navigation preserves complete labels and explicit local icon metadata
+ok 11 - rail navigation preserves complete labels and explicit local icon metadata
+  ---
+  duration_ms: 0.248786
+  type: 'test'
+  ...
+# Subtest: route, iframe and external menu targets are distinct; lookup never treats IDs as router paths
+ok 12 - route, iframe and external menu targets are distinct; lookup never treats IDs as router paths
+  ---
+  duration_ms: 0.429139
+  type: 'test'
+  ...
+# Subtest: invalid targets cannot become navigable leaves; valid external IDs still require host lookup
+ok 13 - invalid targets cannot become navigable leaves; valid external IDs still require host lookup
+  ---
+  duration_ms: 0.670615
+  type: 'test'
+  ...
+# Subtest: empty and missing menu states preserve the existing fallback and hideSubWhenEmpty semantics
+ok 14 - empty and missing menu states preserve the existing fallback and hideSubWhenEmpty semantics
+  ---
+  duration_ms: 0.27131
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1065.994925

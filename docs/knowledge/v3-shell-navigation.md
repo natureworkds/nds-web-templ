@@ -1,11 +1,11 @@
 # NDS v3 六布局与导航契约
 
-版本 v1.0 · 2026-12-27 · M2-01：把六布局能力与纯菜单算法移入独立 Shell 包，定稿导航目标类型。
+版本 v1.1 · 2026-12-27 · M2-02 补充布局控制器；M2-01：把六布局能力与纯菜单算法移入独立 Shell 包，定稿导航目标类型。
 
 ## 1. 一份能力表，三类导航目标
 
 `@nds/shell/layout` 是六种 Admin 布局的唯一能力表；调用者不按六个布局复制菜单。
-`@nds/shell/navigation` 提供 `NavItem`、`NavTarget`、`NavigationView`、纯 `sliceMenuTree`、`menuEntries` 与 `routeTargetPath`。不依赖 Vue、Router、Pinia、权限系统、主题或真实后端。当前阶段包只导出这两个纯入口，UI 与宿主 adapter 在后续阶段迁移。
+`@nds/shell/navigation` 提供 `NavItem`、`NavTarget`、`NavigationView`、纯 `sliceMenuTree`、`menuEntries` 与 `routeTargetPath`。不依赖 Vue、Router、Pinia、权限系统、主题或真实后端。这两个入口保持纯；M2-02 的可选 Vue 运行期控制器见 [布局控制器](v3-shell-layout-controller.md)，UI 与实际导航执行在后续阶段迁移。
 
 ```ts
 import { sliceMenuTree, type NavTree } from '@nds/shell/navigation';

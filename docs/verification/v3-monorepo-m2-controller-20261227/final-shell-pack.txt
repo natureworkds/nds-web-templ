@@ -1,0 +1,16 @@
+(node:636) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:shell:pack /workspace/scratch/5c844905133a/nds-migration/repo
+> pnpm --filter @nds/shell build && node tests/shell-package.mjs
+
+(node:649) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/shell@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-migration/repo/packages/shell
+> tsc -p tsconfig.build.json
+
+(node:680) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"node":"v22.22.2","layouts":6,"nativeESM":true,"noDOM":true,"strictTargets":true,"controller":true,"pureNoVue":true}
+Actual @nds/shell tarball: pure ES2022 without DOM, optional Vue controller + NodeNext types; three negative target contracts passed

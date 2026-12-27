@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 2026-12-27 · Monorepo M2-02 独立布局控制器
+
+产品提交 9501f41。纯 LayoutSettings 与可选Vue controller 复用同一个 host settings adapter/StyleConfig；窄屏、rail、tabs/首页和抽屉为运行期状态；14旧设置归一化等价，59单测10治理、11事务、实际无Vue及Vue controller tarball、四包NDS消费、官方964/全部稳定性/M5+0.18MiB、真实Screen图/生成/portal与原版双向回退均通过。锁初次解析非计划漂移已还原，只保留新增Shell Vue importer3行，同精确锁33项门禁通过。见 [M2-02实测](../verification/v3-monorepo-m2-controller-20261227.md)。进入M2-03，G2未达，仍未推送或发布。
+
 ## 2026-12-27 · Monorepo M2-01 六布局与导航契约
 
 产品提交 5a9619a。私有 @nds/shell 纯 layout/navigation，264切片/4树与实际G1 100%等价，NavTarget 严格区分 route/iframe/external；当前宿主只执行内部路由，外链与iframe实际执行归M2-03/05，权限最终M4。独立Shell真实tgz与三负类型、四包NDS实际消费/portal菜单点击/42/返回、54单测10治理、全部既有官方/资源与11事务、完整稳定性、M5+0.23MiB、Screen实际图禁项0、生成工程通过。首次三包夹具失败原日志保留并扩展四包；见 [M2-01实测](../verification/v3-monorepo-m2-nav-20261227.md)。G2尚未达到，进入M2-02。未推送未发布。
