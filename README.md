@@ -4,6 +4,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v3.6 | 2026-12-29 | 生成器专项 V2.2 使用与开发手册、交互图解及完整实践材料纳入专项源码分支；原生 macOS 与最终门禁待验。 |
 | v3.5 | 2026-12-28 | M4-03 本地验收完成；真实 IAM 联调按项目负责人决定暂缓，明确发布边界。 |
 | v3.4 | 2026-12-28 | 新增独立 Access 与宿主授权路由；缺少 access 配置默认关闭。 |
 | v3.3 | 2026-12-26 | 主题文件和编辑事务职责拆分，导入草稿确认与工具条扩展。 |
@@ -84,6 +85,7 @@ pnpm scaffold:app --dir ../my-portal --name my-portal --base-path /portal --cand
 
 - 智能体工作约定：[AGENTS.md](AGENTS.md)
 - 目录与业务编码规范：[docs/development/directory-guide.md](docs/development/directory-guide.md)
+- V2.2 使用与开发手册、架构图解、源码地图与完整实践材料：[docs/development/v3-handbook-v2.2/README.md](docs/development/v3-handbook-v2.2/README.md)
 - 独立框架接入与开发实践：[docs/development/v3-framework-consumer-guide.md](docs/development/v3-framework-consumer-guide.md)
 - 当前实施状态：[docs/tasks/current.md](docs/tasks/current.md)
 - 知识与架构决策：[docs/knowledge/index.md](docs/knowledge/index.md)、[docs/decisions/index.md](docs/decisions/index.md)

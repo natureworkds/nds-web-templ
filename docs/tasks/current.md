@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 2026-12-29 · 生成器专项 S5 阶段交付（23/27）
+
+Linux/Windows 原生与本地统一门禁通过，原有44/44、9个独立生成工程、六布局与互装复验通过。macOS 原生 Chrome/Safari 未验，S6-01/02/03 依赖其最终验收，保留阶段交付性质。按负责人授权，将完整源码和 [V2.2 手册、图册与实践材料](../development/v3-handbook-v2.2/README.md) 纳入独立分支 `fix/v3-scaffold-hardening`，不合并或覆盖原迁移分支，不启动托管 CI 或发布 registry。真实 IAM M4-04/G4 暂缓。见 [阶段报告](../verification/v3-scaffold-stage-delivery-20261229.md)。
+
 ## 2026-12-29 · 生成器专项 S3（15/27）
 
 完整候选保留 v9 十包原字节，新独立 app/plugin 锁与生成输入指纹、catalog 绑定。冷缓存首次 frozen 实际下载752/131，热缓存 offline、类型、真实 SPA/remote构建、安装直接44/11及归档文件329/7、锁字节不变；七类篡改拒绝，96单测/7发布/10治理通过。详见 [S3 报告](../verification/v3-scaffold-s3-20261229.md)。S4综合回归待执行；无远端推送、发布、托管CI或真实IAM。

@@ -1,0 +1,1818 @@
+nds-web-templ/  56b0e8ddd5aaedb0ddea69f8ebbb390d179460ff
+├── .changeset/
+│   ├── config.json
+│   └── README.md
+├── .claude/
+│   ├── agents/
+│   │   ├── evaluator.md
+│   │   └── generator.md
+│   ├── hooks/
+│   │   ├── compact-restore.cjs
+│   │   ├── compact-snapshot.cjs
+│   │   ├── delivery-gate.cjs
+│   │   ├── index-updater.cjs
+│   │   ├── pace-continuator.cjs
+│   │   ├── permission-retry.cjs
+│   │   ├── pre-bash-guard.cjs
+│   │   ├── session-start.cjs
+│   │   ├── state-audit.cjs
+│   │   └── subagent-retry.cjs
+│   ├── skills/
+│   │   ├── athena-dev/
+│   │   │   └── SKILL.md
+│   │   ├── athena-init/
+│   │   │   └── SKILL.md
+│   │   ├── athena-migrate/
+│   │   │   └── SKILL.md
+│   │   ├── athena-preferences/
+│   │   │   └── SKILL.md
+│   │   ├── athena-review/
+│   │   │   └── SKILL.md
+│   │   ├── athena-setup/
+│   │   │   └── SKILL.md
+│   │   ├── athena-status/
+│   │   │   └── SKILL.md
+│   │   ├── compound/
+│   │   │   └── SKILL.md
+│   │   └── pace/
+│   │       ├── templates/
+│   │       │   ├── details/
+│   │       │   │   ├── design.md
+│   │       │   │   ├── handoff.md
+│   │       │   │   ├── lessons.md
+│   │       │   │   ├── next.md
+│   │       │   │   ├── progress.md
+│   │       │   │   ├── proposals.md
+│   │       │   │   ├── review-report.md
+│   │       │   │   └── tasks-current.md
+│   │       │   ├── _index.md
+│   │       │   ├── goal-conditions.md
+│   │       │   └── init.sh
+│   │       ├── context-essentials.md
+│   │       └── SKILL.md
+│   ├── CLAUDE.md
+│   └── settings.json
+├── .codex/
+│   ├── agents/
+│   │   ├── evaluator.toml
+│   │   ├── generator.toml
+│   │   └── reviewer.toml
+│   ├── hooks/
+│   │   ├── delivery-gate.py
+│   │   ├── index-updater.py
+│   │   ├── pre-bash-guard.py
+│   │   ├── session-start.py
+│   │   ├── subagent-retry.py
+│   │   └── user-prompt-submit.py
+│   ├── prompts/
+│   │   ├── athena-dev.md
+│   │   ├── athena-init.md
+│   │   ├── athena-migrate.md
+│   │   ├── athena-preferences.md
+│   │   ├── athena-review.md
+│   │   ├── athena-setup.md
+│   │   └── athena-status.md
+│   ├── skills/
+│   │   ├── compound/
+│   │   │   └── SKILL.md
+│   │   └── pace/
+│   │       ├── templates/
+│   │       │   ├── details/
+│   │       │   │   ├── design.md
+│   │       │   │   ├── handoff.md
+│   │       │   │   ├── lessons.md
+│   │       │   │   ├── next.md
+│   │       │   │   ├── progress.md
+│   │       │   │   ├── proposals.md
+│   │       │   │   ├── review-report.md
+│   │       │   │   └── tasks-current.md
+│   │       │   ├── _index.md
+│   │       │   ├── goal-conditions.md
+│   │       │   └── init.sh
+│   │       ├── context-essentials.md
+│   │       └── SKILL.md
+│   ├── AGENTS.md
+│   └── config.toml
+├── .cursor/
+│   └── rules/
+│       └── 00-project.mdc
+├── .gitee/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug-report_cn.yaml
+│   │   ├── bug-report_en.yaml
+│   │   ├── feature_request_cn.yaml
+│   │   └── feature_request_en.yaml
+│   └── PULL_REQUEST_TEMPLATE/
+│       ├── pr_cn.md
+│       └── pr_en.md
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug-report_cn.yaml
+│   │   ├── bug-report_en.yaml
+│   │   ├── feature_request_cn.yaml
+│   │   └── feature_request_en.yaml
+│   ├── PULL_REQUEST_TEMPLATE/
+│   │   ├── pr_cn.md
+│   │   └── pr_en.md
+│   └── workflows/
+│       └── quality.yml
+├── .nds-api/
+│   ├── baseline/
+│   │   ├── demo/
+│   │   │   ├── meta.json
+│   │   │   ├── names.json
+│   │   │   └── openapi.json
+│   │   └── ruoyi/
+│   │       ├── meta.json
+│   │       ├── names.json
+│   │       └── openapi.json
+│   └── reports/
+│       ├── demo/
+│       │   └── 7606258716d617ff2b4708e5a80bb7d975cd8e24b9d4181badd42b5f720c7151.json
+│       └── ruoyi/
+│           └── cc273f40851dd761ad460b04a69448f766a380b41a3d4b77ecb3806639ff07ee.json
+├── .vscode/
+│   ├── extensions.json
+│   ├── launch.json
+│   ├── settings.json
+│   └── vue3.code-snippets
+├── build/
+│   ├── config/
+│   │   ├── index.ts
+│   │   ├── proxy.ts
+│   │   └── time.ts
+│   ├── plugins/
+│   │   ├── dev-runtime-optimizer.ts
+│   │   ├── federation.ts
+│   │   ├── product-graph.ts
+│   │   ├── ui-audit.ts
+│   │   └── unplugin.ts
+│   ├── scripts/
+│   │   ├── emit-plugin-manifest.mjs
+│   │   └── plugin-manifest.mjs
+│   ├── plugin-entry.html
+│   ├── preview.config.mjs
+│   └── vite.plugin.config.ts
+├── config/
+│   ├── commit-policy.json
+│   ├── directory-policy.json
+│   ├── governance-exceptions.json
+│   └── request-demo.openapi.json
+├── docs/
+│   ├── architecture/
+│   │   ├── evidence/
+│   │   │   ├── architecture.browser-check.json
+│   │   │   ├── architecture.finalize-summary.json
+│   │   │   ├── architecture.finalize.json
+│   │   │   ├── architecture.visual-check.json
+│   │   │   ├── distribution.json
+│   │   │   ├── http.browser-check.json
+│   │   │   ├── http.finalize-summary.json
+│   │   │   ├── http.finalize.json
+│   │   │   ├── http.visual-check.json
+│   │   │   ├── plugin.browser-check.json
+│   │   │   ├── plugin.finalize-summary.json
+│   │   │   ├── plugin.finalize.json
+│   │   │   ├── plugin.visual-check.json
+│   │   │   ├── portal-verification.json
+│   │   │   ├── review.md
+│   │   │   ├── source-evidence.json
+│   │   │   ├── startup.browser-check.json
+│   │   │   ├── startup.finalize-summary.json
+│   │   │   ├── startup.finalize.json
+│   │   │   └── startup.visual-check.json
+│   │   ├── sources/
+│   │   │   ├── architecture.json
+│   │   │   ├── http.json
+│   │   │   ├── plugin.json
+│   │   │   └── startup.json
+│   │   ├── ARCHIFY-LICENSE
+│   │   ├── architecture.html
+│   │   ├── http.html
+│   │   ├── index.html
+│   │   ├── MAINTENANCE.md
+│   │   ├── plugin.html
+│   │   ├── README.md
+│   │   └── startup.html
+│   ├── decisions/
+│   │   ├── ADR-0001-typescript-migration-baseline.md
+│   │   ├── ADR-0002-ui-contract-boundary.md
+│   │   ├── ADR-0003-v3-m0-remote-plugin-runtime.md
+│   │   ├── ADR-0004-v3-admin-screen-theme-domain.md
+│   │   ├── ADR-0005-v3-monorepo-package-boundaries.md
+│   │   ├── ADR-0006-v3-access-session-boundary.md
+│   │   └── index.md
+│   ├── development/
+│   │   ├── templates/
+│   │   │   ├── agent-governance/
+│   │   │   │   ├── 00-project.mdc.template
+│   │   │   │   └── AGENTS.md.template
+│   │   │   └── quality.yml.template
+│   │   ├── agent-governance.md
+│   │   ├── ci-and-release.md
+│   │   ├── directory-guide.md
+│   │   ├── generator.md
+│   │   ├── request-api-v3.md
+│   │   ├── ui-contract.md
+│   │   ├── v1-handbook.md
+│   │   ├── v1-v2-scope-and-status.md
+│   │   ├── v3-framework-consumer-guide.md
+│   │   ├── v3-iam-integration-checklist.md
+│   │   └── v3-scaffold-existing-projects.md
+│   ├── knowledge/
+│   │   ├── generator-and-validation.md
+│   │   ├── index.md
+│   │   ├── quasar-migration.md
+│   │   ├── v3-access-contract.md
+│   │   ├── v3-platform-runtime.md
+│   │   ├── v3-product-theme-boundary.md
+│   │   ├── v3-release-candidates.md
+│   │   ├── v3-shell-admin.md
+│   │   ├── v3-shell-layout-controller.md
+│   │   ├── v3-shell-navigation.md
+│   │   ├── v3-shell-non-admin.md
+│   │   ├── v3-theme-assets.md
+│   │   ├── v3-theme-generator-official-audit-20261224.md
+│   │   ├── v3-theme-generator-study-20261224.md
+│   │   ├── v3-theme-runtime.md
+│   │   ├── v3-theme-studio-package.md
+│   │   └── v3-theme-upstream-upgrade.md
+│   ├── memory/
+│   │   ├── errors/
+│   │   │   ├── MEM-0001.md
+│   │   │   ├── MEM-0002.md
+│   │   │   ├── MEM-0006.md
+│   │   │   ├── MEM-0029.md
+│   │   │   ├── MEM-0042.md
+│   │   │   ├── MEM-0064.md
+│   │   │   └── MEM-0065.md
+│   │   ├── error-index.json
+│   │   └── index.md
+│   ├── tasks/
+│   │   ├── current.md
+│   │   ├── mac-handoff.md
+│   │   ├── v3-admin-theme-studio-20261224.md
+│   │   ├── v3-dual-navigation-20261226.md
+│   │   ├── v3-monorepo-migration-ledger.csv
+│   │   ├── v3-monorepo-migration-plan.md
+│   │   ├── v3-tdesign-starter-parity-20261224.md
+│   │   ├── v3-tdesign-starter-restoration-implementation-review.md
+│   │   ├── v3-tdesign-starter-restoration-navigation-review.md
+│   │   ├── v3-tdesign-starter-restoration-plan.md
+│   │   ├── v3-tdesign-starter-restoration-recheck.md
+│   │   ├── v3-tdesign-starter-restoration-review-v1.2.md
+│   │   ├── v3-tdesign-starter-restoration-review.md
+│   │   ├── v3-theme-feedback-recovery-20261225.md
+│   │   ├── v3-theme-file-workflow-20261226.md
+│   │   ├── v3-theme-official-parity-20261224.md
+│   │   ├── v3-theme-preset-dock-20261226.md
+│   │   ├── v3-theme-upstream-remediation-20261225.md
+│   │   └── v3-top-menu-icons-20261225.md
+│   ├── verification/
+│   │   ├── v3-admin-theme-studio-20261224/
+│   │   │   ├── generated-screen.json
+│   │   │   ├── product-matrix.json
+│   │   │   ├── studio-browser.json
+│   │   │   ├── studio-dark-preview.png
+│   │   │   ├── studio-live-preview.png
+│   │   │   └── studio-screen-isolated.png
+│   │   ├── v3-monorepo-g2-20261228/
+│   │   │   ├── initial-boundary-assumption.txt
+│   │   │   ├── package-boundary.txt
+│   │   │   └── preview.txt
+│   │   ├── v3-monorepo-g3-20261228/
+│   │   │   ├── candidate-compatibility.json
+│   │   │   ├── exits.tsv
+│   │   │   ├── final-governance.txt
+│   │   │   ├── g3-audit-final.json
+│   │   │   ├── g3-audit-initial.json
+│   │   │   ├── governance.txt
+│   │   │   ├── guide-commit.txt
+│   │   │   ├── package-integrity.txt
+│   │   │   ├── private-source-imports-verified.txt
+│   │   │   ├── private-source-imports.txt
+│   │   │   ├── products.txt
+│   │   │   └── rollback.txt
+│   │   ├── v3-monorepo-m1-assets-20261227/
+│   │   │   ├── assets-real-browser-scope-fix.txt
+│   │   │   ├── exits.tsv
+│   │   │   ├── final-generated-graph.txt
+│   │   │   ├── final-generated-screen.txt
+│   │   │   ├── final-m5-20.txt
+│   │   │   ├── final-packed-nds.txt
+│   │   │   ├── final-release-rollback.txt
+│   │   │   ├── final-runtime-pack.txt
+│   │   │   ├── final-screen-assets.txt
+│   │   │   ├── final-screen-domain.txt
+│   │   │   ├── final-screen-graph.txt
+│   │   │   └── final-studio-pack.txt
+│   │   ├── v3-monorepo-m1-core-20261227/
+│   │   │   ├── exits.tsv
+│   │   │   ├── generated-screen.txt
+│   │   │   ├── nav-hidden-top-before-fix.mjs
+│   │   │   ├── nav-hidden-top-motion-gate.json
+│   │   │   ├── nav-hidden-top-repro-2.json
+│   │   │   └── nav-hidden-top-repro.mjs
+│   │   ├── v3-monorepo-m1-runtime-20261227/
+│   │   │   ├── exits.tsv
+│   │   │   ├── release-generated-screen.txt
+│   │   │   ├── release-runtime-pack.txt
+│   │   │   ├── release-runtime-transactions-preview-control.txt
+│   │   │   └── release-theme-products.txt
+│   │   ├── v3-monorepo-m1-screen-20261227/
+│   │   │   ├── exits.tsv
+│   │   │   ├── oracle-check.txt
+│   │   │   ├── release-core-standalone-oracle.txt
+│   │   │   ├── release-generated-screen-graph.txt
+│   │   │   ├── release-generated-screen.txt
+│   │   │   ├── release-packed-nds.txt
+│   │   │   ├── release-screen-domain.txt
+│   │   │   ├── release-screen-graph.txt
+│   │   │   ├── release-theme-products.txt
+│   │   │   └── screen-before-summary.json
+│   │   ├── v3-monorepo-m1-studio-20261227/
+│   │   │   ├── exits.tsv
+│   │   │   ├── initial-studio-pack.txt
+│   │   │   ├── m1-04-screen-baseline.txt
+│   │   │   ├── release-generated-retry-screen.txt
+│   │   │   ├── release-theme-products.txt
+│   │   │   ├── studio-dist-after-local-tsconfig.sha256
+│   │   │   └── studio-dist-before-local-tsconfig.sha256
+│   │   ├── v3-monorepo-m2-admin-20261227/
+│   │   │   ├── admin-ui-border-diagnostic.txt
+│   │   │   ├── admin-ui-border-recheck.txt
+│   │   │   ├── exits.tsv
+│   │   │   ├── final-generated-graph.txt
+│   │   │   ├── final-generated-screen.txt
+│   │   │   ├── final-m5-20.txt
+│   │   │   ├── final-packed-nds.txt
+│   │   │   ├── final-rollback.txt
+│   │   │   ├── final-screen-assets.txt
+│   │   │   ├── final-screen-domain.txt
+│   │   │   ├── final-screen-graph.txt
+│   │   │   ├── final-shell-admin-pack.txt
+│   │   │   ├── final-trusted-navigation.txt
+│   │   │   ├── shell-dist-after-tsconfig.sha256
+│   │   │   └── shell-dist-before-tsconfig.sha256
+│   │   ├── v3-monorepo-m2-assets-20261228/
+│   │   │   ├── color-serialization-diagnostic.txt
+│   │   │   ├── exits.tsv
+│   │   │   ├── initial-shell-assets.txt
+│   │   │   ├── normalized-shell-assets.txt
+│   │   │   ├── strict-admin-assets.txt
+│   │   │   ├── strict-hybrid-assets.txt
+│   │   │   ├── strict-joint-nav.txt
+│   │   │   ├── verified-core-pack.txt
+│   │   │   ├── verified-generated-browser.txt
+│   │   │   ├── verified-generated-graph.txt
+│   │   │   ├── verified-m5.txt
+│   │   │   ├── verified-rollback.txt
+│   │   │   ├── verified-screen-assets.txt
+│   │   │   ├── verified-screen-domain.txt
+│   │   │   ├── verified-screen-graph.txt
+│   │   │   └── verified-studio-pack.txt
+│   │   ├── v3-monorepo-m2-controller-20261227/
+│   │   │   ├── controller-targeted.txt
+│   │   │   ├── exits.tsv
+│   │   │   ├── final-generated-graph.txt
+│   │   │   ├── final-generated-screen.txt
+│   │   │   ├── final-m5-20.txt
+│   │   │   ├── final-packed-nds.txt
+│   │   │   ├── final-rollback.txt
+│   │   │   ├── final-screen-graph.txt
+│   │   │   ├── final-shell-pack.txt
+│   │   │   ├── minimal-lockfile.diff
+│   │   │   └── unintended-lockfile-drift.diff
+│   │   ├── v3-monorepo-m2-joint-20261228/
+│   │   │   ├── exits.tsv
+│   │   │   ├── mixed-hover-explicit-before.txt
+│   │   │   ├── mixed-hover-repro-1.txt
+│   │   │   ├── popup-layer-dark.txt
+│   │   │   ├── popup-layer-real.txt
+│   │   │   ├── targeted-joint-matrix.txt
+│   │   │   ├── targeted-non-admin-pack.txt
+│   │   │   ├── verified-admin-pack.txt
+│   │   │   ├── verified-generated-browser.txt
+│   │   │   ├── verified-generated-graph.txt
+│   │   │   ├── verified-m5.txt
+│   │   │   ├── verified-rollback.txt
+│   │   │   ├── verified-screen-domain.txt
+│   │   │   └── verified-screen-graph.txt
+│   │   ├── v3-monorepo-m2-nav-20261227/
+│   │   │   ├── exits.tsv
+│   │   │   ├── final-generated-graph.txt
+│   │   │   ├── final-generated-screen.txt
+│   │   │   ├── final-m5-20.txt
+│   │   │   ├── final-packed-nds-four-archives.txt
+│   │   │   ├── final-screen-graph.txt
+│   │   │   ├── layout-targeted.txt
+│   │   │   └── shell-pack.txt
+│   │   ├── v3-monorepo-m2-non-admin-20261227/
+│   │   │   ├── exits.tsv
+│   │   │   ├── hybrid-blank-before.txt
+│   │   │   ├── popup-portal-m3.txt
+│   │   │   ├── popup-portal-real.txt
+│   │   │   ├── screen-root-diagnostic.txt
+│   │   │   ├── screenfix-generated-browser.txt
+│   │   │   ├── screenfix-generated-graph.txt
+│   │   │   ├── screenfix-hybrid-hashed-asset-comparison.txt
+│   │   │   ├── screenfix-rollback.txt
+│   │   │   ├── screenfix-screen-assets.txt
+│   │   │   ├── screenfix-screen-domain.txt
+│   │   │   ├── screenfix-screen-graph.txt
+│   │   │   ├── verified-hybrid-domains.txt
+│   │   │   ├── verified-m5.txt
+│   │   │   ├── verified-non-admin-pack.txt
+│   │   │   └── verified-screen-domain.txt
+│   │   ├── v3-monorepo-m3-foundation-20261228/
+│   │   │   ├── cli-help-retry.txt
+│   │   │   ├── cli-help.txt
+│   │   │   ├── exits.tsv
+│   │   │   ├── foundation-pack-retry.txt
+│   │   │   ├── foundation-pack.txt
+│   │   │   ├── frozen-install.txt
+│   │   │   ├── generated-plugin.txt
+│   │   │   ├── lock-scope-verification.json
+│   │   │   ├── nds-five-pack.txt
+│   │   │   ├── trusted-nav-diagnostic-12.txt
+│   │   │   ├── uno-peer-diagnostic.txt
+│   │   │   ├── verified-generated-browser.txt
+│   │   │   ├── verified-generated-graph.txt
+│   │   │   ├── verified-joint-nav.txt
+│   │   │   ├── verified-m5.txt
+│   │   │   ├── verified-navigation.txt
+│   │   │   ├── verified-rollback.txt
+│   │   │   └── verified-screen-graph.txt
+│   │   ├── v3-monorepo-m3-platform-20261228/
+│   │   │   ├── exits.tsv
+│   │   │   ├── final-lock-scope.txt
+│   │   │   ├── frozen-install.txt
+│   │   │   ├── generated-plugin-identity.txt
+│   │   │   ├── governance-tests.txt
+│   │   │   ├── inode-exhaustion-diagnostic.txt
+│   │   │   ├── lock-scope-negative.txt
+│   │   │   ├── nds-six-pack.txt
+│   │   │   ├── platform-build-retry.txt
+│   │   │   ├── platform-declaration-retry.txt
+│   │   │   ├── platform-pack-retry.txt
+│   │   │   ├── platform-pack-ui-diagnostic-retry.txt
+│   │   │   ├── platform-pack-ui-verified.txt
+│   │   │   ├── platform-pack.txt
+│   │   │   ├── unit.txt
+│   │   │   ├── verified-admin-assets.txt
+│   │   │   ├── verified-generated-browser.txt
+│   │   │   ├── verified-generated-graph.txt
+│   │   │   ├── verified-hybrid-assets.txt
+│   │   │   ├── verified-joint-nav.txt
+│   │   │   ├── verified-m5.txt
+│   │   │   ├── verified-non-admin-pack.txt
+│   │   │   ├── verified-products.txt
+│   │   │   ├── verified-rollback.txt
+│   │   │   ├── verified-screen-assets.txt
+│   │   │   ├── verified-screen-graph.txt
+│   │   │   ├── verified-stability.txt
+│   │   │   ├── verified-studio.txt
+│   │   │   └── verified-transactions.txt
+│   │   ├── v3-monorepo-m3-rc-20261228/
+│   │   │   ├── candidate-compatibility.json
+│   │   │   ├── composition-stress-100.txt
+│   │   │   ├── exact-admin.txt
+│   │   │   ├── exact-core.txt
+│   │   │   ├── exact-foundation-node24.txt
+│   │   │   ├── exact-foundation.txt
+│   │   │   ├── exact-manifest-after.txt
+│   │   │   ├── exact-manifest.txt
+│   │   │   ├── exact-nds.txt
+│   │   │   ├── exact-non-admin.txt
+│   │   │   ├── exact-platform-node24.txt
+│   │   │   ├── exact-platform.txt
+│   │   │   ├── exact-runtime.txt
+│   │   │   ├── exact-shell.txt
+│   │   │   ├── exact-studio.txt
+│   │   │   ├── exits.tsv
+│   │   │   ├── governance-tests.txt
+│   │   │   ├── governance.txt
+│   │   │   ├── linux-environment.txt
+│   │   │   ├── release-hybrid-build.txt
+│   │   │   ├── release-plugin-build.txt
+│   │   │   ├── rollback.txt
+│   │   │   ├── root-stress-100.txt
+│   │   │   ├── root-stress-20.txt
+│   │   │   ├── sdk.txt
+│   │   │   ├── test-commit.txt
+│   │   │   ├── typecheck.txt
+│   │   │   └── units.txt
+│   │   ├── v3-monorepo-m3-release-20261228/
+│   │   │   ├── archive-tamper.txt
+│   │   │   ├── candidate-compatibility.json
+│   │   │   ├── candidate-evidence-snapshot.tsv
+│   │   │   ├── changesets-registry-retry.txt
+│   │   │   ├── combined-admin-assets.txt
+│   │   │   ├── combined-generated-browser.txt
+│   │   │   ├── combined-generated-graph.txt
+│   │   │   ├── combined-hybrid-assets.txt
+│   │   │   ├── combined-joint-nav.txt
+│   │   │   ├── combined-m5.txt
+│   │   │   ├── combined-products.txt
+│   │   │   ├── combined-rollback.txt
+│   │   │   ├── combined-screen-assets.txt
+│   │   │   ├── combined-screen-graph.txt
+│   │   │   ├── combined-stability-durable.txt
+│   │   │   ├── combined-stability-settled.txt
+│   │   │   ├── combined-stability.txt
+│   │   │   ├── combined-studio.txt
+│   │   │   ├── dirty-pack-denied.txt
+│   │   │   ├── evidence-tamper.txt
+│   │   │   ├── exact-v3-consumer.txt
+│   │   │   ├── existing-dir.txt
+│   │   │   ├── exits.tsv
+│   │   │   ├── final-v3-check.txt
+│   │   │   ├── lock-additions-negative.txt
+│   │   │   ├── lock-additions-positive.txt
+│   │   │   ├── lock-additive-audit.json
+│   │   │   ├── missing-package.txt
+│   │   │   ├── notice-inventory-negative.txt
+│   │   │   ├── official-slider-composed-path.txt
+│   │   │   ├── official-slider-reproduction.txt
+│   │   │   ├── official-slider-stable-hover.txt
+│   │   │   ├── publish-denied.txt
+│   │   │   ├── rail-paint-diagnostic.txt
+│   │   │   ├── rail-paint-settled-control.txt
+│   │   │   ├── rail-title-durable-control.txt
+│   │   │   ├── rail-title-persistence-diagnostic.txt
+│   │   │   ├── recommend-close-control.txt
+│   │   │   ├── recommend-combined-rapid.txt
+│   │   │   ├── recommend-combined-smoke.txt
+│   │   │   ├── recommend-diagnostic.txt
+│   │   │   ├── recommend-immediate-reopen.txt
+│   │   │   ├── recommend-persistent-palette.txt
+│   │   │   ├── release-plan-expanded.txt
+│   │   │   ├── release-plan-final.txt
+│   │   │   ├── release-plan-initial.txt
+│   │   │   ├── release-plan-retry.txt
+│   │   │   ├── repeated-pack-sha.json
+│   │   │   ├── sbom-tamper.txt
+│   │   │   ├── studio-retry.txt
+│   │   │   ├── studio-stable-hover.txt
+│   │   │   ├── studio.txt
+│   │   │   └── v3-archive-comparison.json
+│   │   ├── v3-monorepo-m3-resources-20261228/
+│   │   │   ├── exact-candidate.txt
+│   │   │   ├── exits.tsv
+│   │   │   ├── final-candidate.txt
+│   │   │   ├── generated-admin-shell.txt
+│   │   │   ├── generated-hybrid-shell.txt
+│   │   │   ├── generated-screen-assets.txt
+│   │   │   ├── generated-theme-assets.txt
+│   │   │   ├── governance-tests.txt
+│   │   │   ├── governance.txt
+│   │   │   ├── ordinary-resource-expanded.txt
+│   │   │   ├── ordinary-resource-final.txt
+│   │   │   ├── ordinary-resource-initial.txt
+│   │   │   ├── root-admin-shell.txt
+│   │   │   ├── root-hybrid-shell.txt
+│   │   │   ├── root-screen-assets.txt
+│   │   │   ├── root-theme-assets.txt
+│   │   │   ├── root-transactions.txt
+│   │   │   ├── root-unit.txt
+│   │   │   └── test-commit.txt
+│   │   ├── v3-monorepo-m3-scaffold-20261228/
+│   │   │   ├── A-app.json
+│   │   │   ├── A-build-evidence.json
+│   │   │   ├── A-manifest.json
+│   │   │   ├── admin-assets.txt
+│   │   │   ├── archive-v4-comparison.json
+│   │   │   ├── B-app.json
+│   │   │   ├── B-build-evidence.json
+│   │   │   ├── B-manifest.json
+│   │   │   ├── C-app.json
+│   │   │   ├── C-build-evidence.json
+│   │   │   ├── C-manifest.json
+│   │   │   ├── candidate-compatibility.json
+│   │   │   ├── candidate-evidence-snapshot.tsv
+│   │   │   ├── cli-create.txt
+│   │   │   ├── collision-app.json
+│   │   │   ├── collision-build-evidence.json
+│   │   │   ├── collision-manifest.json
+│   │   │   ├── D-app.json
+│   │   │   ├── D-build-evidence.json
+│   │   │   ├── D-manifest.json
+│   │   │   ├── exact-v4-consumer.txt
+│   │   │   ├── exits.tsv
+│   │   │   ├── final-candidate-check.txt
+│   │   │   ├── final-units.txt
+│   │   │   ├── foundation-pack.txt
+│   │   │   ├── generated-matrix-prepare.txt
+│   │   │   ├── generated-plugin.txt
+│   │   │   ├── generated-screen-browser.txt
+│   │   │   ├── hybrid-assets.txt
+│   │   │   ├── joint-nav.txt
+│   │   │   ├── m5.txt
+│   │   │   ├── platform-pack.txt
+│   │   │   ├── prior-fixture-cleanup.txt
+│   │   │   ├── products.txt
+│   │   │   ├── reciprocal-browser-style-ownership-retry.txt
+│   │   │   ├── reciprocal-browser-style-ownership.txt
+│   │   │   ├── reciprocal-browser.txt
+│   │   │   ├── relative-manifest-fixed.txt
+│   │   │   ├── relative-manifest-initial.txt
+│   │   │   ├── rollback.txt
+│   │   │   ├── root-units-v4.txt
+│   │   │   ├── scaffold-unit-fixture-default.txt
+│   │   │   ├── screen-assets.txt
+│   │   │   ├── screen-graph.txt
+│   │   │   ├── screen-installed-graph.txt
+│   │   │   ├── stability-durable-style.txt
+│   │   │   ├── stability.txt
+│   │   │   ├── studio.txt
+│   │   │   ├── style-and-graph-units.txt
+│   │   │   ├── upgrade-app.json
+│   │   │   ├── upgrade-build-evidence.json
+│   │   │   └── upgrade-manifest.json
+│   │   ├── v3-monorepo-m4-access-contract-20261228/
+│   │   │   ├── access-pack-final.txt
+│   │   │   ├── access-unit-initial.txt
+│   │   │   ├── exits.tsv
+│   │   │   ├── governance-final.txt
+│   │   │   ├── governance-tests.txt
+│   │   │   ├── host-baseline-files.txt
+│   │   │   ├── host-smoke.txt
+│   │   │   ├── initial-build-failure.txt
+│   │   │   ├── lock-scope-final.txt
+│   │   │   ├── lock-scope-verified.txt
+│   │   │   ├── lock-scope.txt
+│   │   │   ├── previous-candidate.txt
+│   │   │   ├── raw-lock-resolution.diff
+│   │   │   ├── release-plan.txt
+│   │   │   ├── source-commit.txt
+│   │   │   ├── typecheck.txt
+│   │   │   └── units.txt
+│   │   ├── v3-monorepo-m4-access-navigation-20261228/
+│   │   │   ├── A-build-evidence.json
+│   │   │   ├── B-build-evidence.json
+│   │   │   ├── C-build-evidence.json
+│   │   │   ├── candidate-compatibility.json
+│   │   │   ├── collision-build-evidence.json
+│   │   │   ├── D-build-evidence.json
+│   │   │   ├── demo-icon-unit.txt
+│   │   │   ├── exits.tsv
+│   │   │   ├── final-v6-candidate-check.txt
+│   │   │   ├── final-v6-governance-tests.txt
+│   │   │   ├── final-v6-release-plan.txt
+│   │   │   ├── final-v6-types.txt
+│   │   │   ├── generated-a-assets.txt
+│   │   │   ├── generated-v6-a-assets.txt
+│   │   │   ├── generated-v6-b-assets.txt
+│   │   │   ├── generated-v6-b-managed.txt
+│   │   │   ├── generated-v6-composition-stress100.txt
+│   │   │   ├── generated-v6-d-assets.txt
+│   │   │   ├── generated-v6-d-managed.txt
+│   │   │   ├── generated-v6-d-screen-parity.txt
+│   │   │   ├── generated-v6-six-prepare.txt
+│   │   │   ├── hybrid-dist-identical.txt
+│   │   │   ├── invalid-demo-icon-diagnostic.txt
+│   │   │   ├── lock-scope-initial.txt
+│   │   │   ├── lock-scope-verified.txt
+│   │   │   ├── managed-v6-source.txt
+│   │   │   ├── product-generated-dts-diff.patch
+│   │   │   ├── root-assets-icon-fix.txt
+│   │   │   ├── root-v6-admin-assets.txt
+│   │   │   ├── root-v6-candidate-final.txt
+│   │   │   ├── root-v6-m1.txt
+│   │   │   ├── root-v6-m2.txt
+│   │   │   ├── root-v6-m3.txt
+│   │   │   ├── root-v6-m4.txt
+│   │   │   ├── root-v6-nav-matrix.txt
+│   │   │   ├── root-v6-product-matrix.txt
+│   │   │   ├── root-v6-rollback.txt
+│   │   │   ├── root-v6-screen-assets.txt
+│   │   │   ├── root-v6-screen-domain.txt
+│   │   │   ├── root-v6-screen-managed.txt
+│   │   │   ├── root-v6-stress100.txt
+│   │   │   ├── root-v6-studio-official.txt
+│   │   │   ├── root-v6-theme-stability.txt
+│   │   │   ├── source-after-product-build.txt
+│   │   │   ├── units-v6.txt
+│   │   │   ├── upgrade-build-evidence.json
+│   │   │   ├── v6-final-audit.json
+│   │   │   ├── v6-package-comparison.json
+│   │   │   └── v6-studio-pack-order.diff
+│   │   ├── v3-monorepo-m4-access-operations-20261228/
+│   │   │   ├── exits.tsv
+│   │   │   ├── generated-v8-managed-composition.txt
+│   │   │   ├── generated-v9-managed-composition.txt
+│   │   │   ├── generated-v9-six-prepare.txt
+│   │   │   ├── v6-theme-assets-control.txt
+│   │   │   ├── v7-generated-ab-revoke-delayed.txt
+│   │   │   ├── v7-platform-standalone-pnpm.txt
+│   │   │   ├── v7-shell-screen-blank.txt
+│   │   │   ├── v7-theme-assets-control.txt
+│   │   │   ├── v8-generated-b-navigation-overlap.txt
+│   │   │   ├── v8-generated-b-operations.txt
+│   │   │   ├── v8-generated-composition-stress100.txt
+│   │   │   ├── v8-generated-d-managed.txt
+│   │   │   ├── v8-hybrid-theme-assets-repeat.txt
+│   │   │   ├── v8-package-comparison.json
+│   │   │   ├── v8-root-navigation-overlap.txt
+│   │   │   ├── v8-root-operations.txt
+│   │   │   ├── v8-root-stress100.txt
+│   │   │   ├── v8-shell-screen-blank.txt
+│   │   │   ├── v9-final-audit.json
+│   │   │   ├── v9-final-governance-tests.txt
+│   │   │   ├── v9-final-governance.txt
+│   │   │   ├── v9-final-release-plan.txt
+│   │   │   ├── v9-final-types.txt
+│   │   │   ├── v9-final-units.txt
+│   │   │   ├── v9-generated-a-assets.txt
+│   │   │   ├── v9-generated-b-assets.txt
+│   │   │   ├── v9-generated-b-navigation.txt
+│   │   │   ├── v9-generated-b-operations.txt
+│   │   │   ├── v9-generated-b-theme-assets.txt
+│   │   │   ├── v9-generated-composition-stress100.txt
+│   │   │   ├── v9-generated-d-graph.txt
+│   │   │   ├── v9-generated-d-managed.txt
+│   │   │   ├── v9-generated-d-parity.txt
+│   │   │   ├── v9-package-comparison.json
+│   │   │   ├── v9-required-gates.txt
+│   │   │   ├── v9-root-admin-shell-assets.txt
+│   │   │   ├── v9-root-hybrid-restore.txt
+│   │   │   ├── v9-root-navigation.txt
+│   │   │   ├── v9-root-operations.txt
+│   │   │   ├── v9-root-product-matrix.txt
+│   │   │   ├── v9-root-rollback.txt
+│   │   │   ├── v9-root-screen-graph.txt
+│   │   │   ├── v9-root-screen-managed.txt
+│   │   │   ├── v9-root-shell-navigation-matrix.txt
+│   │   │   ├── v9-root-stability.txt
+│   │   │   ├── v9-root-stress100.txt
+│   │   │   ├── v9-root-studio.txt
+│   │   │   ├── v9-root-theme-assets.txt
+│   │   │   └── v9-root-trusted-nav.txt
+│   │   ├── v3-monorepo-p0-20261227/
+│   │   │   ├── core-oracle.json
+│   │   │   ├── exits.tsv
+│   │   │   ├── two-tab-baseline.json
+│   │   │   ├── two-tab-baseline.mjs
+│   │   │   └── upstream-report.json
+│   │   ├── v3-scaffold-s0-s1-20261229/
+│   │   │   ├── artifacts-verified.json
+│   │   │   ├── exits.tsv
+│   │   │   ├── final-root-exits.tsv
+│   │   │   ├── foundation-browser.json
+│   │   │   ├── generated-exits.tsv
+│   │   │   ├── platform-browser.json
+│   │   │   ├── relative-browser.json
+│   │   │   └── sfc-negative-exits.tsv
+│   │   ├── v3-scaffold-s2-20261229/
+│   │   │   ├── final-exits.tsv
+│   │   │   ├── fixture-exits.tsv
+│   │   │   ├── generation-recheck.json
+│   │   │   └── preview-dev-browser.json
+│   │   ├── v3-scaffold-s3-20261229/
+│   │   │   ├── cold-app-installed.json
+│   │   │   ├── cold-plugin-installed.json
+│   │   │   ├── cold-tests.tsv
+│   │   │   ├── envelope-tests.tsv
+│   │   │   ├── root-lock-scope-final.json
+│   │   │   ├── root-tests.tsv
+│   │   │   └── scaffold-locks.json
+│   │   ├── v3-scaffold-s4-20261229/
+│   │   │   ├── absolute-pure-actual.txt
+│   │   │   ├── app-installed.txt
+│   │   │   ├── app-plus-pure-relative.txt
+│   │   │   ├── audit-final.json
+│   │   │   ├── audit-initial-complete.json
+│   │   │   ├── cold-exits.tsv
+│   │   │   ├── composition-stress.txt
+│   │   │   ├── generated-b-theme-assets-recheck-1.txt
+│   │   │   ├── generated-b-theme-assets-recheck-2.txt
+│   │   │   ├── generated-b-theme-assets-recheck-3.txt
+│   │   │   ├── generated-b-theme-assets.txt
+│   │   │   ├── generated-b-theme-rechecks.tsv
+│   │   │   ├── generated-d-graph.txt
+│   │   │   ├── generated-d-parity.txt
+│   │   │   ├── generated-g-graph.txt
+│   │   │   ├── ledger.csv
+│   │   │   ├── managed-composition.txt
+│   │   │   ├── matrix-exits.tsv
+│   │   │   ├── navigation-recheck.tsv
+│   │   │   ├── ordinary-vue-actual.txt
+│   │   │   ├── original-control-css-comparison.json
+│   │   │   ├── plugin-installed.txt
+│   │   │   ├── recovery-envelope-unit.txt
+│   │   │   ├── root-build-exits.tsv
+│   │   │   ├── root-regression.tsv
+│   │   │   ├── root-screen-graph.txt
+│   │   │   ├── root-shell-navigation-full-recheck.txt
+│   │   │   ├── root-stability.txt
+│   │   │   ├── root-stress100.txt
+│   │   │   ├── root-studio.txt
+│   │   │   └── six-preview-dev.json
+│   │   ├── v3-scaffold-s5-20261229/
+│   │   │   ├── access-node22-24.txt
+│   │   │   ├── crlf-linux-release-tests.txt
+│   │   │   ├── foundation-node22-24.txt
+│   │   │   ├── ledger.csv
+│   │   │   ├── native-evidence-inventory.json
+│   │   │   ├── native-execution-plan.md
+│   │   │   ├── node24-exits.tsv
+│   │   │   ├── platform-node22-24.txt
+│   │   │   ├── quality-local.md
+│   │   │   ├── unified-composition-exits.json
+│   │   │   ├── unified-composition.txt
+│   │   │   ├── unified-consumer-exits.json
+│   │   │   ├── unified-consumer.txt
+│   │   │   ├── unified-unit-exits.json
+│   │   │   ├── unified-unit-retry.txt
+│   │   │   ├── unified-unit.txt
+│   │   │   ├── win-B-production-baseline.json
+│   │   │   ├── win-chrome-B-preview-dev.json
+│   │   │   ├── win-chrome-E-preview-dev.json
+│   │   │   ├── win-chrome-G-preview-dev.json
+│   │   │   ├── win-chrome-pure-playground.json
+│   │   │   ├── win-E-production-baseline.json
+│   │   │   ├── win-G-production-baseline.json
+│   │   │   ├── win-msedge-B-preview-dev.json
+│   │   │   ├── win-msedge-E-preview-dev.json
+│   │   │   ├── win-msedge-G-preview-dev.json
+│   │   │   ├── win-msedge-pure-playground.json
+│   │   │   ├── win-native-matrix-retry.exit
+│   │   │   ├── win-native-matrix-retry.txt
+│   │   │   └── win-pure-production-baseline.json
+│   │   ├── v3-theme-generator-20261224/
+│   │   │   ├── direct-embed-results.json
+│   │   │   ├── nds-admin-scoped-preview.css
+│   │   │   ├── nds-scoped-appearance.png
+│   │   │   ├── official-generator-radius.png
+│   │   │   ├── official-theme-export.css
+│   │   │   └── scoped-results.json
+│   │   ├── v3-theme-official-parity-20261224/
+│   │   │   ├── generated-screen.json
+│   │   │   ├── implementation-checklist.csv
+│   │   │   ├── neutral-aliases.csv
+│   │   │   ├── pre-change-checklist.csv
+│   │   │   ├── pre-change-root-tokens.csv
+│   │   │   ├── product-matrix.json
+│   │   │   ├── studio-browser.json
+│   │   │   ├── studio-color-grade.png
+│   │   │   ├── studio-dark-preview.png
+│   │   │   ├── studio-font.png
+│   │   │   ├── studio-live-preview.png
+│   │   │   ├── studio-radius.png
+│   │   │   ├── studio-screen-isolated.png
+│   │   │   ├── studio-shadow.png
+│   │   │   ├── studio-size.png
+│   │   │   └── tencent-cloud-rule-review.csv
+│   │   ├── acceptance-linux.json
+│   │   ├── acceptance-windows.json
+│   │   ├── app-vite-upstream-20261018.json
+│   │   ├── app-vite-upstream-20261018.md
+│   │   ├── author-attribution-20261020.json
+│   │   ├── author-attribution-20261020.md
+│   │   ├── baselines.md
+│   │   ├── checkpoints.json
+│   │   ├── ci-action-refs.json
+│   │   ├── dev15-alpha11-production-proxy-20261125.json
+│   │   ├── dev15-alpha11-production-proxy-20261125.md
+│   │   ├── dev15-alpha11-ruoyi-live-20261125.json
+│   │   ├── dev15-alpha11-ruoyi-live-20261125.md
+│   │   ├── directory-policy-20261018.md
+│   │   ├── environment-20261018.md
+│   │   ├── history-cleanup.json
+│   │   ├── history-cleanup.md
+│   │   ├── macos-20261020.md
+│   │   ├── native-tools-20261018.md
+│   │   ├── progress.md
+│   │   ├── request-api-alpha10-20261118.json
+│   │   ├── request-api-alpha10-20261118.md
+│   │   ├── request-api-alpha10-20261118.txt
+│   │   ├── request-api-alpha11-20261124.json
+│   │   ├── request-api-alpha11-20261124.md
+│   │   ├── request-api-alpha12-20261126.json
+│   │   ├── request-api-alpha12-20261126.md
+│   │   ├── request-api-alpha12-performance-20261127.md
+│   │   ├── request-api-alpha12-rl30-20261127.md
+│   │   ├── request-api-alpha13-20261204.json
+│   │   ├── request-api-alpha13-20261204.md
+│   │   ├── request-api-alpha13-admin-log-query-20261207.json
+│   │   ├── request-api-alpha13-admin-log-query-20261207.md
+│   │   ├── request-api-alpha13-rl30-20261204.json
+│   │   ├── request-api-alpha13-rl30-20261204.md
+│   │   ├── request-api-alpha13-safari-document-20261206.json
+│   │   ├── request-api-alpha13-safari-document-20261206.md
+│   │   ├── request-api-alpha13-safari-driver-20261205.json
+│   │   ├── request-api-alpha13-safari-driver-20261205.md
+│   │   ├── request-api-alpha13-safari-expiry-20261206.json
+│   │   ├── request-api-alpha13-safari-expiry-20261206.md
+│   │   ├── request-api-alpha13-safari-graph-20261206.json
+│   │   ├── request-api-alpha13-safari-graph-20261206.md
+│   │   ├── request-api-alpha13-safari-initiator-20261206.json
+│   │   ├── request-api-alpha13-safari-initiator-20261206.md
+│   │   ├── request-api-alpha13-safari-isolation-20261204.json
+│   │   ├── request-api-alpha13-safari-isolation-20261204.md
+│   │   ├── request-api-alpha13-safari-log-delivery-20261207.json
+│   │   ├── request-api-alpha13-safari-log-delivery-20261207.md
+│   │   ├── request-api-alpha13-safari-logstream-20261207.json
+│   │   ├── request-api-alpha13-safari-logstream-20261207.md
+│   │   ├── request-api-alpha13-safari-modules-20261205.json
+│   │   ├── request-api-alpha13-safari-modules-20261205.md
+│   │   ├── request-api-alpha13-safari-natural404-20261206.json
+│   │   ├── request-api-alpha13-safari-natural404-20261206.md
+│   │   ├── request-api-alpha13-safari-ownership-20261206.json
+│   │   ├── request-api-alpha13-safari-ownership-20261206.md
+│   │   ├── request-api-alpha13-safari-response-bridge-20261206.json
+│   │   ├── request-api-alpha13-safari-response-bridge-20261206.md
+│   │   ├── request-api-alpha13-safari-sessions-20261205.json
+│   │   ├── request-api-alpha13-safari-sessions-20261205.md
+│   │   ├── request-api-alpha13-safari-stage-20261206.json
+│   │   ├── request-api-alpha13-safari-stage-20261206.md
+│   │   ├── request-api-alpha13-safari-terminal-20261205.json
+│   │   ├── request-api-alpha13-safari-terminal-20261205.md
+│   │   ├── request-api-alpha7-20261109-antd.png
+│   │   ├── request-api-alpha7-20261109-naive.png
+│   │   ├── request-api-alpha7-20261109.json
+│   │   ├── request-api-alpha7-20261109.md
+│   │   ├── request-api-alpha7-20261109.txt
+│   │   ├── request-api-alpha8-20261115.json
+│   │   ├── request-api-alpha8-20261115.md
+│   │   ├── request-api-alpha9-20261116.json
+│   │   ├── request-api-alpha9-20261116.md
+│   │   ├── request-api-alpha9-20261116.txt
+│   │   ├── request-api-v3-20261107-antd.png
+│   │   ├── request-api-v3-20261107-logs.txt
+│   │   ├── request-api-v3-20261107-naive.png
+│   │   ├── request-api-v3-20261107-ui-antd.json
+│   │   ├── request-api-v3-20261107-ui-naive.json
+│   │   ├── request-api-v3-20261107.json
+│   │   ├── request-api-v3-20261107.md
+│   │   ├── ruoyi-live-20261107-antd.png
+│   │   ├── ruoyi-live-20261107-logs.txt
+│   │   ├── ruoyi-live-20261107-naive.png
+│   │   ├── ruoyi-live-20261107-ui-antd.json
+│   │   ├── ruoyi-live-20261107-ui-naive.json
+│   │   ├── ruoyi-live-20261107.json
+│   │   ├── ruoyi-live-20261107.md
+│   │   ├── tool-loading.json
+│   │   ├── ui-usage.json
+│   │   ├── upstream.json
+│   │   ├── v3-m0-hotplug-prototype-20261219.md
+│   │   ├── v3-m1-sdk-and-host-20261219.md
+│   │   ├── v3-m2-app-as-a-plugin-20261220.md
+│   │   ├── v3-m3-multi-shell-and-layouts-20261220.md
+│   │   ├── v3-m4-ai-runtime-security-20261220.md
+│   │   ├── v3-m5-release-baseline-20261220.md
+│   │   ├── v3-monorepo-g2-20261228.md
+│   │   ├── v3-monorepo-g3-20261228.md
+│   │   ├── v3-monorepo-m1-assets-20261227.md
+│   │   ├── v3-monorepo-m1-core-20261227.md
+│   │   ├── v3-monorepo-m1-runtime-20261227.md
+│   │   ├── v3-monorepo-m1-screen-20261227.md
+│   │   ├── v3-monorepo-m1-studio-20261227.md
+│   │   ├── v3-monorepo-m2-admin-20261227.md
+│   │   ├── v3-monorepo-m2-assets-20261228.md
+│   │   ├── v3-monorepo-m2-controller-20261227.md
+│   │   ├── v3-monorepo-m2-joint-20261228.md
+│   │   ├── v3-monorepo-m2-nav-20261227.md
+│   │   ├── v3-monorepo-m2-non-admin-20261227.md
+│   │   ├── v3-monorepo-m3-foundation-20261228.md
+│   │   ├── v3-monorepo-m3-platform-20261228.md
+│   │   ├── v3-monorepo-m3-rc-20261228.md
+│   │   ├── v3-monorepo-m3-release-20261228.md
+│   │   ├── v3-monorepo-m3-resources-20261228.md
+│   │   ├── v3-monorepo-m3-scaffold-20261228.md
+│   │   ├── v3-monorepo-m4-access-contract-20261228.md
+│   │   ├── v3-monorepo-m4-access-navigation-20261228.md
+│   │   ├── v3-monorepo-m4-access-operations-20261228.md
+│   │   ├── v3-monorepo-p0-20261227.md
+│   │   ├── v3-review-remediation-20261220.md
+│   │   ├── v3-scaffold-s0-s1-20261229.md
+│   │   ├── v3-scaffold-s2-20261229.md
+│   │   ├── v3-scaffold-s3-20261229.md
+│   │   ├── v3-scaffold-s4-20261229.md
+│   │   ├── v3-scaffold-s5-20261229.md
+│   │   ├── v3-theme-feedback-recovery-20261225.json
+│   │   ├── v3-top-menu-icons-20261225.json
+│   │   └── v3-windows-validation-20261220.md
+│   └── README.md
+├── packages/
+│   ├── access/
+│   │   ├── src/
+│   │   │   ├── contracts.ts
+│   │   │   ├── index.ts
+│   │   │   ├── registry.ts
+│   │   │   ├── runtime.ts
+│   │   │   ├── snapshot.ts
+│   │   │   └── validation.ts
+│   │   ├── LICENSE
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   └── tsconfig.build.json
+│   ├── hooks/
+│   │   ├── src/
+│   │   │   ├── index.ts
+│   │   │   ├── use-boolean.ts
+│   │   │   ├── use-context.ts
+│   │   │   ├── use-count-down.ts
+│   │   │   ├── use-loading.ts
+│   │   │   ├── use-svg-icon-render.ts
+│   │   │   └── use-table.ts
+│   │   ├── LICENSE
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   ├── tsconfig.build.json
+│   │   └── tsconfig.json
+│   ├── platform-runtime/
+│   │   ├── src/
+│   │   │   ├── ai/
+│   │   │   │   ├── action-dispatcher.ts
+│   │   │   │   ├── authorization.ts
+│   │   │   │   ├── block-registry.ts
+│   │   │   │   ├── confirmation.ts
+│   │   │   │   ├── context-hub.ts
+│   │   │   │   └── redaction.ts
+│   │   │   ├── plugins/
+│   │   │   │   ├── dependency-graph.ts
+│   │   │   │   ├── plugin-host.ts
+│   │   │   │   ├── preflight.ts
+│   │   │   │   ├── remote-loader.ts
+│   │   │   │   ├── route-access.ts
+│   │   │   │   ├── semver.ts
+│   │   │   │   └── style-loader.ts
+│   │   │   ├── index.ts
+│   │   │   └── routing.ts
+│   │   ├── LICENSE
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   └── tsconfig.build.json
+│   ├── plugin-sdk/
+│   │   ├── src/
+│   │   │   ├── testing/
+│   │   │   │   └── index.ts
+│   │   │   ├── index.ts
+│   │   │   └── types.ts
+│   │   ├── test/
+│   │   │   └── guard-examples.ts
+│   │   ├── LICENSE
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   ├── tsconfig.build.json
+│   │   └── tsconfig.json
+│   ├── scripts/
+│   │   ├── src/
+│   │   │   ├── commands/
+│   │   │   │   ├── changelog.ts
+│   │   │   │   ├── cleanup.ts
+│   │   │   │   ├── git-commit.ts
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── release.ts
+│   │   │   │   ├── router.ts
+│   │   │   │   └── update-pkg.ts
+│   │   │   ├── config/
+│   │   │   │   └── index.ts
+│   │   │   ├── locales/
+│   │   │   │   └── index.ts
+│   │   │   ├── shared/
+│   │   │   │   └── index.ts
+│   │   │   ├── types/
+│   │   │   │   └── index.ts
+│   │   │   └── index.ts
+│   │   ├── bin.mjs
+│   │   ├── LICENSE
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   ├── tsconfig.build.json
+│   │   └── tsconfig.json
+│   ├── shell/
+│   │   ├── src/
+│   │   │   ├── admin/
+│   │   │   │   ├── assets/
+│   │   │   │   │   ├── starter-setting-auto.svg
+│   │   │   │   │   ├── starter-setting-dark.svg
+│   │   │   │   │   └── starter-setting-light.svg
+│   │   │   │   ├── admin-chrome.less
+│   │   │   │   ├── AdminHeader.vue
+│   │   │   │   ├── AdminMenuIcon.vue
+│   │   │   │   ├── AdminMenuItems.vue
+│   │   │   │   ├── AdminShell.vue
+│   │   │   │   ├── AdminSider.vue
+│   │   │   │   ├── AdminTabs.vue
+│   │   │   │   ├── BrandMark.vue
+│   │   │   │   ├── context.ts
+│   │   │   │   ├── image-asset.ts
+│   │   │   │   ├── setting-drawer.less
+│   │   │   │   └── SettingDrawer.vue
+│   │   │   ├── blank/
+│   │   │   │   └── BlankShell.vue
+│   │   │   ├── screen/
+│   │   │   │   ├── popup.ts
+│   │   │   │   └── ScreenShell.vue
+│   │   │   ├── admin.ts
+│   │   │   ├── blank.ts
+│   │   │   ├── layout-controller.ts
+│   │   │   ├── layout.ts
+│   │   │   ├── navigation.ts
+│   │   │   └── screen.ts
+│   │   ├── LICENSE
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   ├── tsconfig.build.json
+│   │   ├── tsconfig.json
+│   │   ├── tsconfig.ui.json
+│   │   ├── UPSTREAM-LICENSE.txt
+│   │   └── vite.config.ts
+│   ├── theme-core/
+│   │   ├── oracle/
+│   │   │   ├── default.css
+│   │   │   ├── EXCEPTIONS.md
+│   │   │   ├── LICENSE.txt
+│   │   │   ├── palettes.json
+│   │   │   ├── README.md
+│   │   │   └── tencent-cloud.css
+│   │   ├── src/
+│   │   │   ├── official/
+│   │   │   │   ├── color-map.ts
+│   │   │   │   ├── color-preset.ts
+│   │   │   │   ├── font-map.ts
+│   │   │   │   ├── LICENSE.txt
+│   │   │   │   ├── palette.ts
+│   │   │   │   ├── preset-extras.json
+│   │   │   │   ├── radius-map.ts
+│   │   │   │   ├── shadow-map.ts
+│   │   │   │   ├── size-map.ts
+│   │   │   │   ├── SOURCE.md
+│   │   │   │   └── upstream-lock.json
+│   │   │   ├── admin-compiler.ts
+│   │   │   ├── admin-css.ts
+│   │   │   ├── admin-overrides.ts
+│   │   │   ├── admin-preset-LICENSE.txt
+│   │   │   ├── admin-preset-tokens.json
+│   │   │   ├── admin-profile.ts
+│   │   │   ├── admin-theme-files.ts
+│   │   │   ├── admin-token-registry.ts
+│   │   │   ├── admin-typography.ts
+│   │   │   ├── chart-palette.ts
+│   │   │   ├── index.ts
+│   │   │   ├── model.ts
+│   │   │   ├── official.ts
+│   │   │   └── palette.ts
+│   │   ├── tools/
+│   │   │   ├── theme-upstream.mjs
+│   │   │   └── upstream-widget.mjs
+│   │   ├── build.mjs
+│   │   ├── LICENSE
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   └── tsconfig.build.json
+│   ├── theme-runtime/
+│   │   ├── src/
+│   │   │   ├── admin.ts
+│   │   │   ├── asset-policy.ts
+│   │   │   ├── assets-vue.ts
+│   │   │   ├── assets.ts
+│   │   │   ├── blank.ts
+│   │   │   ├── editor-context.ts
+│   │   │   ├── persistence.ts
+│   │   │   ├── screen.ts
+│   │   │   ├── style-owner.ts
+│   │   │   ├── system-mode.ts
+│   │   │   └── vue.ts
+│   │   ├── LICENSE
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   ├── screen.css
+│   │   └── tsconfig.build.json
+│   ├── theme-studio/
+│   │   ├── src/
+│   │   │   ├── studio/
+│   │   │   │   ├── adjust.svg
+│   │   │   │   ├── AssetImage.vue
+│   │   │   │   ├── boxshadow.svg
+│   │   │   │   ├── color.svg
+│   │   │   │   ├── ColorEditor.vue
+│   │   │   │   ├── ColorPanel.vue
+│   │   │   │   ├── DockIcon.vue
+│   │   │   │   ├── download.svg
+│   │   │   │   ├── download.ts
+│   │   │   │   ├── font-color.svg
+│   │   │   │   ├── font.svg
+│   │   │   │   ├── FontPanel.vue
+│   │   │   │   ├── geometry.ts
+│   │   │   │   ├── GradePalette.vue
+│   │   │   │   ├── horizontal-padding.svg
+│   │   │   │   ├── line-height.svg
+│   │   │   │   ├── margin.svg
+│   │   │   │   ├── palette.svg
+│   │   │   │   ├── popup-padding.svg
+│   │   │   │   ├── preset-selected.svg
+│   │   │   │   ├── PresetSelector.vue
+│   │   │   │   ├── radius.svg
+│   │   │   │   ├── RadiusPanel.vue
+│   │   │   │   ├── recover.svg
+│   │   │   │   ├── setting.svg
+│   │   │   │   ├── ShadowPanel.vue
+│   │   │   │   ├── size-tab.svg
+│   │   │   │   ├── size.svg
+│   │   │   │   ├── SizePanel.vue
+│   │   │   │   ├── SizeTokenPopup.vue
+│   │   │   │   ├── tdesign-original.svg
+│   │   │   │   ├── tencent-cloud.svg
+│   │   │   │   ├── ThemeFilePanel.vue
+│   │   │   │   ├── ThemePresetPanel.vue
+│   │   │   │   ├── use-studio.ts
+│   │   │   │   ├── use-theme-files.ts
+│   │   │   │   └── vertical-padding.svg
+│   │   │   ├── dock.ts
+│   │   │   ├── editor.ts
+│   │   │   ├── env.d.ts
+│   │   │   ├── theme-studio.less
+│   │   │   ├── ThemeDock.vue
+│   │   │   └── ThemeStudio.vue
+│   │   ├── LICENSE
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   ├── tsconfig.build.json
+│   │   ├── tsconfig.json
+│   │   ├── UPSTREAM-LICENSE.txt
+│   │   └── vite.config.ts
+│   ├── uno-preset/
+│   │   ├── src/
+│   │   │   └── index.ts
+│   │   ├── LICENSE
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   ├── tsconfig.build.json
+│   │   └── tsconfig.json
+│   └── utils/
+│       ├── src/
+│       │   ├── crypto.ts
+│       │   ├── index.ts
+│       │   ├── klona.ts
+│       │   ├── localforage.ts
+│       │   ├── nanoid.ts
+│       │   └── storage.ts
+│       ├── LICENSE
+│       ├── package.json
+│       ├── README.md
+│       ├── tsconfig.build.json
+│       └── tsconfig.json
+├── patches/
+│   ├── @quasar__app-vite@3.10.2.patch
+│   └── README.md
+├── public/
+│   ├── config.js
+│   └── favicon.svg
+├── scripts/
+│   ├── governance/
+│   │   ├── directories.mjs
+│   │   ├── hook-ownership.mjs
+│   │   └── policy.mjs
+│   ├── build-ci-candidate.mjs
+│   ├── check-governance.mjs
+│   ├── format-changes.mjs
+│   ├── inventory-ui.mjs
+│   ├── measure-cold.mjs
+│   ├── measure-production.mjs
+│   ├── prepare-ci-candidate.mjs
+│   ├── probe-ae.mjs
+│   ├── probe-shell.mjs
+│   ├── prune-business-locales.mjs
+│   ├── release-pack.mjs
+│   ├── release-plan.mjs
+│   ├── release-policy.mjs
+│   ├── release-sbom.mjs
+│   ├── release-verify.mjs
+│   ├── request-demo-server.mjs
+│   ├── run-generator-ci.mjs
+│   ├── scaffold-lock-candidate.mjs
+│   ├── scaffold-quality.mjs
+│   ├── setup-hooks.mjs
+│   ├── test-ui.mjs
+│   ├── theme-upstream.mjs
+│   ├── verify-alpha7-evidence.mjs
+│   ├── verify-ci-commits.mjs
+│   ├── verify-commit-msg.mjs
+│   ├── verify-commit-range.mjs
+│   ├── verify-g3-local.py
+│   ├── verify-generated-dev.mjs
+│   ├── verify-generator.mjs
+│   ├── verify-lock-additions.mjs
+│   ├── verify-lock-scope.mjs
+│   ├── verify-request-evidence.mjs
+│   └── verify-ruoyi-evidence.mjs
+├── src/
+│   ├── ai/
+│   │   ├── components/
+│   │   │   ├── AiBlockRenderer.vue
+│   │   │   ├── ConfirmCard.vue
+│   │   │   └── CopilotDrawer.vue
+│   │   ├── engine.ts
+│   │   └── entry.ts
+│   ├── api/
+│   │   ├── demo/
+│   │   │   ├── demo.ts
+│   │   │   ├── index.ts
+│   │   │   └── mutator.ts
+│   │   ├── ruoyi/
+│   │   │   ├── index.ts
+│   │   │   ├── mutator.ts
+│   │   │   └── ruoyi.ts
+│   │   ├── bind.ts
+│   │   ├── factory.ts
+│   │   ├── index.ts
+│   │   └── nds-api.manifest.json
+│   ├── assets/
+│   │   ├── imgs/
+│   │   │   ├── soybean.jpg
+│   │   │   ├── starter-assets-LICENSE.txt
+│   │   │   ├── starter-logo-dark.svg
+│   │   │   ├── starter-logo-light.svg
+│   │   │   └── starter-t-logo.svg
+│   │   └── svg-icon/
+│   │       ├── menu/
+│   │       │   ├── 404.svg
+│   │       │   ├── bug.svg
+│   │       │   ├── build.svg
+│   │       │   ├── button.svg
+│   │       │   ├── caret-back.svg
+│   │       │   ├── caret-forward.svg
+│   │       │   ├── cascader.svg
+│   │       │   ├── category.svg
+│   │       │   ├── chart.svg
+│   │       │   ├── checkbox.svg
+│   │       │   ├── clipboard.svg
+│   │       │   ├── code.svg
+│   │       │   ├── color.svg
+│   │       │   ├── company.svg
+│   │       │   ├── component.svg
+│   │       │   ├── dashboard.svg
+│   │       │   ├── date-range.svg
+│   │       │   ├── date.svg
+│   │       │   ├── dict.svg
+│   │       │   ├── documentation.svg
+│   │       │   ├── download.svg
+│   │       │   ├── drag.svg
+│   │       │   ├── druid.svg
+│   │       │   ├── edit.svg
+│   │       │   ├── education.svg
+│   │       │   ├── email.svg
+│   │       │   ├── example.svg
+│   │       │   ├── excel.svg
+│   │       │   ├── exit-fullscreen.svg
+│   │       │   ├── eye-open.svg
+│   │       │   ├── eye.svg
+│   │       │   ├── finish.svg
+│   │       │   ├── form.svg
+│   │       │   ├── fullscreen.svg
+│   │       │   ├── gitee.svg
+│   │       │   ├── github.svg
+│   │       │   ├── guide.svg
+│   │       │   ├── icon.svg
+│   │       │   ├── input.svg
+│   │       │   ├── international.svg
+│   │       │   ├── job.svg
+│   │       │   ├── language.svg
+│   │       │   ├── link.svg
+│   │       │   ├── list.svg
+│   │       │   ├── lock.svg
+│   │       │   ├── log.svg
+│   │       │   ├── logininfor.svg
+│   │       │   ├── message.svg
+│   │       │   ├── model.svg
+│   │       │   ├── money.svg
+│   │       │   ├── monitor.svg
+│   │       │   ├── my-copy.svg
+│   │       │   ├── my-task.svg
+│   │       │   ├── nested.svg
+│   │       │   ├── number.svg
+│   │       │   ├── online.svg
+│   │       │   ├── password.svg
+│   │       │   ├── pdf.svg
+│   │       │   ├── people.svg
+│   │       │   ├── peoples.svg
+│   │       │   ├── phone.svg
+│   │       │   ├── post.svg
+│   │       │   ├── process-definition.svg
+│   │       │   ├── qq.svg
+│   │       │   ├── question.svg
+│   │       │   ├── radio.svg
+│   │       │   ├── rate.svg
+│   │       │   ├── redis-list.svg
+│   │       │   ├── redis.svg
+│   │       │   ├── row.svg
+│   │       │   ├── search.svg
+│   │       │   ├── select.svg
+│   │       │   ├── server.svg
+│   │       │   ├── shopping.svg
+│   │       │   ├── size.svg
+│   │       │   ├── skill.svg
+│   │       │   ├── slider.svg
+│   │       │   ├── star.svg
+│   │       │   ├── swagger.svg
+│   │       │   ├── switch.svg
+│   │       │   ├── system.svg
+│   │       │   ├── tab.svg
+│   │       │   ├── table.svg
+│   │       │   ├── textarea.svg
+│   │       │   ├── theme.svg
+│   │       │   ├── time-range.svg
+│   │       │   ├── time.svg
+│   │       │   ├── tool.svg
+│   │       │   ├── tree-table.svg
+│   │       │   ├── tree.svg
+│   │       │   ├── upload.svg
+│   │       │   ├── user.svg
+│   │       │   ├── validCode.svg
+│   │       │   ├── waiting.svg
+│   │       │   ├── wechat.svg
+│   │       │   ├── workflow.svg
+│   │       │   └── zip.svg
+│   │       ├── activity.svg
+│   │       ├── at-sign.svg
+│   │       ├── avatar.svg
+│   │       ├── banner.svg
+│   │       ├── bell.svg
+│   │       ├── cast.svg
+│   │       ├── chrome.svg
+│   │       ├── copy.svg
+│   │       ├── custom-icon.svg
+│   │       ├── empty-data.svg
+│   │       ├── expectation.svg
+│   │       ├── heart.svg
+│   │       ├── login-background.svg
+│   │       ├── logo.svg
+│   │       ├── maxkey.svg
+│   │       ├── network-error.svg
+│   │       ├── no-icon.svg
+│   │       ├── no-permission.svg
+│   │       ├── not-found.svg
+│   │       ├── service-error.svg
+│   │       ├── topiam.svg
+│   │       └── wind.svg
+│   ├── boot/
+│   │   ├── access-service.ts
+│   │   ├── ai.ts
+│   │   ├── app-screen.ts
+│   │   ├── app.ts
+│   │   ├── plugins.ts
+│   │   ├── runtime-config.ts
+│   │   └── uno.ts
+│   ├── config/
+│   │   ├── access.ts
+│   │   ├── deployment.ts
+│   │   ├── navigation-resources.ts
+│   │   ├── product.ts
+│   │   ├── runtime.ts
+│   │   ├── shell-selection.ts
+│   │   └── style.ts
+│   ├── features/
+│   │   ├── demo-dispatch/
+│   │   │   ├── components/
+│   │   │   │   └── DemoDispatchView.vue
+│   │   │   ├── index.ts
+│   │   │   └── runtime.ts
+│   │   └── demo-map/
+│   │       ├── components/
+│   │       │   └── DemoMapView.vue
+│   │       ├── index.ts
+│   │       └── state.ts
+│   ├── hooks/
+│   │   └── access.ts
+│   ├── layouts/
+│   │   ├── admin/
+│   │   │   ├── AdminShell.vue
+│   │   │   ├── layout-registry.ts
+│   │   │   ├── ThemeDock.vue
+│   │   │   ├── ThemeStudio.vue
+│   │   │   └── use-menu-slicer.ts
+│   │   ├── blank/
+│   │   │   └── BlankShell.vue
+│   │   ├── custom/
+│   │   │   └── PortalShell.vue
+│   │   └── screen/
+│   │       └── ScreenShell.vue
+│   ├── pages/
+│   │   ├── custom-portal/
+│   │   │   └── index.vue
+│   │   ├── dashboard/
+│   │   │   └── base/
+│   │   │       ├── components/
+│   │   │       │   ├── MiddleChart.vue
+│   │   │       │   ├── OutputOverview.vue
+│   │   │       │   ├── RankList.vue
+│   │   │       │   └── TopPanel.vue
+│   │   │       ├── demo-date-range.ts
+│   │   │       ├── index.vue
+│   │   │       └── use-dashboard-chart.ts
+│   │   ├── embedded/
+│   │   │   └── index.vue
+│   │   ├── home/
+│   │   │   └── index.vue
+│   │   ├── not-found/
+│   │   │   └── index.vue
+│   │   ├── screen/
+│   │   │   └── index.vue
+│   │   ├── unsupported-shell/
+│   │   │   └── index.vue
+│   │   ├── workspace/
+│   │   │   ├── detail.vue
+│   │   │   └── menu-demo.vue
+│   │   └── access-denied.vue
+│   ├── plugins/
+│   │   ├── core/
+│   │   │   └── index.ts
+│   │   └── registry.ts
+│   ├── router/
+│   │   ├── modules/
+│   │   │   ├── base.ts
+│   │   │   ├── paths.ts
+│   │   │   └── screen-routes.ts
+│   │   ├── access-catalog.ts
+│   │   ├── access-demo.ts
+│   │   ├── access-managed.ts
+│   │   ├── access-navigation.ts
+│   │   ├── host-navigation.ts
+│   │   ├── index.ts
+│   │   ├── register.ts
+│   │   └── screen-index.ts
+│   ├── stores/
+│   │   ├── auth.ts
+│   │   ├── index.ts
+│   │   ├── layout.ts
+│   │   └── shell.ts
+│   ├── styles/
+│   │   ├── foundation.less
+│   │   ├── index.less
+│   │   └── screen.less
+│   ├── theme/
+│   │   ├── admin-state.ts
+│   │   ├── color.ts
+│   │   ├── screen.less
+│   │   ├── settings-session.ts
+│   │   └── storage.ts
+│   ├── typings/
+│   │   ├── components.d.ts
+│   │   ├── env.d.ts
+│   │   └── router.d.ts
+│   ├── App.vue
+│   ├── nds-request.config.ts
+│   ├── plugin-export.ts
+│   └── ScreenApp.vue
+├── tests/
+│   ├── e2e/
+│   │   ├── access-generated-composition.mjs
+│   │   ├── access-navigation.mjs
+│   │   ├── access-operations.mjs
+│   │   ├── access-screen-product.mjs
+│   │   ├── admin-brand-geometry.mjs
+│   │   ├── admin-rail-geometry.mjs
+│   │   ├── admin-shell-parity.mjs
+│   │   ├── admin-tabs-scroll.mjs
+│   │   ├── app-path.ts
+│   │   ├── candidate-archive.mjs
+│   │   ├── durable-style.mjs
+│   │   ├── generated-screen-parity.mjs
+│   │   ├── hybrid-shell-domains.mjs
+│   │   ├── iframe.spec.ts
+│   │   ├── product-dist-server.mjs
+│   │   ├── runtime-config.spec.ts
+│   │   ├── screen-product-domain.mjs
+│   │   ├── shell-assets.mjs
+│   │   ├── shell-navigation-matrix.mjs
+│   │   ├── shell.spec.ts
+│   │   ├── table-contract.spec.ts
+│   │   ├── theme-assets-screen.mjs
+│   │   ├── theme-assets.mjs
+│   │   ├── theme-file-dock.mjs
+│   │   ├── theme-g1-rollback.mjs
+│   │   ├── theme-preset-dock.mjs
+│   │   ├── theme-runtime-transactions.mjs
+│   │   ├── theme-studio-actions.mjs
+│   │   ├── theme-studio-footer.mjs
+│   │   ├── theme-studio-oracle.mjs
+│   │   ├── theme-upstream-actions.mjs
+│   │   ├── theme-upstream-tencent.mjs
+│   │   ├── theme-upstream-widget.mjs
+│   │   └── trusted-navigation.mjs
+│   ├── fixtures/
+│   │   ├── layout-slicer-baseline.json
+│   │   ├── style-settings-baseline.json
+│   │   └── theme-core-baseline.json
+│   ├── m0-prototype/
+│   │   ├── host-c/
+│   │   │   ├── build/
+│   │   │   │   └── federation.ts
+│   │   │   ├── public/
+│   │   │   │   └── config.js
+│   │   │   ├── src/
+│   │   │   │   ├── ai/
+│   │   │   │   │   ├── components/
+│   │   │   │   │   │   └── M0AssistantDrawer.vue
+│   │   │   │   │   ├── engine.ts
+│   │   │   │   │   └── entry.ts
+│   │   │   │   ├── boot/
+│   │   │   │   │   ├── ai.ts
+│   │   │   │   │   ├── app.ts
+│   │   │   │   │   ├── plugins.ts
+│   │   │   │   │   ├── runtime-config.ts
+│   │   │   │   │   └── uno.ts
+│   │   │   │   ├── config/
+│   │   │   │   │   └── runtime.ts
+│   │   │   │   ├── pages/
+│   │   │   │   │   └── HomePage.vue
+│   │   │   │   ├── plugins/
+│   │   │   │   │   └── host/
+│   │   │   │   │       ├── plugin-host.ts
+│   │   │   │   │       └── remote-loader.ts
+│   │   │   │   ├── router/
+│   │   │   │   │   └── index.ts
+│   │   │   │   ├── stores/
+│   │   │   │   │   └── index.ts
+│   │   │   │   ├── styles/
+│   │   │   │   │   └── host.less
+│   │   │   │   ├── App.vue
+│   │   │   │   └── nds-request.config.ts
+│   │   │   ├── index.html
+│   │   │   ├── package.json
+│   │   │   ├── quasar.config.ts
+│   │   │   ├── tsconfig.json
+│   │   │   └── uno.config.ts
+│   │   ├── mock-server/
+│   │   │   └── server.mjs
+│   │   ├── plugin-a/
+│   │   │   ├── public/
+│   │   │   │   ├── worker/
+│   │   │   │   │   └── tile-calc.worker.js
+│   │   │   │   └── meta.json
+│   │   │   ├── scripts/
+│   │   │   │   └── emit-manifest.mjs
+│   │   │   ├── src/
+│   │   │   │   ├── components/
+│   │   │   │   │   └── MapCanvas.vue
+│   │   │   │   ├── styles/
+│   │   │   │   │   └── plugin-a.less
+│   │   │   │   ├── index.ts
+│   │   │   │   └── state.ts
+│   │   │   ├── index.html
+│   │   │   ├── package.json
+│   │   │   └── vite.config.ts
+│   │   ├── plugin-b/
+│   │   │   ├── scripts/
+│   │   │   │   └── emit-manifest.mjs
+│   │   │   ├── src/
+│   │   │   │   ├── components/
+│   │   │   │   │   └── DispatchPanel.vue
+│   │   │   │   ├── index.ts
+│   │   │   │   └── runtime.ts
+│   │   │   ├── index.html
+│   │   │   ├── package.json
+│   │   │   └── vite.config.ts
+│   │   ├── sdk-lite/
+│   │   │   ├── src/
+│   │   │   │   └── index.ts
+│   │   │   └── package.json
+│   │   ├── verify/
+│   │   │   └── m0.spec.mjs
+│   │   ├── .gitignore
+│   │   ├── package.json
+│   │   ├── pnpm-lock.yaml
+│   │   └── pnpm-workspace.yaml
+│   ├── unit/
+│   │   ├── access-navigation.test.ts
+│   │   ├── access-operations.test.ts
+│   │   ├── access.test.ts
+│   │   ├── admin-official-parity.test.ts
+│   │   ├── admin-theme-files.test.ts
+│   │   ├── admin-theme.test.ts
+│   │   ├── ai-runtime.test.ts
+│   │   ├── ai-security-chain.test.ts
+│   │   ├── dev-runtime-optimizer.test.ts
+│   │   ├── layout-controller.test.ts
+│   │   ├── layout-slicer-oracle.test.ts
+│   │   ├── layout-slicer.test.ts
+│   │   ├── m5-scaffold.test.ts
+│   │   ├── navigation-resources.test.ts
+│   │   ├── plugin-host-transaction.test.ts
+│   │   ├── remote-manifest-relative.test.ts
+│   │   ├── router-register.test.ts
+│   │   ├── shell-boundary.test.ts
+│   │   ├── shell-selection.test.ts
+│   │   ├── theme-and-audit.test.ts
+│   │   ├── theme-assets.test.ts
+│   │   └── theme-runtime.test.ts
+│   ├── access-package.mjs
+│   ├── admin-configuration.mjs
+│   ├── admin-navigation.mjs
+│   ├── admin-rail-paint-diagnostic.mjs
+│   ├── browser-launch.mjs
+│   ├── commit-range.test.mjs
+│   ├── directory-overlay.test.mjs
+│   ├── directory-policy.test.mjs
+│   ├── foundation-generated-plugin.mjs
+│   ├── foundation-pack-consumers.mjs
+│   ├── generated-app-composition-prepare.mjs
+│   ├── generated-app-composition.mjs
+│   ├── generated-relative-manifest-diagnostic.mjs
+│   ├── generator.test.mjs
+│   ├── governance.test.mjs
+│   ├── hook-ownership.test.mjs
+│   ├── m1-host.e2e.mjs
+│   ├── m2-plugin.e2e.mjs
+│   ├── m3-layouts.e2e.mjs
+│   ├── m4-ai-runtime.e2e.mjs
+│   ├── m5-stress-memory.e2e.mjs
+│   ├── native-pure-playground.mjs
+│   ├── native-scaffold-matrix.mjs
+│   ├── official-slider-pointer-diagnostic.mjs
+│   ├── platform-runtime-consumer.mjs
+│   ├── release-plan.test.mjs
+│   ├── request-generated-types.ts
+│   ├── scaffold-app-pure-composition.mjs
+│   ├── scaffold-installed-lock.mjs
+│   ├── scaffold-lock-envelope.test.mjs
+│   ├── scaffold-manifest.test.mjs
+│   ├── scaffold-matrix-browser.mjs
+│   ├── scaffold-preview-dev.mjs
+│   ├── scaffold-safety.test.mjs
+│   ├── scaffold-unit-candidate.mjs
+│   ├── shell-admin-package.mjs
+│   ├── shell-non-admin-package.mjs
+│   ├── shell-package.mjs
+│   ├── theme-core-package.mjs
+│   ├── theme-packed-nds-consumer.mjs
+│   ├── theme-products.e2e.mjs
+│   ├── theme-recommend-pointer-diagnostic.mjs
+│   ├── theme-resource-consumer.mjs
+│   ├── theme-runtime-package.mjs
+│   ├── theme-screen-graph.mjs
+│   ├── theme-stability.e2e.mjs
+│   ├── theme-studio-package.mjs
+│   ├── theme-studio.e2e.mjs
+│   ├── tsconfig.request.json
+│   └── ui-primitives.test.ts
+├── tools/
+│   └── create/
+│       ├── plugin-template/
+│       │   ├── playground-main.ts.template
+│       │   ├── playground.config.ts.template
+│       │   ├── Playground.vue.template
+│       │   ├── plugin-view.css
+│       │   ├── PluginView.vue
+│       │   ├── production-entry.html
+│       │   └── status.svg
+│       ├── app-business.mjs
+│       ├── app-scaffold.mjs
+│       ├── artifact.mjs
+│       ├── candidate.mjs
+│       ├── identity.mjs
+│       ├── index.mjs
+│       ├── legacy-index.mjs
+│       ├── official.mjs
+│       ├── options.mjs
+│       ├── overlay.mjs
+│       ├── package-specs.mjs
+│       ├── package.json
+│       ├── plugin-scaffold.mjs
+│       ├── request-guide.mjs
+│       ├── scaffold-locks.mjs
+│       ├── source-files.mjs
+│       ├── target.mjs
+│       └── v3-options.mjs
+├── vendor/
+│   ├── nds-request-api-3.0.0-alpha.10.tgz
+│   ├── nds-request-api-3.0.0-alpha.11.tgz
+│   ├── nds-request-api-3.0.0-alpha.12.tgz
+│   ├── nds-request-api-3.0.0-alpha.13.tgz
+│   ├── nds-request-api-3.0.0-alpha.6.tgz
+│   ├── nds-request-api-3.0.0-alpha.7.tgz
+│   ├── nds-request-api-3.0.0-alpha.8.tgz
+│   ├── nds-request-api-3.0.0-alpha.9.tgz
+│   └── nds-request-api-3.0.0-rc.1.tgz
+├── .drone.yml
+├── .editorconfig
+├── .env
+├── .env.dev
+├── .env.prod
+├── .env.test
+├── .gitattributes
+├── .gitignore
+├── .npmrc
+├── .oxfmtrc.json
+├── .oxlintrc.json
+├── AGENTS.md
+├── CHANGELOG.md
+├── eslint.config.js
+├── index.html
+├── LICENSE
+├── nds-api.config.json
+├── nds-web-templ-3.0升级过程与成果审核.md
+├── nds-web-templ-3.0整改复核-88788b01.md
+├── nds-web-templ-TDesign与AI原生架构改造方案 (1).md
+├── package.json
+├── playwright.config.ts
+├── pnpm-lock.yaml
+├── pnpm-workspace.yaml
+├── quasar.config.ts
+├── quasar.extensions.json
+├── README.md
+├── tsconfig.json
+└── uno.config.ts

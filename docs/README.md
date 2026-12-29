@@ -1,5 +1,7 @@
 # 工程文档
 
+- [V2.2 使用与开发手册、架构图册及完整实践材料](./development/v3-handbook-v2.2/README.md)：2026-12-29，按真实生成器及框架源码编制，阶段性验收 23/27。
+
 - development/agent-governance.md：智能体与提交、规模、记忆、知识及证据规范。
 - tasks/current.md：当前任务；verification/progress.md：实际验收与剩余门禁。
 - decisions/：架构取舍；knowledge/：可复用知识；memory/：错误记忆索引。
