@@ -1,0 +1,13 @@
+{
+  "platform": "darwin",
+  "browser": "27.3",
+  "id": "native-pure",
+  "realSfc": true,
+  "event": true,
+  "mockAction": true,
+  "cssHmr": true,
+  "vueHmr": true,
+  "stateRetained": true,
+  "productionUnchanged": true,
+  "pageErrors": []
+}

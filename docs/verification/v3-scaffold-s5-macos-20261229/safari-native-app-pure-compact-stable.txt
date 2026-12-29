@@ -1,0 +1,19 @@
+Native Safari viewport {"width":800,"height":737,"compact":true}
+{
+  "browser": "27.3",
+  "host": "native-hybrid",
+  "plugin": "native-pure",
+  "base": "/portal/",
+  "visual": {
+    "border": "3px",
+    "image": 24,
+    "src": "http://127.0.0.1:58405/assets/status-CrpI1aU8.svg"
+  },
+  "negativeCases": 4,
+  "ping": true,
+  "unload": true,
+  "unchangedHost": true,
+  "unchangedRemote": true,
+  "credentialFree": true,
+  "pageErrors": []
+}

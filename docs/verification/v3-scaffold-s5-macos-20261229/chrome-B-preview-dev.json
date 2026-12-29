@@ -1,0 +1,19 @@
+{
+  "browser": "159.0.8154.113",
+  "result": [
+    {
+      "key": "B",
+      "kind": "hybrid",
+      "base": "/portal/",
+      "configMime": "text/javascript",
+      "deepLink": true,
+      "reload": true,
+      "dev": true,
+      "cssHmr": true,
+      "codeHmr": true,
+      "devAeRequests": 2,
+      "hostBytesUnchanged": true,
+      "pageErrors": []
+    }
+  ]
+}

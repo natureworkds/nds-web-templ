@@ -1,0 +1,20 @@
+{
+ "platform":"darwin",
+ "arch":"arm64",
+ "macOS":"27.3 (26C62)",
+ "node":"22.22.2",
+ "pnpm":"10.29.2",
+ "chrome":"159.0.8154.113",
+ "safari":"27.3 (22626.1.17.11.6)",
+ "sourceBeforeTestAdaptation":"d9420216ae8797b6e1828a430838a35f1bfb5733",
+ "candidateZipSha256":"10c48b93dd78076402a600f1a583198c917efd25cbcbe7a2f30377f05cb333fe",
+ "fullCandidateVerified":true,
+ "coldRootDependencies":933,
+ "rootUnit":{"passed":97,"failed":0,"skipped":0},
+ "governance":{"passed":10,"failed":0},"releasePolicy":{"passed":9,"failed":0},
+ "scaffoldAndDriverUnit":{"passed":8,"failed":0,"skipped":1,"skipReason":"Non-macOS rejection test inapplicable on real macOS"},
+ "chromeProducts":3,"safariProducts":3,"syntheticAeRequests":12,
+ "desktopStableSafariCompositionPasses":3,"compactSafariCompositionPassed":true,
+ "productionUnchanged":true,"pageErrors":0,
+ "published":false,"productionIamVerified":false
+}

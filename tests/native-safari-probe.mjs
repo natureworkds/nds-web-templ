@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile, readdir, mkdir, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { openNativeSafari, loopbackPort } from './safari-native-driver.mjs';
+import { instrumentSafariHtml } from './safari-native-page.mjs';
 
 const prepare = process.env.NDS_SAFARI_PREP_TEST === 'chromium';
 const matrix = process.env.NDS_GENERATED_MATRIX_DIR;
@@ -18,7 +19,7 @@ const repo = await realpath(process.cwd()), fixtureRoot = await realpath(matrix)
 const inside=(a,b)=>b===a||b.startsWith(a+path.sep);
 assert.ok(!inside(repo,fixtureRoot) && !inside(fixtureRoot,repo),'Use isolated generated matrix');
 await mkdir(proof);
-const report={platform:process.platform,arch:process.arch,node:process.version,nativeSafari:false,preparationOnly:prepare,complete:false,results:[],previewInitialConsole:'Safari WebDriver cannot assert initial preview console; inspect actual native preview startup separately'};
+const report={platform:process.platform,arch:process.arch,node:process.version,nativeSafari:false,preparationOnly:prepare,complete:false,results:[],previewObservation:'Actual preview plus loopback observer proxy; only HTML response instrumented, production bytes unchanged'};
 let browser;
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 async function tree(dir){
@@ -51,6 +52,24 @@ async function startServer(spec,mode,env={}) {
   }
   throw new Error(mode+' not ready');
  }catch(error){await stop();throw error;}
+}
+/** Observe production startup before application scripts without modifying any dist file. */
+async function observedPreview(upstream){
+ const expected=new URL(upstream).origin;
+ const server=http.createServer(async(req,res)=>{
+  try{
+   const url=new URL(req.url,upstream);
+   if(url.origin!==expected||!['GET','HEAD'].includes(req.method)){res.writeHead(400).end();return;}
+   const response=await fetch(url,{method:req.method,redirect:'manual'});
+   const type=response.headers.get('content-type')||'application/octet-stream';
+   res.setHeader('Content-Type',type);res.setHeader('Cache-Control','no-store');
+   const data=Buffer.from(await response.arrayBuffer());
+   res.statusCode=response.status;
+   res.end(req.method==='HEAD'?undefined:/text\/html/i.test(type)&&response.ok?instrumentSafariHtml(data.toString('utf8')):data);
+  }catch(error){res.writeHead(500).end('Observer proxy fixture error');console.error(error);}
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ return {origin:'http://127.0.0.1:'+server.address().port,stop:()=>new Promise(resolve=>{server.close(resolve);server.closeAllConnections();})};
 }
 async function waitUntil(fn,arg,label){
  for(let i=0;i<120;i++){
@@ -159,8 +178,17 @@ try{
    await browser.goto(origin+spec.base+business);
    const seen=await assertPage(spec,spec.id+'-view',business);
    await browser.reload();await assertPage(spec,spec.id+'-view',business);
+   const observed=await observedPreview(origin);
+   try {
+    await browser.goto(observed.origin+spec.base+landing);await assertPage(spec,marker,landing);
+    assert.deepEqual(await browser.evaluate(()=>window.__ndsNativeErrors?.()),[],'Observed preview startup');
+    await browser.goto(observed.origin+spec.base+business);await assertPage(spec,spec.id+'-view',business);
+    assert.deepEqual(await browser.evaluate(()=>window.__ndsNativeErrors?.()),[],'Observed preview direct deep link');
+    await browser.reload();await assertPage(spec,spec.id+'-view',business);
+    assert.deepEqual(await browser.evaluate(()=>window.__ndsNativeErrors?.()),[],'Observed preview reload');
+   } finally {await browser.goto('about:blank').catch(()=>{});await observed.stop();}
    await browser.goto('about:blank');
-   report.results.push({key,kind:spec.kind,base:spec.base,configMime:cfg.headers.get('content-type'),deepLink:true,reload:true,screenIsolation:spec.kind==='screen'?true:null,agent:seen.browserAgent,hostBytesUnchanged:true,remoteBytesUnchanged:true,recordedRemoteBaseline:Boolean(spec.remoteFiles)});
+   report.results.push({key,kind:spec.kind,base:spec.base,configMime:cfg.headers.get('content-type'),deepLink:true,reload:true,previewDirect:true,previewObservedErrors:[],screenIsolation:spec.kind==='screen'?true:null,agent:seen.browserAgent,hostBytesUnchanged:true,remoteBytesUnchanged:true,recordedRemoteBaseline:Boolean(spec.remoteFiles)});
   }finally{
    await browser.goto('about:blank').catch(()=>{});await stop();
    assert.deepEqual(await tree(spa),before);assert.deepEqual(await tree(remote),remoteBefore);

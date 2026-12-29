@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 2026-12-29 · S5-03 macOS 原生验收通过（24/27）
+
+macOS 27.3 arm64 原生 Chrome159/Safari27.3 三产品、互装、纯插件、12 AE、窄屏真实操作与产物字节验证通过；97单测、10治理、9发布策略通过。S6 最终综合门禁/手册/交付继续，真实 IAM 暂缓。见 [Mac 原生验收报告](../verification/v3-scaffold-s5-macos-20261229.md)。
+
 ## 2026-12-29 · Safari 原生验收准备（仍 23/27）
 
 补充原生 Safari WebDriver 测试入口与三产品预览、开发探针，Linux Chromium 准备复验及驱动单测通过；仅验证测试逻辑，不替代原生 Safari。待 Mac 连接后执行真实 Chrome/Safari、纯插件/互装及最终门禁。见 [Safari 补验准备与实证](../verification/v3-scaffold-safari-preparation-20261229.md)。

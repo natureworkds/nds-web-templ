@@ -4,6 +4,8 @@ import { readFile, readdir } from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import { launchBrowser } from './browser-launch.mjs';
+import { launchSafariBrowser, instrumentSafariHtml } from './safari-native-page.mjs';
+const safari=process.env.NDS_TEST_CHANNEL==='safari';
 
 const [app, plugin] = process.argv.slice(2);
 assert.ok(
@@ -45,15 +47,17 @@ async function serve(handler) {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   return { server, origin: 'http://127.0.0.1:' + server.address().port };
 }
-async function content(root, relative, response, fallback) {
+async function content(root, relative, response, fallback, observe=false) {
   const file = path.join(root, relative || 'index.html');
   try {
     response.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream');
-    response.end(await readFile(file));
+    const data=await readFile(file);
+    response.end(observe&&path.extname(file)==='.html'?instrumentSafariHtml(data.toString('utf8')):data);
   } catch {
     if (fallback) {
       response.setHeader('Content-Type', 'text/html');
-      response.end(await readFile(path.join(root, 'index.html')));
+      const html=await readFile(path.join(root, 'index.html'));
+      response.end(observe?instrumentSafariHtml(html.toString('utf8')):html);
     } else response.writeHead(404).end('missing');
   }
 }
@@ -106,9 +110,9 @@ try {
           })
       );
     }
-    return content(spa, u.pathname.startsWith(base) ? u.pathname.slice(base.length) : u.pathname, r, true);
+    return content(spa, u.pathname.startsWith(base) ? u.pathname.slice(base.length) : u.pathname, r, true, safari);
   });
-  browser = await launchBrowser();
+  browser = await (safari?launchSafariBrowser():launchBrowser());
   const page = await browser.newPage(),
     errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -146,8 +150,8 @@ try {
     await group.locator(':scope > .t-menu__item').click();
   await page.getByTestId('nav-item-' + id + '.view').click();
   const view = page.getByTestId(id + '-view');
-  await view.waitFor();
-  assert.equal(new URL(page.url()).pathname, base + id + '/view');
+  try{await view.waitFor();}catch(error){if(safari)console.error('Safari route diagnostic',JSON.stringify(await page.evaluate(id=>({url:location.pathname,active:window.__NDS_PLUGIN_HOST__?.activeMap.has(id),navCount:document.querySelectorAll('[data-testid="nav-item-'+id+'.view"]').length,viewCount:document.querySelectorAll('[data-testid="'+id+'-view"]').length,errors:window.__ndsNativeErrors?.(),click:window.__ndsNativeClickWitness}),id)));throw error;}
+  assert.equal(new URL(await page.evaluate(()=>location.href)).pathname, base + id + '/view');
   await view.locator('img').evaluate(img => img.decode());
   const visual = await view.evaluate(e => ({
     border: getComputedStyle(e).borderInlineStartWidth,
@@ -157,6 +161,7 @@ try {
   assert.equal(visual.border, '3px');
   assert.equal(visual.image, 24);
   assert.ok(visual.src.startsWith(remote.origin + '/assets/'));
+  await page.leaveCompactMenu?.();
   await page.getByTestId('plugin-increment').click();
   assert.match(await page.getByTestId('plugin-increment').innerText(), /1/);
   const ping = await page.evaluate(
@@ -174,6 +179,7 @@ try {
   assert.deepEqual(await tree(spa), before);
   assert.deepEqual(await tree(remoteDir), remoteBefore);
   assert.ok(requests.every(r => !r.authorization && !r.cookie));
+  await page.flushObservedErrors?.();
   assert.deepEqual(errors, []);
   console.log(
     JSON.stringify(

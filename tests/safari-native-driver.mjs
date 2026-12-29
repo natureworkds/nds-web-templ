@@ -20,7 +20,7 @@ export async function driverCommand(origin, method, route, body) {
     signal: AbortSignal.timeout(120000)
   });
   const result = await res.json();
-  if (!res.ok || result.value?.error) throw new Error('WebDriver ' + route + ': ' + (result.value?.message || res.status));
+  if (!res.ok || result.value?.error) throw new Error('WebDriver ' + route + ': ' + [result.value?.error,result.value?.message,String(res.status)].filter(Boolean).join(' | '));
   return result.value;
 }
 
@@ -59,6 +59,10 @@ export async function openNativeSafari() {
       goto:url=>call('POST','/url',{url}),
       reload:()=>call('POST','/refresh',{}),
       evaluate,
+      movePointer:(x,y)=>call('POST','/actions',{actions:[{type:'pointer',id:'nds-safari-mouse',parameters:{pointerType:'mouse'},actions:[{type:'pointerMove',duration:150,origin:'viewport',x,y}]}]}),
+      setWindowRect:rect=>call('POST','/window/rect',rect),
+      findElement:selector=>call('POST','/element',{using:'css selector',value:selector}),
+      clickElement:element=>{const id=element['element-6066-11e4-a52e-4f735466cecf'];assert.ok(id,'Missing WebDriver element identifier');return call('POST','/element/'+encodeURIComponent(id)+'/click',{});},
       close
     };
   } catch (error) { await close(); throw error; }
