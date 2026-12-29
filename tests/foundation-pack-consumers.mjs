@@ -1,3 +1,4 @@
+import { parseArchiveListing } from '../scripts/release-policy.mjs';
 import { copyCandidateArchive } from './e2e/candidate-archive.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -69,7 +70,7 @@ try{
     if(!copyCandidateArchive('@nds/'+n,work))run(repo,['--filter','@nds/'+n,'pack','--pack-destination',work]);
     const archive=(await readdir(work)).find(f=>f.startsWith('nds-'+n+'-')&&f.endsWith('.tgz'));
     assert.ok(archive,n);archiveFiles[n]=archive;
-    const files=checked(work,'tar',['-tzf',archive]).trim().split('\n');
+    const files=parseArchiveListing(checked(work,'tar',['-tzf',archive]));
     assert.ok(files.every(f=>/^package\/(?:dist\/|package\.json$|README\.md$|LICENSE$|bin\.mjs$)/.test(f)),n+' package whitelist');
     assert.ok(files.some(f=>f.endsWith('.d.ts'))&&files.some(f=>f.endsWith('.js')));
     assert.ok(files.includes('package/LICENSE'),n);

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
-import { publicPackages, readJson, sh, themeGroup, archiveMemberSha, isNotice } from './release-policy.mjs';
+import { publicPackages, readJson, sh, themeGroup, archiveMemberSha, isNotice, parseArchiveListing } from './release-policy.mjs';
 import { releasePlan } from './release-plan.mjs';
 import { makeSbom } from './release-sbom.mjs';
 import { verifyTarget } from '../tools/create/target.mjs';
@@ -29,7 +29,7 @@ for (const pkg of packages) {
   const files = readdirSync(output).filter(f=>f.endsWith('.tgz')&&!before.has(f));
   assert.equal(files.length, 1, 'Expected one actual archive per package');
   const archive = files[0], path = join(output, archive);
-  const members = new Set(sh(root, 'tar', ['-tzf', path]).trim().split('\n'));
+  const members = new Set(parseArchiveListing(sh(root, 'tar', ['-tzf', path])));
   const actual = JSON.parse(sh(root, 'tar', ['-xOzf', path, 'package/package.json']));
   assert.equal(actual.name, pkg.manifest.name);
   assert.equal(actual.version, pkg.manifest.version);

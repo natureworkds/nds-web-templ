@@ -1,3 +1,4 @@
+import { parseArchiveListing, commandInvocation } from '../scripts/release-policy.mjs';
 import assert from 'node:assert/strict';
 import { copyFileSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -8,7 +9,8 @@ import { createHash } from 'node:crypto';
 const root = resolve(import.meta.dirname, '..');
 const temp = mkdtempSync(join(tmpdir(), 'nds-access-independent-'));
 const run = (cwd, command, args) => {
-  const r=spawnSync(command,args,{cwd,encoding:'utf8',maxBuffer:20*1024*1024});
+  const invocation=commandInvocation(command,args);
+  const r=spawnSync(invocation.program,invocation.args,{cwd,encoding:'utf8',maxBuffer:20*1024*1024});
   console.log('$',command,args.join(' '), '\n', r.stdout, r.stderr);
   assert.equal(r.status,0,r.error?.message || 'command failed');
   return r.stdout;
@@ -21,7 +23,7 @@ try {
   const archives = readdirSync(archiveDir).filter(f=>f.endsWith('.tgz'));
   assert.equal(archives.length,1);
   const archive=join(archiveDir,archives[0]);
-  const members=run(temp,'tar',['-tzf',archive]).trim().split('\n');
+  const members=parseArchiveListing(run(temp,'tar',['-tzf',archive]));
   assert.ok(members.includes('package/dist/index.js'));
   assert.ok(members.includes('package/dist/index.d.ts'));
   assert.ok(!members.some(m=>m.startsWith('package/src/')||m.includes('node_modules')));

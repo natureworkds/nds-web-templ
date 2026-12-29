@@ -21,7 +21,7 @@ async function run(name,args,env={}){
 }
 const unit=async()=>{
  await run('types',['typecheck']);
- const unitFiles=(await readdir(path.join(repo,'tests/unit'))).filter(f=>f.endsWith('.test.ts')).sort().map(f=>path.join('tests/unit',f)); assert.ok(unitFiles.length); await run('root-unit',['exec','tsx','--test',...unitFiles]);
+ const unitFiles=(await readdir(path.join(repo,'tests/unit'))).filter(f=>f.endsWith('.test.ts')).sort().map(f=>path.join('tests/unit',f)); assert.ok(unitFiles.length); await run('root-unit',['exec','node','--import','tsx','--test',...unitFiles]);
  assert.ok(process.env.NDS_PACKAGE_CANDIDATE,'Set full scaffold candidate for envelope tests'); await run('scaffold-unit',['exec','node','--test','tests/scaffold-safety.test.mjs','tests/scaffold-manifest.test.mjs','tests/scaffold-lock-envelope.test.mjs'],{NDS_SCAFFOLD_TEST_CANDIDATE:process.env.NDS_PACKAGE_CANDIDATE});
  await run('release-plan',['test:release:plan']);
  await run('governance',['check:governance']);await run('governance-tests',['test:governance']);

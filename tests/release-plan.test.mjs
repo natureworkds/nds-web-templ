@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, copyFileSync, writeFileSync, symlinkSync, readF
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { releasePlan } from '../scripts/release-plan.mjs';
-import { publicPackages, readJson, sh, themeGroup } from '../scripts/release-policy.mjs';
+import { publicPackages, readJson, sh, themeGroup, parseArchiveListing, isNotice, commandInvocation } from '../scripts/release-policy.mjs';
 
 const repo = resolve(import.meta.dirname, '..');
 function fixture(t) {
@@ -13,7 +13,7 @@ function fixture(t) {
   const copies = ['package.json','pnpm-workspace.yaml','.changeset/config.json','.changeset/README.md','packages/scripts/package.json','tools/create/package.json',
     ...publicPackages(repo).map(p=>p.path.slice(repo.length+1)+'/package.json')];
   for(const f of copies){ const target=join(cwd,f);mkdirSync(dirname(target),{recursive:true});copyFileSync(join(repo,f),target); }
-  symlinkSync(join(repo,'node_modules'),join(cwd,'node_modules'),'dir');
+  symlinkSync(join(repo,'node_modules'),join(cwd,'node_modules'),process.platform==='win32'?'junction':'dir');
   writeFileSync(join(cwd,'.gitignore'),'node_modules\n');
   sh(cwd,'git',['init','-b','feat/v3-rebuild']);
   sh(cwd,'git',['add','.']);
@@ -83,4 +83,29 @@ test('SDK breaking candidate version exposes actual peer rewrite for human revie
   assert.equal(platform.peerDependencies['@nds/plugin-sdk'],'^4.0.0');
   assert.equal(readJson(join(cwd,'packages/shell/package.json')).version,readJson(join(repo,'packages/shell/package.json')).version);
   assert.equal(sh(cwd,'git',['tag']).trim(),'');
+});
+
+test('tar listing parses exact LF and Windows CRLF lines, preserving all notice names',()=>{
+  const expected=['package/LICENSE','package/THIRD_PARTY_NOTICE.md','package/dist/index.js','package/LICENSE data '];
+  for(const sep of ['\n','\r\n']) {
+    const members=parseArchiveListing(expected.join(sep)+sep);
+    assert.deepEqual(members,expected);
+    assert.deepEqual(members.filter(isNotice),expected.slice(0,2));
+  }
+  assert.throws(()=>parseArchiveListing('package/LICENSE\rX\n'),/Invalid archive member/);
+  assert.throws(()=>parseArchiveListing('package/LICENSE\r\npackage/LICENSE\r\n'),/Duplicate archive member/);
+  assert.throws(()=>parseArchiveListing('package/LICENSE\n\n'),/Invalid archive member/);
+});
+
+test('pinned pnpm JS entry is invoked with positional arguments, never shell interpolation',()=>{
+  const before=process.env.NDS_TEST_PNPM;
+  try {
+    const cli='C:\\isolated tooling\\node_modules\\pnpm\\bin\\pnpm.cjs';
+    process.env.NDS_TEST_PNPM=cli;
+    const args=['--filter','@nds/theme-core','pack','--pack-destination','C:\\candidate output'];
+    assert.deepEqual(commandInvocation('pnpm',args),{program:process.execPath,args:[cli,...args]});
+    assert.deepEqual(commandInvocation('tar',['-tzf','candidate path.tgz']),{program:'tar',args:['-tzf','candidate path.tgz']});
+  } finally {
+    if(before===undefined)delete process.env.NDS_TEST_PNPM; else process.env.NDS_TEST_PNPM=before;
+  }
 });
