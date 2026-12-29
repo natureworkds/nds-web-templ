@@ -106,7 +106,12 @@
     "test:theme:resource-consumer": "node tests/theme-resource-consumer.mjs",
     "test:access:pack": "pnpm --filter @nds/access build && node tests/access-package.mjs",
     "test:access:navigation": "node tests/e2e/access-navigation.mjs",
-    "test:access:operations": "node tests/e2e/access-operations.mjs"
+    "test:access:operations": "node tests/e2e/access-operations.mjs",
+    "test:scaffold:unit": "node scripts/scaffold-quality.mjs unit",
+    "test:scaffold:consumer": "node scripts/scaffold-quality.mjs consumer",
+    "test:scaffold:composition": "node scripts/scaffold-quality.mjs composition",
+    "test:scaffold:release": "node scripts/scaffold-quality.mjs release",
+    "test:scaffold:native": "node tests/native-scaffold-matrix.mjs"
   },
   "dependencies": {
     "@iconify/vue": "5.0.1",

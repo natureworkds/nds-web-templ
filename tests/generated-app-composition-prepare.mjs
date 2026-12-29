@@ -5,6 +5,8 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 
 const repo=process.cwd();
+const pnpm=process.env.NDS_TEST_PNPM||process.env.npm_execpath;
+assert.ok(pnpm,'Set NDS_TEST_PNPM to the pinned pnpm CLI or run pnpm exec');
 const output=process.env.NDS_GENERATED_MATRIX_DIR;
 const candidate=process.env.NDS_PACKAGE_CANDIDATE;
 assert.ok(output&&candidate,'Set NDS_GENERATED_MATRIX_DIR and NDS_PACKAGE_CANDIDATE');
@@ -24,7 +26,7 @@ const specs=[
 ];
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 function run(cwd,args,env={}){
- const r=spawnSync('pnpm',args,{cwd,env:{...process.env,...env},encoding:'utf8',maxBuffer:30*1024*1024});
+ const r=spawnSync(process.execPath,[pnpm,...args],{cwd,env:{...process.env,...env},encoding:'utf8',maxBuffer:30*1024*1024});
  if(r.status!==0)throw Error([cwd,args.join(' '),r.stdout,r.stderr,r.error].join('\n'));
  return r.stdout;
 }
