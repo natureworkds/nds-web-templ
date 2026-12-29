@@ -1,5 +1,8 @@
 # 项目知识
 
+2026-12-29 · [生成器 S2 专项](../verification/v3-scaffold-s2-20261229.md)：统一 prod base、真实开发 mock 和 HMR、暂存生成与路径/源码边界。
+
+
 2026-12-29 · [生成器 S0/S1 专项](../verification/v3-scaffold-s0-s1-20261229.md)：真实 SFC、共享产物清单、相对/绝对远程样式与部分失败清理。
 
 

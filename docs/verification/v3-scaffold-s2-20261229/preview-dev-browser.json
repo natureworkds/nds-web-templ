@@ -1,0 +1,29 @@
+{
+  "browser": "131.0.6778.0",
+  "preview": [
+    {
+      "base": "/",
+      "configMime": "text/javascript",
+      "deepLink": true,
+      "reload": true,
+      "pageErrors": []
+    },
+    {
+      "base": "/portal/",
+      "configMime": "text/javascript",
+      "deepLink": true,
+      "reload": true,
+      "pageErrors": []
+    }
+  ],
+  "playground": {
+    "realSfc": true,
+    "event": true,
+    "mockAction": true,
+    "cssHmr": true,
+    "vueHmr": true,
+    "stateRetained": true,
+    "productionExcludesPlayground": true,
+    "pageErrors": []
+  }
+}

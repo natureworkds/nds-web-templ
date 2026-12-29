@@ -4,11 +4,12 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v3.2 | 2026-12-29 | 生成器专项 S1/S2：真实 SFC、统一远程清单、预览与独立开发、暂存生成和安全校验；固定生成器锁模板另行验收。 |
 | v3.1 | 2026-12-28 | 纳入独立 Access 候选，生成模板显式启用合成演示授权。 |
 | v3.0 | 2026-12-28 | 仅使用 TDesign V3 路径；固定版本归档、独立应用与插件双产物、稳定应用/插件 ID。 |
 | v1.0 | 2026-11-07 | 历史 AE 双UI生成器，留存原分支适用说明。 |
 
-固定 Node22.22.2/pnpm10.29.2。当前候选未实际发布。生成前先使用 [独立包离线候选](../knowledge/v3-release-candidates.md) 流程取得真实的 compatibility.json、tgz 与 SBOM。不要以未经验证的 registry 版本或工作区源码充当公共包。
+固定 Node22.22.2/pnpm10.29.2。使用包含完整 Git 受控源码的模板检出目录执行。当前候选未实际发布。生成前先使用 [独立包离线候选](../knowledge/v3-release-candidates.md) 流程取得真实的 compatibility.json、tgz 与 SBOM。不要以未经验证的 registry 版本或工作区源码充当公共包。
 
 ```sh
 pnpm scaffold:app --dir ../water-app --name water-app --app-id water --plugin-id water-business --plugin-version 1.2.0 --product-kind hybrid --base-path /portal/ --candidate-dir /absolute/verified-candidate
@@ -18,10 +19,30 @@ pnpm install
 pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm build
+pnpm preview
 pnpm build:plugin
 ```
 
-`tools/create/index.mjs`（create-nds）与 scaffold:app 使用同一个 V3 实现，支持相同参数；目录可以写为首个位置参数。candidate-dir 也可通过 NDS_PACKAGE_CANDIDATE 指向同一经过核对的不可变候选。生成前拒绝非空目录、源树内/祖先及路径逃逸；不自动初始化Git、推送或发布。首次安装形成该生成应用自己的锁，下一次使用 frozen-lockfile，生产构建从自身 node_modules 与 dist 进行，不依赖原模板。
+`tools/create/index.mjs`（create-nds）与 scaffold:app 使用同一个 V3 实现，支持相同参数；目录可以写为首个位置参数。candidate-dir 也可通过 NDS_PACKAGE_CANDIDATE 指向同一经过核对的不可变候选。生成前拒绝非法身份、路径、非空目录、源树内/祖先及路径逃逸；只复制 Git 受控的应用/build 源码，排除未跟踪文件与敏感配置。先在独立暂存目录完成内容，再交付到目标；若失败或发现目标已被占用，不覆盖既有文件。不自动初始化Git、推送或发布。历史核心候选首次安装形成生成应用自己的锁，下一次使用 frozen-lockfile；固定锁模板封装在 S3 单独完成，不能将首次解析声称为完全可复现。生产构建从自身 node_modules 与 dist 进行，不依赖原模板。
+
+
+## 纯插件与独立调试
+
+在生成的纯插件目录执行：
+
+```sh
+pnpm install
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm dev
+pnpm build
+```
+
+`src/components/PluginView.vue` 是真实 Vue 单文件组件；`src/vite-env.d.ts` 提供 Vite 资源类型，`vue-tsc` 负责校验组件与 TypeScript。修改组件或局部样式时，`pnpm dev` 使用独立 playground 与 SDK mock 进行本地交互、动作试验；它没有生产宿主授权，不能代替真实宿主联调。生产 `dist/manifest.json`、`remoteEntry.js` 与真实 CSS/资源由独立构建生成，开发 playground 不进入远程产物。
+
+应用预览使用 `pnpm build && pnpm preview`；preview 读取与 Quasar prod 构建一致的 `VITE_BASE_URL`，例如 /portal/ 下直接访问 /portal/config.js 与业务深链。若显式传入 --base，必须与构建路径相同。
+
+已有生成项目不应重生成覆盖业务代码。按 [既有项目最小迁移指南](v3-scaffold-existing-projects.md) 选择需要的修复，保留现有业务身份和依赖版本。
 
 ## 产品、版本与互装
 

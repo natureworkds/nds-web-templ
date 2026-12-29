@@ -1,0 +1,16 @@
+command	exit
+root-scaffold	0
+portal-scaffold	0
+playground-scaffold	0
+playground-install	0
+portal-install	0
+root-install	0
+playground-types	0
+root-types	0
+portal-types	0
+playground-build	0
+root-build	0
+portal-build	0
+preview-dev-browser	1
+preview-dev-browser-retry	0
+portable-preview-dev-browser	0

@@ -2,6 +2,8 @@
 
 版本 v1.2 · 2026-12-28 · 本地产品候选 d3953c7540102bfc699c1acaa49b5394a74bd310 的十包（候选第九批，应用代码修复 e8434c1）；v1.1 为 M4-02 授权路由与资源接入版，v1.0 为 G3 独立框架手册。新增同一会话的操作、服务、插件与 AI 权限，以及受控后端独立 HTTP 拒绝验证。面向初次使用模板、迁移旧工程和编写第三方模块的开发者。真实企业 IAM、生产数据范围、私服/生产 CDN 与 Mac/Windows 原生验收尚待；本地 mock 不是生产授权。2026-12-28 项目负责人决定暂缓真实 IAM 联调（M4-04、G4 未验收），恢复条件见[联调准备清单](v3-iam-integration-checklist.md)。v1.2.1：补记该暂停决定和验收边界，代码候选与包版本不变。
 
+v1.2.2 · 2026-12-29：生成器专项 S1/S2 本地验收，补记纯插件真实 Vue SFC、开发 playground、非根路径 preview 及既有工程迁移。原十包及真实 IAM边界不变，固定生成器锁封装后续 S3。
+
 ## 1. 为什么同一个仓库、多个包
 
 NDS 是模板与可复用框架，不是将全部业务绑定到一个后台。同一 Monorepo 让团队统一代码审查、依赖锁和回归；公开 npm 包接口与独立 SemVer 让不同业务项目按需组合。应用是最终装配者，而不是所有公共逻辑的存放处。
@@ -50,7 +52,7 @@ pnpm build
 pnpm preview
 ```
 
-输出目录必须新空目录。首次生成后检查 config/nds-app.json、vendor/nds-packages/candidate.lock.json、package.json 与 pnpm-lock.yaml，应用不再含公共 packages 源码；固定版本 tgz 由本地 file: 依赖和内部 override 解析。生产构建实际 dist/spa；开发预览选择自己的端口部署base。根据目标产品使用 admin、screen 或 hybrid。Screen独立入口不加载Admin主题工作室/编译器与样式；并非隐藏同一套后台DOM。
+输出目录必须新空目录。首次生成后检查 config/nds-app.json、vendor/nds-packages/candidate.lock.json、package.json 与 pnpm-lock.yaml，应用不再含公共 packages 源码；固定版本 tgz 由本地 file: 依赖和内部 override 解析。生产构建实际 dist/spa；`pnpm preview` 读取与 Quasar prod 构建一致的 VITE_BASE_URL（/portal/ 等）；不要重复传不同 base。根据目标产品使用 admin、screen 或 hybrid。Screen独立入口不加载Admin主题工作室/编译器与样式；并非隐藏同一套后台DOM。
 
 一般业务开发集中在 src/features 内。基础宿主 Router 模块显式注册；详情/业务动态路径有稳定 route name、meta 与组件。布局设置由Shell控制器统一，页面不要直接操作Shell DOM。应用模板的 access.mode=demo 明确启用合成演示；缺 access 字段默认关闭业务路由。生产应替换为已授权的受管 Adapter 并完成真实后端验收。Menu/RouteGrant/操作码分别表达不同授权维度。
 
@@ -92,7 +94,7 @@ pnpm typecheck
 pnpm build
 ```
 
-第三方只消费SDK归档；插件定义用唯一ID、version、mountPrefix、显式routes/actions；容器名由同一 ID 与 version 确定。不要用业务应用的 router、Pinia、主题或请求客户端副本，传入ctx是目标宿主边界。插件动作risk read/dangerous、allowedCallers及权限由宿主执行，高危需要确认；前端确认不代替服务端鉴权。
+第三方只消费SDK归档；本地运行 `pnpm dev` 调试真实 Vue SFC 与 SDK mock（非生产宿主），生产 build 不含 playground。样式与资源实际构建后由共享 manifest emitter 生成清单。已有项目按 [最小迁移指南](v3-scaffold-existing-projects.md) 选择性调整，不重生成覆盖。插件定义用唯一ID、version、mountPrefix、显式routes/actions；容器名由同一 ID 与 version 确定。不要用业务应用的 router、Pinia、主题或请求客户端副本，传入ctx是目标宿主边界。插件动作risk read/dangerous、allowedCallers及权限由宿主执行，高危需要确认；前端确认不代替服务端鉴权。
 
 新生成App已经具备双产物：
 - `pnpm build` 独立装配业务，输出dist/spa；

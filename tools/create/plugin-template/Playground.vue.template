@@ -1,0 +1,40 @@
+<script setup lang="ts">
+import { onBeforeUnmount, ref } from 'vue';
+import { Button as TButton } from 'tdesign-vue-next';
+import { createMockPluginContext } from '@nds/plugin-sdk/testing';
+import { z } from 'zod';
+import plugin from '../src/index';
+import { pingAction } from '../src/actions';
+import PluginView from '../src/components/PluginView.vue';
+
+const title = plugin.routes?.[0]?.meta?.title ?? plugin.id;
+const count = ref(0);
+const result = ref('');
+const mock = createMockPluginContext({
+  onDispatch: (name, input) => {
+    if (name !== pingAction.name) throw new Error('Unknown mock action');
+    return pingAction.handler(pingAction.inputSchema.parse(input), mock.ctx, {
+      callId: 'playground-call', caller: 'user', instanceId: mock.ctx.instanceId,
+    });
+  }
+});
+async function ping() {
+  result.value = (await mock.ctx.actions.dispatchDynamic(
+    pingAction.name, { echo: 'playground' }, z.object({ pong: z.string() })
+  )).pong;
+}
+onBeforeUnmount(() => mock.disposeAll());
+</script>
+
+<template>
+  <main>
+    <p>插件本地调试（仅开发 Mock，不代表真实宿主授权）</p>
+    <PluginView
+      :title="String(title)" :identity="plugin.id + '@' + plugin.version"
+      :test-id="plugin.id + '-view'" @increment="count = $event"
+    />
+    <p data-testid="playground-count">事件计数：{{ count }}</p>
+    <t-button data-testid="playground-ping" @click="ping">测试动作</t-button>
+    <p data-testid="playground-result">{{ result }}</p>
+  </main>
+</template>

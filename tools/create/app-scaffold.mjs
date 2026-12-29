@@ -1,7 +1,9 @@
-import { cp, mkdir, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { verifyTarget } from './target.mjs';
+import { verifyTarget, withScaffoldTarget } from './target.mjs';
+import { validSlug, normalizeBasePath } from './identity.mjs';
+import { sourceFiles, copySourceFiles } from './source-files.mjs';
 import { APP_PACKAGES, readCandidate, installCandidate, compatibilityVersion } from './candidate.mjs';
 import { appDescriptor, writeAppBusiness } from './app-business.mjs';
 import { parseV3Options, appHelp, isExactVersion } from './v3-options.mjs';
@@ -9,42 +11,21 @@ import { parseV3Options, appHelp, isExactVersion } from './v3-options.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const templateRoot = path.resolve(__dirname, '../..');
 
-function normalizeBasePath(raw) {
-  if (!raw || raw === '/') return '/';
-  if (!raw.startsWith('/') || /[?#\\\s]|\.\./.test(raw)) throw new Error('Invalid absolute deployment base path');
-  const trimmed = raw.replace(/^\/+|\/+$/g, '');
-  return `/${trimmed}/`;
-}
-
-async function copyTreeCounting(src, dest, skipNames = new Set(['node_modules', 'dist', '.quasar'])) {
-  let count = 0;
-  await mkdir(dest, { recursive: true });
-  const entries = await readdir(src, { withFileTypes: true });
-  for (const entry of entries) {
-    if (skipNames.has(entry.name)) continue;
-    const srcPath = path.join(src, entry.name);
-    const destPath = path.join(dest, entry.name);
-    if (entry.isDirectory()) {
-      count += await copyTreeCounting(srcPath, destPath, skipNames);
-    } else {
-      await cp(srcPath, destPath);
-      count += 1;
-    }
-  }
-  return count;
-}
-
 export async function createAppScaffold({ targetDir, name, basePath = '/', productKind = 'hybrid', candidateDir, appId = name, pluginVersion = '1.0.0', pluginId }) {
   if (!targetDir || !name) throw new Error('targetDir and name are required');
-  if (!/^[a-z0-9][a-z0-9-]*$/u.test(name)) throw new Error('App name must be lowercase kebab-case');
+  if (!validSlug(name)) throw new Error('App name must be lowercase kebab-case');
   if (!['admin', 'screen', 'hybrid'].includes(productKind))
     throw new Error('Product kind must be admin, screen or hybrid');
-  if (!/^[a-z0-9][a-z0-9-]*$/u.test(appId)) throw new Error('App id must be lowercase kebab-case');
+  if (!validSlug(appId)) throw new Error('App id must be lowercase kebab-case');
   if (!isExactVersion(pluginVersion)) throw new Error('Plugin version must be exact semver');
-  const root = await verifyTarget(path.resolve(targetDir), templateRoot);
+  const outputRoot = await verifyTarget(path.resolve(targetDir), templateRoot);
   const normalizedBase = normalizeBasePath(basePath);
   const descriptor=appDescriptor({name,appId,pluginId,pluginVersion,productKind});
   const candidate = await readCandidate(candidateDir, APP_PACKAGES);
+  return withScaffoldTarget(outputRoot, templateRoot, root => writeAppScaffold(root, { name, appId, normalizedBase, productKind, descriptor, candidate }));
+}
+
+async function writeAppScaffold(root, { name, appId, normalizedBase, productKind, descriptor, candidate }) {
   const dirs = ['public', 'config', 'patches', 'vendor'];
   await Promise.all(dirs.map(d => mkdir(path.join(root, d), { recursive: true })));
 
@@ -58,13 +39,7 @@ export async function createAppScaffold({ targetDir, name, basePath = '/', produ
     'patches/@quasar__app-vite@3.10.2.patch',
     'vendor/nds-request-api-3.0.0-rc.1.tgz'
   ];
-  let copiedFiles = 0;
-  for (const rel of rootFilesToCopy) {
-    await cp(path.join(templateRoot, rel), path.join(root, rel));
-    copiedFiles += 1;
-  }
-  copiedFiles += await copyTreeCounting(path.join(templateRoot, 'build'), path.join(root, 'build'));
-  copiedFiles += await copyTreeCounting(path.join(templateRoot, 'src'), path.join(root, 'src'));
+  const copiedFiles = await copySourceFiles(templateRoot, root, [...rootFilesToCopy, ...sourceFiles(templateRoot)]);
   const packageSpecs = await installCandidate(root, candidate);
   await writeAppBusiness(root,descriptor);
 
@@ -98,7 +73,7 @@ patchedDependencies:
       dev: 'quasar dev',
       build: 'quasar build',
       'build:plugin': 'vite build -c build/vite.plugin.config.ts && node build/scripts/emit-plugin-manifest.mjs',
-      preview: 'vite preview --outDir dist/spa --host 127.0.0.1',
+      preview: 'vite preview --config build/preview.config.mjs',
       postinstall: 'quasar prepare --silent',
       typecheck: 'vue-tsc --noEmit --skipLibCheck'
     },
@@ -175,6 +150,15 @@ patchedDependencies:
 - 产品形态：${productKind}（通过 VITE_NDS_PRODUCT_KIND 配置）
 - 独立应用构建：\`pnpm build\`
 - 插件导出构建：\`pnpm build:plugin\`
+
+## 本地开发与部署
+
+在本目录运行 \`pnpm install --prefer-offline\`（历史候选首次解析依赖）后保留锁文件，
+后续使用 \`pnpm install --frozen-lockfile\`。运行 \`pnpm typecheck\` 与 \`pnpm dev\`，
+浏览器访问控制台给出的本地地址。运行 \`pnpm build\` 后使用 \`pnpm preview\` 检查生产构建；
+preview 自动读取与 Quasar prod 构建一致的 VITE_BASE_URL，非根部署也无需重复指定 base。
+如手动提供 --base，必须与构建一致。运行实际远程插件时部署 dist/plugin 并按宿主的可信来源及授权契约加载 manifest.json。
+演示授权不代表真实 IAM/生产授权。
 `
   );
 

@@ -165,3 +165,20 @@ test('M3 Scaffold: reject occupied targets, reserved identity and altered archiv
     assert.deepEqual((await readdir(root)).sort(),['bad-candidate','keep.txt']);
   }finally{await rm(root,{recursive:true,force:true});}
 });
+
+test('Scaffold preflight rejects unsafe base, identity and title without creating output', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'nds-scaffold-preflight-'));
+  try {
+    const targetDir = path.join(root, '新建 workspace');
+    for (const basePath of ['//unsafe', '/foo/%2e%2e/bar', '/foo/%2f/bar', '/foo//bar']) {
+      await assert.rejects(createAppScaffold({ targetDir, name: 'portal', basePath, candidateDir: candidateDir() }), /deployment base/);
+    }
+    for (const id of ['con', 'screen', 'demo-map', 'workspace']) {
+      await assert.rejects(createPluginScaffold({ targetDir, id, candidateDir: candidateDir() }), /reserved/);
+    }
+    await assert.rejects(createPluginScaffold({ targetDir, id: 'portal-plugin', title: 'unsafe\ntext', candidateDir: candidateDir() }), /title/);
+    assert.deepEqual(await readdir(root), []);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});

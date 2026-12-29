@@ -1,9 +1,9 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { assertPluginId } from './identity.mjs';
 
 export function appDescriptor({name, appId, pluginId = appId + '-business', pluginVersion, productKind}) {
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(pluginId) || ['demo-map','demo-dispatch','dashboard','workspace','screen','_nds'].includes(pluginId))
-    throw new Error('Invalid or reserved plugin id');
+  assertPluginId(pluginId);
   return {schemaVersion:1,appId,pluginId,version:pluginVersion,title:name,namespace:pluginId,
     mountPrefix:'/'+pluginId, routeShell:productKind==='screen'?'screen':'admin',
     shells:productKind==='hybrid'?['admin','screen']:[productKind],service:'api'};

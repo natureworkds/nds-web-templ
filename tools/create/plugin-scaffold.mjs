@@ -2,7 +2,8 @@ import { cp, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalizeContainer } from '../../build/scripts/plugin-manifest.mjs';
-import { verifyTarget } from './target.mjs';
+import { verifyTarget, withScaffoldTarget } from './target.mjs';
+import { assertPluginId, assertTitle } from './identity.mjs';
 import { SDK_PACKAGES, readCandidate, installCandidate, compatibilityVersion } from './candidate.mjs';
 import { parseV3Options, pluginHelp, isExactVersion } from './v3-options.mjs';
 
@@ -11,12 +12,17 @@ const templateRoot = path.resolve(__dirname, '../..');
 
 export async function createPluginScaffold({ targetDir, id, version = '1.0.0', title, sdkSpec, candidateDir }) {
   if (!targetDir || !id) throw new Error('targetDir and id are required');
-  if (!/^[a-z0-9][a-z0-9-]*$/u.test(id)) throw new Error('Plugin id must be lowercase kebab-case');
-  const displayTitle = title || id;
+  assertPluginId(id);
+  const displayTitle = title ?? id;
+  assertTitle(displayTitle);
   if(sdkSpec) throw new Error('Use --candidate-dir to select the verified SDK archive instead of an arbitrary sdk-spec.');
   if(!isExactVersion(version)) throw new Error('Plugin version must be exact semver');
-  const root = await verifyTarget(path.resolve(targetDir), templateRoot);
+  const outputRoot = await verifyTarget(path.resolve(targetDir), templateRoot);
   const candidate=await readCandidate(candidateDir, SDK_PACKAGES);
+  return withScaffoldTarget(outputRoot, templateRoot, root => writePluginScaffold(root, { id, version, displayTitle, candidate }));
+}
+
+async function writePluginScaffold(root, { id, version, displayTitle, candidate }) {
   const dirs = ['src/components', 'src/ai-blocks', 'src/actions', 'playground', 'scripts'];
   await Promise.all(dirs.map(d => mkdir(path.join(root, d), { recursive: true })));
 
@@ -34,6 +40,8 @@ export async function createPluginScaffold({ targetDir, id, version = '1.0.0', t
       pnpm: '>=10.29.2'
     },
     scripts: {
+      dev: 'vite --config playground/vite.config.ts',
+      'dev:playground': 'vite --config playground/vite.config.ts',
       build: 'vite build && node scripts/emit-manifest.mjs',
       preview: 'vite preview --outDir dist --host 127.0.0.1',
       typecheck: 'vue-tsc --noEmit'
@@ -77,7 +85,7 @@ export async function createPluginScaffold({ targetDir, id, version = '1.0.0', t
           noEmit: true,
           skipLibCheck: true
         },
-        include: ['src/**/*.ts', 'src/**/*.vue', 'src/**/*.d.ts']
+        include: ['src/**/*.ts', 'src/**/*.vue', 'src/**/*.d.ts', 'playground/main.ts', 'playground/*.vue']
       },
       null,
       2
@@ -86,6 +94,9 @@ export async function createPluginScaffold({ targetDir, id, version = '1.0.0', t
   await writeFile(path.join(root, 'src/vite-env.d.ts'), '/// <reference types="vite/client" />\n');
   for (const file of ['PluginView.vue', 'plugin-view.css', 'status.svg']) {
     await cp(path.join(__dirname, 'plugin-template', file), path.join(root, 'src/components', file));
+  }
+  for (const [file, target] of [['Playground.vue.template','playground/Playground.vue'], ['playground-main.ts.template','playground/main.ts'], ['playground.config.ts.template','playground/vite.config.ts'], ['production-entry.html','plugin-entry.html']]) {
+    await cp(path.join(__dirname, 'plugin-template', file), path.join(root, target));
   }
   await cp(path.join(templateRoot, 'build/scripts/plugin-manifest.mjs'), path.join(root, 'scripts/plugin-manifest.mjs'));
   await writeFile(
@@ -125,7 +136,7 @@ export default defineConfig({
     cssCodeSplit: false,
     assetsInlineLimit: 0,
     rollupOptions: {
-      input: path.resolve(__dirname, 'playground/index.html')
+      input: path.resolve(__dirname, 'plugin-entry.html')
     }
   }
 });
@@ -188,7 +199,7 @@ await emitPluginManifest({
 
   await writeFile(
     path.join(root, 'playground/index.html'),
-    `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8" /><title>${displayTitle.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')} Playground</title></head><body><div id="app"></div></body></html>\n`
+    `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8" /><title>${displayTitle.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')} Playground</title></head><body><div id="app"></div><script type="module" src="/main.ts"></script></body></html>\n`
   );
 
   await writeFile(
@@ -203,6 +214,14 @@ await emitPluginManifest({
 `
   );
 
+  await writeFile(path.join(root, 'README.md'), `# ${displayTitle}
+
+业务插件源码（${id}@${version}）。在本目录执行 pnpm install --prefer-offline，保留生成锁；
+后续执行 pnpm install --frozen-lockfile。运行 pnpm typecheck 检查 Vue SFC 和 TS，
+pnpm dev 启动本地调试页面，支持 HMR；该页面使用 SDK mock，不是生产宿主。
+运行 pnpm build 生成 dist/manifest.json、remoteEntry.js 与实际 CSS/资源，通过可信宿主联调。
+生产构建不包含 playground，不需要单独启动 Shell、Router、主题、权限或请求运行时。
+`);
   return { root, id, version, remoteName: normalizeContainer(id, version) };
 }
 

@@ -1409,6 +1409,32 @@
           "evidence": "原v9纯插件实际生成CSS但manifest styles为空，真实宿主计算样式不生效；补声明对照正常。S1根/生成应用/纯插件共用真实产物清单，绝对及相对远程真实3px主题边框、SVG、动作、样式加载失败清理及卸载通过。"
         }
       ]
+    },
+    {
+      "id": "MEM-0102",
+      "fingerprint": "scaffold:app:subpath-preview-config-html-fallback",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-29",
+          "evidence": "原v9 /audit/config.js 裸preview返回HTML 200；显式--base为对照正常。S2统一Quasar prod的VITE_BASE_URL与preview，真实根和/portal/均返回JS、配置赋值、深链刷新成功。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0103",
+      "fingerprint": "scaffold-e2e:headless-page-context-closed",
+      "causeStatus": "unknown",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-29",
+          "evidence": "S2 首次多context browser Fixture中 TargetClosedError，保留原日志。复用一个page后根/portal MIME、深链刷新、SFC/CSS HMR状态均通过；不将初次错误归为产品或断言确切根因。"
+        }
+      ]
     }
   ]
 }
