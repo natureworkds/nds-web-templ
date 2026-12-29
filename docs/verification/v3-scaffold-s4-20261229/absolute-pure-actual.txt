@@ -1,0 +1,141 @@
+(node:5258) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:foundation:generated-plugin /workspace/scratch/5c844905133a/nds-scaffold-hardening
+> node tests/foundation-generated-plugin.mjs
+
+(node:5271) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "kind": "plugin",
+  "lockSha256": "99c4494f4599f1a6ecdc87543c83688d0ac77528f71f344ee894fd026a09f0e5",
+  "directCount": 11,
+  "archiveFilesCompared": 7,
+  "verified": [
+    {
+      "name": "@module-federation/vite",
+      "version": "1.26.1"
+    },
+    {
+      "name": "@nds/plugin-sdk",
+      "version": "3.0.0"
+    },
+    {
+      "name": "@vitejs/plugin-vue",
+      "version": "6.0.6"
+    },
+    {
+      "name": "pinia",
+      "version": "3.0.4"
+    },
+    {
+      "name": "tdesign-vue-next",
+      "version": "1.21.1"
+    },
+    {
+      "name": "typescript",
+      "version": "6.0.3"
+    },
+    {
+      "name": "vite",
+      "version": "8.3.4"
+    },
+    {
+      "name": "vue",
+      "version": "3.5.34"
+    },
+    {
+      "name": "vue-router",
+      "version": "5.0.7"
+    },
+    {
+      "name": "vue-tsc",
+      "version": "3.2.8"
+    },
+    {
+      "name": "zod",
+      "version": "3.24.4"
+    }
+  ]
+}
+
+Expected SFC negative: 
+> @nds-plugin/foundation-gis@1.0.0 typecheck /workspace/scratch/5c844905133a/nds-scaffold-hardening-evidence/s4/v3/root-absolute-proof/nds-foundation-generated-plugin-h1tANQ/external plugin
+> vue-tsc --noEmit
+
+src/components/BadType.vue(1,31): error TS2322: Type 'string' is not assignable to type 'number'.
+ ELIFECYCLE  Command failed with exit code 2.
+(node:5395) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Expected SFC negative: 
+> @nds-plugin/foundation-gis@1.0.0 typecheck /workspace/scratch/5c844905133a/nds-scaffold-hardening-evidence/s4/v3/root-absolute-proof/nds-foundation-generated-plugin-h1tANQ/external plugin
+> vue-tsc --noEmit
+
+src/components/BadType.vue(1,99): error TS2322: Type 'number' is not assignable to type 'string'.
+ ELIFECYCLE  Command failed with exit code 2.
+(node:5422) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Expected SFC negative: 
+> @nds-plugin/foundation-gis@1.0.0 typecheck /workspace/scratch/5c844905133a/nds-scaffold-hardening-evidence/s4/v3/root-absolute-proof/nds-foundation-generated-plugin-h1tANQ/external plugin
+> vue-tsc --noEmit
+
+src/components/BadType.vue(1,49): error TS2307: Cannot find module './MissingView.vue' or its corresponding type declarations.
+ ELIFECYCLE  Command failed with exit code 2.
+(node:5449) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Actual NDS shared runtime identity {"sdk":true,"vue":true,"pinia":true,"router":true,"tdesign":true,"actualPinia":true}
+{
+  "browser": "158.0.8127.0",
+  "actualScaffold": true,
+  "initialAndFrozenInstall": true,
+  "compiledVendoredSdk": true,
+  "types": true,
+  "independentBuild": true,
+  "manifestIntegrity": true,
+  "incompatibleRangePreEntryRejected": true,
+  "remoteRoute": true,
+  "ping": true,
+  "visual": {
+    "border": "3px",
+    "image": true,
+    "imageSrc": "http://127.0.0.1:46735/assets/status-CrpI1aU8.svg"
+  },
+  "styleFailureRollback": true,
+  "typedSfcNegatives": 3,
+  "shared": {
+    "sdk": true,
+    "vue": true,
+    "pinia": true,
+    "router": true,
+    "tdesign": true,
+    "actualPinia": true
+  },
+  "activeUnload": true,
+  "hostFiles": 62,
+  "hostBytesUnchanged": true,
+  "requests": [
+    "/bad-manifest.json",
+    "/bad-css-manifest.json",
+    "/remoteEntry.js",
+    "/remoteEntry.js",
+    "/assets/dist-BbInwPC0.js",
+    "/assets/helpers-DPOvqhzg.js",
+    "/assets/vite-preload-helper-u2DT10WT.js",
+    "/assets/utils-B5k77JV5.js",
+    "/assets/_virtual_mf-localSharedImportMap___mfe_internal__foundation_gis__v1_0_0__mf_owner__1-DRs1H2lu.js",
+    "/assets/src-BObVE6aU.js",
+    "/assets/_virtual_mf___mfe_internal__foundation_gis__v1_0_0__mf_owner__173522763227615__loadShare__shared-CT-f1p2-.js",
+    "/assets/lib-D8Mb20In.js",
+    "/assets/style-BQiPgjD6.css?v=foundation-gis%231.0.0%231798541459513",
+    "/missing.css?v=foundation-gis%231.0.0%231798541459513",
+    "/manifest.json",
+    "/remoteEntry.js",
+    "/assets/style-BQiPgjD6.css?v=foundation-gis%231.0.0%231798541459678",
+    "/assets/status-CrpI1aU8.svg"
+  ],
+  "pageErrors": []
+}
+Generated fixture retained /workspace/scratch/5c844905133a/nds-scaffold-hardening-evidence/s4/v3/root-absolute-proof/nds-foundation-generated-plugin-h1tANQ

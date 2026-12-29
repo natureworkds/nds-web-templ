@@ -1,0 +1,46 @@
+(node:4311) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "browser": "158.0.8127.0",
+  "results": [
+    {
+      "host": "A",
+      "remote": "B",
+      "independentArchive": true,
+      "loadDoesNotGrantRoute": true,
+      "actionsDefaultDeny": true,
+      "explicitRoute": true,
+      "mutualPeerAction": true,
+      "hostAeOnly": true,
+      "nestedPermissionDenied": true,
+      "revocationCleanup": true,
+      "pageErrors": []
+    },
+    {
+      "host": "B",
+      "remote": "A",
+      "independentArchive": true,
+      "loadDoesNotGrantRoute": true,
+      "actionsDefaultDeny": true,
+      "explicitRoute": true,
+      "mutualPeerAction": true,
+      "hostAeOnly": true,
+      "nestedPermissionDenied": true,
+      "revocationCleanup": true,
+      "pageErrors": []
+    }
+  ],
+  "apiRequests": [
+    {
+      "host": "A",
+      "path": "/api/echo",
+      "authenticated": true
+    },
+    {
+      "host": "B",
+      "path": "/api/echo",
+      "authenticated": true
+    }
+  ],
+  "remoteCredentialLeaks": 0
+}

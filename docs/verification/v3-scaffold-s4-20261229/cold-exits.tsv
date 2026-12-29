@@ -1,0 +1,16 @@
+command	exit
+app-generate	0
+app-cold	0
+app-hot	0
+app-lock	0
+app-types	0
+app-build	0
+app-remote	0
+app-installed	0
+plugin-generate	0
+plugin-cold	0
+plugin-hot	0
+plugin-lock	0
+plugin-types	0
+plugin-build	0
+plugin-installed	0

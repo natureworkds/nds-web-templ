@@ -1,0 +1,60 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Full candidate generates unchanged verified app/plugin lock bytes on first use
+ok 1 - Full candidate generates unchanged verified app/plugin lock bytes on first use
+  ---
+  duration_ms: 3562.887789
+  type: 'test'
+  ...
+# Subtest: Envelope corruption, partial inventory, mixed lock and unrelated package tampering fail before target writes
+ok 2 - Envelope corruption, partial inventory, mixed lock and unrelated package tampering fail before target writes
+  ---
+  duration_ms: 2898.059144
+  type: 'test'
+  ...
+# (node:13) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: artifact emitter preserves SDK identity, entry integrity, capabilities and actual styles
+ok 3 - artifact emitter preserves SDK identity, entry integrity, capabilities and actual styles
+  ---
+  duration_ms: 402.50374
+  type: 'test'
+  ...
+# (node:19) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Identifiers, titles and deployment base validate without writing
+ok 4 - Identifiers, titles and deployment base validate without writing
+  ---
+  duration_ms: 2.839294
+  type: 'test'
+  ...
+# Subtest: Target canonicalization and staging preserve every existing file
+ok 5 - Target canonicalization and staging preserve every existing file
+  ---
+  duration_ms: 647.412641
+  type: 'test'
+  ...
+# Subtest: Only tracked deployable template files are copied, excluding local secrets
+ok 6 - Only tracked deployable template files are copied, excluding local secrets
+  ---
+  duration_ms: 279.699832
+  type: 'test'
+  ...
+# Subtest: Locally generated product declaration is not a scaffold source fingerprint input
+ok 7 - Locally generated product declaration is not a scaffold source fingerprint input
+  ---
+  duration_ms: 102.050811
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6934.22778

@@ -1,0 +1,89 @@
+{
+  "browser": "158.0.8127.0",
+  "result": [
+    {
+      "key": "A",
+      "kind": "admin",
+      "base": "/portal/",
+      "configMime": "text/javascript",
+      "deepLink": true,
+      "reload": true,
+      "dev": true,
+      "cssHmr": true,
+      "codeHmr": true,
+      "devAeRequests": 2,
+      "hostBytesUnchanged": true,
+      "pageErrors": []
+    },
+    {
+      "key": "B",
+      "kind": "hybrid",
+      "base": "/portal/",
+      "configMime": "text/javascript",
+      "deepLink": true,
+      "reload": true,
+      "dev": true,
+      "cssHmr": true,
+      "codeHmr": true,
+      "devAeRequests": 2,
+      "hostBytesUnchanged": true,
+      "pageErrors": []
+    },
+    {
+      "key": "D",
+      "kind": "screen",
+      "base": "/portal/",
+      "configMime": "text/javascript",
+      "deepLink": true,
+      "reload": true,
+      "dev": true,
+      "cssHmr": true,
+      "codeHmr": true,
+      "devAeRequests": 2,
+      "hostBytesUnchanged": true,
+      "pageErrors": []
+    },
+    {
+      "key": "E",
+      "kind": "admin",
+      "base": "/",
+      "configMime": "text/javascript",
+      "deepLink": true,
+      "reload": true,
+      "dev": true,
+      "cssHmr": true,
+      "codeHmr": true,
+      "devAeRequests": 2,
+      "hostBytesUnchanged": true,
+      "pageErrors": []
+    },
+    {
+      "key": "F",
+      "kind": "hybrid",
+      "base": "/",
+      "configMime": "text/javascript",
+      "deepLink": true,
+      "reload": true,
+      "dev": true,
+      "cssHmr": true,
+      "codeHmr": true,
+      "devAeRequests": 2,
+      "hostBytesUnchanged": true,
+      "pageErrors": []
+    },
+    {
+      "key": "G",
+      "kind": "screen",
+      "base": "/",
+      "configMime": "text/javascript",
+      "deepLink": true,
+      "reload": true,
+      "dev": true,
+      "cssHmr": true,
+      "codeHmr": true,
+      "devAeRequests": 2,
+      "hostBytesUnchanged": true,
+      "pageErrors": []
+    }
+  ]
+}

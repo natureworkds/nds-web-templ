@@ -1,0 +1,39 @@
+(node:6758) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:theme:assets /workspace/scratch/5c844905133a/nds-scaffold-hardening
+> node tests/e2e/theme-assets.mjs
+
+(node:6771) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Asset diagnostic evidence {"requests":[{"file":"brand.woff2","cookie":false,"auth":false},{"file":"palette.svg","cookie":false,"auth":false},{"file":"adjust.svg","cookie":false,"auth":false},{"file":"setting.svg","cookie":false,"auth":false},{"file":"download.svg","cookie":false,"auth":false},{"file":"recover.svg","cookie":false,"auth":false},{"file":"color.svg","cookie":false,"auth":false},{"file":"font.svg","cookie":false,"auth":false},{"file":"radius.svg","cookie":false,"auth":false},{"file":"shadow.svg","cookie":false,"auth":false},{"file":"size.svg","cookie":false,"auth":false}],"failures":["Theme asset fallback studio.dock-adjust network","Theme asset fallback studio.dock-setting size-limit","Theme asset fallback studio.dock-recover network","Theme asset fallback studio.dock-palette timeout-or-cancelled","Theme asset fallback studio.dock-download timeout-or-cancelled","Theme asset fallback studio.font network","Theme asset fallback studio.shadow invalid-content","Theme asset fallback studio.radius invalid-content","Theme asset fallback studio.size timeout-or-cancelled"],"errors":[]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(received).toContain(expected) // indexOf
+
+Expected substring: "blob:"
+Received string:    "url(\"data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M12%201C5.92487%201%201%205.92487%201%2012C1%2018.042%205.54478%2022.8971%2011.6525%2022.8971C12.183%2022.8971%2012.7172%2022.8217%2013.1424%2022.5468C13.6567%2022.2143%2013.8565%2021.697%2013.8419%2021.209C13.8297%2020.8004%2013.6721%2020.4347%2013.5521%2020.1961C13.4359%2019.9652%2013.2963%2019.7438%2013.2%2019.5911L13.1731%2019.5483C12.9286%2019.1594%2012.7989%2018.743%2012.8227%2018.3628C12.8444%2018.0158%2012.9984%2017.596%2013.5249%2017.1555C13.9295%2016.8169%2014.463%2016.7376%2015.3798%2016.7739C15.5177%2016.7794%2015.6676%2016.7882%2015.8269%2016.7976C16.603%2016.8433%2017.6033%2016.9022%2018.535%2016.6508C21.0902%2015.9613%2022.8253%2014.0956%2022.9977%2011.5309C23.4176%205.28585%2017.931%201%2012%201ZM13.75%207.00391C13.75%205.89934%2012.8546%205.00391%2011.75%205.00391C10.6454%205.00391%209.75%205.89934%209.75%207.00391C9.75%208.10848%2010.6454%209.00391%2011.75%209.00391C12.8546%209.00391%2013.75%208.10848%2013.75%207.00391ZM7.0293%208.00391C8.13387%208.00391%209.0293%208.89934%209.0293%2010.0039C9.0293%2011.1085%208.13387%2012.0039%207.0293%2012.0039C5.92473%2012.0039%205.0293%2011.1085%205.0293%2010.0039C5.0293%208.89934%205.92473%208.00391%207.0293%208.00391ZM18.5176%2010.0039C18.5176%208.89934%2017.6221%208.00391%2016.5176%208.00391C15.413%208.00391%2014.5176%208.89934%2014.5176%2010.0039C14.5176%2011.1085%2015.413%2012.0039%2016.5176%2012.0039C17.6221%2012.0039%2018.5176%2011.1085%2018.5176%2010.0039Z'%20fill='currentColor'%20/%3e%3c/svg%3e\")"
+
+Call Log:
+- Timeout 5000ms exceeded while waiting on the predicate
+    at captureRawStack (/workspace/scratch/5c844905133a/nds-scaffold-hardening/node_modules/.pnpm/playwright-core@1.64.1/node_modules/playwright-core/lib/coreBundle.js:9282:17)
+    at callMatcherAsStep (/workspace/scratch/5c844905133a/nds-scaffold-hardening/node_modules/.pnpm/playwright@1.64.1/node_modules/playwright/lib/matchers/expect.js:13316:57)
+    at Object.toContain (/workspace/scratch/5c844905133a/nds-scaffold-hardening/node_modules/.pnpm/playwright@1.64.1/node_modules/playwright/lib/matchers/expect.js:13308:23)
+    at /workspace/scratch/5c844905133a/nds-scaffold-hardening/tests/e2e/theme-assets.mjs:96:74 {
+  matcherResult: {
+    pass: false,
+    message: 'expect(received).toContain(expected) // indexOf\n' +
+      '\n' +
+      'Expected substring: "blob:"\n' +
+      `Received string:    "url(\\"data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M12%201C5.92487%201%201%205.92487%201%2012C1%2018.042%205.54478%2022.8971%2011.6525%2022.8971C12.183%2022.8971%2012.7172%2022.8217%2013.1424%2022.5468C13.6567%2022.2143%2013.8565%2021.697%2013.8419%2021.209C13.8297%2020.8004%2013.6721%2020.4347%2013.5521%2020.1961C13.4359%2019.9652%2013.2963%2019.7438%2013.2%2019.5911L13.1731%2019.5483C12.9286%2019.1594%2012.7989%2018.743%2012.8227%2018.3628C12.8444%2018.0158%2012.9984%2017.596%2013.5249%2017.1555C13.9295%2016.8169%2014.463%2016.7376%2015.3798%2016.7739C15.5177%2016.7794%2015.6676%2016.7882%2015.8269%2016.7976C16.603%2016.8433%2017.6033%2016.9022%2018.535%2016.6508C21.0902%2015.9613%2022.8253%2014.0956%2022.9977%2011.5309C23.4176%205.28585%2017.931%201%2012%201ZM13.75%207.00391C13.75%205.89934%2012.8546%205.00391%2011.75%205.00391C10.6454%205.00391%209.75%205.89934%209.75%207.00391C9.75%208.10848%2010.6454%209.00391%2011.75%209.00391C12.8546%209.00391%2013.75%208.10848%2013.75%207.00391ZM7.0293%208.00391C8.13387%208.00391%209.0293%208.89934%209.0293%2010.0039C9.0293%2011.1085%208.13387%2012.0039%207.0293%2012.0039C5.92473%2012.0039%205.0293%2011.1085%205.0293%2010.0039C5.0293%208.89934%205.92473%208.00391%207.0293%208.00391ZM18.5176%2010.0039C18.5176%208.89934%2017.6221%208.00391%2016.5176%208.00391C15.413%208.00391%2014.5176%208.89934%2014.5176%2010.0039C14.5176%2011.1085%2015.413%2012.0039%2016.5176%2012.0039C17.6221%2012.0039%2018.5176%2011.1085%2018.5176%2010.0039Z'%20fill='currentColor'%20/%3e%3c/svg%3e\\")"\n` +
+      '\n' +
+      'Call Log:\n' +
+      '- Timeout 5000ms exceeded while waiting on the predicate',
+    name: 'toContain'
+  }
+}
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.

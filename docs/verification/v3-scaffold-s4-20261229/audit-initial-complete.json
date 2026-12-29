@@ -1,0 +1,219 @@
+{
+  "preservedOriginalCoreFiles": 21,
+  "catalogSha256": "e9ad47f58c71788107baeedc3523d321cc73745150133c55cf45772f02c0f76a",
+  "scaffoldEnvelopeSha256": "d2d3d513cb5ef4c02befaa2e1b717abb90e576c2d512bb98bf80e8dd7be205ae",
+  "requiredGateCount": 44,
+  "requiredGatePasses": 43,
+  "required": {
+    "pack-v9": {
+      "gate": "verify-full",
+      "actualExit": "0"
+    },
+    "verify-v9": {
+      "gate": "verify-full",
+      "actualExit": "0"
+    },
+    "v9-final-types": {
+      "gate": "final-types",
+      "actualExit": "0"
+    },
+    "v9-final-units": {
+      "gate": "final-unit",
+      "actualExit": "0"
+    },
+    "v9-final-release-plan": {
+      "gate": "release-plan",
+      "actualExit": "0"
+    },
+    "v9-final-governance": {
+      "gate": "governance",
+      "actualExit": "0"
+    },
+    "v9-final-governance-tests": {
+      "gate": "governance-tests",
+      "actualExit": "0"
+    },
+    "v9-root-hybrid-build": {
+      "gate": "root-hybrid-build",
+      "actualExit": "0"
+    },
+    "v9-root-theme-assets": {
+      "gate": "root-theme-assets",
+      "actualExit": "0"
+    },
+    "v9-root-plugin-build": {
+      "gate": "root-plugin-build",
+      "actualExit": "0"
+    },
+    "v9-root-plugin-manifest": {
+      "gate": "root-plugin-manifest",
+      "actualExit": "0"
+    },
+    "v9-root-operations": {
+      "gate": "root-operations",
+      "actualExit": "0"
+    },
+    "v9-root-navigation": {
+      "gate": "root-navigation",
+      "actualExit": "0"
+    },
+    "v9-root-m1": {
+      "gate": "root-m1",
+      "actualExit": "0"
+    },
+    "v9-root-m2": {
+      "gate": "root-m2",
+      "actualExit": "0"
+    },
+    "v9-root-m3": {
+      "gate": "root-m3",
+      "actualExit": "0"
+    },
+    "v9-root-m4": {
+      "gate": "root-m4",
+      "actualExit": "0"
+    },
+    "v9-root-stress100": {
+      "gate": "root-stress100",
+      "actualExit": "0"
+    },
+    "v9-root-studio": {
+      "gate": "root-studio",
+      "actualExit": "0"
+    },
+    "v9-root-stability": {
+      "gate": "root-stability",
+      "actualExit": "0"
+    },
+    "v9-root-admin-assets": {
+      "gate": "root-admin-assets",
+      "actualExit": "0"
+    },
+    "v9-root-rollback": {
+      "gate": "root-rollback",
+      "actualExit": "0"
+    },
+    "v9-root-admin-build": {
+      "gate": "root-admin-build",
+      "actualExit": "0"
+    },
+    "v9-root-screen-build": {
+      "gate": "root-screen-build",
+      "actualExit": "0"
+    },
+    "v9-root-hybrid-restore": {
+      "gate": "root-hybrid-restoration",
+      "actualExit": "0"
+    },
+    "v9-root-product-matrix": {
+      "gate": "root-product-matrix",
+      "actualExit": "0"
+    },
+    "v9-root-screen-graph": {
+      "gate": "root-screen-graph",
+      "actualExit": "0"
+    },
+    "v9-root-screen-domain": {
+      "gate": "root-screen-domain",
+      "actualExit": "0"
+    },
+    "v9-root-screen-managed": {
+      "gate": "root-screen-managed",
+      "actualExit": "0"
+    },
+    "v9-root-shell-navigation-matrix": {
+      "gate": "full",
+      "actualExit": "0"
+    },
+    "v9-root-admin-shell-assets": {
+      "gate": "root-admin-shell-assets",
+      "actualExit": "0"
+    },
+    "v9-root-shell-domains": {
+      "gate": "root-shell-domains",
+      "actualExit": "0"
+    },
+    "v9-root-trusted-nav": {
+      "gate": "root-trusted-nav",
+      "actualExit": "0"
+    },
+    "generated-v9-six-prepare": {
+      "gate": "matrix-prepare",
+      "actualExit": "0"
+    },
+    "generated-v9-managed-composition": {
+      "gate": "managed-composition",
+      "actualExit": "0"
+    },
+    "v9-generated-b-theme-assets": {
+      "gate": "generated-b-theme-assets",
+      "actualExit": "1"
+    },
+    "v9-generated-a-assets": {
+      "gate": "generated-a-assets",
+      "actualExit": "0"
+    },
+    "v9-generated-b-assets": {
+      "gate": "generated-b-assets",
+      "actualExit": "0"
+    },
+    "v9-generated-b-operations": {
+      "gate": "generated-b-operations",
+      "actualExit": "0"
+    },
+    "v9-generated-b-navigation": {
+      "gate": "generated-b-navigation",
+      "actualExit": "0"
+    },
+    "v9-generated-d-managed": {
+      "gate": "generated-d-managed",
+      "actualExit": "0"
+    },
+    "v9-generated-d-graph": {
+      "gate": "generated-d-graph",
+      "actualExit": "0"
+    },
+    "v9-generated-d-parity": {
+      "gate": "generated-d-parity",
+      "actualExit": "0"
+    },
+    "v9-generated-composition-stress100": {
+      "gate": "composition-stress",
+      "actualExit": "0"
+    }
+  },
+  "extra": {
+    "single-1": "0",
+    "single-2": "0",
+    "single-3": "0",
+    "matrix-preview-dev": "0",
+    "absolute-pure-actual": "0",
+    "ordinary-vue-actual": "0",
+    "generated-g-graph": "0",
+    "app-plus-pure-relative": "0",
+    "root-screen-assets": "0"
+  },
+  "cold": {
+    "app-generate": "0",
+    "app-cold": "0",
+    "app-hot": "0",
+    "app-lock": "0",
+    "app-types": "0",
+    "app-build": "0",
+    "app-remote": "0",
+    "app-installed": "0",
+    "plugin-generate": "0",
+    "plugin-cold": "0",
+    "plugin-hot": "0",
+    "plugin-lock": "0",
+    "plugin-types": "0",
+    "plugin-build": "0",
+    "plugin-installed": "0"
+  },
+  "errors": {
+    "v9-generated-b-theme-assets": {
+      "gate": "generated-b-theme-assets",
+      "actualExit": "1"
+    }
+  }
+}

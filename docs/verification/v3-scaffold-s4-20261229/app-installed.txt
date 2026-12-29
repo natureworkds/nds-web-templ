@@ -1,0 +1,186 @@
+(node:405) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "kind": "app",
+  "lockSha256": "ea8039860d5c745883f5c5b1be4f924b742f452bf7d7d82cb295eb8154dfa482",
+  "directCount": 44,
+  "archiveFilesCompared": 329,
+  "verified": [
+    {
+      "name": "@iconify/vue",
+      "version": "5.0.1"
+    },
+    {
+      "name": "@module-federation/runtime",
+      "version": "2.9.7"
+    },
+    {
+      "name": "@nds/access",
+      "version": "1.0.0-rc.2"
+    },
+    {
+      "name": "@nds/hooks",
+      "version": "2.2.0"
+    },
+    {
+      "name": "@nds/platform-runtime",
+      "version": "1.0.0-rc.3"
+    },
+    {
+      "name": "@nds/plugin-sdk",
+      "version": "3.0.0"
+    },
+    {
+      "name": "@nds/shell",
+      "version": "1.0.0-rc.3"
+    },
+    {
+      "name": "@nds/theme-core",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "name": "@nds/theme-runtime",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "name": "@nds/theme-studio",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "name": "@nds/uno-preset",
+      "version": "2.2.0"
+    },
+    {
+      "name": "@nds/utils",
+      "version": "2.2.0"
+    },
+    {
+      "name": "@tdesign-vue-next/chat",
+      "version": "0.7.0"
+    },
+    {
+      "name": "@vueuse/core",
+      "version": "14.3.0"
+    },
+    {
+      "name": "dayjs",
+      "version": "1.11.20"
+    },
+    {
+      "name": "echarts",
+      "version": "6.1.0"
+    },
+    {
+      "name": "nprogress",
+      "version": "0.2.0"
+    },
+    {
+      "name": "pinia",
+      "version": "3.0.4"
+    },
+    {
+      "name": "quasar",
+      "version": "2.35.0"
+    },
+    {
+      "name": "quasar-app-extension-nds-request-api",
+      "version": "3.0.0-rc.1"
+    },
+    {
+      "name": "tdesign-icons-vue-next",
+      "version": "0.4.12"
+    },
+    {
+      "name": "tdesign-vue-next",
+      "version": "1.21.1"
+    },
+    {
+      "name": "tvision-color",
+      "version": "1.6.0"
+    },
+    {
+      "name": "vue",
+      "version": "3.5.34"
+    },
+    {
+      "name": "vue-i18n",
+      "version": "11.4.2"
+    },
+    {
+      "name": "vue-router",
+      "version": "5.0.7"
+    },
+    {
+      "name": "zod",
+      "version": "3.24.4"
+    },
+    {
+      "name": "@module-federation/vite",
+      "version": "1.26.1"
+    },
+    {
+      "name": "@quasar/app-vite",
+      "version": "3.10.2"
+    },
+    {
+      "name": "@tdesign-vue-next/auto-import-resolver",
+      "version": "0.1.8"
+    },
+    {
+      "name": "@types/node",
+      "version": "25.7.0"
+    },
+    {
+      "name": "@types/nprogress",
+      "version": "0.2.3"
+    },
+    {
+      "name": "@unocss/core",
+      "version": "66.7.0"
+    },
+    {
+      "name": "@unocss/preset-mini",
+      "version": "66.7.0"
+    },
+    {
+      "name": "@vitejs/plugin-vue",
+      "version": "6.0.6"
+    },
+    {
+      "name": "less",
+      "version": "4.3.0"
+    },
+    {
+      "name": "magic-string",
+      "version": "0.30.21"
+    },
+    {
+      "name": "typescript",
+      "version": "6.0.3"
+    },
+    {
+      "name": "unconfig",
+      "version": "7.5.0"
+    },
+    {
+      "name": "unocss",
+      "version": "66.7.0"
+    },
+    {
+      "name": "unplugin-icons",
+      "version": "23.0.1"
+    },
+    {
+      "name": "unplugin-vue-components",
+      "version": "32.0.0"
+    },
+    {
+      "name": "vite",
+      "version": "8.3.4"
+    },
+    {
+      "name": "vue-tsc",
+      "version": "3.2.8"
+    }
+  ]
+}

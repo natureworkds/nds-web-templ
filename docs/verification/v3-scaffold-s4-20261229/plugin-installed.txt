@@ -1,0 +1,54 @@
+(node:588) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "kind": "plugin",
+  "lockSha256": "99c4494f4599f1a6ecdc87543c83688d0ac77528f71f344ee894fd026a09f0e5",
+  "directCount": 11,
+  "archiveFilesCompared": 7,
+  "verified": [
+    {
+      "name": "@module-federation/vite",
+      "version": "1.26.1"
+    },
+    {
+      "name": "@nds/plugin-sdk",
+      "version": "3.0.0"
+    },
+    {
+      "name": "@vitejs/plugin-vue",
+      "version": "6.0.6"
+    },
+    {
+      "name": "pinia",
+      "version": "3.0.4"
+    },
+    {
+      "name": "tdesign-vue-next",
+      "version": "1.21.1"
+    },
+    {
+      "name": "typescript",
+      "version": "6.0.3"
+    },
+    {
+      "name": "vite",
+      "version": "8.3.4"
+    },
+    {
+      "name": "vue",
+      "version": "3.5.34"
+    },
+    {
+      "name": "vue-router",
+      "version": "5.0.7"
+    },
+    {
+      "name": "vue-tsc",
+      "version": "3.2.8"
+    },
+    {
+      "name": "zod",
+      "version": "3.24.4"
+    }
+  ]
+}

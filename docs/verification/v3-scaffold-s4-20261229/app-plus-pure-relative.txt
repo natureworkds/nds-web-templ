@@ -1,0 +1,20 @@
+(node:7666) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "browser": "158.0.8127.0",
+  "host": "gis",
+  "plugin": "relative-gis",
+  "base": "/portal/",
+  "visual": {
+    "border": "3px",
+    "image": 24,
+    "src": "http://127.0.0.1:41847/assets/status-CrpI1aU8.svg"
+  },
+  "negativeCases": 4,
+  "ping": true,
+  "unload": true,
+  "unchangedHost": true,
+  "unchangedRemote": true,
+  "credentialFree": true,
+  "pageErrors": []
+}
