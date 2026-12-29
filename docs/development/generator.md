@@ -4,18 +4,18 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v3.3 | 2026-12-29 | S3 引入完整生成候选清单与 app/plugin 独立锁模板；历史 core-only 须显式兼容。 |
 | v3.2 | 2026-12-29 | 生成器专项 S1/S2：真实 SFC、统一远程清单、预览与独立开发、暂存生成和安全校验；固定生成器锁模板另行验收。 |
 | v3.1 | 2026-12-28 | 纳入独立 Access 候选，生成模板显式启用合成演示授权。 |
 | v3.0 | 2026-12-28 | 仅使用 TDesign V3 路径；固定版本归档、独立应用与插件双产物、稳定应用/插件 ID。 |
 | v1.0 | 2026-11-07 | 历史 AE 双UI生成器，留存原分支适用说明。 |
 
-固定 Node22.22.2/pnpm10.29.2。使用包含完整 Git 受控源码的模板检出目录执行。当前候选未实际发布。生成前先使用 [独立包离线候选](../knowledge/v3-release-candidates.md) 流程取得真实的 compatibility.json、tgz 与 SBOM。不要以未经验证的 registry 版本或工作区源码充当公共包。
+固定 Node22.22.2/pnpm10.29.2。使用包含完整 Git 受控源码的模板检出目录执行。当前候选未实际发布。生成前先使用 [独立包离线候选](../knowledge/v3-release-candidates.md) 流程取得真实的 compatibility.json、tgz、SBOM 及 scaffold-locks.json、app.pnpm-lock.yaml、plugin.pnpm-lock.yaml。不要以未经验证的 registry 版本或工作区源码充当公共包。
 
 ```sh
 pnpm scaffold:app --dir ../water-app --name water-app --app-id water --plugin-id water-business --plugin-version 1.2.0 --product-kind hybrid --base-path /portal/ --candidate-dir /absolute/verified-candidate
 pnpm scaffold:plugin --dir ../gis-plugin --id gis-plugin --version 1.0.0 --candidate-dir /absolute/verified-candidate
 cd ../water-app
-pnpm install
 pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm build
@@ -23,7 +23,7 @@ pnpm preview
 pnpm build:plugin
 ```
 
-`tools/create/index.mjs`（create-nds）与 scaffold:app 使用同一个 V3 实现，支持相同参数；目录可以写为首个位置参数。candidate-dir 也可通过 NDS_PACKAGE_CANDIDATE 指向同一经过核对的不可变候选。生成前拒绝非法身份、路径、非空目录、源树内/祖先及路径逃逸；只复制 Git 受控的应用/build 源码，排除未跟踪文件与敏感配置。先在独立暂存目录完成内容，再交付到目标；若失败或发现目标已被占用，不覆盖既有文件。不自动初始化Git、推送或发布。历史核心候选首次安装形成生成应用自己的锁，下一次使用 frozen-lockfile；固定锁模板封装在 S3 单独完成，不能将首次解析声称为完全可复现。生产构建从自身 node_modules 与 dist 进行，不依赖原模板。
+`tools/create/index.mjs`（create-nds）与 scaffold:app 使用同一个 V3 实现，支持相同参数；目录可以写为首个位置参数。candidate-dir 也可通过 NDS_PACKAGE_CANDIDATE 指向同一经过核对的不可变候选。生成前拒绝非法身份、路径、非空目录、源树内/祖先及路径逃逸；只复制 Git 受控的应用/build 源码，排除未跟踪文件与敏感配置。先在独立暂存目录完成内容，再交付到目标；若失败或发现目标已被占用，不覆盖既有文件。不自动初始化Git、推送或发布。默认只接受完整生成候选，并写入已验证的独立锁，首次即使用 frozen-lockfile。若仅为历史核心候选兼容或维护者准备锁模板，显式传 --legacy-candidate（不隐式降级）；历史模式自行解析依赖，并非完整可复现候选。生产构建从自身 node_modules 与 dist 进行，不依赖原模板。
 
 
 ## 纯插件与独立调试
@@ -31,7 +31,6 @@ pnpm build:plugin
 在生成的纯插件目录执行：
 
 ```sh
-pnpm install
 pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm dev

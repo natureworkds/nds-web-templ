@@ -760,12 +760,16 @@
       "id": "MEM-0053",
       "fingerprint": "monorepo:pnpm:new-workspace-importer-offline-metadata-missing",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "mitigated",
       "events": [
         {
           "date": "2026-12-27",
           "evidence": "新增 theme-core importer 后 pnpm install --lockfile-only --offline 因 @types/node@25.7.0 registry metadata cache 缺失报 ERR_PNPM_NO_OFFLINE_META。重新 prefer-offline 获取元数据，lockfile 仅增22行 root link 与新 importer，原依赖解析无变；冻结安装通过。保留第一次失败日志。"
+        },
+        {
+          "date": "2026-12-29",
+          "evidence": "S3新增私有tools/create直接依赖已锁yaml2.9.1，offline lock-only报ERR_PNPM_NO_OFFLINE_META；保留失败，prefer-offline获取registry metadata，后续严格限定单一importer。"
         }
       ]
     },
@@ -907,7 +911,7 @@
       "id": "MEM-0064",
       "fingerprint": "monorepo:lockfile-only-existing-peer-transitive-drift",
       "causeStatus": "confirmed",
-      "occurrences": 3,
+      "occurrences": 4,
       "status": "mitigated",
       "events": [
         {
@@ -921,6 +925,10 @@
         {
           "date": "2026-12-28",
           "evidence": "M3-02 新增 Platform Runtime 使用既有全部锁定依赖时，offline lock-only exit0 再次改写 packages/snapshots，非本次所需。保留未筛选锁/diff，仅采纳 root 平台包 link 与 Platform importer 共27行，原依赖图保持；新增 verify-lock-scope.mjs 防复发硬核对，详细记录 errors/MEM-0064.md。"
+        },
+        {
+          "date": "2026-12-29",
+          "evidence": "S3私有生成器新增直接yaml依赖，prefer-offline原始解算改写既有packages/snapshots，verify-lock-scope拒绝；仅采纳真实生成tools/create importer的3行，原设置和图字节完全不变，冻结离线安装通过。"
         }
       ],
       "path": "errors/MEM-0064.md"

@@ -59,6 +59,7 @@
     "postinstall": "pnpm packages:build && quasar prepare --silent",
     "prepare": "quasar prepare --silent && node scripts/setup-hooks.mjs",
     "preview": "vite preview --config build/preview.config.mjs",
+    "scaffold:lock-candidate": "node scripts/scaffold-lock-candidate.mjs",
     "scaffold:app": "node tools/create/app-scaffold.mjs",
     "scaffold:plugin": "node tools/create/plugin-scaffold.mjs",
     "setup:hooks": "node scripts/setup-hooks.mjs",

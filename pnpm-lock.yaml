@@ -436,6 +436,9 @@ importers:
       pnpm:
         specifier: 10.29.2
         version: 10.29.2
+      yaml:
+        specifier: 2.9.1
+        version: 2.9.1
 
 packages:
 

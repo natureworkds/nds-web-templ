@@ -1,18 +1,18 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { resolve, join, relative } from 'node:path';
+import { resolve, join } from 'node:path';
 import { publicPackages, readJson, sh, themeGroup, archiveMemberSha, isNotice } from './release-policy.mjs';
 import { releasePlan } from './release-plan.mjs';
 import { makeSbom } from './release-sbom.mjs';
+import { verifyTarget } from '../tools/create/target.mjs';
 
 const sha = path => createHash('sha256').update(readFileSync(path)).digest('hex');
 const json = (path, value) => writeFileSync(path, JSON.stringify(value, null, 2) + '\n', { flag: 'wx' });
 const root = process.cwd();
 const [outputArg, evidenceArg] = process.argv.slice(2);
 assert.ok(outputArg && evidenceArg && process.argv.length === 4, 'Usage: pnpm packages:pack <new-output-directory> <test-evidence-file>');
-const output = resolve(outputArg), evidence = resolve(evidenceArg);
-assert.ok(relative(root, output).startsWith('../'), 'Output must be outside the repository');
+const output = await verifyTarget(resolve(outputArg),root), evidence = resolve(evidenceArg);
 assert.equal(sh(root, 'git', ['status', '--porcelain']).trim(), '', 'Commit reviewed source before creating immutable candidates');
 assert.equal(releasePlan(root).releases.filter(r => r.type !== 'none').length, 0, 'Review and apply pending changesets in an isolated version candidate first');
 assert.ok(!existsSync(output), 'Output directory already exists; do not overwrite archives');

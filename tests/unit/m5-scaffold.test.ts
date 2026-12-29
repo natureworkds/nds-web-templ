@@ -19,7 +19,7 @@ test('M5 Scaffold: creates standard 3.0 plugin repo with peerDependencies, ADR-0
       targetDir: tmp,
       id: 'map-gis',
       version: '1.2.0',
-      title: 'GIS 地图插件', candidateDir: candidateDir()
+      title: 'GIS 地图插件', candidateDir: candidateDir(), legacyCandidate:true
     });
     assert.equal(out.remoteName, 'map_gis__v1_2_0');
 
@@ -63,7 +63,7 @@ test('M5 Scaffold: creates 3.0 app scaffold for both root path and subpath witho
   const tmpRoot = await mkdtemp(path.join(os.tmpdir(), 'nds-m5-app-root-'));
   const tmpSub = await mkdtemp(path.join(os.tmpdir(), 'nds-m5-app-sub-'));
   try {
-    const rootApp = await createAppScaffold({ targetDir: tmpRoot, name: 'portal-root', basePath: '/', candidateDir: candidateDir() });
+    const rootApp = await createAppScaffold({ targetDir: tmpRoot, name: 'portal-root', basePath: '/', candidateDir: candidateDir(), legacyCandidate:true });
     assert.equal(rootApp.basePath, '/');
     assert.equal(rootApp.productKind, 'hybrid');
     const envRoot = await readFile(path.join(tmpRoot, '.env'), 'utf8');
@@ -74,7 +74,7 @@ test('M5 Scaffold: creates 3.0 app scaffold for both root path and subpath witho
       targetDir: tmpSub,
       name: 'portal-sub',
       basePath: '/admin-v3',
-      productKind: 'admin', candidateDir: candidateDir(), appId: 'stable-sub', pluginVersion: '1.2.3'
+      productKind: 'admin', candidateDir: candidateDir(), legacyCandidate:true, appId: 'stable-sub', pluginVersion: '1.2.3'
     });
     assert.equal(subApp.basePath, '/admin-v3/');
     assert.equal(subApp.productKind, 'admin');
@@ -134,7 +134,7 @@ test('M5 Scaffold: explicit screen product and invalid product rejected before w
       /Product kind/
     );
     assert.deepEqual(await readdir(tmp), []);
-    const result = await createAppScaffold({ targetDir: tmp, name: 'screen-app', productKind: 'screen', candidateDir: candidateDir() });
+    const result = await createAppScaffold({ targetDir: tmp, name: 'screen-app', productKind: 'screen', candidateDir: candidateDir(), legacyCandidate:true });
     assert.equal(result.productKind, 'screen');
     assert.match(await readFile(path.join(tmp, '.env'), 'utf8'), /VITE_NDS_PRODUCT_KIND=screen/);
     assert.match(await readFile(path.join(tmp, '.env'), 'utf8'), /VITE_APP_ID=screen-app/);
@@ -154,14 +154,14 @@ test('M3 Scaffold: reject occupied targets, reserved identity and altered archiv
   const root=await mkdtemp(path.join(os.tmpdir(),'nds-scaffold-negative-'));
   try{
     const occupied=path.join(root,'occupied');await writeFile(path.join(root,'keep.txt'),'original');
-    await assert.rejects(createAppScaffold({targetDir:root,name:'occupied',candidateDir:candidateDir()}),/not empty/);
+    await assert.rejects(createAppScaffold({targetDir:root,name:'occupied',candidateDir:candidateDir(), legacyCandidate:true}),/not empty/);
     assert.equal(await readFile(path.join(root,'keep.txt'),'utf8'),'original');
-    await assert.rejects(createAppScaffold({targetDir:occupied,name:'reserved',pluginId:'demo-map',candidateDir:candidateDir()}),/reserved/);
+    await assert.rejects(createAppScaffold({targetDir:occupied,name:'reserved',pluginId:'demo-map',candidateDir:candidateDir(), legacyCandidate:true}),/reserved/);
     const bad=path.join(root,'bad-candidate');await cp(candidateDir(),bad,{recursive:true});
     const manifest=JSON.parse(await readFile(path.join(bad,'compatibility.json'),'utf8'));
     const sdk=manifest.packages.find((p:{name:string})=>p.name==='@nds/plugin-sdk');
     await writeFile(path.join(bad,sdk.archive),'tampered');
-    await assert.rejects(createPluginScaffold({targetDir:occupied,id:'corrupt',candidateDir:bad}),/digest mismatch/);
+    await assert.rejects(createPluginScaffold({targetDir:occupied,id:'corrupt',candidateDir:bad,legacyCandidate:true}),/digest mismatch/);
     assert.deepEqual((await readdir(root)).sort(),['bad-candidate','keep.txt']);
   }finally{await rm(root,{recursive:true,force:true});}
 });
@@ -171,12 +171,12 @@ test('Scaffold preflight rejects unsafe base, identity and title without creatin
   try {
     const targetDir = path.join(root, '新建 workspace');
     for (const basePath of ['//unsafe', '/foo/%2e%2e/bar', '/foo/%2f/bar', '/foo//bar']) {
-      await assert.rejects(createAppScaffold({ targetDir, name: 'portal', basePath, candidateDir: candidateDir() }), /deployment base/);
+      await assert.rejects(createAppScaffold({ targetDir, name: 'portal', basePath, candidateDir: candidateDir(), legacyCandidate:true }), /deployment base/);
     }
     for (const id of ['con', 'screen', 'demo-map', 'workspace']) {
-      await assert.rejects(createPluginScaffold({ targetDir, id, candidateDir: candidateDir() }), /reserved/);
+      await assert.rejects(createPluginScaffold({ targetDir, id, candidateDir: candidateDir(), legacyCandidate:true }), /reserved/);
     }
-    await assert.rejects(createPluginScaffold({ targetDir, id: 'portal-plugin', title: 'unsafe\ntext', candidateDir: candidateDir() }), /title/);
+    await assert.rejects(createPluginScaffold({ targetDir, id: 'portal-plugin', title: 'unsafe\ntext', candidateDir: candidateDir(), legacyCandidate:true }), /title/);
     assert.deepEqual(await readdir(root), []);
   } finally {
     await rm(root, { recursive: true, force: true });

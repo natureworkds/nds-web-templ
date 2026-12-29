@@ -4,14 +4,16 @@ import { fileURLToPath } from 'node:url';
 import { verifyTarget, withScaffoldTarget } from './target.mjs';
 import { validSlug, normalizeBasePath } from './identity.mjs';
 import { sourceFiles, copySourceFiles } from './source-files.mjs';
-import { APP_PACKAGES, readCandidate, installCandidate, compatibilityVersion } from './candidate.mjs';
+import { APP_PACKAGES, readCandidate, installCandidate } from './candidate.mjs';
+import { APP_COPY_FILES, APP_WORKSPACE, appPackageManifest } from './package-specs.mjs';
 import { appDescriptor, writeAppBusiness } from './app-business.mjs';
+import { verifyScaffoldEnvelope } from './scaffold-locks.mjs';
 import { parseV3Options, appHelp, isExactVersion } from './v3-options.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const templateRoot = path.resolve(__dirname, '../..');
 
-export async function createAppScaffold({ targetDir, name, basePath = '/', productKind = 'hybrid', candidateDir, appId = name, pluginVersion = '1.0.0', pluginId }) {
+export async function createAppScaffold({ targetDir, name, basePath = '/', productKind = 'hybrid', candidateDir, legacyCandidate=false, appId = name, pluginVersion = '1.0.0', pluginId }) {
   if (!targetDir || !name) throw new Error('targetDir and name are required');
   if (!validSlug(name)) throw new Error('App name must be lowercase kebab-case');
   if (!['admin', 'screen', 'hybrid'].includes(productKind))
@@ -21,7 +23,8 @@ export async function createAppScaffold({ targetDir, name, basePath = '/', produ
   const outputRoot = await verifyTarget(path.resolve(targetDir), templateRoot);
   const normalizedBase = normalizeBasePath(basePath);
   const descriptor=appDescriptor({name,appId,pluginId,pluginVersion,productKind});
-  const candidate = await readCandidate(candidateDir, APP_PACKAGES);
+  const candidate = await readCandidate(candidateDir, APP_PACKAGES, {allowLegacy:legacyCandidate});
+  if(candidate.envelope)candidate.verifiedScaffold=await verifyScaffoldEnvelope(candidate,templateRoot);
   return withScaffoldTarget(outputRoot, templateRoot, root => writeAppScaffold(root, { name, appId, normalizedBase, productKind, descriptor, candidate }));
 }
 
@@ -30,94 +33,17 @@ async function writeAppScaffold(root, { name, appId, normalizedBase, productKind
   await Promise.all(dirs.map(d => mkdir(path.join(root, d), { recursive: true })));
 
   // Copy complete self-contained 3.0 template config, build scripts, host/feature src, SDK, patch & AE tarball
-  const rootFilesToCopy = [
-    'index.html',
-    'quasar.config.ts',
-    'uno.config.ts',
-    'tsconfig.json',
-    'config/directory-policy.json',
-    'patches/@quasar__app-vite@3.10.2.patch',
-    'vendor/nds-request-api-3.0.0-rc.1.tgz'
-  ];
-  const copiedFiles = await copySourceFiles(templateRoot, root, [...rootFilesToCopy, ...sourceFiles(templateRoot)]);
-  const packageSpecs = await installCandidate(root, candidate);
+
+  const copiedFiles = await copySourceFiles(templateRoot, root, [...APP_COPY_FILES, ...sourceFiles(templateRoot)]);
+  await installCandidate(root, candidate, 'app');
   await writeAppBusiness(root,descriptor);
 
   await writeFile(
     path.join(root, 'pnpm-workspace.yaml'),
-    `packages: []
-onlyBuiltDependencies:
-  - '@parcel/watcher'
-  - esbuild
-  - lightningcss
-  - rolldown
-shamefullyHoist: true
-linkWorkspacePackages: false
-
-patchedDependencies:
-  '@quasar/app-vite@3.10.2': patches/@quasar__app-vite@3.10.2.patch
-`
+    APP_WORKSPACE
   );
 
-  const pkg = {
-    name,
-    version: descriptor.version,
-    private: true,
-    type: 'module',
-    packageManager: 'pnpm@10.29.2',
-    engines: {
-      node: '^22.22.0',
-      pnpm: '>=10.29.2'
-    },
-    scripts: {
-      dev: 'quasar dev',
-      build: 'quasar build',
-      'build:plugin': 'vite build -c build/vite.plugin.config.ts && node build/scripts/emit-plugin-manifest.mjs',
-      preview: 'vite preview --config build/preview.config.mjs',
-      postinstall: 'quasar prepare --silent',
-      typecheck: 'vue-tsc --noEmit --skipLibCheck'
-    },
-    dependencies: {
-      ...packageSpecs,
-      '@iconify/vue': '5.0.1',
-      '@module-federation/runtime': compatibilityVersion(candidate, '@module-federation/runtime'),
-      '@tdesign-vue-next/chat': '0.7.0',
-      '@vueuse/core': '14.3.0',
-      dayjs: '1.11.20',
-      echarts: '^6.1.0',
-      nprogress: '0.2.0',
-      pinia: compatibilityVersion(candidate, 'pinia'),
-      quasar: '2.35.0',
-      'quasar-app-extension-nds-request-api': 'file:vendor/nds-request-api-3.0.0-rc.1.tgz',
-      'tdesign-icons-vue-next': compatibilityVersion(candidate, 'tdesign-icons-vue-next'),
-      'tdesign-vue-next': compatibilityVersion(candidate, 'tdesign-vue-next'),
-      'tvision-color': compatibilityVersion(candidate, 'tvision-color'),
-      vue: compatibilityVersion(candidate, 'vue'),
-      'vue-i18n': '11.4.2',
-      'vue-router': compatibilityVersion(candidate, 'vue-router'),
-      zod: '3.24.4'
-    },
-    devDependencies: {
-      '@module-federation/vite': '1.26.1',
-      '@quasar/app-vite': '3.10.2',
-      '@tdesign-vue-next/auto-import-resolver': '0.1.8',
-      '@types/node': '25.7.0',
-      '@types/nprogress': '0.2.3',
-      '@vitejs/plugin-vue': '6.0.6',
-      less: '4.3.0',
-      typescript: '6.0.3',
-      unocss: '66.7.0',
-      '@unocss/core': '66.7.0',
-      '@unocss/preset-mini': '66.7.0',
-      'magic-string': '0.30.21',
-      unconfig: '7.5.0',
-      'unplugin-icons': '23.0.1',
-      'unplugin-vue-components': '32.0.0',
-      vite: '8.3.4',
-      'vue-tsc': '3.2.8'
-    },
-    pnpm: { overrides: packageSpecs }
-  };
+  const pkg = appPackageManifest({ name, version: descriptor.version, candidate });
 
   await writeFile(path.join(root, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');
   await writeFile(
@@ -153,8 +79,7 @@ patchedDependencies:
 
 ## 本地开发与部署
 
-在本目录运行 \`pnpm install --prefer-offline\`（历史候选首次解析依赖）后保留锁文件，
-后续使用 \`pnpm install --frozen-lockfile\`。运行 \`pnpm typecheck\` 与 \`pnpm dev\`，
+${candidate.verifiedScaffold ? '在本目录首次直接运行 \`pnpm install --frozen-lockfile\`。锁文件随验证候选交付。' : '历史 core-only 兼容模式：首次运行 \`pnpm install --prefer-offline\` 解析依赖，再使用 \`pnpm install --frozen-lockfile\`，不是完整可复现候选。'}运行 \`pnpm typecheck\` 与 \`pnpm dev\`，
 浏览器访问控制台给出的本地地址。运行 \`pnpm build\` 后使用 \`pnpm preview\` 检查生产构建；
 preview 自动读取与 Quasar prod 构建一致的 VITE_BASE_URL，非根部署也无需重复指定 base。
 如手动提供 --base，必须与构建一致。运行实际远程插件时部署 dist/plugin 并按宿主的可信来源及授权契约加载 manifest.json。

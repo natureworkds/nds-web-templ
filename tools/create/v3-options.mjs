@@ -6,6 +6,7 @@ export function parseV3Options(args,kind){
   for(let i=0;i<args.length;i++){
     const arg=args[i];
     if(arg==='--help'||arg==='-h')return {help:true};
+    if(arg==='--legacy-candidate'){if(result.legacyCandidate)throw new Error('Repeated --legacy-candidate');result.legacyCandidate=true;continue;}
     if(!arg.startsWith('--')){
       if(result.targetDir)throw new Error('Only one output directory is allowed');
       result.targetDir=path.resolve(arg);continue;
@@ -20,8 +21,8 @@ export function parseV3Options(args,kind){
   if(!result.targetDir)throw new Error('An output directory is required');
   return result;
 }
-export const appHelp='Create NDS v3 TDesign app: <new-directory> --name <name> --candidate-dir <verified-directory> [--app-id <stable-id>] [--plugin-id <id>] [--plugin-version <exact>] [--base-path /portal/] [--product-kind hybrid|admin|screen]';
-export const pluginHelp='Create NDS v3 plugin: <new-directory> --id <slug> --candidate-dir <verified-directory> [--version <exact>] [--title <text>]';
+export const appHelp='Create NDS v3 TDesign app: <new-directory> --name <name> --candidate-dir <verified-directory> [--app-id <stable-id>] [--plugin-id <id>] [--plugin-version <exact>] [--base-path /portal/] [--product-kind hybrid|admin|screen] [--legacy-candidate]';
+export const pluginHelp='Create NDS v3 plugin: <new-directory> --id <slug> --candidate-dir <verified-directory> [--version <exact>] [--title <text>] [--legacy-candidate]';
 
 export function isExactVersion(value) {
   if(typeof value!=='string')return false;

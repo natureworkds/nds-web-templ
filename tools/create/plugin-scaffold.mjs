@@ -4,13 +4,15 @@ import { fileURLToPath } from 'node:url';
 import { normalizeContainer } from '../../build/scripts/plugin-manifest.mjs';
 import { verifyTarget, withScaffoldTarget } from './target.mjs';
 import { assertPluginId, assertTitle } from './identity.mjs';
-import { SDK_PACKAGES, readCandidate, installCandidate, compatibilityVersion } from './candidate.mjs';
+import { SDK_PACKAGES, readCandidate, installCandidate } from './candidate.mjs';
+import { pluginPackageManifest } from './package-specs.mjs';
+import { verifyScaffoldEnvelope } from './scaffold-locks.mjs';
 import { parseV3Options, pluginHelp, isExactVersion } from './v3-options.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const templateRoot = path.resolve(__dirname, '../..');
 
-export async function createPluginScaffold({ targetDir, id, version = '1.0.0', title, sdkSpec, candidateDir }) {
+export async function createPluginScaffold({ targetDir, id, version = '1.0.0', title, sdkSpec, candidateDir, legacyCandidate=false }) {
   if (!targetDir || !id) throw new Error('targetDir and id are required');
   assertPluginId(id);
   const displayTitle = title ?? id;
@@ -18,7 +20,8 @@ export async function createPluginScaffold({ targetDir, id, version = '1.0.0', t
   if(sdkSpec) throw new Error('Use --candidate-dir to select the verified SDK archive instead of an arbitrary sdk-spec.');
   if(!isExactVersion(version)) throw new Error('Plugin version must be exact semver');
   const outputRoot = await verifyTarget(path.resolve(targetDir), templateRoot);
-  const candidate=await readCandidate(candidateDir, SDK_PACKAGES);
+  const candidate=await readCandidate(candidateDir, SDK_PACKAGES, {allowLegacy:legacyCandidate});
+  if(candidate.envelope)candidate.verifiedScaffold=await verifyScaffoldEnvelope(candidate,templateRoot);
   return withScaffoldTarget(outputRoot, templateRoot, root => writePluginScaffold(root, { id, version, displayTitle, candidate }));
 }
 
@@ -26,51 +29,9 @@ async function writePluginScaffold(root, { id, version, displayTitle, candidate 
   const dirs = ['src/components', 'src/ai-blocks', 'src/actions', 'playground', 'scripts'];
   await Promise.all(dirs.map(d => mkdir(path.join(root, d), { recursive: true })));
 
-  const sdkSpecs=await installCandidate(root,candidate);
-  const resolvedSdkSpec=sdkSpecs['@nds/plugin-sdk'];
+  await installCandidate(root,candidate,'plugin');
 
-  const pkg = {
-    name: `@nds-plugin/${id}`,
-    version,
-    private: true,
-    type: 'module',
-    packageManager: 'pnpm@10.29.2',
-    engines: {
-      node: '^22.22.0',
-      pnpm: '>=10.29.2'
-    },
-    scripts: {
-      dev: 'vite --config playground/vite.config.ts',
-      'dev:playground': 'vite --config playground/vite.config.ts',
-      build: 'vite build && node scripts/emit-manifest.mjs',
-      preview: 'vite preview --outDir dist --host 127.0.0.1',
-      typecheck: 'vue-tsc --noEmit'
-    },
-    peerDependencies: {
-      '@nds/plugin-sdk': '^3.0.0',
-      pinia: '^3.0.0',
-      'tdesign-vue-next': '^1.21.0',
-      vue: '^3.5.0',
-      'vue-router': '^5.0.0',
-      zod: '^3.24.0'
-    },
-    devDependencies: {
-      '@module-federation/vite': '1.26.1',
-      '@nds/plugin-sdk': resolvedSdkSpec,
-      '@vitejs/plugin-vue': '6.0.6',
-      pinia: compatibilityVersion(candidate, 'pinia'),
-      'tdesign-vue-next': compatibilityVersion(candidate, 'tdesign-vue-next'),
-      typescript: '6.0.3',
-      vite: '8.3.4',
-      'vue-tsc': '3.2.8',
-      vue: compatibilityVersion(candidate, 'vue'),
-      'vue-router': compatibilityVersion(candidate, 'vue-router'),
-      zod: '3.24.4'
-    },
-    pnpm: {
-      onlyBuiltDependencies: ['esbuild', 'lightningcss', 'rolldown']
-    }
-  };
+  const pkg = pluginPackageManifest({ id, version, candidate });
 
   await writeFile(path.join(root, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');
   await writeFile(
@@ -216,8 +177,7 @@ await emitPluginManifest({
 
   await writeFile(path.join(root, 'README.md'), `# ${displayTitle}
 
-业务插件源码（${id}@${version}）。在本目录执行 pnpm install --prefer-offline，保留生成锁；
-后续执行 pnpm install --frozen-lockfile。运行 pnpm typecheck 检查 Vue SFC 和 TS，
+业务插件源码（${id}@${version}）。${candidate.verifiedScaffold ? '首次直接执行 pnpm install --frozen-lockfile（锁文件随候选交付）。' : '历史 core-only 兼容模式：首次 pnpm install --prefer-offline，再冻结锁；不代表完整可复现候选。'}运行 pnpm typecheck 检查 Vue SFC 和 TS，
 pnpm dev 启动本地调试页面，支持 HMR；该页面使用 SDK mock，不是生产宿主。
 运行 pnpm build 生成 dist/manifest.json、remoteEntry.js 与实际 CSS/资源，通过可信宿主联调。
 生产构建不包含 playground，不需要单独启动 Shell、Router、主题、权限或请求运行时。

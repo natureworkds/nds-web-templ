@@ -2,12 +2,16 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { basename, join, resolve } from 'node:path';
+import { APP_PACKAGES, LOCK_FILES, LOCK_CATALOG, readCandidate } from '../tools/create/candidate.mjs';
+import { verifyScaffoldEnvelope } from '../tools/create/scaffold-locks.mjs';
 import { publicPackages, readJson, sh, themeGroup, archiveMemberSha, isNotice } from './release-policy.mjs';
 
 const sha = path => createHash('sha256').update(readFileSync(path)).digest('hex');
 const [directory, evidence] = process.argv.slice(2);
 assert.ok(directory && process.argv.length <= 4,'Usage: pnpm packages:check <candidate-dir> [test-evidence-file]');
-const root = process.cwd(), dir = resolve(directory), manifest = readJson(join(dir,'compatibility.json'));
+const root = process.cwd(), dir = resolve(directory);
+const candidate=await readCandidate(dir,APP_PACKAGES,{allowLegacy:true}),manifest=candidate.manifest;
+if(candidate.envelope)await verifyScaffoldEnvelope(candidate,root);
 assert.equal(manifest.schemaVersion,1);
 assert.equal(manifest.state,'unpublished-candidate');
 assert.match(manifest.sourceCommit,/^[a-f0-9]{40}$/);
@@ -18,7 +22,7 @@ const expected=publicPackages(root).map(p=>p.manifest.name).sort();
 const names=manifest.packages.map(p=>p.name);
 assert.deepEqual([...names].sort(),expected,'Candidate package scope mismatch');
 assert.equal(new Set(manifest.packages.filter(p=>themeGroup.includes(p.name)).map(p=>p.version)).size,1);
-const files=new Set(['compatibility.json']);
+const files=new Set(['compatibility.json',...(candidate.envelope?[LOCK_CATALOG,...Object.values(LOCK_FILES)]:[])]);
 for(const p of manifest.packages){
   for(const file of [p.archive,p.sbom]){
     assert.equal(file,basename(file),'Candidate path escape');
@@ -46,4 +50,4 @@ for(const p of manifest.packages){
   assert.ok(bom.dependencies.every(edge=>refs.has(edge.ref)&&edge.dependsOn.every(ref=>refs.has(ref))),'SBOM missing component edge');
 }
 assert.deepEqual(readdirSync(dir).sort(),[...files].sort(),'Unexpected candidate inventory');
-console.log(JSON.stringify({valid:true,state:manifest.state,packages:names.length,sourceCommit:manifest.sourceCommit,evidenceVerified:!!evidence},null,2));
+console.log(JSON.stringify({valid:true,state:manifest.state,packages:names.length,sourceCommit:manifest.sourceCommit,evidenceVerified:!!evidence,format:candidate.envelope?'full-scaffold':'core-only'},null,2));

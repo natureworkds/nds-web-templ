@@ -2,7 +2,7 @@
 
 版本 v1.2 · 2026-12-28 · 本地产品候选 d3953c7540102bfc699c1acaa49b5394a74bd310 的十包（候选第九批，应用代码修复 e8434c1）；v1.1 为 M4-02 授权路由与资源接入版，v1.0 为 G3 独立框架手册。新增同一会话的操作、服务、插件与 AI 权限，以及受控后端独立 HTTP 拒绝验证。面向初次使用模板、迁移旧工程和编写第三方模块的开发者。真实企业 IAM、生产数据范围、私服/生产 CDN 与 Mac/Windows 原生验收尚待；本地 mock 不是生产授权。2026-12-28 项目负责人决定暂缓真实 IAM 联调（M4-04、G4 未验收），恢复条件见[联调准备清单](v3-iam-integration-checklist.md)。v1.2.1：补记该暂停决定和验收边界，代码候选与包版本不变。
 
-v1.2.2 · 2026-12-29：生成器专项 S1/S2 本地验收，补记纯插件真实 Vue SFC、开发 playground、非根路径 preview 及既有工程迁移。原十包及真实 IAM边界不变，固定生成器锁封装后续 S3。
+v1.2.2 · 2026-12-29：生成器专项 S1/S2 本地验收，补记纯插件真实 Vue SFC、开发 playground、非根路径 preview 及既有工程迁移。原十包及真实 IAM边界不变，S3 对完整候选增加两个冻结锁模板，最终验收另行核对。
 
 ## 1. 为什么同一个仓库、多个包
 
@@ -38,14 +38,13 @@ Shell 与主题是兄弟能力：Shell 接收窄页面/菜单/设置端口，不
 
 ## 3. 新手：创建并独立运行应用
 
-前提：Node22.22.2、pnpm10.29.2；获得本轮真实已核验十包目录（compatibility.json、tgz与SBOM）。维护者可参照[版本/产物流](../knowledge/v3-release-candidates.md)执行 release:prepare。普通开发者直接使用同批候选目录，不再次编译公共包。
+前提：Node22.22.2、pnpm10.29.2；获得本轮真实已核验十包目录（compatibility.json、tgz、SBOM、scaffold-locks.json 及两份生成锁）。维护者可参照[版本/产物流](../knowledge/v3-release-candidates.md)执行 release:prepare。普通开发者直接使用同批候选目录，不再次编译公共包。
 
 在模板根目录：
 
 ```sh
 pnpm scaffold:app --dir ../water-portal --name water-portal --app-id water-portal --plugin-id water-business --plugin-version 1.2.0 --base-path /portal/ --product-kind hybrid --candidate-dir /absolute/verified-candidate
 cd ../water-portal
-pnpm install
 pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm build
@@ -88,7 +87,6 @@ Shell可由普通Vue宿主通过 `@nds/shell/admin` 或 `/screen` 等消费；Ad
 ```sh
 pnpm scaffold:plugin --dir ../gis-extension --id gis-extension --version 1.0.0 --title GIS --candidate-dir /absolute/verified-candidate
 cd ../gis-extension
-pnpm install
 pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm build
