@@ -65,7 +65,7 @@ pnpm scaffold:plugin --dir ../nds-plugin-demo --id demo-gis --version 1.0.0 --ti
 pnpm scaffold:app --dir ../my-portal --name my-portal --base-path /portal --candidate-dir /path/to/verified-candidate
 ```
 
-候选目录由已审批的本地 `pnpm release:prepare` 生成，具体流程见 [V3 生成器指南](docs/development/generator.md)。未发布候选不尝试 registry、不复制公共源码。
+`pnpm release:prepare` 只生成 core-only 公共包候选；维护者用 `pnpm scaffold:lock-candidate` 将经过真实冻结/消费验证的 app/plugin 锁绑定到同一原始归档，生成完整封装。普通消费者直接使用完整24文件候选，首次即 `pnpm install --frozen-lockfile`。具体流程见 [V3 生成器指南](docs/development/generator.md)。未发布候选不尝试 registry、不复制公共源码。
 
 ## 4. 验收状态与尚未验证边界
 
@@ -77,7 +77,8 @@ pnpm scaffold:app --dir ../my-portal --name my-portal --base-path /portal --cand
   - [M4 AI 安全链联合验收](docs/verification/v3-m4-ai-runtime-security-20261220.md)
   - [M5 发布基线与 100 轮压测报告](docs/verification/v3-m5-release-baseline-20261220.md)
 - **最新 Monorepo 候选（Linux 云端、v9）**：本地 M4-03 已验收，44/44 最终门禁、95 单测、6 个独立生成工程及 100 轮压测通过，见 [M4-03 验收报告](docs/verification/v3-monorepo-m4-access-operations-20261228.md)。旧 macOS 基线不能替代当前候选的原生平台验收。
-- **尚未验证**：真实 IAM 联调（已明确暂缓）、企业生产操作与数据权限、M4-04/G4；当前候选原生 Mac/Windows 完整验收、真实托管 CI 与实际 registry 发布。不将 Git 源码分支推送作为生产发布或最终验收证明。
+- **生成器专项（完整v3候选，Linux + 原生 Windows）**：S4 44/44适用、额外9、冷/热15；三统一入口、9独立工程、六路径、Windows Chrome159/Edge159真实矩阵、10包本地诊断校验通过，见 [S4](docs/verification/v3-scaffold-s4-20261229.md) 与 [S5](docs/verification/v3-scaffold-s5-20261229.md)。累计23/27，macOS/Safari原生未验证；历史macOS旧候选不作替代。
+- **尚未验证**：真实 IAM 联调（已明确暂缓）、企业生产操作与数据权限、M4-04/G4；当前候选原生 macOS/Safari、真实托管 CI 与实际 registry 发布。不将 Git 源码分支推送作为生产发布或最终验收证明。
 
 ## 5. 文档与协作入口
 

@@ -38,7 +38,7 @@ Shell 与主题是兄弟能力：Shell 接收窄页面/菜单/设置端口，不
 
 ## 3. 新手：创建并独立运行应用
 
-前提：Node22.22.2、pnpm10.29.2；获得本轮真实已核验十包目录（compatibility.json、tgz、SBOM、scaffold-locks.json 及两份生成锁）。维护者可参照[版本/产物流](../knowledge/v3-release-candidates.md)执行 release:prepare。普通开发者直接使用同批候选目录，不再次编译公共包。
+前提：Node22.22.2、pnpm10.29.2；获得本轮真实已核验十包目录（compatibility.json、tgz、SBOM、scaffold-locks.json 及两份生成锁）。维护者参照[版本/产物流](../knowledge/v3-release-candidates.md)先执行 release:prepare 生成 core-only，再用 scaffold:lock-candidate 封装完整双锁与源指纹。普通开发者直接使用同批候选目录，不再次编译公共包。
 
 在模板根目录：
 
@@ -141,7 +141,7 @@ console.log(access.resolve({ kind: 'page', pageKey: 'asset.detail' })) // 前端
 
 ## 8. 验收与交付
 
-普通开发：typecheck、项目真实build，检查路径和部署base。公共包变更使用包级Changeset；新产品运行独立首次/冻结安装、真实页面/菜单及刷新、主题文件事务，插件安装/卸载/失败回退；发布候选必须pack并对相同archive验收，不能再次重打包上传。G3证据包括真实九包、独立普通Vue、六生成工程、A↔B/C、20/100轮、六布局与两预设、双来源资源/坏内容降级、Screen构建图与原版回退。未来实际私服上传必须事先取得批准的目标registry、scope、版本、dist-tag，再验证下载SHA和冻结安装。候选必须保留验收同批真实 tgz 的 SHA，即使 pnpm 重打相同版本也可能因 JSON 字段顺序改变摘要。M4-03 十包 v9 候选、六独立工程和受控权限接口验收见 [M4-03 阶段报告](../verification/v3-monorepo-m4-access-operations-20261228.md)；当前未发布、未连接可用 Mac/Windows，不宣称跨平台或真实权限已通过。
+普通开发：typecheck、项目真实build，检查路径和部署base。公共包变更使用包级Changeset；新产品运行独立首次/冻结安装、真实页面/菜单及刷新、主题文件事务，插件安装/卸载/失败回退；发布候选必须pack并对相同archive验收，不能再次重打包上传。G3证据包括真实九包、独立普通Vue、六生成工程、A↔B/C、20/100轮、六布局与两预设、双来源资源/坏内容降级、Screen构建图与原版回退。未来实际私服上传必须事先取得批准的目标registry、scope、版本、dist-tag，再验证下载SHA和冻结安装。候选必须保留验收同批真实 tgz 的 SHA，即使 pnpm 重打相同版本也可能因 JSON 字段顺序改变摘要。M4-03 十包 v9 候选、六独立工程和受控权限接口验收见 [M4-03 阶段报告](../verification/v3-monorepo-m4-access-operations-20261228.md)；当前未发布、真实权限未验。本轮生成器专项已在Linux及原生Windows Chrome/Edge实际验证；macOS/Safari未验。当前适用证据与完整封装见 S4/S5 阶段报告。
 
 
 ## 9. 企业权限集成：操作与数据边界
@@ -155,3 +155,5 @@ console.log(access.resolve({ kind: 'page', pageKey: 'asset.detail' })) // 前端
 远程业务装配采用“装载权 → 可信定义 → 页面授权”的两段准入。后台首先下发全局与指定插件的装载码，宿主核验已信任来源/manifest 后登记定义；随后由授权系统按可信插件清单提供已知 pageKey、操作权限和菜单，动态刷新生效。装载权不自动授予路由、操作或数据；撤销装载权时同步撤销该插件的页面授权。部署端应维护可信业务插件目录，禁止向未完成注册的宿主下发未知 pageKey，避免将目录同步问题误当业务授权成功。
 
 真实后端环境准备与 M4-04 验收见 [真实权限系统联调准备清单](v3-iam-integration-checklist.md)。本地受控 200/403 与插件装配证据仅用于证明前端框架合同及后端拒绝链可接入，不替代企业 IAM 生产验收。
+
+> 2026-12-29更新：完整候选 v3 保留 v9 核心21个文件原始字节，再绑定双锁和生成器输入；S4与 S5 Linux/Windows实测结论参见[生成器 S4](../verification/v3-scaffold-s4-20261229.md)与[S5](../verification/v3-scaffold-s5-20261229.md)。真实IAM M4-04/G4仍暂缓。

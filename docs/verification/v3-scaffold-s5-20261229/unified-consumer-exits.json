@@ -1,0 +1,26 @@
+[
+  {
+    "name": "candidate",
+    "exit": 0
+  },
+  {
+    "name": "root-hybrid",
+    "exit": 0
+  },
+  {
+    "name": "pure-absolute",
+    "exit": 0
+  },
+  {
+    "name": "platform-vue",
+    "exit": 0
+  },
+  {
+    "name": "foundation",
+    "exit": 0
+  },
+  {
+    "name": "access",
+    "exit": 0
+  }
+]

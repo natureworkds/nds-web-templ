@@ -1,0 +1,39 @@
+(node:17) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:scaffold:consumer /workspace/scratch/5c844905133a/nds-scaffold-hardening
+> node scripts/scaffold-quality.mjs consumer
+
+(node:30) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "mode": "consumer",
+  "out": "/workspace/scratch/5c844905133a/nds-scaffold-hardening-evidence/s5/unified-proofs/nds-scaffold-proof-t3rzKd",
+  "summary": [
+    {
+      "name": "candidate",
+      "exit": 0
+    },
+    {
+      "name": "root-hybrid",
+      "exit": 0
+    },
+    {
+      "name": "pure-absolute",
+      "exit": 0
+    },
+    {
+      "name": "platform-vue",
+      "exit": 0
+    },
+    {
+      "name": "foundation",
+      "exit": 0
+    },
+    {
+      "name": "access",
+      "exit": 0
+    }
+  ],
+  "scope": "local checks"
+}

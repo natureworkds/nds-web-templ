@@ -1,0 +1,62 @@
+(node:125) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:132) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: root-only change does not release framework packages
+ok 1 - root-only change does not release framework packages
+  ---
+  duration_ms: 842.413668
+  type: 'test'
+  ...
+# Subtest: utils patch only; shell patch only; theme fixed group all three
+ok 2 - utils patch only; shell patch only; theme fixed group all three
+  ---
+  duration_ms: 3300.449892
+  type: 'test'
+  ...
+# Subtest: SDK independent patch and breaking peer relationship are visible in plan
+ok 3 - SDK independent patch and breaking peer relationship are visible in plan
+  ---
+  duration_ms: 2237.382218
+  type: 'test'
+  ...
+# Subtest: author tool is outside release set
+ok 4 - author tool is outside release set
+  ---
+  duration_ms: 1531.795677
+  type: 'test'
+  ...
+# Subtest: Access can be independently versioned after host integration
+ok 5 - Access can be independently versioned after host integration
+  ---
+  duration_ms: 766.746043
+  type: 'test'
+  ...
+# Subtest: real Changesets version only in disposable fixture updates fixed group and changelog; no commit, tag, remote
+ok 6 - real Changesets version only in disposable fixture updates fixed group and changelog; no commit, tag, remote
+  ---
+  duration_ms: 3426.506615
+  type: 'test'
+  ...
+# Subtest: SDK breaking candidate version exposes actual peer rewrite for human review
+ok 7 - SDK breaking candidate version exposes actual peer rewrite for human review
+  ---
+  duration_ms: 3842.045434
+  type: 'test'
+  ...
+# Subtest: tar listing parses exact LF and Windows CRLF lines, preserving all notice names
+ok 8 - tar listing parses exact LF and Windows CRLF lines, preserving all notice names
+  ---
+  duration_ms: 1.519868
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16100.2472

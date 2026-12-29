@@ -1,0 +1,13 @@
+{
+  "platform": "win32",
+  "browser": "159.0.4402.78",
+  "id": "native-pure",
+  "realSfc": true,
+  "event": true,
+  "mockAction": true,
+  "cssHmr": true,
+  "vueHmr": true,
+  "stateRetained": true,
+  "productionUnchanged": true,
+  "pageErrors": []
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "name": "candidate",
+    "exit": 0
+  },
+  {
+    "name": "generated",
+    "exit": 0
+  },
+  {
+    "name": "preview-dev",
+    "exit": 0
+  },
+  {
+    "name": "managed",
+    "exit": 0
+  },
+  {
+    "name": "stress100",
+    "exit": 0
+  }
+]

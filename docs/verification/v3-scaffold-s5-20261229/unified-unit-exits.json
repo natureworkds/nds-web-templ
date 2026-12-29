@@ -1,0 +1,26 @@
+[
+  {
+    "name": "types",
+    "exit": 0
+  },
+  {
+    "name": "root-unit",
+    "exit": 0
+  },
+  {
+    "name": "scaffold-unit",
+    "exit": 0
+  },
+  {
+    "name": "release-plan",
+    "exit": 0
+  },
+  {
+    "name": "governance",
+    "exit": 0
+  },
+  {
+    "name": "governance-tests",
+    "exit": 0
+  }
+]

@@ -1,0 +1,39 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:scaffold:unit /workspace/scratch/5c844905133a/nds-scaffold-hardening
+> node scripts/scaffold-quality.mjs unit
+
+(node:18) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "mode": "unit",
+  "out": "/workspace/scratch/5c844905133a/nds-scaffold-hardening-evidence/s5/unified-proofs/nds-scaffold-proof-linfY2",
+  "summary": [
+    {
+      "name": "types",
+      "exit": 0
+    },
+    {
+      "name": "root-unit",
+      "exit": 0
+    },
+    {
+      "name": "scaffold-unit",
+      "exit": 0
+    },
+    {
+      "name": "release-plan",
+      "exit": 0
+    },
+    {
+      "name": "governance",
+      "exit": 0
+    },
+    {
+      "name": "governance-tests",
+      "exit": 0
+    }
+  ],
+  "scope": "local checks"
+}

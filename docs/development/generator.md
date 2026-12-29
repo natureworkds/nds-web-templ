@@ -4,6 +4,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v3.4 | 2026-12-29 | S4/S5：完成Linux/Windows实际验证，严格修复Windows CRLF清单；Mac未验、未发布。 |
 | v3.3 | 2026-12-29 | S3 引入完整生成候选清单与 app/plugin 独立锁模板；历史 core-only 须显式兼容。 |
 | v3.2 | 2026-12-29 | 生成器专项 S1/S2：真实 SFC、统一远程清单、预览与独立开发、暂存生成和安全校验；固定生成器锁模板另行验收。 |
 | v3.1 | 2026-12-28 | 纳入独立 Access 候选，生成模板显式启用合成演示授权。 |
@@ -91,3 +92,7 @@ pnpm build
 公开供给前必须将模板宿主的内部 file: 候选切换成已验证 registry 版本并重新生成锁文件、验证默认命令；本地 tarball 验收不替代这一门禁。输出中的 vendor 二进制默认忽略，不把内部模式直接称为可公开模板。
 
 依据：[Quasar 官方脚手架](https://quasar.dev/start/quasar-cli)、[App Extension](https://quasar.dev/app-extensions/introduction)、项目 tools/create 与 scripts/verify-generator.mjs。固定版本和阈值是本项目验证基线。
+
+## 原生验收补充：当前完整候选 v3
+
+Linux/Windows实际证据见 [S4](../verification/v3-scaffold-s4-20261229.md) 与 [S5](../verification/v3-scaffold-s5-20261229.md)。固定完整24文件，首次frozen，真实preview/dev与组件热更；不将历史v9 core-only混当默认封装。本地统一质量入口 test:scaffold:unit、consumer、composition 实际通过；native Windows两浏览器已通过，Mac未验。维护者仅在本地复验，未启托管CI、未推送/发布。

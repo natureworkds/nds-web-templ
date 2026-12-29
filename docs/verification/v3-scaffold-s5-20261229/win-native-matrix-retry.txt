@@ -1,0 +1,18 @@
+
+> nds-web-templ@3.0.0 test:scaffold:native C:\Users\Administrator\NDS-scaffold-native-20261229-1903\repo
+> node tests/native-scaffold-matrix.mjs
+
+{
+  "platform": "win32",
+  "arch": "x64",
+  "node": "v22.22.2",
+  "root": "C:\\Users\\Administrator\\NDS-scaffold-native-20261229-1903\\native tests",
+  "proof": "C:\\Users\\Administrator\\NDS-scaffold-native-20261229-1903\\native tests\\attempt-0DcD5x",
+  "resume": true,
+  "channels": [
+    "chrome",
+    "msedge"
+  ],
+  "appLock": "ea8039860d5c745883f5c5b1be4f924b742f452bf7d7d82cb295eb8154dfa482",
+  "pluginLock": "99c4494f4599f1a6ecdc87543c83688d0ac77528f71f344ee894fd026a09f0e5"
+}

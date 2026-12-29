@@ -1,0 +1,27 @@
+{
+  "NDS-v3-Windows-CRLF-recheck-9301dc9b.zip": {
+    "sha256": "3597c7bb5582aa4184dce6453bbc90bfac48bba3f449afdd93a3d62cffa16d7b",
+    "bytes": 2143,
+    "files": 4
+  },
+  "NDS-v3-Windows-native-CRLF-initial-evidence.zip": {
+    "sha256": "d359c5b94314dcdf193edc193e396f1bec7c2b120ab364ac0c35b2da4072a339",
+    "bytes": 4359,
+    "files": 3
+  },
+  "NDS-v3-Windows-native-matrix-initial-9301dc9b.zip": {
+    "sha256": "c3f0e92120df58854cf4ac4b2448c4e83c53d188c8c5e6ab0580afc202ab03e6",
+    "bytes": 214330,
+    "files": 37
+  },
+  "NDS-v3-Windows-native-unpublished-pack-diagnostic.zip": {
+    "sha256": "c8f64f5fb8f413b2f207aa2d2becfd5b93c0bd6483c9cd77c3f843c470267817",
+    "bytes": 271397,
+    "files": 25
+  },
+  "NDS-v3-Windows原生完整浏览器复验证据-b3c2ecf4.zip": {
+    "sha256": "5ae4472adf59d315f0de0fa851e881331d21a853a2994d08d583d6b2cc7701b4",
+    "bytes": 62415,
+    "files": 62
+  }
+}

@@ -1,0 +1,221 @@
+(node:1143) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 test:foundation:pack /workspace/scratch/5c844905133a/nds-scaffold-hardening
+> pnpm packages:build && node tests/foundation-pack-consumers.mjs
+
+(node:1156) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> nds-web-templ@3.0.0 packages:build /workspace/scratch/5c844905133a/nds-scaffold-hardening
+> pnpm --filter @nds/utils build && pnpm --filter @nds/hooks build && pnpm --filter @nds/uno-preset build && pnpm --filter @nds/scripts build && pnpm --filter @nds/plugin-sdk build && pnpm --filter @nds/platform-runtime build && pnpm --filter @nds/theme-core build && pnpm --filter @nds/theme-runtime build && pnpm --filter @nds/theme-studio build && pnpm --filter @nds/shell build && pnpm --filter @nds/access build
+
+(node:1174) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/utils@2.2.0 build /workspace/scratch/5c844905133a/nds-scaffold-hardening/packages/utils
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:1192) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1213) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/hooks@2.2.0 build /workspace/scratch/5c844905133a/nds-scaffold-hardening/packages/hooks
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:1231) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1252) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/uno-preset@2.2.0 build /workspace/scratch/5c844905133a/nds-scaffold-hardening/packages/uno-preset
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:1270) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1291) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/scripts@2.2.0 build /workspace/scratch/5c844905133a/nds-scaffold-hardening/packages/scripts
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:1309) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1330) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/plugin-sdk@3.0.0 build /workspace/scratch/5c844905133a/nds-scaffold-hardening/packages/plugin-sdk
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:1348) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1369) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/platform-runtime@1.0.0-rc.3 build /workspace/scratch/5c844905133a/nds-scaffold-hardening/packages/platform-runtime
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:1387) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1408) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/theme-core@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-scaffold-hardening/packages/theme-core
+> node build.mjs && tsc -p tsconfig.build.json
+
+(node:1426) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1465) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/theme-runtime@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-scaffold-hardening/packages/theme-runtime
+> tsc -p tsconfig.build.json
+
+(node:1496) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/theme-studio@1.0.0-rc.1 build /workspace/scratch/5c844905133a/nds-scaffold-hardening/packages/theme-studio
+> vite build && vue-tsc -p tsconfig.build.json
+
+(node:1514) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v8.3.4 building client environment for production...
+transforming...
+(node:1514) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✓ 72 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/dock.css                        5.65 kB │ gzip:  1.61 kB
+dist/editor.css                      7.29 kB │ gzip:  1.86 kB
+dist/chunks/AssetImage-BjkT9nPc.js   1.57 kB │ gzip:  0.82 kB
+dist/dock.js                        30.87 kB │ gzip: 10.71 kB
+dist/editor.js                      75.23 kB │ gzip: 19.58 kB
+
+✓ built in 710ms
+(node:1571) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/shell@1.0.0-rc.3 build /workspace/scratch/5c844905133a/nds-scaffold-hardening/packages/shell
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json && vite build && vue-tsc -p tsconfig.ui.json
+
+(node:1589) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1610) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v8.3.4 building client environment for production...
+transforming...
+(node:1610) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1610) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1610) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1610) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1610) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✓ 39 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/blank.css                                      0.16 kB │ gzip:  0.14 kB
+dist/screen.css                                     0.60 kB │ gzip:  0.35 kB
+dist/admin.css                                     10.96 kB │ gzip:  2.45 kB
+dist/chunks/_plugin-vue_export-helper-B3ysoDQm.js   0.16 kB │ gzip:  0.15 kB
+dist/blank.js                                       0.41 kB │ gzip:  0.30 kB
+dist/screen.js                                      3.44 kB │ gzip:  1.51 kB
+dist/admin.js                                      41.84 kB │ gzip: 11.56 kB
+
+✓ built in 1.72s
+(node:1671) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @nds/access@1.0.0-rc.2 build /workspace/scratch/5c844905133a/nds-scaffold-hardening/packages/access
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})" && tsc -p tsconfig.build.json
+
+(node:1689) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1710) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Exact candidate archive {"name":"@nds/utils","version":"2.2.0","sha256":"7815861ee13446a567642a7dd0a54a6178423810d89f1e8e1ecea1ce816d849b","sourceCommit":"d3953c7540102bfc699c1acaa49b5394a74bd310"}
+Actual archive utils 15
+Exact candidate archive {"name":"@nds/hooks","version":"2.2.0","sha256":"125159bcd89e65114628c1d99cbf2cddd58b53db1ad4a8eb2c22efaaed586403","sourceCommit":"d3953c7540102bfc699c1acaa49b5394a74bd310"}
+Actual archive hooks 17
+Exact candidate archive {"name":"@nds/uno-preset","version":"2.2.0","sha256":"1c98864672b3cac45de4a4cbe1d39b52572b24ccbc238ea2b0cf58b77244bca0","sourceCommit":"d3953c7540102bfc699c1acaa49b5394a74bd310"}
+Actual archive uno-preset 5
+Actual archive scripts 28
+Exact candidate archive {"name":"@nds/plugin-sdk","version":"3.0.0","sha256":"c40c660bb606bf8520da40d5250c6f5f022898702cafd4e5ccab87ab58a56658","sourceCommit":"d3953c7540102bfc699c1acaa49b5394a74bd310"}
+Actual archive plugin-sdk 9
+Native utilities passed
+Node24 Native utilities passed
+Known upstream strict declaration error node_modules/.pnpm/unconfig@7.5.0/node_modules/unconfig/dist/index.d.mts(8,61): error TS2304: Cannot find name 'Args'.
+/* layer: preflights */
+*,::before,::after{--un-rotate:0;--un-rotate-x:0;--un-rotate-y:0;--un-rotate-z:0;--un-scale-x:1;--un-scale-y:1;--un-scale-z:1;--un-skew-x:0;--un-skew-y:0;--un-translate-x:0;--un-translate-y:0;--un-translate-z:0;--un-ring-offset-shadow:0 0 rgb(0 0 0 / 0);--un-ring-shadow:0 0 rgb(0 0 0 / 0);--un-shadow-inset: ;--un-shadow:0 0 rgb(0 0 0 / 0);--un-ring-inset: ;--un-ring-offset-width:0px;--un-ring-offset-color:#fff;--un-ring-width:0px;--un-ring-color:rgb(147 197 253 / 0.5);}::backdrop{--un-rotate:0;--un-rotate-x:0;--un-rotate-y:0;--un-rotate-z:0;--un-scale-x:1;--un-scale-y:1;--un-scale-z:1;--un-skew-x:0;--un-skew-y:0;--un-translate-x:0;--un-translate-y:0;--un-translate-z:0;--un-ring-offset-shadow:0 0 rgb(0 0 0 / 0);--un-ring-shadow:0 0 rgb(0 0 0 / 0);--un-shadow-inset: ;--un-shadow:0 0 rgb(0 0 0 / 0);--un-ring-inset: ;--un-ring-offset-width:0px;--un-ring-offset-color:#fff;--un-ring-width:0px;--un-ring-color:rgb(147 197 253 / 0.5);}
+/* layer: shortcuts */
+.absolute-lt{position:absolute;left:0;top:0;}
+.flex-center{display:flex;align-items:center;justify-content:center;}
+.nowrap-hidden{overflow:hidden;white-space:nowrap;}
+SDK native passed
+Node24 SDK native passed
+SDK native passed
+Node24 SDK native passed
+{
+  "node": "v22.22.2",
+  "browser": "158.0.8127.0",
+  "archives": 5,
+  "results": [
+    {
+      "name": "utils",
+      "native": true,
+      "browserStorage": true,
+      "types": true,
+      "node24": true
+    },
+    {
+      "name": "hooks",
+      "vue": true,
+      "reactivity": true,
+      "timer": true,
+      "table": true,
+      "types": true,
+      "noUtilsDependency": true
+    },
+    {
+      "name": "uno-preset",
+      "actualCSS": true,
+      "consumerTypes": true,
+      "upstreamStrictException": "unconfig 7.5.0 TS2304 Args"
+    },
+    {
+      "name": "scripts",
+      "nativeBin": true,
+      "help": true,
+      "version": true,
+      "types": true,
+      "noImportSideEffect": true,
+      "legacyReleaseBlocked": true,
+      "noGitOrVersionChange": true
+    },
+    {
+      "name": "plugin-sdk",
+      "zod": "3.24.4",
+      "native": true,
+      "types": true,
+      "positiveNegativeGuards": true,
+      "singleton": true,
+      "mock": true,
+      "node24": true
+    },
+    {
+      "name": "plugin-sdk",
+      "zod": "4.6.7",
+      "native": true,
+      "types": true,
+      "positiveNegativeGuards": true,
+      "singleton": true,
+      "mock": true,
+      "node24": true
+    }
+  ]
+}
