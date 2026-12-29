@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "state": "unpublished-scaffold-candidate",
+  "catalogSha256": "e9ad47f58c71788107baeedc3523d321cc73745150133c55cf45772f02c0f76a",
+  "generatorSourceCommit": "44004679ff7e16eee26bcfb397897a4ff0952309",
+  "generatorSha256": "45391754b317123a7b53f354474b862fafa063cf31ba9dd86357ecb9de17852c",
+  "node": "22.22.2",
+  "packageManager": "pnpm@10.29.2",
+  "locks": {
+    "app": {
+      "file": "app.pnpm-lock.yaml",
+      "sha256": "ea8039860d5c745883f5c5b1be4f924b742f452bf7d7d82cb295eb8154dfa482",
+      "dependencySha256": "f9cd13cd9e0ca5b1383d3d32c1b2fb6d03af0956caa79fb73ac24faf9e83d923"
+    },
+    "plugin": {
+      "file": "plugin.pnpm-lock.yaml",
+      "sha256": "99c4494f4599f1a6ecdc87543c83688d0ac77528f71f344ee894fd026a09f0e5",
+      "dependencySha256": "bc607e584cba50de92f3ab38bfa26e2de4119c7484f3f5d8733bdcccab5f1f79"
+    }
+  },
+  "validatedInstall": {
+    "platform": "linux",
+    "arch": "x64",
+    "installedFiles": {
+      "app": 190,
+      "plugin": 7
+    }
+  }
+}
