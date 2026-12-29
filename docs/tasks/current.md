@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 2026-12-29 · Safari 原生验收准备（仍 23/27）
+
+补充原生 Safari WebDriver 测试入口与三产品预览、开发探针，Linux Chromium 准备复验及驱动单测通过；仅验证测试逻辑，不替代原生 Safari。待 Mac 连接后执行真实 Chrome/Safari、纯插件/互装及最终门禁。见 [Safari 补验准备与实证](../verification/v3-scaffold-safari-preparation-20261229.md)。
+
 ## 2026-12-29 · 生成器专项 S5 阶段交付（23/27）
 
 Linux/Windows 原生与本地统一门禁通过，原有44/44、9个独立生成工程、六布局与互装复验通过。macOS 原生 Chrome/Safari 未验，S6-01/02/03 依赖其最终验收，保留阶段交付性质。按负责人授权，将完整源码和 [V2.2 手册、图册与实践材料](../development/v3-handbook-v2.2/README.md) 纳入独立分支 `fix/v3-scaffold-hardening`，不合并或覆盖原迁移分支，不启动托管 CI 或发布 registry。真实 IAM M4-04/G4 暂缓。见 [阶段报告](../verification/v3-scaffold-stage-delivery-20261229.md)。

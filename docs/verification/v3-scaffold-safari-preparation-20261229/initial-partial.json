@@ -1,0 +1,11 @@
+{
+  "platform": "linux",
+  "arch": "x64",
+  "node": "v22.22.2",
+  "nativeSafari": false,
+  "preparationOnly": true,
+  "results": [],
+  "initialConsole": "Safari WebDriver cannot assert initial console; inspect actual native startup separately",
+  "browserVersion": "158.0.8127.0",
+  "capabilities": null
+}
