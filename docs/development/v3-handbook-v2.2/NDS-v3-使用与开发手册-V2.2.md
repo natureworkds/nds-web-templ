@@ -1,12 +1,12 @@
 # NDS Web Template v3 使用、开发与工程实践手册
 
-**版本：V2.2（生成器冻结封装与跨平台验收更新版） · 2026-12-29**  
+**版本：V2.2（生成器冻结封装与三平台最终本地验收版） · 2026-12-29**\
 **适用对象：** 前端初学者、产品与实施人员、业务开发者、三方插件开发者、框架维护者与项目负责人。  
 **项目：** [natureworkds/nds-web-templ](https://github.com/natureworkds/nds-web-templ) · [migration/monorepo-v3](https://github.com/natureworkds/nds-web-templ/tree/migration/monorepo-v3)  
 **原迁移远端源码基线：** [`85252e29a809fddf6aba0cc4542a2931c8abc320`](https://github.com/natureworkds/nds-web-templ/commit/85252e29)；相对原 `feat/v3-rebuild` 新增 60 次迁移提交，保留完整历史。  
-**本轮源码：** 本地 `fix/v3-scaffold-hardening` `56b0e8ddd5aaedb0ddea69f8ebbb390d179460ff`（未推送）。
+**本轮源码：** 本地 `fix/v3-scaffold-hardening` `0a56b23bda5da09f48741649d6dbbfd5673ef706`（源基线，阶段提交 2cefb1ac 已推送；本轮最终验收增量待推送）。
 **包候选：** 完整封装 v3（原 v9 十包归档字节保持不变），核心归档源提交 `d3953c7540102bfc699c1acaa49b5394a74bd310`，与源码交接提交不是同一概念。  
-**状态：** Monorepo 28/30；生成器专项 23/27（Linux 与 Windows、统一入口已验）；macOS 未连接待实测，S6 最终门禁暂不全勾选；真实企业 IAM（身份与访问管理）M4-04 暂缓，G4 最终验收未执行；未实际发布 npm/私服，不能用于宣称生产授权完成。
+**状态：** Monorepo 28/30；生成器专项 27/27（Linux、Windows、macOS 三平台及最终本地统一门禁通过，最终交付见验收报告）；真实企业 IAM（身份与访问管理）M4-04 暂缓，G4 最终验收未执行；未实际发布 npm/私服，不能用于宣称生产授权完成。
 
 > **先看这一页。** NDS 是可复用前端工程基座，而非一个已经交付业务功能、账号和生产权限的成品。要看界面、体验模板，启动原仓即可；要创建自己的系统，用脚手架从同批候选包生成独立工程；要扩展业务能力，优先写无壳业务域或插件；要维护框架，进入相应 `packages/` 包。本文所写命令和路径以当前基线源码为依据，不把旧版双 UI、隐式路由或 AE alpha 版本的文档混入当前操作步骤。
 
@@ -26,7 +26,7 @@
 | 2026-12-28 V2.0 | 基于 `85252e29`，重新梳理独立包、Shell、可信导航、资源、App-as-a-Plugin、Access 与发布候选；按三种角色组织；补充源代码导航和实验。 |
 
 | 2026-12-28 V2.1 | 15 张基于真实源码的新交互图，完整 Git 目录索引与逐层职责，补充静态/远程插件依赖、装配、跨域动作与升级卸载时序；原 V2.0 实践及验收边界保留。 |
-| 2026-12-29 V2.2 | 完整冻结封装、生成器分工、开发与部署、Linux/Windows原生验证、测试失败及复验边界；增加图16和当前Git文件索引。 |
+| 2026-12-29 V2.2 | 完整冻结封装、生成器分工、开发与部署、Linux/Windows/macOS 原生验证、最终综合验收与测试失败复验；增加图16和当前 Git 文件索引。 |
 
 > **图解使用方法：** HTML 中点击任意图形节点或时序步骤查看职责、精确源码行号及固定提交链接，可放大、缩小、全宽查看；Markdown 版图形源与 SVG 在 ZIP 中。原仓 docs/architecture 的 Archify 图是 V1 历史证据，本版用 Graphviz + 离线交互 SVG 实现同类可追溯图解，不引入产品依赖。
 
@@ -1205,7 +1205,7 @@ pnpm release:prepare /absolute/new/candidate /absolute/evidence/exits.tsv
 pnpm packages:check /absolute/new/candidate /absolute/evidence/exits.tsv
 ```
 
-`release:prepare`/`packages:pack` 要求 Git 干净、无待审核 release plan、输出目录在仓外且**从未存在**，只构建/打包，不会发布。`packages:check` 校验真实 tgz、archive manifest、依赖/peer、SBOM、许可/来源及证据与锁指纹；SBOM 为实际运行/optional/peer 路径成分清单（排除纯开发依赖），不是完整漏洞扫描/跨平台许可审计/数字签名。保留原候选 bytes：重打同版本可能因归档内容或 JSON 键顺序改变 SHA；要部署的必须是已通过测试的同一批实际字节。Windows 本地诊断打包与校验已实际通过：独立克隆保留准确 Changesets base ref；Windows bsdtar CRLF 清单由共享解析器规范行分隔，验证严格许可证和 SBOM，不改变 tarball 字节。初始缺失 base 的失败也保留。打包只得到新的 core-only 候选，不代表可直接用于默认生成器；维护者还须用已真实验证的独立 app/plugin 依赖与锁，运行 `pnpm scaffold:lock-candidate <core-candidate> <new-output-dir> <validated-app-dir> <validated-plugin-dir>` 绑定源、catalog、锁和已装文件。完成真实冷、热、互装及平台矩阵再作为完整封装。普通开发者直接消费本次已经核验的原 v3 完整封装，不重打同版。
+`release:prepare`/`packages:pack` 要求 Git 干净、无待审核 release plan、输出目录在仓外且**从未存在**，只构建/打包，不会发布。`packages:check` 校验真实 tgz、archive manifest、依赖/peer、SBOM、许可/来源及证据与锁指纹；SBOM 为实际运行/optional/peer 路径成分清单（排除纯开发依赖），不是完整漏洞扫描/跨平台许可审计/数字签名。保留原候选 bytes：重打同版本可能因归档内容或 JSON 键顺序改变 SHA；要部署的必须是已通过测试的同一批实际字节。Windows 与 macOS 本地诊断打包与校验已实际通过：独立克隆保留准确 Changesets base ref；Windows bsdtar CRLF 清单由共享解析器规范行分隔，验证严格许可证和 SBOM，不改变 tarball 字节。初始缺失 base 的失败也保留。打包只得到新的 core-only 候选，不代表可直接用于默认生成器；维护者还须用已真实验证的独立 app/plugin 依赖与锁，运行 `pnpm scaffold:lock-candidate <core-candidate> <new-output-dir> <validated-app-dir> <validated-plugin-dir>` 绑定源、catalog、锁和已装文件。完成真实冷、热、互装及平台矩阵再作为完整封装。普通开发者直接消费本次已经核验的原 v3 完整封装，不重打同版。
 
 ### 26.2 私服/registry 的正确发布门禁（尚未执行）
 
@@ -1282,7 +1282,7 @@ Windows PowerShell 环境变量设置写法 `$env:VITE_NDS_PRODUCT_KIND='screen'
 
 ### 29.1 已验收的真实范围
 
-正式交接源码 `85252e29` 在 GitHub 远端 `migration/monorepo-v3`，对照原 f5560e61 共 60 次提交、0 behind；原分支未更改。本轮生成器专项通过后的本地修复分支尚未推送，不能把新的 SHA 当远端已存在。实际本地产品源 `e8434c1a2b3eb5f2ee00265f245bd77110fa6063`，v9 候选封装源 `d3953c7540102bfc699c1acaa49b5394a74bd310`。源码交接最后提交是记录暂缓事实，不改变 v9 归档。禁止混用源 commit、包版本与测试环境。
+正式交接源码 `85252e29` 在 GitHub 远端 `migration/monorepo-v3`，对照原 f5560e61 共 60 次提交、0 behind；原分支未更改。专项已推送阶段 2cefb1ac；本轮最终原生与交付增量尚未推送，不把新的 SHA 当作远端已存在。实际本地产品源 `e8434c1a2b3eb5f2ee00265f245bd77110fa6063`，v9 候选封装源 `d3953c7540102bfc699c1acaa49b5394a74bd310`。源码交接最后提交是记录暂缓事实，不改变 v9 归档。禁止混用源 commit、包版本与测试环境。
 
 | 范围 | 已有可追溯证据 | 边界 |
 |---|---|---|
@@ -1292,7 +1292,7 @@ Windows PowerShell 环境变量设置写法 `$env:VITE_NDS_PRODUCT_KIND='screen'
 | M4-01/02/03 | Access 合同、统一路由菜单授权、操作/服务/插件/AI、受控 200/403 | 合成 IAM 和数据，真实权限尚未对接 |
 | M4-04/G4 | **暂缓 / 未开始，均未验收** | 不改成已通过；后续项目负责人明确恢复再执行 |
 
-原 Monorepo M4-03 的历史本地证据是 Linux x64、Node22.22.2/24.24.0、pnpm10.29.2、Chrome Headless Shell156.0.8078.4，最终 **44/44 门禁 exit0、95 单测、7发布策略、10治理**；十个实际归档、六个独立工程首次/冻结安装/类型/真实 build；A↔B/C 装配，两宿主各八次受控 API（其中四次 HTTP403，允许路径另包含一次在途取消）、19 次快照受管检查，Access 撤权与资源域复验。根单插件100轮 heap 净增 +1.18 MiB、C双插件100轮 +2.05MiB（阈值 4 MiB）；根 89 项轨几何、74 项固定标签、80 品牌几何、20 跨壳、60组导航，以及官方主题专项28/54组等通过。历史 macOS M0–M5 的证据保留原候选，不能代换最新版 Monorepo 的原生 Mac/Windows 结果。真实生产 CDN、实际 registry、托管 CI、真实 IAM/AI 网关/生产权限数据均未最终验收，原 M4-03 历史候选的 Edge/Safari 证据边界不变；本轮完整 v3 候选已在 Windows Chrome、Edge 实际复验，macOS/Safari 仍未验。
+原 Monorepo M4-03 的历史本地证据是 Linux x64、Node22.22.2/24.24.0、pnpm10.29.2、Chrome Headless Shell156.0.8078.4，最终 **44/44 门禁 exit0、95 单测、7发布策略、10治理**；十个实际归档、六个独立工程首次/冻结安装/类型/真实 build；A↔B/C 装配，两宿主各八次受控 API（其中四次 HTTP403，允许路径另包含一次在途取消）、19 次快照受管检查，Access 撤权与资源域复验。根单插件100轮 heap 净增 +1.18 MiB、C双插件100轮 +2.05MiB（阈值 4 MiB）；根 89 项轨几何、74 项固定标签、80 品牌几何、20 跨壳、60组导航，以及官方主题专项28/54组等通过。历史 macOS M0–M5 的证据保留原候选，不能代换最新版 Monorepo 的原生 Mac/Windows 结果。真实生产 CDN、实际 registry、托管 CI、真实 IAM/AI 网关/生产权限数据均未最终验收，原 M4-03 历史候选的 Edge/Safari 证据边界不变；本轮完整 v3 候选已在 Windows Chrome、Edge 及 macOS Chrome、Safari 实际复验。
 
 ### 29.2 恢复真实 IAM 的清单（此文只说明，不启动实施）
 
@@ -1385,7 +1385,7 @@ V2.1 历史图解以交接提交 `85252e29a809fddf6aba0cc4542a2931c8abc320` 为�
 ## 附录 C. V2.2 专项变更与可复验边界
 
 
-本轮保留原主题、Shell、业务与十个公共包源码及原 v9 所有21个 core 文件；仅修改生成器、安全路径、冻结锁、构建/开发/预览工具、发布校验与质量工具。Linux Node22.22.2/24.24.0、pnpm10.29.2、Chrome158；Windows x64 本机 Node22.22.2/pnpm10.29.2、Chrome159.0.8154.113 与 Edge159.0.4402.78 已真实验证。Mac 不在可访问设备中，**macOS/Safari 原生未验收**；真实企业 IAM M4-04/G4 暂缓，托管CI/registry发布未执行。
+本轮保留原主题、Shell、业务与十个公共包源码及原 v9 所有21个 core 文件；仅修改生成器、安全路径、冻结锁、构建/开发/预览工具、发布校验与质量工具。Linux Node22.22.2/24.24.0、pnpm10.29.2、Chrome158；Windows x64 本机 Node22.22.2/pnpm10.29.2、Chrome159.0.8154.113 与 Edge159.0.4402.78 已真实验证。MacBook Pro macOS 27.3 arm64，固定 Node22.22.2/pnpm10.29.2，原生 Chrome159.0.8154.113、Safari27.3 已真实验收；真实企业 IAM M4-04/G4 暂缓，托管CI/registry发布未执行。
 
 ### 验收证据矩阵
 
@@ -1396,9 +1396,14 @@ V2.1 历史图解以交接提交 `85252e29a809fddf6aba0cc4542a2931c8abc320` 为�
 | Linux | 九独立工程、六产品/路径真实preview & dev/HMR/12次AE mock、五共享、受管A↔B、普通Vue、App+pure；100轮单/双插件净增1.18/2.10MiB，低于4MiB |
 | 原有UI | 60/60导航；官方预设28、主题文件54、rail89、固定标签74、brand80、20轮主题切换；原版Hybrid 11 CSS字节一致 |
 | Windows | 首次frozen/离线、3产品与pure真实构建，Chrome/Edge各3真实运行，6×2 AE mock、CSS/代码HMR、生产完整SHA未变；两浏览器App+pure、4负例、纯插件本地mock/事件/HMR/卸载均通过 |
-| 跨平台发布 | Windows原生许可证/归档 CRLF 修复后，9发布策略、7路径/封装测试；新本地core-only诊断打包和校验10包均通过。诊断包不替换冻结v3、不代表正式发布 |
-| 统一入口 | 私有根 unit、consumer、composition 三个 `pnpm test:scaffold:*` 入口实际执行均 exit0，native 在 Windows 实际通过；`release` 为聚合本地入口（未额外重复运行其包装命令），不自动执行CI或发布，完整发行仍需全部批准门禁 |
-| 未验 | macOS/Safari 原生、真实企业 IAM、生产CDN/私服与托管CI，不用其他OS或mock代替 |
+| macOS | 原生 Chrome159、Safari27.3 各3产品，12次AE、真实 preview/dev HMR、纯插件互装、生产全SHA保持；Safari 1280px桌面三次稳定复验和800px窄屏真实操作通过；97单测、10治理、9发布策略，实际冻结根933依赖 |
+| 跨平台发布 | Windows 与 macOS 本地 core-only 十包诊断 pack/check 均通过；CRLF 仅规范分隔；诊断包不替换冻结v3、不代表正式发布 |
+| 统一入口 | unit、consumer、composition 和最终 `pnpm test:scaffold:release` 聚合入口均实际执行 exit0；native 已在 Windows/macOS 实际通过，不自动执行托管CI或发布 |
+| 未验 | 真实企业 IAM、生产CDN/私服发布与托管CI，不用 mock 代替；不属于本地生成器27项阶段完成的生产放行 |
+
+### 原生 Safari 复验
+
+macOS 使用内置 Safari WebDriver、真实浏览器而非 WebKit 近似；直接预览加回环 HTML 观察器、开发启动与刷新错误记录、真实点击动作等待、桌面与紧凑视口、全产物 SHA，并保留初始点击拦截/过渡失败和三次相同用例复验。参阅 `docs/verification/v3-scaffold-s5-macos-20261229.md`。
 
 ### 四条实践边界
 
@@ -1411,7 +1416,7 @@ V2.1 历史图解以交接提交 `85252e29a809fddf6aba0cc4542a2931c8abc320` 为�
 
 ## 当前本地源码定位（交付 bundle） {#local-source-reference}
 
-当前测试和生成器整改分支未推送，请在交付源码 clone 中定位以下真实行号。目录检索中变更文件的本地链接指向本节，不伪造远端链接。
+专项分支已推送阶段提交 2cefb1ac，新增原生验收及最终增量待推送，请在交付源码 clone 中定位以下真实行号。目录检索中变更文件的本地链接指向本节，不伪造远端链接。
 
 <span id="src16-core"></span>**原十包核心候选 / 归档＋SBOM**：`scripts/release-pack.mjs:14-63`，local pack 只生成 core-only；不得发布或重打同版冒充原冻结包。
 
@@ -1431,5 +1436,7 @@ V2.1 历史图解以交接提交 `85252e29a809fddf6aba0cc4542a2931c8abc320` 为�
 
 <span id="src16-pack"></span>**统一打包校验**：`scripts/release-policy.mjs:12-63`，归档列表仅归一 LF/CRLF 行分隔，许可证/SBOM/成员字节不放宽；Windows使用固定pnpm JS CLI。
 
-<span id="src16-matrix"></span>**独立验证／回归 / 生产字节保持**：`tests/native-scaffold-matrix.mjs:44-94`，三产品两浏览器、锁和实际安装、先构建并计算host/remote SHA，再运行preview/dev/HMR和互装。
+<span id="src16-matrix"></span>**独立验证／回归 / 生产字节保持**：`tests/native-scaffold-matrix.mjs:44-94`，Windows Chrome/Edge 与 macOS Chrome 三产品、锁和实际安装；先构建并计算 host/remote SHA，再运行 preview/dev/HMR 和互装。
+
+<span id="src16-safari"></span>**macOS 原生 Safari / 预览/开发/组合验收**：`tests/native-safari-probe.mjs:155-192`，原生 safaridriver 真实三产品，局部错误观察、HMR、AE；再用原生 WebDriver 点击验证纯插件与宿主互装。
 

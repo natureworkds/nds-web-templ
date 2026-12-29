@@ -1,5 +1,5 @@
 # V2.2 图解源码定位
-原15图保持远端 85252e29；当前变更未推送，图16源路径在交付的Git bundle中核验。
+原15图保持远端 85252e29；图16使用最终原生验收源码基线，新增验收增量保留本地可核验 Git bundle。
 ## 图 1 · NDS v3 总体架构
 - 用户 / 浏览器：`src/App.vue:1-36`；https://github.com/natureworkds/nds-web-templ/blob/85252e29a809fddf6aba0cc4542a2931c8abc320/src/App.vue#L1-L36
 - 业务应用宿主 / App / ScreenApp：`quasar.config.ts:13-38`；https://github.com/natureworkds/nds-web-templ/blob/85252e29a809fddf6aba0cc4542a2931c8abc320/quasar.config.ts#L13-L38
@@ -146,13 +146,14 @@
 - 同一 AE 实例 / createHttp(getNdsRequest())：`src/boot/access-service.ts:39-49`；https://github.com/natureworkds/nds-web-templ/blob/85252e29a809fddf6aba0cc4542a2931c8abc320/src/boot/access-service.ts#L39-L49
 - 业务 API（后端鉴权）：`src/api/factory.ts:7-13`；https://github.com/natureworkds/nds-web-templ/blob/85252e29a809fddf6aba0cc4542a2931c8abc320/src/api/factory.ts#L7-L13
 ## 图 16 · 应用与纯插件生成器、完整封装和质量门禁
-- 原十包核心候选 / 归档＋SBOM：`scripts/release-pack.mjs:14-63`；本地源码 56b0e8dd
-- scaffold:lock-candidate / 锁与源指纹绑定：`scripts/scaffold-lock-candidate.mjs:10-55`；本地源码 56b0e8dd
-- 完整封装 v3 / 24个实际文件：`tools/create/scaffold-locks.mjs:87-107`；本地源码 56b0e8dd
-- scaffold:app / 可运行宿主＋业务远程：`tools/create/app-scaffold.mjs:16-33`；本地源码 56b0e8dd
-- scaffold:plugin / SFC＋playground＋remote：`tools/create/plugin-scaffold.mjs:15-60`；本地源码 56b0e8dd
-- 路径与源输入门禁：`tools/create/target.mjs:9-61`；本地源码 56b0e8dd
-- 冻结安装／实际消费：`tools/create/candidate.mjs:82-100`；本地源码 56b0e8dd
-- 开发期／生产隔离：`build/plugins/dev-runtime-optimizer.ts:19-35`；本地源码 56b0e8dd
-- 统一打包校验：`scripts/release-policy.mjs:12-63`；本地源码 56b0e8dd
-- 独立验证／回归 / 生产字节保持：`tests/native-scaffold-matrix.mjs:44-94`；本地源码 56b0e8dd
+- 原十包核心候选 / 归档＋SBOM：`scripts/release-pack.mjs:14-63`；本地源码 0a56b23b
+- scaffold:lock-candidate / 锁与源指纹绑定：`scripts/scaffold-lock-candidate.mjs:10-55`；本地源码 0a56b23b
+- 完整封装 v3 / 24个实际文件：`tools/create/scaffold-locks.mjs:87-107`；本地源码 0a56b23b
+- scaffold:app / 可运行宿主＋业务远程：`tools/create/app-scaffold.mjs:16-33`；本地源码 0a56b23b
+- scaffold:plugin / SFC＋playground＋remote：`tools/create/plugin-scaffold.mjs:15-60`；本地源码 0a56b23b
+- 路径与源输入门禁：`tools/create/target.mjs:9-61`；本地源码 0a56b23b
+- 冻结安装／实际消费：`tools/create/candidate.mjs:82-100`；本地源码 0a56b23b
+- 开发期／生产隔离：`build/plugins/dev-runtime-optimizer.ts:19-35`；本地源码 0a56b23b
+- 统一打包校验：`scripts/release-policy.mjs:12-63`；本地源码 0a56b23b
+- 独立验证／回归 / 生产字节保持：`tests/native-scaffold-matrix.mjs:44-94`；本地源码 0a56b23b
+- macOS 原生 Safari / 预览/开发/组合验收：`tests/native-safari-probe.mjs:155-192`；本地源码 0a56b23b

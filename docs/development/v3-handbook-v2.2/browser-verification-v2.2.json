@@ -2,8 +2,9 @@
   {
     "file": "NDS-v3-使用与开发手册-V2.2.html",
     "diagrams": 16,
-    "files": 1602,
+    "files": 1634,
     "newNodeClick": true,
+    "safariNodeClick": true,
     "localSourceAnchor": true,
     "search": true,
     "noExternal": true,
@@ -13,8 +14,9 @@
   {
     "file": "NDS-v3-架构图解与源码地图-V2.2.html",
     "diagrams": 16,
-    "files": 1602,
+    "files": 1634,
     "newNodeClick": true,
+    "safariNodeClick": true,
     "localSourceAnchor": true,
     "search": true,
     "noExternal": true,

@@ -1,4 +1,4 @@
-nds-web-templ/  56b0e8ddd5aaedb0ddea69f8ebbb390d179460ff
+nds-web-templ/  0a56b23bda5da09f48741649d6dbbfd5673ef706
 ├── .changeset/
 │   ├── config.json
 │   └── README.md
@@ -208,6 +208,17 @@ nds-web-templ/  56b0e8ddd5aaedb0ddea69f8ebbb390d179460ff
 │   │   │   │   ├── 00-project.mdc.template
 │   │   │   │   └── AGENTS.md.template
 │   │   │   └── quality.yml.template
+│   │   ├── v3-handbook-v2.2/
+│   │   │   ├── browser-verification-v2.2.json
+│   │   │   ├── diagram-source-index.md
+│   │   │   ├── directory-index.csv
+│   │   │   ├── directory-tree.txt
+│   │   │   ├── NDS-v3-V2.2-完整手册图解与实践源文件.zip
+│   │   │   ├── NDS-v3-V2.2-实践材料.zip
+│   │   │   ├── NDS-v3-使用与开发手册-V2.2.html
+│   │   │   ├── NDS-v3-使用与开发手册-V2.2.md
+│   │   │   ├── NDS-v3-架构图解与源码地图-V2.2.html
+│   │   │   └── README.md
 │   │   ├── agent-governance.md
 │   │   ├── ci-and-release.md
 │   │   ├── directory-guide.md
@@ -839,6 +850,23 @@ nds-web-templ/  56b0e8ddd5aaedb0ddea69f8ebbb390d179460ff
 │   │   │   ├── win-native-matrix-retry.exit
 │   │   │   ├── win-native-matrix-retry.txt
 │   │   │   └── win-pure-production-baseline.json
+│   │   ├── v3-scaffold-s5-macos-20261229/
+│   │   │   ├── chrome-B-preview-dev.json
+│   │   │   ├── chrome-E-preview-dev.json
+│   │   │   ├── chrome-G-preview-dev.json
+│   │   │   ├── chrome-native-app-pure-stable.txt
+│   │   │   ├── chrome-pure-playground.json
+│   │   │   ├── safari-native-app-pure-compact-stable.txt
+│   │   │   ├── safari-native-app-pure-stable-1.txt
+│   │   │   ├── safari-native-app-pure-stable-2.txt
+│   │   │   ├── safari-native-app-pure-stable-3.txt
+│   │   │   ├── safari-preview-dev.json
+│   │   │   ├── safari-pure-playground.json
+│   │   │   └── summary.json
+│   │   ├── v3-scaffold-safari-preparation-20261229/
+│   │   │   ├── driver-unit.txt
+│   │   │   ├── initial-partial.json
+│   │   │   └── linux-preparation-final.json
 │   │   ├── v3-theme-generator-20261224/
 │   │   │   ├── direct-embed-results.json
 │   │   │   ├── nds-admin-scoped-preview.css
@@ -990,6 +1018,9 @@ nds-web-templ/  56b0e8ddd5aaedb0ddea69f8ebbb390d179460ff
 │   │   ├── v3-scaffold-s3-20261229.md
 │   │   ├── v3-scaffold-s4-20261229.md
 │   │   ├── v3-scaffold-s5-20261229.md
+│   │   ├── v3-scaffold-s5-macos-20261229.md
+│   │   ├── v3-scaffold-safari-preparation-20261229.md
+│   │   ├── v3-scaffold-stage-delivery-20261229.md
 │   │   ├── v3-theme-feedback-recovery-20261225.json
 │   │   ├── v3-top-menu-icons-20261225.json
 │   │   └── v3-windows-validation-20261220.md
@@ -1721,11 +1752,15 @@ nds-web-templ/  56b0e8ddd5aaedb0ddea69f8ebbb390d179460ff
 │   ├── m4-ai-runtime.e2e.mjs
 │   ├── m5-stress-memory.e2e.mjs
 │   ├── native-pure-playground.mjs
+│   ├── native-safari-probe.mjs
 │   ├── native-scaffold-matrix.mjs
 │   ├── official-slider-pointer-diagnostic.mjs
 │   ├── platform-runtime-consumer.mjs
 │   ├── release-plan.test.mjs
 │   ├── request-generated-types.ts
+│   ├── safari-native-driver.mjs
+│   ├── safari-native-driver.test.mjs
+│   ├── safari-native-page.mjs
 │   ├── scaffold-app-pure-composition.mjs
 │   ├── scaffold-installed-lock.mjs
 │   ├── scaffold-lock-envelope.test.mjs
