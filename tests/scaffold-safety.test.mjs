@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { validSlug, assertPluginId, assertTitle, normalizeBasePath } from '../tools/create/identity.mjs';
 import { verifyTarget, withScaffoldTarget } from '../tools/create/target.mjs';
-import { sourceFiles, copySourceFiles } from '../tools/create/source-files.mjs';
+import { sourceFiles, copySourceFiles, readSourceInput } from '../tools/create/source-files.mjs';
 
 test('Identifiers, titles and deployment base validate without writing', () => {
   assert.ok(validSlug('water-portal'));
@@ -82,4 +82,22 @@ test('Only tracked deployable template files are copied, excluding local secrets
   } finally {
     await rm(parent, {recursive:true,force:true});
   }
+});
+
+test('Locally generated product declaration is not a scaffold source fingerprint input', async () => {
+  const parent = await mkdtemp(path.join(os.tmpdir(), 'nds-scaffold-generated-declaration-'));
+  try {
+    const source=path.join(parent,'source'), target=path.join(parent,'target');
+    await mkdir(path.join(source,'src/typings'),{recursive:true});
+    execFileSync('git',['init','-q'],{cwd:source});
+    const file='src/typings/components.d.ts';
+    await writeFile(path.join(source,file),'reviewed full template declarations');
+    execFileSync('git',['add',file],{cwd:source});
+    const reviewed=await readSourceInput(source,file);
+    await writeFile(path.join(source,file),'screen-only generated declarations');
+    assert.deepEqual(await readSourceInput(source,file),reviewed);
+    await copySourceFiles(source,target,[file]);
+    assert.equal(await readFile(path.join(target,file),'utf8'),'reviewed full template declarations');
+    assert.equal(await readFile(path.join(source,file),'utf8'),'screen-only generated declarations');
+  } finally {await rm(parent,{recursive:true,force:true});}
 });

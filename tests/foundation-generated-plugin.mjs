@@ -10,7 +10,8 @@ import { expandSideGroup } from './admin-navigation.mjs';
 
 const repo=process.cwd(),pnpm=process.env.npm_execpath;
 assert.ok(pnpm,'Run pnpm test:foundation:generated-plugin');
-const work=await mkdtemp(path.join(os.tmpdir(),'nds-foundation-generated-plugin-'));
+const proofDir=process.env.NDS_SCAFFOLD_PURE_PROOF_DIR;
+const work=await mkdtemp(path.join(proofDir||os.tmpdir(),'nds-foundation-generated-plugin-'));
 const app=path.join(work,'external plugin');
 const hostDir=path.join(repo,'dist/spa'),pluginDir=path.join(app,'dist');
 const id='foundation-gis',version='1.0.0';
@@ -61,10 +62,14 @@ try{
     .replace("import { pingAction } from './actions';","import { pingAction } from './actions';\nimport { createPinia } from 'pinia';\nimport { createRouter } from 'vue-router';\nimport TDesign from 'tdesign-vue-next';")
     .replace("  actions: [pingAction]","  install(ctx) {\n    const w=window as unknown as Record<string, unknown>;\n    w.__NDS_REMOTE_SDK_PROBE__={sdk:SDK_RUNTIME_IDENTITY,vue:ref,pinia:createPinia,router:createRouter,tdesign:TDesign,actualPinia:ctx.pinia};\n    ctx.onDispose(()=>delete w.__NDS_REMOTE_SDK_PROBE__);\n  },\n  actions: [pingAction]");
   assert.notEqual(source,probe);await writeFile(entry,probe);
-  const install=['install','--prefer-offline'];
+  const expectedLock=await readFile(path.join(process.env.NDS_PACKAGE_CANDIDATE,'plugin.pnpm-lock.yaml'));
+  assert.deepEqual(await readFile(path.join(app,'pnpm-lock.yaml')),expectedLock);
+  const install=['install','--frozen-lockfile','--prefer-offline'];
   if(process.env.NDS_TEST_PNPM_STORE)install.push('--store-dir',process.env.NDS_TEST_PNPM_STORE);
   run(app,install);
   run(app,['install','--frozen-lockfile','--offline',...(process.env.NDS_TEST_PNPM_STORE?['--store-dir',process.env.NDS_TEST_PNPM_STORE]:[])]);
+  assert.deepEqual(await readFile(path.join(app,'pnpm-lock.yaml')),expectedLock);
+  console.log(run(repo,['exec','node','tests/scaffold-installed-lock.mjs','plugin',app]));
   const vendor=path.join(app,'vendor/nds-packages');
   const candidateLock=JSON.parse(await readFile(path.join(vendor,'candidate.lock.json'),'utf8'));
   const sdkArchive=candidateLock.packages.find(p=>p.name==='@nds/plugin-sdk');
@@ -167,5 +172,5 @@ try{
   console.log(JSON.stringify({browser:browser.version(),actualScaffold:true,initialAndFrozenInstall:true,compiledVendoredSdk:true,types:true,independentBuild:true,manifestIntegrity:true,incompatibleRangePreEntryRejected:true,remoteRoute:true,ping:true,visual,styleFailureRollback:true,typedSfcNegatives:3,shared,activeUnload:true,hostFiles:Object.keys(before).length,hostBytesUnchanged:true,requests,pageErrors:errors},null,2));
 }finally{
   if(browser)await browser.close();if(host)await new Promise(r=>host.close(r));if(remote)await new Promise(r=>remote.close(r));
-  if(success||!process.env.NDS_KEEP_FAILED_CONSUMER)await rm(work,{recursive:true,force:true});else console.log('Failed generated fixture retained',work);
+  if(!proofDir&&(success||!process.env.NDS_KEEP_FAILED_CONSUMER))await rm(work,{recursive:true,force:true});else console.log('Generated fixture retained',work);
 }

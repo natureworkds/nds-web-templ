@@ -1443,6 +1443,19 @@
           "evidence": "S2 首次多context browser Fixture中 TargetClosedError，保留原日志。复用一个page后根/portal MIME、深链刷新、SFC/CSS HMR状态均通过；不将初次错误归为产品或断言确切根因。"
         }
       ]
+    },
+    {
+      "id": "MEM-0104",
+      "fingerprint": "scaffold:generated-declaration-product-fingerprint",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-29",
+          "evidence": "S4 根 Screen/其他产品生产构建自动改写受控 src/typings/components.d.ts，已封装生成器源指纹拒绝随后新生成 E 的已安装检查。保留原屏声明diff及原拒绝，不能放宽全源指纹；对明确构建生成的声明，模板拷贝/指纹统一读取Git index审阅版，真实 authored 文件仍逐字节校验，重新封装同原包与锁并全量复验。"
+        }
+      ]
     }
   ]
 }

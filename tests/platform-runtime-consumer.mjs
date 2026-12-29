@@ -21,8 +21,8 @@ function run(cwd,args,env={}){
   return r.stdout;
 }
 const store=process.env.NDS_TEST_PNPM_STORE;
-const install=dir=>{
-  run(dir,['install','--prefer-offline',...(store?['--store-dir',store]:[])]);
+const install=(dir,firstFrozen=false)=>{
+  run(dir,['install',...(firstFrozen?['--frozen-lockfile']:[]),'--prefer-offline',...(store?['--store-dir',store]:[])]);
   run(dir,['install','--frozen-lockfile','--offline',...(store?['--store-dir',store]:[])]);
 };
 async function serve(dir,portal=false,cors=false){
@@ -56,7 +56,11 @@ try {
     .replace("  actions: [pingAction]","  install(ctx) {\n    const w=window as unknown as Record<string, unknown>;\n    w.__PLATFORM_REMOTE_PROOF__={sdk:SDK_RUNTIME_IDENTITY,vue:ref,pinia:createPinia,router:createRouter,tdesign:TDesign,actualPinia:ctx.pinia};\n    ctx.onDispose(()=>delete w.__PLATFORM_REMOTE_PROOF__);\n  },\n  actions: [pingAction]");
   assert.notEqual(instrumented,original);
   await writeFile(remoteEntry,instrumented);
-  install(remote);run(remote,['typecheck']);run(remote,['build'],{NDS_PLUGIN_BASE:remoteService.origin+'/'});
+  const expectedLock=await readFile(path.join(process.env.NDS_PACKAGE_CANDIDATE,'plugin.pnpm-lock.yaml'));
+  assert.deepEqual(await readFile(path.join(remote,'pnpm-lock.yaml')),expectedLock);
+  install(remote,true);assert.deepEqual(await readFile(path.join(remote,'pnpm-lock.yaml')),expectedLock);
+  console.log(run(repo,['exec','node','tests/scaffold-installed-lock.mjs','plugin',remote]));
+  run(remote,['typecheck']);run(remote,['build'],{NDS_PLUGIN_BASE:remoteService.origin+'/'});
 
   await writeFile(path.join(host,'package.json'),JSON.stringify({
     name:'plain-platform-host',version:'1.0.0',private:true,type:'module',

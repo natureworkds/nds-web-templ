@@ -16,6 +16,9 @@ const specs=[
  {key:'B',name:'gis-app',appId:'gis',id:'gis-business',version:'2.1.0',kind:'hybrid',host:true},
  {key:'C',name:'composition-app',appId:'composition',id:'composition-business',version:'1.0.0',kind:'hybrid',host:true},
  {key:'D',name:'screen-app',appId:'screen-check',id:'screen-business',version:'1.0.0',kind:'screen',host:true},
+ {key:'E',name:'root-admin-app',appId:'root-admin',id:'root-admin-business',version:'1.0.0',kind:'admin',base:'/',host:true},
+ {key:'F',name:'root-hybrid-app',appId:'root-hybrid',id:'root-hybrid-business',version:'1.0.0',kind:'hybrid',base:'/',host:true},
+ {key:'G',name:'root-screen-app',appId:'root-screen',id:'root-screen-business',version:'1.0.0',kind:'screen',base:'/',host:true},
  {key:'upgrade',name:'water-upgrade',appId:'water',id:'water-business',version:'1.3.0',kind:'hybrid',host:false},
  {key:'collision',name:'collision-app',appId:'collision',id:'collision-business',version:'1.0.0',kind:'hybrid',host:false}
 ];
@@ -38,12 +41,12 @@ async function hashTree(dir){
 }
 for(const spec of specs){
  const app=path.join(output,spec.key+' app');
- run(repo,['scaffold:app','--dir',app,'--name',spec.name,'--app-id',spec.appId,'--plugin-id',spec.id,'--plugin-version',spec.version,'--base-path','/portal/','--product-kind',spec.kind,'--candidate-dir',candidate]);
+ run(repo,['scaffold:app','--dir',app,'--name',spec.name,'--app-id',spec.appId,'--plugin-id',spec.id,'--plugin-version',spec.version,'--base-path',spec.base||'/portal/','--product-kind',spec.kind,'--candidate-dir',candidate]);
  assert.ok(!(await readdir(app)).includes('packages'));
  for(const p of packages)assert.equal(hash(await readFile(path.join(app,'vendor/nds-packages',p.archive))),p.sha256);
  // Instrument only generated test fixtures, before BOTH host and remote builds.
  // The generated app source consumed by normal users contains no such global probe.
- if(spec.key!=='D'){
+ if(['A','B','C','upgrade','collision'].includes(spec.key)){
   const file=path.join(app,'src/features/generated-business/index.ts');let text=await readFile(file,'utf8');
   text=text.replace("import { defineComponent, h } from 'vue';","import { defineComponent, h, ref } from 'vue';\nimport { createPinia } from 'pinia';\nimport { createRouter } from 'vue-router';\nimport TDesign from 'tdesign-vue-next';").replace("import { defineNdsPlugin, type ShellType }","import { defineNdsPlugin, SDK_RUNTIME_IDENTITY, type ShellType }");
   text=text.replace('  actions: [',`  install(ctx) {
@@ -59,14 +62,19 @@ for(const spec of specs){
   await writeFile(file,text);
  }
  const store=process.env.NDS_TEST_PNPM_STORE?['--store-dir',process.env.NDS_TEST_PNPM_STORE]:[];
- run(app,['install','--prefer-offline',...store]);run(app,['install','--frozen-lockfile','--offline',...store]);run(app,['typecheck']);
+ const suppliedLock=await readFile(path.join(candidate,'app.pnpm-lock.yaml'));
+ assert.deepEqual(await readFile(path.join(app,'pnpm-lock.yaml')),suppliedLock,'Generated lock must match candidate before first install');
+ run(app,['install','--frozen-lockfile','--prefer-offline',...store]);run(app,['install','--frozen-lockfile','--offline',...store]);run(app,['typecheck']);
  const lock=await readFile(path.join(app,'pnpm-lock.yaml'));
+ assert.deepEqual(lock,suppliedLock,'Frozen install must not change candidate lock');
  for(const p of packages){
   const installed=await realpath(path.join(app,'node_modules',p.name));
   assert.ok(installed.startsWith(app+path.sep+'node_modules'+path.sep));
   assert.equal(JSON.parse(await readFile(path.join(installed,'package.json'),'utf8')).version,p.version);
   assert.ok(lock.toString().includes('file:vendor/nds-packages/'+p.archive));
  }
+ const installedProof=run(repo,['exec','node','tests/scaffold-installed-lock.mjs','app',app]);
+ await writeFile(path.join(output,spec.key+'-installed-evidence.json'),installedProof);
  const graph=path.join(output,spec.key+'-product-graph.json');
  if(spec.host)run(app,['build'],spec.kind==='screen'?{NDS_PRODUCT_GRAPH_REPORT:graph}:{});
  run(app,['build:plugin']);
@@ -74,8 +82,8 @@ for(const spec of specs){
  assert.deepEqual([remote.id,remote.version,remote.entry,remote.assetsBase],[spec.id,spec.version,'./remoteEntry.js','./']);
  assert.equal(remote.integrity,'sha256-'+createHash('sha256').update(await readFile(path.join(plugin,'remoteEntry.js'))).digest('base64'));
  assert.ok(remote.styles.length>0,'Expected actual generated semantic stylesheet');
- const result={...spec,app,lockSha256:hash(lock),candidateCommit:manifest.sourceCommit,manifest:remote,
+ const result={...spec,app,lockSha256:hash(lock),candidateCommit:manifest.sourceCommit,base:spec.base||'/portal/',manifest:remote,
   pluginFiles:await hashTree(plugin),hostFiles:spec.host?await hashTree(path.join(app,'dist/spa')):{}};
  await writeFile(path.join(output,spec.key+'-build-evidence.json'),JSON.stringify(result,null,2)+'\n');
- console.log(JSON.stringify({key:spec.key,app,id:spec.id,version:spec.version,lockSha256:result.lockSha256,styles:remote.styles,hostFiles:Object.keys(result.hostFiles).length,pluginFiles:Object.keys(result.pluginFiles).length,firstFrozenTypes:true}));
+ console.log(JSON.stringify({key:spec.key,app,id:spec.id,version:spec.version,lockSha256:result.lockSha256,styles:remote.styles,hostFiles:Object.keys(result.hostFiles).length,pluginFiles:Object.keys(result.pluginFiles).length,base:result.base,firstFrozenTypes:true}));
 }

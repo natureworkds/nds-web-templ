@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { lstat, readFile, realpath } from 'node:fs/promises';
+import { readFile, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { parseDocument } from 'yaml';
 import { LOCK_FILES } from './candidate.mjs';
+import { readSourceInput } from './source-files.mjs';
 import { APP_COPY_FILES, APP_WORKSPACE, appPackageManifest, pluginPackageManifest } from './package-specs.mjs';
 
 export const sha256 = value => createHash('sha256').update(value).digest('hex');
@@ -41,10 +42,8 @@ export async function generatorFingerprint(templateRoot) {
   const hash = createHash('sha256');
   for (const file of files) {
     assert.ok(!path.isAbsolute(file) && !file.split('/').includes('..') && !file.includes('\\'), 'Unsafe fingerprint input');
-    const full = path.join(canonicalRoot, file);
-    assert.equal(path.relative(full, await realpath(full)), '', 'Linked scaffold source: '+file);
-    assert.ok((await lstat(full)).isFile(), 'Non-regular scaffold source: '+file);
-    hash.update(JSON.stringify([file, sha256(await readFile(full))])+'\n');
+    const {bytes}=await readSourceInput(canonicalRoot,file);
+    hash.update(JSON.stringify([file, sha256(bytes)])+'\n');
   }
   return hash.digest('hex');
 }
