@@ -1,5 +1,8 @@
 # 项目知识
 
+2026-12-29 · [生成器 S0/S1 专项](../verification/v3-scaffold-s0-s1-20261229.md)：真实 SFC、共享产物清单、相对/绝对远程样式与部分失败清理。
+
+
 2026-12-28 · [独立 Access 授权契约](v3-access-contract.md)：稳定 ID、不可变快照、可替换 Adapter、统一 epoch 与 fail-closed，真实 IAM 尚未接入。
 
 2026-12-28 · [M4-02框架接入与开发实践](../development/v3-framework-consumer-guide.md)：十包候选、独立产品、主题/壳、可信权限路由、三方互装、资源和发布限制。

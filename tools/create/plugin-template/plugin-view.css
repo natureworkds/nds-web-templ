@@ -1,0 +1,11 @@
+.nds-scaffold-plugin-view {
+  color: var(--td-text-color-primary, #1f2329);
+  background: var(--td-bg-color-container, #fff);
+  padding: var(--td-comp-paddingLR-m, 16px);
+  border-inline-start: 3px solid var(--td-brand-color, #0052d9);
+  border-radius: var(--td-radius-medium, 6px);
+}
+.nds-scaffold-plugin-view h2 {
+  font-size: var(--td-font-size-title-large, 20px);
+  margin: 8px 0;
+}

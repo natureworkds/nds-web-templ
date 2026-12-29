@@ -1,18 +1,13 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { normalizeContainer } from '../../build/scripts/plugin-manifest.mjs';
 import { verifyTarget } from './target.mjs';
 import { SDK_PACKAGES, readCandidate, installCandidate, compatibilityVersion } from './candidate.mjs';
 import { parseV3Options, pluginHelp, isExactVersion } from './v3-options.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const templateRoot = path.resolve(__dirname, '../..');
-
-function normalizeContainer(id, version) {
-  const normId = id.replace(/[^a-zA-Z0-9]/g, '_').replace(/^_+|_+$/g, '');
-  const normVer = version.replace(/[^a-zA-Z0-9]/g, '_').replace(/^_+|_+$/g, '');
-  return `${normId}__v${normVer}`;
-}
 
 export async function createPluginScaffold({ targetDir, id, version = '1.0.0', title, sdkSpec, candidateDir }) {
   if (!targetDir || !id) throw new Error('targetDir and id are required');
@@ -41,7 +36,7 @@ export async function createPluginScaffold({ targetDir, id, version = '1.0.0', t
     scripts: {
       build: 'vite build && node scripts/emit-manifest.mjs',
       preview: 'vite preview --outDir dist --host 127.0.0.1',
-      typecheck: 'tsc --noEmit'
+      typecheck: 'vue-tsc --noEmit'
     },
     peerDependencies: {
       '@nds/plugin-sdk': '^3.0.0',
@@ -59,6 +54,7 @@ export async function createPluginScaffold({ targetDir, id, version = '1.0.0', t
       'tdesign-vue-next': compatibilityVersion(candidate, 'tdesign-vue-next'),
       typescript: '6.0.3',
       vite: '8.3.4',
+      'vue-tsc': '3.2.8',
       vue: compatibilityVersion(candidate, 'vue'),
       'vue-router': compatibilityVersion(candidate, 'vue-router'),
       zod: '3.24.4'
@@ -81,12 +77,17 @@ export async function createPluginScaffold({ targetDir, id, version = '1.0.0', t
           noEmit: true,
           skipLibCheck: true
         },
-        include: ['src/**/*.ts']
+        include: ['src/**/*.ts', 'src/**/*.vue', 'src/**/*.d.ts']
       },
       null,
       2
     ) + '\n'
   );
+  await writeFile(path.join(root, 'src/vite-env.d.ts'), '/// <reference types="vite/client" />\n');
+  for (const file of ['PluginView.vue', 'plugin-view.css', 'status.svg']) {
+    await cp(path.join(__dirname, 'plugin-template', file), path.join(root, 'src/components', file));
+  }
+  await cp(path.join(templateRoot, 'build/scripts/plugin-manifest.mjs'), path.join(root, 'scripts/plugin-manifest.mjs'));
   await writeFile(
     path.join(root, 'vite.config.ts'),
     `import path from 'node:path';
@@ -122,6 +123,7 @@ export default defineConfig({
     outDir: 'dist',
     emptyOutDir: true,
     cssCodeSplit: false,
+    assetsInlineLimit: 0,
     rollupOptions: {
       input: path.resolve(__dirname, 'playground/index.html')
     }
@@ -154,10 +156,11 @@ export const pingAction: AiActionSpec = {
     `import { defineComponent, h } from 'vue';
 import { defineNdsPlugin } from '@nds/plugin-sdk';
 import { pingAction } from './actions';
+import PluginView from './components/PluginView.vue';
 
 const MainView = defineComponent({
   name: 'PluginMainView',
-  setup: () => () => h('div', { class: 'nds-card', 'data-testid': '${id}-view' }, ${JSON.stringify(displayTitle+' ('+id+'@'+version+')')})
+  setup: () => () => h(PluginView, { title: ${JSON.stringify(displayTitle)}, identity: '${id}@${version}', testId: '${id}-view' })
 });
 
 export default defineNdsPlugin({
@@ -173,27 +176,13 @@ export default defineNdsPlugin({
 
   await writeFile(
     path.join(root, 'scripts/emit-manifest.mjs'),
-    `import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+    `import { emitPluginManifest } from './plugin-manifest.mjs';
 
-const rawBase = process.env.NDS_PLUGIN_BASE || './';
-const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
-const entry = await readFile('dist/remoteEntry.js');
-const integrity = 'sha256-' + createHash('sha256').update(entry).digest('base64');
-const manifest = {
-  id: '${id}',
-  version: '${version}',
-  sdkRange: '^3.0.0',
-  remoteName: '${normalizeContainer(id, version)}',
-  exposedModule: 'plugin',
-  entry: base + 'remoteEntry.js',
-  assetsBase: base,
-  styles: [],
-  requiredHostCapabilities: [],
-  shells: ['admin', 'screen'],
-  integrity
-};
-await writeFile('dist/manifest.json', JSON.stringify(manifest, null, 2) + '\\n');
+await emitPluginManifest({
+  id: '${id}', version: '${version}', outDir: 'dist',
+  rawBase: process.env.NDS_PLUGIN_BASE || './',
+  requiredHostCapabilities: [], shells: ['admin', 'screen']
+});
 `
   );
 

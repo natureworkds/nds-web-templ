@@ -32,6 +32,13 @@ test('M5 Scaffold: creates standard 3.0 plugin repo with peerDependencies, ADR-0
     assert.ok(pkg.peerDependencies['tdesign-vue-next']);
     assert.ok(pkg.peerDependencies['@nds/plugin-sdk']);
     assert.ok(pkg.devDependencies.vite);
+    assert.equal(pkg.scripts.typecheck, 'vue-tsc --noEmit');
+    assert.equal(pkg.devDependencies['vue-tsc'], '3.2.8');
+    const tsconfig = JSON.parse(await readFile(path.join(tmp, 'tsconfig.json'), 'utf8'));
+    assert.ok(tsconfig.include.includes('src/**/*.vue'));
+    assert.match(await readFile(path.join(tmp, 'src/vite-env.d.ts'), 'utf8'), /vite\/client/);
+    assert.match(await readFile(path.join(tmp, 'src/components/PluginView.vue'), 'utf8'), /defineProps/);
+    assert.deepEqual(await readFile(path.join(tmp, 'scripts/plugin-manifest.mjs')), await readFile('build/scripts/plugin-manifest.mjs'));
     assert.ok(pkg.devDependencies['@module-federation/vite']);
     assert.match(pkg.devDependencies['@nds/plugin-sdk'], /^file:vendor\/nds-packages\/nds-plugin-sdk-3\.0\.0\.tgz$/);
     const lock=JSON.parse(await readFile(path.join(tmp,'vendor/nds-packages/candidate.lock.json'),'utf8'));
@@ -108,6 +115,7 @@ test('M5 Scaffold: creates 3.0 app scaffold for both root path and subpath witho
     assert.match(workspaceYaml, /@quasar\/app-vite@3\.10\.2/);
     assert.match(pluginBuildCfg, /plugin-export\.ts/);
     assert.match(manifestEmitter, /manifest\.json/);
+    assert.deepEqual(await readFile(path.join(tmpSub, 'build/scripts/plugin-manifest.mjs')),await readFile('build/scripts/plugin-manifest.mjs'));
 
     const readme = await readFile(path.join(tmpSub, 'README.md'), 'utf8');
     assert.ok(!readme.includes('docs/verification/'), 'Generated app README must not leak template verification links');

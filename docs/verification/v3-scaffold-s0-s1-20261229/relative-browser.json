@@ -1,0 +1,106 @@
+{
+  "browser": "131.0.6778.0",
+  "hostGeneratedApp": true,
+  "pluginGeneratedStandalone": true,
+  "manifestIntegrity": true,
+  "invalidSdkPreEntryRejected": true,
+  "menuAndRoute": true,
+  "ping": {
+    "pong": "fresh scaffold"
+  },
+  "unloadAndFallback": true,
+  "hostBytesUnchanged": true,
+  "remoteCredentials": 0,
+  "styleFailureRollback": true,
+  "visual": {
+    "width": "3px",
+    "color": "rgb(0, 82, 217)",
+    "src": "http://127.0.0.1:37473/assets/status-CrpI1aU8.svg",
+    "image": 24
+  },
+  "styleFiles": [
+    "assets/style-BQiPgjD6.css"
+  ],
+  "manifestStyles": [
+    "./assets/style-BQiPgjD6.css"
+  ],
+  "remoteCssLinks": [
+    "http://127.0.0.1:37473/assets/style-BQiPgjD6.css?v=s1-relative%231.0.0%231798531291519"
+  ],
+  "borderTopColor": "rgb(0, 82, 217)",
+  "pageErrors": [],
+  "requests": [
+    {
+      "url": "/bad.json",
+      "authorization": false
+    },
+    {
+      "url": "/bad-css.json",
+      "authorization": false
+    },
+    {
+      "url": "/remoteEntry.js",
+      "authorization": false
+    },
+    {
+      "url": "/remoteEntry.js",
+      "authorization": false
+    },
+    {
+      "url": "/assets/dist-BbInwPC0.js",
+      "authorization": false
+    },
+    {
+      "url": "/assets/helpers-DPOvqhzg.js",
+      "authorization": false
+    },
+    {
+      "url": "/assets/vite-preload-helper-CRzLMJPS.js",
+      "authorization": false
+    },
+    {
+      "url": "/assets/utils-B5k77JV5.js",
+      "authorization": false
+    },
+    {
+      "url": "/assets/_virtual_mf-localSharedImportMap___mfe_internal__s1_relative__v1_0_0__mf_owner__1-Bloy5lD_.js",
+      "authorization": false
+    },
+    {
+      "url": "/assets/src-CIOb-2VX.js",
+      "authorization": false
+    },
+    {
+      "url": "/assets/_virtual_mf___mfe_internal__s1_relative__v1_0_0__mf_owner__199235724778198__loadShare__shared-BYFHVpxB.js",
+      "authorization": false
+    },
+    {
+      "url": "/assets/lib-D8Mb20In.js",
+      "authorization": false
+    },
+    {
+      "url": "/assets/style-BQiPgjD6.css",
+      "authorization": false
+    },
+    {
+      "url": "/missing.css",
+      "authorization": false
+    },
+    {
+      "url": "/manifest.json",
+      "authorization": false
+    },
+    {
+      "url": "/remoteEntry.js",
+      "authorization": false
+    },
+    {
+      "url": "/assets/style-BQiPgjD6.css",
+      "authorization": false
+    },
+    {
+      "url": "/assets/status-CrpI1aU8.svg",
+      "authorization": false
+    }
+  ]
+}

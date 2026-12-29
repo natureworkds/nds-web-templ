@@ -47,6 +47,10 @@ try{
       const manifest=JSON.parse(await readFile(path.join(pluginDir,'manifest.json'),'utf8'));
       res.setHeader('Content-Type','application/json');res.end(JSON.stringify({...manifest,sdkRange:'^99.0.0'}));return;
     }
+    if(req.url==='/bad-css-manifest.json'){
+      const manifest=JSON.parse(await readFile(path.join(pluginDir,'manifest.json'),'utf8'));
+      res.setHeader('Content-Type','application/json');res.end(JSON.stringify({...manifest,styles:[...manifest.styles,remoteOrigin+'/missing.css']}));return;
+    }
     await content(req,res,pluginDir,false);
   });
   const remoteOrigin=await listen(remote);
@@ -68,11 +72,32 @@ try{
   assert.ok(!(await readdir(path.join(app,'vendor'))).includes('plugin-sdk'));
   const installed=await realpath(path.join(app,'node_modules/@nds/plugin-sdk'));
   assert.ok((await readdir(installed)).includes('dist')&&!(await readdir(installed)).includes('src'));
+  run(app,['typecheck']);
+  // A real SFC script type error and an invalid typed component prop must fail,
+  // not disappear behind a broad *.vue shim.
+  const badType=path.join(app,'src/components/BadType.vue');
+  for(const source of [
+    '<script setup lang="ts">const value: number = "wrong";</script><template>{{ value }}</template>',
+    '<script setup lang="ts">import PluginView from "./PluginView.vue";</script><template><PluginView :title="42" identity="x" test-id="bad" /></template>',
+    '<script setup lang="ts">import MissingView from "./MissingView.vue";</script><template><MissingView /></template>'
+  ]){
+    await writeFile(badType,source);
+    try{
+      const result=spawnSync(process.execPath,[pnpm,'typecheck'],{cwd:app,encoding:'utf8'});
+      assert.notEqual(result.status,0,'Invalid SFC must be rejected');
+      assert.match(result.stdout+result.stderr,/BadType\.vue/);
+      console.log('Expected SFC negative:',result.stdout+result.stderr);
+    }finally{await rm(badType,{force:true});}
+  }
   run(app,['typecheck']);run(app,['build'],{NDS_PLUGIN_BASE:remoteOrigin+'/'});
   const manifest=JSON.parse(await readFile(path.join(pluginDir,'manifest.json'),'utf8'));
   assert.equal(manifest.id,id);assert.equal(manifest.version,version);assert.equal(manifest.sdkRange,'^3.0.0');
   assert.equal(manifest.remoteName,'foundation_gis__v1_0_0');
   assert.equal(manifest.integrity,'sha256-'+createHash('sha256').update(await readFile(path.join(pluginDir,'remoteEntry.js'))).digest('base64'));
+  assert.ok(manifest.styles.length===1,'Actual production CSS must appear in manifest');
+  const cssFiles=(await readdir(path.join(pluginDir,'assets'))).filter(name=>name.endsWith('.css'));
+  assert.deepEqual(manifest.styles,cssFiles.map(name=>remoteOrigin+'/assets/'+name));
+  assert.ok((await readdir(path.join(pluginDir,'assets'))).some(name=>name.endsWith('.svg')));
   let hostOrigin;
   host=http.createServer(async(req,res)=>{
     if(req.url==='/config.js'){
@@ -89,6 +114,12 @@ try{
   const reject=await page.evaluate(async url=>{try{await window.__NDS_PLUGIN_HOST__.loadRemoteManifest(url);return '';}catch(e){return e.message;}},remoteOrigin+'/bad-manifest.json');
   assert.match(reject,/Incompatible sdkRange/);
   assert.equal(requests.filter(u=>u?.includes('remoteEntry.js')).length,0);
+  const styleFailure=await page.evaluate(async url=>{
+    try{await window.__NDS_PLUGIN_HOST__.loadRemoteManifest(url);return '';}catch(e){return e.message;}
+  },remoteOrigin+'/bad-css-manifest.json');
+  assert.match(styleFailure,/Failed to load plugin style/);
+  assert.equal(await page.locator('link[data-nds-plugin-id="'+id+'"]').count(),0,'Partial style failure must remove earlier styles');
+  assert.equal(await page.evaluate(id=>window.__NDS_PLUGIN_HOST__.activeMap.has(id),id),false);
   const loaded=await page.evaluate(async url=>{const r=await window.__NDS_PLUGIN_HOST__.loadRemoteManifest(url);return {id:r.instance.pluginId,version:r.instance.plugin.version};},remoteOrigin+'/manifest.json');
   assert.deepEqual(loaded,{id,version});
   const shared=await page.evaluate(async()=>{
@@ -110,18 +141,30 @@ try{
   assert.deepEqual(shared,{sdk:true,vue:true,pinia:true,router:true,tdesign:true,actualPinia:true});
   await expandSideGroup(page,'plugins');await page.getByTestId('nav-item-'+id+'.view').click();
   await page.getByTestId(id+'-view').waitFor();assert.match(page.url(),new RegExp('/'+id+'/view$'));
+  await page.getByTestId(id+'-view').locator('img').evaluate(img=>img.decode());
+  const visual=await page.getByTestId(id+'-view').evaluate(e=>({
+    border:getComputedStyle(e).borderInlineStartWidth,
+    image:e.querySelector('img')?.complete===true&&e.querySelector('img').naturalWidth>0,
+    imageSrc:e.querySelector('img')?.src
+  }));
+  assert.equal(visual.border,'3px');assert.equal(visual.image,true);
+  assert.ok(visual.imageSrc.startsWith(remoteOrigin+'/assets/'));
+  assert.equal(await page.locator('link[data-nds-plugin-id="'+id+'"]').count(),manifest.styles.length);
+  await page.getByTestId('plugin-increment').click();
+  assert.match(await page.getByTestId('plugin-increment').innerText(),/1/);
   const action=await page.evaluate(async name=>window.__NDS_PLUGIN_HOST__.actions.requestAiAction(name,{echo:'SDK ABI'}),id+'.ping');
   assert.deepEqual(action.output,{pong:'SDK ABI'});
   const unloaded=await page.evaluate(id=>window.__NDS_PLUGIN_HOST__.unloadPlugin(id),id);
   assert.equal(unloaded.unloaded,true);await page.getByTestId('dashboard-base-page').waitFor();
   assert.equal(await page.evaluate(()=>window.__NDS_REMOTE_SDK_PROBE__===undefined),true);
+  assert.equal(await page.locator('link[data-nds-plugin-id="'+id+'"]').count(),0);
   await expandSideGroup(page,'plugins');
   assert.equal(await page.getByTestId('nav-item-'+id+'.view').count(),0);
   assert.equal(await page.evaluate(id=>window.__NDS_PLUGIN_HOST__.activeMap.has(id),id),false);
   assert.deepEqual(await hashTree(hostDir),before,'host dist must remain unchanged');
   assert.deepEqual(errors,[]);
   success=true;
-  console.log(JSON.stringify({browser:browser.version(),actualScaffold:true,initialAndFrozenInstall:true,compiledVendoredSdk:true,types:true,independentBuild:true,manifestIntegrity:true,incompatibleRangePreEntryRejected:true,remoteRoute:true,ping:true,shared,activeUnload:true,hostFiles:Object.keys(before).length,hostBytesUnchanged:true,requests,pageErrors:errors},null,2));
+  console.log(JSON.stringify({browser:browser.version(),actualScaffold:true,initialAndFrozenInstall:true,compiledVendoredSdk:true,types:true,independentBuild:true,manifestIntegrity:true,incompatibleRangePreEntryRejected:true,remoteRoute:true,ping:true,visual,styleFailureRollback:true,typedSfcNegatives:3,shared,activeUnload:true,hostFiles:Object.keys(before).length,hostBytesUnchanged:true,requests,pageErrors:errors},null,2));
 }finally{
   if(browser)await browser.close();if(host)await new Promise(r=>host.close(r));if(remote)await new Promise(r=>remote.close(r));
   if(success||!process.env.NDS_KEEP_FAILED_CONSUMER)await rm(work,{recursive:true,force:true});else console.log('Failed generated fixture retained',work);

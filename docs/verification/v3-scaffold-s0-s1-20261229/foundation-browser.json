@@ -1,0 +1,51 @@
+{
+  "browser": "131.0.6778.0",
+  "actualScaffold": true,
+  "initialAndFrozenInstall": true,
+  "compiledVendoredSdk": true,
+  "types": true,
+  "independentBuild": true,
+  "manifestIntegrity": true,
+  "incompatibleRangePreEntryRejected": true,
+  "remoteRoute": true,
+  "ping": true,
+  "visual": {
+    "border": "3px",
+    "image": true,
+    "imageSrc": "http://127.0.0.1:45897/assets/status-CrpI1aU8.svg"
+  },
+  "styleFailureRollback": true,
+  "typedSfcNegatives": 3,
+  "shared": {
+    "sdk": true,
+    "vue": true,
+    "pinia": true,
+    "router": true,
+    "tdesign": true,
+    "actualPinia": true
+  },
+  "activeUnload": true,
+  "hostFiles": 62,
+  "hostBytesUnchanged": true,
+  "requests": [
+    "/bad-manifest.json",
+    "/bad-css-manifest.json",
+    "/remoteEntry.js",
+    "/remoteEntry.js",
+    "/assets/dist-BbInwPC0.js",
+    "/assets/helpers-DPOvqhzg.js",
+    "/assets/vite-preload-helper-N16RQRJJ.js",
+    "/assets/utils-B5k77JV5.js",
+    "/assets/_virtual_mf-localSharedImportMap___mfe_internal__foundation_gis__v1_0_0__mf_owner__1-D8Cg-GPy.js",
+    "/assets/src-BJQp8Vcn.js",
+    "/assets/_virtual_mf___mfe_internal__foundation_gis__v1_0_0__mf_owner__173522763227615__loadShare__shared-BExBUnFa.js",
+    "/assets/lib-D8Mb20In.js",
+    "/assets/style-BQiPgjD6.css?v=foundation-gis%231.0.0%231798531320102",
+    "/missing.css?v=foundation-gis%231.0.0%231798531320102",
+    "/manifest.json",
+    "/remoteEntry.js",
+    "/assets/style-BQiPgjD6.css?v=foundation-gis%231.0.0%231798531320302",
+    "/assets/status-CrpI1aU8.svg"
+  ],
+  "pageErrors": []
+}

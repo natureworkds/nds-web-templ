@@ -430,7 +430,7 @@
       "id": "MEM-0029",
       "fingerprint": "verification:tsx:sandbox-ipc-pipe",
       "causeStatus": "confirmed",
-      "occurrences": 2,
+      "occurrences": 3,
       "status": "mitigated",
       "events": [
         {
@@ -440,8 +440,13 @@
         {
           "date": "2026-12-25",
           "evidence": "云端pnpm test:unit再次因/tmp/tsx-1000/18.pipe listen EPERM退出1；node --import tsx --test tests/unit/*.test.ts同组31/31通过，无跳过，未修改CI入口。"
+        },
+        {
+          "date": "2026-12-29",
+          "evidence": "生成器专项S0根冻结安装后原pnpm test:unit在tsx CLI创建/tmp/tsx-1000/1166.pipe时listen EPERM退出1；同固定候选执行node --import tsx --test tests/unit/*.test.ts，95/95通过，无跳过，S1再次95/95。未改CI入口，原失败保留。"
         }
-      ]
+      ],
+      "path": "errors/MEM-0029.md"
     },
     {
       "id": "MEM-0030",
@@ -1376,6 +1381,32 @@
         {
           "date": "2026-12-28",
           "evidence": "v8额外theme-assets测试错误指向Admin-only产物，该测试须在真实Hybrid中切换Screen以核验无Admin资源；原日志保留。后续仅在Hybrid根/B执行该完整测试；Admin资源用专门shell-assets矩阵，不能把不存在的Screen按钮当产品缺陷。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0100",
+      "fingerprint": "scaffold:plugin:vue-sfc-vite-client-types",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-29",
+          "evidence": "原v9真实纯插件引入CSS报TS2882，Vue SFC报TS2307。替换为固定vue-tsc 3.2.8，覆盖SFC及vite/client真实类型；正例build，SFC脚本/props/缺组件3个负例各TS2322/TS2322/TS2307，恢复后类型成功。Vite ambient CSS声明不检查文件存在，实际缺CSS构建明确失败。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0101",
+      "fingerprint": "scaffold:plugin:css-manifest-omitted",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-29",
+          "evidence": "原v9纯插件实际生成CSS但manifest styles为空，真实宿主计算样式不生效；补声明对照正常。S1根/生成应用/纯插件共用真实产物清单，绝对及相对远程真实3px主题边框、SVG、动作、样式加载失败清理及卸载通过。"
         }
       ]
     }

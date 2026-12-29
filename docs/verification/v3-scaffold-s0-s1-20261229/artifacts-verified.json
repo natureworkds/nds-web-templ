@@ -1,0 +1,47 @@
+[
+  {
+    "kind": "root",
+    "id": "demo-map",
+    "version": "3.0.0",
+    "remoteName": "demo_map__v3_0_0",
+    "actualCss": [],
+    "integrity": "sha256-a7+FN3BFD5qF7h4ue8KfBzqNW540DMdCrueapi5CpbM=",
+    "shells": [
+      "admin",
+      "screen"
+    ],
+    "requiredHostCapabilities": [
+      "canvas-webgl"
+    ]
+  },
+  {
+    "kind": "app",
+    "id": "s1-business",
+    "version": "1.0.0",
+    "remoteName": "s1_business__v1_0_0",
+    "actualCss": [
+      "assets/style-CmMcEe4F.css"
+    ],
+    "integrity": "sha256-zsw9YmtgLExE6WiFHbeYZydRNGLzSJ+ppO9ZHlhVZy0=",
+    "shells": [
+      "admin",
+      "screen"
+    ],
+    "requiredHostCapabilities": []
+  },
+  {
+    "kind": "pure",
+    "id": "s1-relative",
+    "version": "1.0.0",
+    "remoteName": "s1_relative__v1_0_0",
+    "actualCss": [
+      "assets/style-BQiPgjD6.css"
+    ],
+    "integrity": "sha256-9zoKHXzw/tq0YvdGMWq00c5qjgjF6pjU09aF3Dv1Nhw=",
+    "shells": [
+      "admin",
+      "screen"
+    ],
+    "requiredHostCapabilities": []
+  }
+]

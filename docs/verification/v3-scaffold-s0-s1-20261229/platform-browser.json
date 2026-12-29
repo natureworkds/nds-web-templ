@@ -1,0 +1,31 @@
+{
+  "browser": "131.0.6778.0",
+  "actualArchives": 2,
+  "ordinaryVueHost": true,
+  "noQuasarShellOrAE": true,
+  "platformStrictTypesZod3And4": true,
+  "uiConsumerTypes": true,
+  "upstreamUiStrictDiagnosticCount": 352,
+  "portal": true,
+  "staticRoute": true,
+  "hostAdapters": true,
+  "confirmation": true,
+  "revocation": true,
+  "replayDenied": true,
+  "rollbackPreserved": true,
+  "actualGeneratedRemote": true,
+  "shared": {
+    "sdk": true,
+    "vue": true,
+    "pinia": true,
+    "router": true,
+    "tdesign": true,
+    "actualPinia": true
+  },
+  "remotePing": true,
+  "activeUnload": true,
+  "disposeAll": true,
+  "zod3And4NativeAndTypes": true,
+  "node24": false,
+  "pageErrors": []
+}
