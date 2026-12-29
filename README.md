@@ -4,6 +4,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v3.7 | 2026-12-29 | macOS 原生 Chrome/Safari 及最终统一质量门禁通过，V2.2 最终本地验收版和三平台证据；真实 IAM 与正式发行仍待验。 |
 | v3.6 | 2026-12-29 | 生成器专项 V2.2 使用与开发手册、交互图解及完整实践材料纳入专项源码分支；原生 macOS 与最终门禁待验。 |
 | v3.5 | 2026-12-28 | M4-03 本地验收完成；真实 IAM 联调按项目负责人决定暂缓，明确发布边界。 |
 | v3.4 | 2026-12-28 | 新增独立 Access 与宿主授权路由；缺少 access 配置默认关闭。 |
@@ -78,8 +79,8 @@ pnpm scaffold:app --dir ../my-portal --name my-portal --base-path /portal --cand
   - [M4 AI 安全链联合验收](docs/verification/v3-m4-ai-runtime-security-20261220.md)
   - [M5 发布基线与 100 轮压测报告](docs/verification/v3-m5-release-baseline-20261220.md)
 - **最新 Monorepo 候选（Linux 云端、v9）**：本地 M4-03 已验收，44/44 最终门禁、95 单测、6 个独立生成工程及 100 轮压测通过，见 [M4-03 验收报告](docs/verification/v3-monorepo-m4-access-operations-20261228.md)。旧 macOS 基线不能替代当前候选的原生平台验收。
-- **生成器专项（完整v3候选，Linux + 原生 Windows）**：S4 44/44适用、额外9、冷/热15；三统一入口、9独立工程、六路径、Windows Chrome159/Edge159真实矩阵、10包本地诊断校验通过，见 [S4](docs/verification/v3-scaffold-s4-20261229.md) 与 [S5](docs/verification/v3-scaffold-s5-20261229.md)。累计23/27，macOS/Safari原生未验证；历史macOS旧候选不作替代。
-- **尚未验证**：真实 IAM 联调（已明确暂缓）、企业生产操作与数据权限、M4-04/G4；当前候选原生 macOS/Safari、真实托管 CI 与实际 registry 发布。不将 Git 源码分支推送作为生产发布或最终验收证明。
+- **生成器专项（完整v3候选，Linux + 原生 Windows/macOS）**：原44/44、额外9、冷/热15；三平台实际浏览器、九独立工程、六路径、Windows Chrome159/Edge159、Mac Chrome159/Safari27.3、独立包诊断；最终统一本地入口18/18、双插件100轮净增2.15MiB（<4MiB）；见 [最终验收报告](docs/verification/v3-scaffold-final-20261229.md) 与 [Mac原生验收](docs/verification/v3-scaffold-s5-macos-20261229.md)。生成器专项27/27限于本地及原生实际验收，不是生产 IAM 或发行验证。
+- **尚未验证**：真实 IAM 联调（已明确暂缓）、企业生产操作与数据权限、M4-04/G4；真实托管 CI 与实际 registry/CDN 生产发布。不将 Git 源码分支推送作为生产发布或最终验收证明。
 
 ## 5. 文档与协作入口
 

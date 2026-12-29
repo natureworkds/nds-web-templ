@@ -1,0 +1,99 @@
+{
+  "source": "0a56b23bda5da09f48741649d6dbbfd5673ef706",
+  "sourceRuntimeDiffFrom85252e29": false,
+  "frozenEnvelopeSha256": "d2d3d513cb5ef4c02befaa2e1b717abb90e576c2d512bb98bf80e8dd7be205ae",
+  "originalGatePasses": 44,
+  "extraGatePasses": 9,
+  "coldGatePasses": 15,
+  "linuxNode22_24": true,
+  "windowsNative": {
+    "sha256": "5ae4472adf59d315f0de0fa851e881331d21a853a2994d08d583d6b2cc7701b4",
+    "browserCases": 6,
+    "aeRequests": 12
+  },
+  "macNative": {
+    "sha256": "85c00995487e0bb456ebc846a570a13d0871a99d558abdba577fb60e2199d349",
+    "browserCases": 6,
+    "aeRequests": 12,
+    "safariDesktopStablePasses": 3,
+    "safariCompactPass": true
+  },
+  "finalUnifiedReleaseGates": [
+    {
+      "name": "candidate",
+      "exit": 0
+    },
+    {
+      "name": "types",
+      "exit": 0
+    },
+    {
+      "name": "root-unit",
+      "exit": 0
+    },
+    {
+      "name": "scaffold-unit",
+      "exit": 0
+    },
+    {
+      "name": "release-plan",
+      "exit": 0
+    },
+    {
+      "name": "governance",
+      "exit": 0
+    },
+    {
+      "name": "governance-tests",
+      "exit": 0
+    },
+    {
+      "name": "candidate",
+      "exit": 0
+    },
+    {
+      "name": "root-hybrid",
+      "exit": 0
+    },
+    {
+      "name": "pure-absolute",
+      "exit": 0
+    },
+    {
+      "name": "platform-vue",
+      "exit": 0
+    },
+    {
+      "name": "foundation",
+      "exit": 0
+    },
+    {
+      "name": "access",
+      "exit": 0
+    },
+    {
+      "name": "candidate",
+      "exit": 0
+    },
+    {
+      "name": "generated",
+      "exit": 0
+    },
+    {
+      "name": "preview-dev",
+      "exit": 0
+    },
+    {
+      "name": "managed",
+      "exit": 0
+    },
+    {
+      "name": "stress100",
+      "exit": 0
+    }
+  ],
+  "passed": true,
+  "realIAMVerified": false,
+  "published": false,
+  "hostedCI": false
+}

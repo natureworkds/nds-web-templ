@@ -1,0 +1,74 @@
+[
+  {
+    "name": "candidate",
+    "exit": 0
+  },
+  {
+    "name": "types",
+    "exit": 0
+  },
+  {
+    "name": "root-unit",
+    "exit": 0
+  },
+  {
+    "name": "scaffold-unit",
+    "exit": 0
+  },
+  {
+    "name": "release-plan",
+    "exit": 0
+  },
+  {
+    "name": "governance",
+    "exit": 0
+  },
+  {
+    "name": "governance-tests",
+    "exit": 0
+  },
+  {
+    "name": "candidate",
+    "exit": 0
+  },
+  {
+    "name": "root-hybrid",
+    "exit": 0
+  },
+  {
+    "name": "pure-absolute",
+    "exit": 0
+  },
+  {
+    "name": "platform-vue",
+    "exit": 0
+  },
+  {
+    "name": "foundation",
+    "exit": 0
+  },
+  {
+    "name": "access",
+    "exit": 0
+  },
+  {
+    "name": "candidate",
+    "exit": 0
+  },
+  {
+    "name": "generated",
+    "exit": 0
+  },
+  {
+    "name": "preview-dev",
+    "exit": 0
+  },
+  {
+    "name": "managed",
+    "exit": 0
+  },
+  {
+    "name": "stress100",
+    "exit": 0
+  }
+]
