@@ -6,6 +6,7 @@ import { createHostFederationPlugin } from './build/plugins/federation';
 import { setupUiAuditPlugin } from './build/plugins/ui-audit';
 import { setupUnplugin } from './build/plugins/unplugin';
 import { createProductGraphAudit } from './build/plugins/product-graph';
+import { configureDevRuntimeOptimizer } from './build/plugins/dev-runtime-optimizer';
 
 export default defineConfig(ctx => {
   const env = loadEnv(ctx.dev ? 'dev' : 'prod', ctx.appPaths.appDir, 'VITE_');
@@ -45,6 +46,7 @@ export default defineConfig(ctx => {
         }
       },
       extendViteConf(config) {
+        if (ctx.dev) configureDevRuntimeOptimizer(config);
         config.plugins ??= [];
         config.plugins.push(
           setupUiAuditPlugin(),

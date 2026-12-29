@@ -65,9 +65,14 @@ try {
     const errors = [],
       requests = [],
       onError = e => errors.push(e.message),
-      onRequest = r => requests.push(r.url());
+      onRequest = r => requests.push(r.url()),
+      onConsole = m => { if(m.type()==='error'&&/\[Quasar\] boot error|Unhandled rejection/i.test(m.text()))errors.push(m.text()); };
     page.on('pageerror', onError);
     page.on('request', onRequest);
+    page.on('console', onConsole);
+    const onResponse=response=>{if(response.status()>=400)console.log('Response diagnostic', key, response.status(), response.url());};
+    const onRequestFailed=request=>console.log('Request failed diagnostic',key,request.failure()?.errorText,request.url());
+    page.on('response',onResponse);page.on('requestfailed',onRequestFailed);
     const landing = spec.kind === 'screen' ? 'screen/command' : 'dashboard/base';
     const marker = spec.kind === 'screen' ? 'screen-shell' : 'dashboard-base-page';
     const business = spec.id + '/view';
@@ -91,7 +96,9 @@ try {
         assert.equal(await page.getByTestId('theme-studio-open').count(), 0);
         assert.equal(requests.filter(url => /ThemeStudio|ThemeDock|admin-theme-files/i.test(url)).length, 0);
       }
+      assert.deepEqual(errors, [], 'Preview must be error-free before teardown');
     } finally {
+      await page.goto('about:blank').catch(()=>{});
       await preview.stop();
     }
     const css = path.join(spec.app, 'src/features/generated-business/style.css');
@@ -99,15 +106,32 @@ try {
     const cssOriginal = await fs.readFile(css, 'utf8'),
       entryOriginal = await fs.readFile(entry, 'utf8');
     const dev = await serve(spec, 'dev');
+    const apiUrl=dev.origin+'/api/echo',apiCalls=[];
+    const apiHandler=async route=>{
+      const auth=route.request().headers().authorization??null;
+      apiCalls.push(auth);
+      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({host:'dev-fixture',auth})});
+    };
+    await page.route(apiUrl,apiHandler);
+    async function probeDevApi(){
+      const result=await page.evaluate(async id=>{
+        sessionStorage.setItem('nds-access-token','synthetic-dev');
+        return window.__NDS_PLUGIN_HOST__.actions.dispatch(id+'.probeApi',{}, {caller:'user'});
+      },spec.id);
+      assert.deepEqual(result,{host:'dev-fixture',auth:'Bearer synthetic-dev'});
+    }
     try {
       await page.goto(dev.origin + spec.base + business, { waitUntil: 'networkidle', timeout: 90000 });
       const view = page.getByTestId(spec.id + '-view');
       await view.waitFor();
+      console.log('Dev first render',key,JSON.stringify(errors));
+      await probeDevApi();
       await fs.writeFile(css, cssOriginal + '\n.generated-business { border-top: 5px solid rgb(1, 120, 1); }\n');
       await page.waitForFunction(
         id => getComputedStyle(document.querySelector('[data-testid="' + id + '-view"]')).borderTopWidth === '5px',
         spec.id
       );
+      console.log('CSS HMR',key,JSON.stringify(errors));
       const next = entryOriginal.replace("h('h2', descriptor.title)", "h('h2', descriptor.title + ' HMR_CHECK')");
       assert.notEqual(next, entryOriginal, 'Generated business source witness changed');
       await fs.writeFile(entry, next);
@@ -116,7 +140,14 @@ try {
         spec.id,
         { timeout: 60000 }
       );
+      console.log('Code HMR',key,JSON.stringify(errors));
+      await probeDevApi();
+      assert.deepEqual(apiCalls,['Bearer synthetic-dev','Bearer synthetic-dev']);
+      assert.deepEqual(errors, [], 'Dev must be error-free before teardown');
     } finally {
+      // Leave the HMR client before restoring files/stopping its server.
+      await page.goto('about:blank').catch(()=>{});
+      await page.unroute(apiUrl,apiHandler);
       await fs.writeFile(css, cssOriginal);
       await fs.writeFile(entry, entryOriginal);
       await dev.stop();
@@ -139,12 +170,15 @@ try {
       dev: true,
       cssHmr: true,
       codeHmr: true,
+      devAeRequests:apiCalls.length,
       hostBytesUnchanged: true,
       pageErrors: errors
     });
     console.log(JSON.stringify(result.at(-1)));
     page.off('pageerror', onError);
     page.off('request', onRequest);
+    page.off('console', onConsole);
+    page.off('response',onResponse);page.off('requestfailed',onRequestFailed);
   }
   await fs.writeFile(
     path.join(
